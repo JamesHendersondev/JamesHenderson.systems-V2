@@ -2,11 +2,13 @@
   "name": "jameshenderson-systems-v2",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.10.1",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "postinstall": "next telemetry disable",
+    "prepare": "lefthook install",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "format": "biome format --write .",
@@ -15,6 +17,11 @@
     "check:fix": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "typecheck:fast": "tsc --noEmit --checkers 8",
+    "oxlint": "oxlint --config .oxlintrc.json .",
+    "knip": "knip",
+    "secretlint": "secretlint \"**/*\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "analyze": "next build --analyze"
   },
   "dependencies": {
@@ -42,6 +49,5 @@
     "tailwindcss": "4.3.3",
     "typescript": "^7",
     "vitest": "^5.1.2"
-  },
-  "packageManager": "pnpm@12.10.1"
+  }
 }

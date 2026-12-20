@@ -12,6 +12,7 @@ pre-commit:
     typecheck:
       glob: "*.{ts,tsx}"
       run: pnpm typecheck
+
 commit-msg:
   commands:
     commitlint:

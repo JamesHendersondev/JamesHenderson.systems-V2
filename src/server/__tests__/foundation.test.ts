@@ -1,15 +1,7 @@
 import { Writable } from "node:stream";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  getServerEnv,
-  parseServerEnv,
-  resetServerEnvCache,
-} from "@/server/env";
-import {
-  AppError,
-  createProblemResponse,
-  toProblemDetails,
-} from "@/server/errors";
+import { getServerEnv, parseServerEnv, resetServerEnvCache } from "@/server/env";
+import { AppError, createProblemResponse, toProblemDetails } from "@/server/errors";
 import { createLogger, logger, REDACT_PATHS } from "@/server/logger";
 
 const buildValidProdEnv = (): NodeJS.ProcessEnv => ({
@@ -126,9 +118,7 @@ describe("server/errors", () => {
       nodeEnv: "production",
     });
     expect(response.status).toBe(500);
-    expect(response.headers.get("content-type")).toBe(
-      "application/problem+json; charset=utf-8",
-    );
+    expect(response.headers.get("content-type")).toBe("application/problem+json; charset=utf-8");
     expect(response.headers.get("cache-control")).toBe("no-store");
     const body = (await response.json()) as { code: string; detail: string };
     expect(body.code).toBe("INTERNAL_ERROR");
@@ -141,9 +131,7 @@ describe("server/logger", () => {
     const lines: string[] = [];
     const sink = new Writable({
       write: (chunk, _encoding, callback) => {
-        const text = Buffer.isBuffer(chunk)
-          ? chunk.toString("utf8")
-          : String(chunk);
+        const text = Buffer.isBuffer(chunk) ? chunk.toString("utf8") : String(chunk);
         lines.push(text);
         callback();
       },
