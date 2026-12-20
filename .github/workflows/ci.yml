@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      # Replace version tags with full commit SHAs if strict SHA pinning is enabled on your repo.
+      - name: Checkout repository
+        uses: actions/checkout@v4.2.2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4.1.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Scan for leaked secrets
+        run: pnpm exec secretlint "**/*"
+
+      - name: Check dead code and dependencies
+        run: pnpm exec knip
+
+      - name: Check formatting and Biome lint
+        run: pnpm exec biome check .
+
+      - name: Check Oxlint rules and import cycles
+        run: pnpm exec oxlint --config .oxlintrc.json .
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Run Vitest
+        run: CI=true pnpm test
+
+      - name: Audit high-severity dependencies
+        run: pnpm audit --audit-level=high
