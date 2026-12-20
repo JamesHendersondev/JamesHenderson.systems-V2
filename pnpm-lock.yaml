@@ -191,9 +191,6 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.4)
-      babel-plugin-react-compiler:
-        specifier: 1.0.0
-        version: 1.0.0
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -201,7 +198,7 @@ importers:
         specifier: 4.3.3
         version: 4.3.3
       typescript:
-        specifier: '^7 '
+        specifier: ^7
         version: 7.1.2
 
 packages:
@@ -1027,14 +1024,17 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@babel/helper-string-parser@7.29.20': {}
+  '@babel/helper-string-parser@7.29.20':
+    optional: true
 
-  '@babel/helper-validator-identifier@7.29.20': {}
+  '@babel/helper-validator-identifier@7.29.20':
+    optional: true
 
   '@babel/types@7.29.20':
     dependencies:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
+    optional: true
 
   '@biomejs/biome@2.4.2':
     optionalDependencies:
@@ -1424,6 +1424,7 @@ snapshots:
   babel-plugin-react-compiler@1.0.0:
     dependencies:
       '@babel/types': 7.29.20
+    optional: true
 
   baseline-browser-mapping@2.11.45: {}
 

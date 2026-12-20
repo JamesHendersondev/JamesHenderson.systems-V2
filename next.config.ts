@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     useTypeScriptCli: true,
+    turbopackRustReactCompiler: true,
     agentFeedback: false,
     agentUpgrade: false,
   },
