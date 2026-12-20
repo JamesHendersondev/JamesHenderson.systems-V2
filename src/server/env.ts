@@ -1,0 +1,161 @@
+import { z } from "zod";
+
+const REQUIRED_IN_PROD_KEYS = [
+  "NEXT_PUBLIC_SITE_URL",
+  "DATABASE_URL",
+  "ADMIN_PASSKEY",
+  "ADMIN_SESSION_SECRET",
+  "IP_HASH_PEPPER",
+  "ALTCHA_HMAC_KEY",
+  "UPSTASH_REDIS_REST_URL",
+  "UPSTASH_REDIS_REST_TOKEN",
+  "TELEGRAM_BOT_TOKEN",
+  "TELEGRAM_CHAT_ID",
+] as const;
+
+const MIN_SECRET_LENGTH_KEYS = [
+  "ADMIN_SESSION_SECRET",
+  "IP_HASH_PEPPER",
+  "ALTCHA_HMAC_KEY",
+] as const;
+
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
+const optionalString = z
+  .string()
+  .transform((value) => {
+    const trimmed = value.trim();
+    return trimmed === "" ? undefined : trimmed;
+  })
+  .optional();
+
+const parseUrlSafe = (raw: string): URL | undefined => {
+  try {
+    return new URL(raw);
+  } catch {
+    return undefined;
+  }
+};
+
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    NEXT_PUBLIC_SITE_URL: optionalString,
+    DATABASE_URL: optionalString,
+    ADMIN_PASSKEY: optionalString,
+    ADMIN_SESSION_SECRET: optionalString,
+    IP_HASH_PEPPER: optionalString,
+    ALTCHA_HMAC_KEY: optionalString,
+    UPSTASH_REDIS_REST_URL: optionalString,
+    UPSTASH_REDIS_REST_TOKEN: optionalString,
+    TELEGRAM_BOT_TOKEN: optionalString,
+    TELEGRAM_CHAT_ID: optionalString,
+  })
+  .superRefine((data, ctx) => {
+    const isProd = data.NODE_ENV === "production";
+
+    if (isProd) {
+      for (const key of REQUIRED_IN_PROD_KEYS) {
+        if (!data[key]) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "Required in production",
+          });
+        }
+      }
+
+      for (const key of MIN_SECRET_LENGTH_KEYS) {
+        const value = data[key];
+        if (value !== undefined && value.length < 32) {
+          ctx.addIssue({
+            code: "custom",
+            path: [key],
+            message: "Must be at least 32 characters in production",
+          });
+        }
+      }
+    }
+
+    if (
+      data.ADMIN_PASSKEY !== undefined &&
+      data.ADMIN_SESSION_SECRET !== undefined &&
+      data.ADMIN_PASSKEY === data.ADMIN_SESSION_SECRET
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["ADMIN_SESSION_SECRET"],
+        message: "Must be distinct from ADMIN_PASSKEY",
+      });
+    }
+
+    if (data.NEXT_PUBLIC_SITE_URL !== undefined) {
+      const siteUrl = parseUrlSafe(data.NEXT_PUBLIC_SITE_URL);
+      if (siteUrl === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["NEXT_PUBLIC_SITE_URL"],
+          message: "Must be a valid URL",
+        });
+      } else if (
+        isProd &&
+        (siteUrl.protocol !== "https:" || LOOPBACK_HOSTS.has(siteUrl.hostname))
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["NEXT_PUBLIC_SITE_URL"],
+          message: "Must be a non-localhost https URL in production",
+        });
+      }
+    }
+
+    if (data.UPSTASH_REDIS_REST_URL !== undefined) {
+      const redisUrl = parseUrlSafe(data.UPSTASH_REDIS_REST_URL);
+      if (redisUrl === undefined || (isProd && redisUrl.protocol !== "https:")) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["UPSTASH_REDIS_REST_URL"],
+          message: isProd ? "Must be a valid https URL in production" : "Must be a valid URL",
+        });
+      }
+    }
+
+    if (
+      data.DATABASE_URL !== undefined &&
+      !data.DATABASE_URL.startsWith("postgres://") &&
+      !data.DATABASE_URL.startsWith("postgresql://")
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["DATABASE_URL"],
+        message: "Must start with postgres:// or postgresql://",
+      });
+    }
+  });
+
+export type ServerEnv = z.infer<typeof envSchema>;
+
+let cachedEnv: ServerEnv | undefined;
+
+export const parseServerEnv = (rawEnv: NodeJS.ProcessEnv): ServerEnv => {
+  const result = envSchema.safeParse(rawEnv);
+  if (!result.success) {
+    const summary = result.error.issues
+      .map((issue) => `${issue.path.join(".") || "env"}: ${issue.message}`)
+      .join("; ");
+    throw new Error(`Invalid server environment: ${summary}`);
+  }
+  return result.data;
+};
+
+export const getServerEnv = (): ServerEnv => {
+  if (cachedEnv !== undefined) {
+    return cachedEnv;
+  }
+  cachedEnv = parseServerEnv(process.env);
+  return cachedEnv;
+};
+
+export const resetServerEnvCache = (): void => {
+  cachedEnv = undefined;
+};
