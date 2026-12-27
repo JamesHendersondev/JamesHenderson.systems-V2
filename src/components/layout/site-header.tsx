@@ -1,0 +1,141 @@
+"use client";
+
+import * as Dialog from "@radix-ui/react-dialog";
+import { Menu, Search, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { BrandMark } from "@/components/layout/brand-mark";
+import { LocaleSwitcher } from "@/components/layout/locale-switcher";
+import { useShellOverlays } from "@/components/providers/shell-overlays-provider";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { Link, usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+
+const SiteHeader = () => {
+  const t = useTranslations("common");
+  const pathname = usePathname();
+  const { setCommandOpen } = useShellOverlays();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { href: "/work", label: t("nav.work") },
+    { href: "/notes", label: t("nav.notes") },
+    { href: "/about", label: t("nav.about") },
+  ] as const;
+
+  const isActive = (href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
+
+  const handleOpenCommand = () => {
+    setMobileOpen(false);
+    setCommandOpen(true);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 h-19 border-b border-rule bg-canvas/90 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
+        <Link
+          href="/"
+          aria-label={t("brand.homeAria")}
+          className="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-ink"
+        >
+          <BrandMark className="h-5 w-5 shrink-0 text-ink" />
+          <span>{t("brand.name")}</span>
+        </Link>
+
+        <nav aria-label={t("nav.label")} className="hidden items-center gap-7 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn(
+                "text-sm font-medium transition-colors",
+                isActive(item.href) ? "text-ink" : "text-ink-body hover:text-ink",
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
+          <Button asChild size="sm" variant="primary">
+            <Link href="/contact">{t("nav.contact")}</Link>
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
+          <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
+            <Dialog.Trigger asChild>
+              <Button size="icon" variant="outline" aria-label={t("nav.openMenu")}>
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
+              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col border-l border-rule bg-surface p-6">
+                <div className="flex items-center justify-between border-b border-rule pb-4">
+                  <Dialog.Title className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
+                    {t("nav.mobileTitle")}
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <Button size="icon" variant="ghost" aria-label={t("nav.closeMenu")}>
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </Dialog.Close>
+                </div>
+                <Dialog.Description className="sr-only">
+                  {t("nav.mobileDescription")}
+                </Dialog.Description>
+                <nav
+                  aria-label={t("nav.label")}
+                  className="mt-6 flex flex-col divide-y divide-rule-subtle"
+                >
+                  {[
+                    { href: "/work", label: t("nav.work") },
+                    { href: "/process", label: t("nav.process") },
+                    { href: "/notes", label: t("nav.notes") },
+                    { href: "/about", label: t("nav.about") },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                  <a
+                    href={siteConfig.links.resumePdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
+                  >
+                    {t("nav.resume")} ↗
+                  </a>
+                </nav>
+                <div className="mt-auto flex flex-col gap-3 pt-6">
+                  <Button variant="outline" onClick={handleOpenCommand}>
+                    <Search className="h-4 w-4" aria-hidden="true" />
+                    <span>{t("footer.commandIndex")}</span>
+                  </Button>
+                  <Button asChild variant="primary">
+                    <Link href="/contact" onClick={() => setMobileOpen(false)}>
+                      {t("nav.contact")}
+                    </Link>
+                  </Button>
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export { SiteHeader };
