@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -20,6 +19,8 @@ import { routing } from "@/i18n/routing";
 import { getScopedMessages } from "@/i18n/scoped-messages";
 import { getBuildMeta } from "@/lib/build-meta";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+
+export const instant = false;
 
 const siteUrl = getSiteUrl();
 
@@ -64,13 +65,12 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
       className="h-full antialiased"
     >
       <head>
-        <Script
-          id="theme-init"
-          strategy="beforeInteractive"
+        <script
+          suppressHydrationWarning
           {...(nonce !== undefined ? { nonce } : {})}
-        >
-          {THEME_INIT_SCRIPT}
-        </Script>
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static constant theme bootstrapper with zero user input
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
       </head>
       <body className="bg-drafting-dots flex min-h-full flex-col text-ink">
         <a

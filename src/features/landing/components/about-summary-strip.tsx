@@ -65,12 +65,12 @@ const AboutSummaryStrip = ({ labels, resumePdfPath }: AboutSummaryStripProps) =>
               </div>
             </div>
 
-            <dl className="divide-y divide-rule border-y font-mono text-xs">
-              <div className="flex items-baseline justify-between gap-4 py-4">
+            <dl className="border-y border-rule font-mono text-xs">
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
                 <dt className="text-ink-muted">{labels.baseLabel}</dt>
                 <dd className="text-right text-ink">{labels.baseValue}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 py-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
                 <dt className="text-ink-muted">{labels.timezoneLabel}</dt>
                 <dd className="text-right text-ink tabular-nums">{labels.timezoneValue}</dd>
               </div>

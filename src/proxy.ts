@@ -33,12 +33,10 @@ const buildCspHeader = (nonce: string): string => {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-
-    // Temporarily disabled for development: allow iframe embedding.
-    // "frame-ancestors 'none'",
   ];
 
   if (isProd) {
+    directives.push("frame-ancestors 'none'");
     directives.push("upgrade-insecure-requests");
   }
 
@@ -48,8 +46,9 @@ const buildCspHeader = (nonce: string): string => {
 const applySecurityHeaders = (headers: Headers, csp: string): void => {
   headers.set("Content-Security-Policy", csp);
 
-  // Temporarily disabled for development: allow iframe embedding.
-  // headers.set("X-Frame-Options", "DENY");
+  if (process.env.NODE_ENV === "production") {
+    headers.set("X-Frame-Options", "DENY");
+  }
 
   const deploymentEnv = process.env.DEPLOYMENT_ENV?.trim().toLowerCase();
 

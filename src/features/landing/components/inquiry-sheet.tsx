@@ -197,8 +197,8 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                 <p className="text-sm leading-[1.65] text-pretty text-ink-body">{labels.note}</p>
               </div>
 
-              <dl className="divide-y divide-rule border-y text-xs">
-                <div className="flex flex-col items-start gap-2 py-3.5">
+              <dl className="border-y border-rule text-xs">
+                <div className="flex flex-col items-start gap-2 border-b border-rule py-3.5">
                   <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
                   <dd className="flex w-full flex-wrap items-center justify-between gap-2">
                     <a
@@ -215,7 +215,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     />
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 py-3.5">
+                <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5">
                   <dt className="font-mono text-ink-muted">{labels.availabilityLabel}</dt>
                   <dd className="text-right text-ink">{labels.availabilityValue}</dd>
                 </div>
@@ -231,21 +231,17 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                 <output className="block rounded-sm border border-verified/40 bg-verified-tint p-6 text-ink">
                   <div className="flex items-center gap-2.5 text-verified">
                     <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-
                     <p className="text-sm font-semibold">{labels.successTitle}</p>
                   </div>
-
                   <p className="mt-2 text-sm leading-relaxed text-ink-body">{labels.successBody}</p>
                 </output>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
-                  {/* Honeypot field */}
                   <div
                     aria-hidden="true"
                     className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
                   >
                     <label htmlFor="inquiry-website">{labels.honeypotLabel}</label>
-
                     <input
                       id="inquiry-website"
                       name="website"
@@ -257,12 +253,10 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     />
                   </div>
 
-                  {/* Name field */}
                   <div className="space-y-1.5">
                     <label htmlFor="inquiry-name" className="block text-sm font-medium text-ink">
                       {labels.nameLabel}
                     </label>
-
                     <Input
                       id="inquiry-name"
                       name="name"
@@ -280,7 +274,6 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                         setFieldErrors((prev) => clearFieldError(prev, "name"));
                       }}
                     />
-
                     {fieldErrors.name !== undefined && (
                       <p id="err-name" className="text-xs text-error">
                         {fieldErrors.name}
@@ -288,12 +281,10 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     )}
                   </div>
 
-                  {/* Email field */}
                   <div className="space-y-1.5">
                     <label htmlFor="inquiry-email" className="block text-sm font-medium text-ink">
                       {labels.emailFieldLabel}
                     </label>
-
                     <Input
                       id="inquiry-email"
                       name="email"
@@ -311,7 +302,6 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                         setFieldErrors((prev) => clearFieldError(prev, "email"));
                       }}
                     />
-
                     {fieldErrors.email !== undefined && (
                       <p id="err-email" className="text-xs text-error">
                         {fieldErrors.email}
@@ -319,12 +309,10 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     )}
                   </div>
 
-                  {/* Message field */}
                   <div className="space-y-1.5">
                     <label htmlFor="inquiry-message" className="block text-sm font-medium text-ink">
                       {labels.messageLabel}
                     </label>
-
                     <textarea
                       id="inquiry-message"
                       name="message"
@@ -342,7 +330,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                         setFieldErrors((prev) => clearFieldError(prev, "message"));
                       }}
                       className={cn(
-                        "w-full rounded-sm border bg-surface px-3 py-2 text-sm placeholder:text-ink-muted",
+                        "w-full rounded-sm border bg-surface px-3 py-2 text-sm text-ink",
                         "transition-colors duration-150 ease-draft",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
                         fieldErrors.message !== undefined
@@ -350,7 +338,6 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                           : "border-rule hover:border-ink/40",
                       )}
                     />
-
                     {fieldErrors.message !== undefined && (
                       <p id="err-message" className="text-xs text-error">
                         {fieldErrors.message}
@@ -358,28 +345,23 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     )}
                   </div>
 
-                  {/* Verification notice */}
                   <div className="rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink-muted">
                     <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
                       {labels.verificationLabel}
                     </span>
-
                     <p className="mt-0.5">{labels.verificationPending}</p>
                   </div>
 
-                  {/* Submission error */}
                   {status === "error" && bannerMessage !== "" && (
                     <div
                       role="alert"
                       className="flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-3 text-xs leading-relaxed text-error"
                     >
                       <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-
                       <span>{bannerMessage}</span>
                     </div>
                   )}
 
-                  {/* Submit button and privacy notice */}
                   <div className="flex flex-col gap-3 pt-1">
                     <Button
                       type="submit"
@@ -389,10 +371,8 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       className="w-full sm:w-auto sm:self-start"
                     >
                       <span>{isBusy ? labels.submitting : labels.submit}</span>
-
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </Button>
-
                     <p className="text-xs leading-relaxed text-ink-muted">
                       {labels.privacyPrefix}{" "}
                       <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">

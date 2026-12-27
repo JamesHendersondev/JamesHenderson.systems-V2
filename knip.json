@@ -8,6 +8,7 @@
   ],
   "ignoreExportsUsedInFile": true,
   "ignoreIssues": {
+    "src/components/ui/code-block.tsx": ["exports"],
     "src/i18n/navigation.ts": ["exports"],
     "src/server/contracts/*.ts": ["exports", "types"]
   }
