@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { createHighlighterCore, type HighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -40,6 +41,12 @@ export const renderHighlightedCode = async (
   });
 };
 
+const getCachedHighlightedCode = async (code: string, lang: SupportedCodeLang): Promise<string> => {
+  "use cache";
+  cacheLife("max");
+  return renderHighlightedCode(code, lang);
+};
+
 interface CodeBlockProps {
   readonly code: string;
   readonly lang: SupportedCodeLang;
@@ -59,7 +66,7 @@ const CodeBlock = async ({
   copyLabels = { copy: "Copy code", copied: "Copied", failed: "Failed" },
   className,
 }: CodeBlockProps) => {
-  const html = await renderHighlightedCode(code, lang);
+  const html = await getCachedHighlightedCode(code, lang);
 
   return (
     <figure className={cn("overflow-hidden rounded-sm border border-rule bg-surface", className)}>

@@ -9,6 +9,8 @@ import { WorkCardGrid } from "@/features/work/components/work-card-grid";
 import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
 
+export const instant = false;
+
 interface WorkPageProps {
   readonly params: Promise<{ readonly locale: string }>;
   readonly searchParams: Promise<{

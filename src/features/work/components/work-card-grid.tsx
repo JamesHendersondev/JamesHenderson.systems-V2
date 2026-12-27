@@ -41,6 +41,7 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {projects.map((project, idx) => {
             const safeRepoUrl = toSafeHref(project.repoUrl);
+            const isLcp = idx === 0;
             return (
               <DraftReveal key={project.slug} delay={idx * 0.05} className="flex">
                 <article className="group flex h-full w-full flex-col overflow-hidden rounded-sm border border-rule bg-surface transition-colors duration-150 ease-draft hover:border-ink/40">
@@ -56,21 +57,22 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                       alt={`${project.name} — ${labels.plateAltSuffix}`}
                       width={640}
                       height={480}
+                      {...(isLcp ? { preload: true, fetchPriority: "high" as const } : {})}
                       sizes="(max-width: 767px) 90vw, 45vw"
                       className="h-full w-full object-contain pt-4 transition-transform duration-200 ease-draft group-hover:scale-[1.02]"
                     />
                   </div>
 
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h2 className="min-w-0 wrap-break-word text-xl font-semibold tracking-tight text-ink">
+                    <div className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3 sm:gap-y-1">
+                      <h2 className="min-w-0 wrap-break-word text-lg font-semibold tracking-tight text-ink lg:text-xl">
                         {project.name}
                       </h2>
                       <span className="whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums">
                         {project.testSummary}
                       </span>
                     </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-body">
+                    <p className="mt-2 text-sm leading-relaxed text-ink-body">
                       {project.stackSummary}
                     </p>
 
