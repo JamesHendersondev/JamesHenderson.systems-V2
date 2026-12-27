@@ -2,8 +2,10 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "@/styles/globals.css";
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -29,6 +31,12 @@ export const metadata: Metadata = {
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
+const getCurrentYear = async (): Promise<number> => {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+};
+
 interface LocaleLayoutProps {
   readonly children: ReactNode;
   readonly params: Promise<{ readonly locale: string }>;
@@ -46,16 +54,23 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
   const messages = await getScopedMessages(locale, ["common"]);
   const t = await getTranslations({ locale, namespace: "common" });
   const buildMeta = getBuildMeta();
-  const currentYear = new Date().getFullYear();
+  const currentYear = await getCurrentYear();
 
   return (
-    <html lang={locale} suppressHydrationWarning className="h-full antialiased">
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className="h-full antialiased"
+    >
       <head>
-        <script
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
           {...(nonce !== undefined ? { nonce } : {})}
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static constant theme bootstrapper with zero user input
-          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
-        />
+        >
+          {THEME_INIT_SCRIPT}
+        </Script>
       </head>
       <body className="bg-drafting-dots flex min-h-full flex-col text-ink">
         <a

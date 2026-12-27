@@ -1,11 +1,4 @@
 {
-  "shell": {
-    "eyebrow": "PHASE 4 · APPLICATION SHELL",
-    "title": "Clear software from interface to database.",
-    "summary": "The drafting tokens, self-hosted fonts, EN/DE routing, single-layer nonce CSP, header, footer, command index, and colophon drawer are wired and ready for Phase 5 sections.",
-    "primaryAction": "View work",
-    "secondaryAction": "Open command index"
-  },
   "hero": {
     "eyebrow": "FULL-STACK ENGINEER · COLOMBO",
     "headline": "Clear software from interface to database.",
@@ -109,7 +102,7 @@
   "aboutStrip": {
     "index": "05",
     "eyebrow": "WORKING STYLE",
-    "title": "Calm problem-solving, written clearly.",
+    "title": "Calm problem\u2011solving, written clearly.",
     "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I work asynchronously with founders and product teams — explaining trade-offs plainly and shipping code teams enjoy maintaining.",
     "baseLabel": "BASE",
     "baseValue": "Colombo, Sri Lanka",
@@ -134,15 +127,15 @@
     "responseLabel": "RESPONSE",
     "responseValue": "Within one business day",
     "nameLabel": "Name or company",
-    "namePlaceholder": "Priya Perera or North Field",
+    "namePlaceholder": "Hannah Brooks or North Field",
     "emailFieldLabel": "Email address",
     "emailPlaceholder": "you@company.com",
     "messageLabel": "Project or role summary",
     "messagePlaceholder": "Outline what you are building, timeline, or open technical questions.",
     "honeypotLabel": "Website",
     "verificationLabel": "Human verification",
-    "verificationPending": "Self-hosted ALTCHA challenge connects here once the server verification route is deployed.",
-    "verificationRequired": "Submission is paused until the server verification check (/api/altcha) is wired in Phase 3.",
+    "verificationPending": "Protected by self-hosted Proof-of-Work verification.",
+    "verificationRequired": "Verification is temporarily unavailable. Please email jameshendersondev@gmail.com directly.",
     "submit": "Send message",
     "submitting": "Sending…",
     "successTitle": "Message received",

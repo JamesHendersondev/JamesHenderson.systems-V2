@@ -58,7 +58,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
         <DraftReveal delay={0.06} className="mt-10 md:mt-12">
           <div
             aria-hidden="true"
-            className="hidden border-b border-rule pb-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:grid md:grid-cols-[56px_minmax(0,1.15fr)_minmax(0,1.6fr)_minmax(0,0.95fr)_56px] md:gap-4"
+            className="hidden border-b border-rule pb-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:grid md:grid-cols-[44px_minmax(0,1.25fr)_minmax(0,1.4fr)_minmax(0,0.75fr)_36px] md:gap-4 lg:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1.55fr)_minmax(0,0.8fr)_48px]"
           >
             <span>{labels.colNumber}</span>
             <span>{labels.colProject}</span>
@@ -73,7 +73,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
                 <Link
                   href={`/work/${project.slug}`}
                   aria-label={`${labels.openRowAriaPrefix} ${project.name}`}
-                  className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[56px_minmax(0,1.15fr)_minmax(0,1.6fr)_minmax(0,0.95fr)_56px] md:items-center md:gap-4 md:px-4 md:py-6"
+                  className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[44px_minmax(0,1.25fr)_minmax(0,1.4fr)_minmax(0,0.75fr)_36px] md:items-center md:gap-4 md:px-4 md:py-6 lg:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1.55fr)_minmax(0,0.8fr)_48px]"
                 >
                   <div className="flex items-center justify-between md:block">
                     <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
@@ -85,13 +85,13 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
                     />
                   </div>
 
-                  <span className="text-base font-semibold tracking-tight text-ink">
+                  <span className="min-w-0 wrap-break-word text-base font-semibold tracking-tight text-ink">
                     {project.name}
                   </span>
 
-                  <span className="text-sm text-ink-body">{project.stackSummary}</span>
+                  <span className="min-w-0 text-sm text-ink-body">{project.stackSummary}</span>
 
-                  <span className="font-mono text-xs text-ink-muted tabular-nums">
+                  <span className="whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums">
                     {project.testSummary}
                   </span>
 

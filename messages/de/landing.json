@@ -1,11 +1,4 @@
 {
-  "shell": {
-    "eyebrow": "PHASE 4 · ANWENDUNGSRAHMEN",
-    "title": "Klare Software von der Oberfläche bis zur Datenbank.",
-    "summary": "Design-Tokens, selbst gehostete Schriften, EN/DE-Routing, Nonce-CSP, Kopfzeile, Fußzeile, Befehlsindex und Kolophon sind aktiv und bereit für die Abschnitte aus Phase 5.",
-    "primaryAction": "Projekte ansehen",
-    "secondaryAction": "Befehlsindex öffnen"
-  },
   "hero": {
     "eyebrow": "FULL-STACK ENTWICKLER · COLOMBO",
     "headline": "Klare Software von der Oberfläche bis zur Datenbank.",
@@ -141,8 +134,8 @@
     "messagePlaceholder": "Beschreiben Sie kurz Ziel, Zeitrahmen oder offene technische Fragen.",
     "honeypotLabel": "Website",
     "verificationLabel": "Menschliche Prüfung",
-    "verificationPending": "Die selbst gehostete ALTCHA-Prüfung wird hier verbunden, sobald die Server-Route bereitsteht.",
-    "verificationRequired": "Der Versand pausiert, bis die Server-Prüfung (/api/altcha) aus Phase 3 verbunden ist.",
+    "verificationPending": "Geschützt durch selbst gehostete Proof-of-Work-Prüfung.",
+    "verificationRequired": "Die Prüfung ist vorübergehend nicht verfügbar. Bitte schreiben Sie direkt an jameshendersondev@gmail.com.",
     "submit": "Nachricht senden",
     "submitting": "Wird gesendet…",
     "successTitle": "Nachricht eingegangen",

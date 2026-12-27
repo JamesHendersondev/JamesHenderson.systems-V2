@@ -28,6 +28,7 @@
     "provenance:stub": "node scripts/generate-build-meta-stub.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "pnpm check && pnpm oxlint && pnpm knip && pnpm typecheck && pnpm audit:i18n && CI=true pnpm test",
     "analyze": "next build --analyze"
   },
   "dependencies": {
