@@ -22,7 +22,7 @@
     "colTests": "TESTS",
     "colOpen": "ÖFFNEN",
     "openRowAriaPrefix": "Fallstudie öffnen für",
-    "footerNote": "Quellcode öffentlich auf GitHub | Automatisierte Vitest-Zahlen je Repository geprüft",
+    "footerNote": "Quellcode öffentlich auf GitHub | Automatisierte Testzahlen direkt aus den Repositories geprüft",
     "githubLabel": "github.com/JamesHendersondev"
   },
   "architecture": {

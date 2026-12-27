@@ -22,7 +22,7 @@
     "colTests": "TESTS",
     "colOpen": "OPEN",
     "openRowAriaPrefix": "Open case study for",
-    "footerNote": "All source code public on GitHub | Automated Vitest counts verified per repository",
+    "footerNote": "All source code public on GitHub | Automated test counts audited from repository test suites",
     "githubLabel": "github.com/JamesHendersondev"
   },
   "architecture": {

@@ -46,7 +46,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
   const linkedinHref = toSafeHref(siteConfig.links.linkedin);
   const siteUrl = getSiteUrl();
 
-  const timeline = (["t1", "t2", "t3"] as const).map((key) => ({
+  const timeline = (["t1", "t2", "t3", "t4"] as const).map((key) => ({
     key,
     period: t(`about.timeline.${key}.period`),
     title: t(`about.timeline.${key}.title`),
@@ -60,9 +60,10 @@ const AboutPage = async ({ params }: AboutPageProps) => {
     body: t(`about.principles.${key}.body`),
   }));
 
-  const certs = (["c1", "c2", "c3", "c4"] as const).map((key) => ({
+  const certs = (["c1", "c2", "c3", "c4", "c5"] as const).map((key) => ({
     key,
-    label: t(`about.certifications.${key}`),
+    title: t(`about.certifications.${key}.title`),
+    meta: t(`about.certifications.${key}.meta`),
   }));
 
   return (
@@ -109,6 +110,29 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               <span>{t("about.portraitCaption")}</span>
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="pb-16 md:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+          <div className="grid grid-cols-1 gap-6 rounded-sm border border-rule bg-surface p-6 sm:p-8 lg:grid-cols-2 lg:gap-10">
+            <div className="space-y-2.5">
+              <h2 className="text-xl font-semibold tracking-tight text-ink">
+                {t("about.story.heading")}
+              </h2>
+              <p className="text-sm leading-[1.68] text-pretty text-ink-body">
+                {t("about.story.p1")}
+              </p>
+            </div>
+            <div className="space-y-2.5 border-t border-rule pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
+                {t("about.story.disciplineLabel")}
+              </p>
+              <p className="text-sm leading-[1.68] text-pretty text-ink-body">
+                {t("about.story.p2")}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -166,8 +190,14 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             </p>
             <ul className="mt-5 border-y border-rule text-sm">
               {certs.map((cert) => (
-                <li key={cert.key} className="border-rule py-3 text-ink last:border-b-0">
-                  {cert.label}
+                <li
+                  key={cert.key}
+                  className="flex flex-col gap-1 border-b border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <span className="font-medium text-ink">{cert.title}</span>
+                  <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">
+                    {cert.meta}
+                  </span>
                 </li>
               ))}
             </ul>
