@@ -2,6 +2,7 @@ import type { routing } from "@/i18n/routing";
 import type commonMessages from "../../messages/en/common.json";
 import type landingMessages from "../../messages/en/landing.json";
 import type notesMessages from "../../messages/en/notes.json";
+import type pagesMessages from "../../messages/en/pages.json";
 import type workMessages from "../../messages/en/work.json";
 
 declare module "next-intl" {
@@ -12,6 +13,7 @@ declare module "next-intl" {
       landing: typeof landingMessages;
       work: typeof workMessages;
       notes: typeof notesMessages;
+      pages: typeof pagesMessages;
     };
   }
 }

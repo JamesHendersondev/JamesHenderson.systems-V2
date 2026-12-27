@@ -1,0 +1,227 @@
+{
+  "process": {
+    "metaTitle": "How I Work — Delivery Process & Engagement Model",
+    "metaDescription": "Clear written milestones, async collaboration habits, 100% client IP ownership, and predictable handover.",
+    "indexNum": "02",
+    "eyebrow": "DELIVERY PROCESS",
+    "title": "Predictable work, documented upfront.",
+    "subtitle": "Written checkpoints before code is merged, deployed, or billed — typical replies within one business day (under 24 hours).",
+    "plateAlt": "Drafting compass illustration representing structured delivery",
+    "stagesHeading": "Four delivery stages",
+    "colStage": "STAGE",
+    "colDeliverables": "DELIVERABLES",
+    "colClient": "CLIENT INPUT",
+    "colEvidence": "EXIT EVIDENCE",
+    "stages": {
+      "s1": {
+        "num": "01",
+        "title": "Scope & risks",
+        "deliverables": "Written spec, edge cases, non-goals, and concrete acceptance criteria.",
+        "client": "30-min async review or intro call confirming goals and constraints.",
+        "evidence": "Signed scope document before implementation begins."
+      },
+      "s2": {
+        "num": "02",
+        "title": "Architecture",
+        "deliverables": "Database schemas, API contracts, security headers, and staging preview.",
+        "client": "Review data model assumptions and approve preview environment.",
+        "evidence": "ADRs committed, CI green, and private staging link live."
+      },
+      "s3": {
+        "num": "03",
+        "title": "Build & QA",
+        "deliverables": "Small reviewed increments with unit, integration, and browser tests.",
+        "client": "Periodic async feedback on staging builds before merge.",
+        "evidence": "Typecheck, lint, security scans, and Playwright checks green."
+      },
+      "s4": {
+        "num": "04",
+        "title": "Launch & handover",
+        "deliverables": "Backup drill, runbook, clean documentation, and account transfer.",
+        "client": "Final UAT sign-off and target email for ownership transfer.",
+        "evidence": "Live smoke checks green and ownership transferred 100%."
+      }
+    },
+    "modelsHeading": "Engagement options",
+    "modelsSubtitle": "Scopes and quotes are agreed in writing after reviewing your brief — no surprise retainer scripts.",
+    "models": {
+      "m1": {
+        "num": "01",
+        "title": "Fixed-scope build",
+        "body": "Ideal for landing platforms, SaaS MVPs, or backend services with clear deliverables and a defined handover milestone."
+      },
+      "m2": {
+        "num": "02",
+        "title": "Paid 2-week technical pilot",
+        "body": "Start small with an architecture audit, security hardening pass, or scoped feature slice before committing longer term."
+      },
+      "m3": {
+        "num": "03",
+        "title": "Full-time remote role",
+        "body": "Join an engineering team shipping TypeScript web applications, Node/edge APIs, and reliable PostgreSQL systems."
+      }
+    },
+    "faqHeading": "Common questions & guarantees",
+    "faq": {
+      "q1": {
+        "question": "Who owns the code and copyright?",
+        "answer": "For client work-for-hire projects, you receive 100% ownership of the repository, source code, and project documentation upon final settlement."
+      },
+      "q2": {
+        "question": "How do you handle quality checks before delivery?",
+        "answer": "Every pull request runs formatting, strict TypeScript checks, dead-code and secret scans, automated tests, and responsive viewport checks before launch."
+      },
+      "q3": {
+        "question": "What timezone overlap do you offer?",
+        "answer": "I am based in Colombo (UTC+05:30), giving reliable afternoon overlap with EU and UK teams alongside clear async written updates worldwide."
+      },
+      "q4": {
+        "question": "How is visitor and inquiry privacy handled?",
+        "answer": "Zero ad trackers or analytics cookies. Contact inquiries use pseudonymized IP subnets, strict access controls, and automatic 90-day deletion."
+      },
+      "q5": {
+        "question": "What does handover include?",
+        "answer": "Complete repository transfer, hosting/DNS transfer checklist, environment variable docs, verified backup instructions, and clean local run commands."
+      }
+    },
+    "ctaTitle": "Ready to share a brief?",
+    "ctaBody": "Expect a direct technical reply within 24 hours on business days.",
+    "ctaButton": "Get in touch"
+  },
+  "about": {
+    "metaTitle": "About — James Henderson",
+    "metaDescription": "Background, engineering principles, verified coursework, and remote working style of James Henderson.",
+    "indexNum": "04",
+    "eyebrow": "ABOUT",
+    "title": "Calm engineering from interface to database.",
+    "thesis": "I am James Henderson, a full-stack software engineer focused on predictable TypeScript architectures, relational data integrity, and security boundaries that fail closed. I prefer written clarity, small verified increments, and systems a future team enjoys maintaining.",
+    "portraitAlt": "Portrait of James Henderson wearing glasses and a white collared shirt",
+    "portraitCaption": "James Henderson · Colombo, Sri Lanka",
+    "resumeCta": "Download resume (PDF)",
+    "timelineHeading": "Engineering milestones",
+    "timeline": {
+      "t1": {
+        "period": "2026",
+        "title": "Edge identity, hexagonal backends & portfolio v2",
+        "body": "Built Axiom Auth (PASETO v4 on Cloudflare Workers), Sonderix Core (Transactional Outbox + Stripe), ai-commit CLI, and this unified Next.js 16 platform."
+      },
+      "t2": {
+        "period": "2025",
+        "title": "Multilingual CMS & client web architecture",
+        "body": "Engineered trilingual Next.js + Sanity CMS platforms with nonce CSP headers, authenticated binary download proxies, and strict Zod validation."
+      },
+      "t3": {
+        "period": "Foundations",
+        "title": "Full-stack web & Python/CS coursework",
+        "body": "Completed structured University of Moratuwa open-learning modules spanning web design, server fundamentals, and programming discipline."
+      }
+    },
+    "principlesHeading": "Engineering principles",
+    "principles": {
+      "p1": {
+        "num": "01",
+        "title": "Explicit boundaries",
+        "body": "Parse every HTTP body, query param, env variable, and database boundary at runtime — zero silent fallbacks."
+      },
+      "p2": {
+        "num": "02",
+        "title": "Verified proof",
+        "body": "Back critical paths with real unit, integration, and browser tests rather than claiming code works by inspection."
+      },
+      "p3": {
+        "num": "03",
+        "title": "Calm communication",
+        "body": "Write concise specs, honest trade-offs, and clear handover notes so stakeholders never have to guess."
+      },
+      "p4": {
+        "num": "04",
+        "title": "Pragmatic simplicity",
+        "body": "Use the simplest architecture that satisfies security and scale constraints before reaching for extra services."
+      }
+    },
+    "certificationsHeading": "Foundational coursework",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — credential verification links available on LinkedIn and resume PDF.",
+    "certifications": {
+      "c1": "Web Design for Beginners",
+      "c2": "Front-End Web Development",
+      "c3": "Server-Side Web Programming",
+      "c4": "Python for Beginners"
+    },
+    "remoteHeading": "Working together",
+    "baseLabel": "BASE",
+    "baseValue": "Colombo, Sri Lanka",
+    "tzLabel": "TIMEZONE",
+    "tzValue": "UTC+05:30 (EU/UK afternoon overlap)",
+    "langLabel": "LANGUAGES",
+    "langValue": "English working language · EN/DE site",
+    "linksLabel": "PROFILES"
+  },
+  "contact": {
+    "metaTitle": "Contact — James Henderson",
+    "metaDescription": "Send a project brief, remote role note, or technical question directly to James Henderson.",
+    "indexNum": "05",
+    "eyebrow": "CONTACT",
+    "title": "Start a direct conversation.",
+    "subtitle": "Share a brief outline, timeline, or open role. Direct reply within one business day — no mailing lists or automated drip scripts.",
+    "plateAlt": "Wax-sealed correspondence illustration for inquiries"
+  },
+  "privacy": {
+    "metaTitle": "Privacy Notice — James Henderson",
+    "metaDescription": "Transparent data processing disclosure covering IP pseudonymization, exact processors, retention, and cookie-free metrics.",
+    "indexNum": "06",
+    "eyebrow": "PRIVACY NOTICE",
+    "title": "Minimal data, plainly disclosed.",
+    "updatedLabel": "LAST UPDATED",
+    "plateAlt": "Security shield prism illustration for privacy notice",
+    "clauses": {
+      "c1": {
+        "num": "01",
+        "title": "Controller & contact",
+        "body": "This website is operated by James Henderson (Colombo, Sri Lanka). For privacy questions or deletion requests, email jameshendersondev@gmail.com."
+      },
+      "c2": {
+        "num": "02",
+        "title": "IP pseudonymization",
+        "body": "Raw visitor IP addresses are never stored in the contact table. Incoming IPs are truncated to /24 (IPv4) or /48 (IPv6) subnets and hashed with a secret server pepper using SHA-256 solely for rate limiting."
+      },
+      "c3": {
+        "num": "03",
+        "title": "Active processors",
+        "body": "Requests and inquiries are processed exclusively by Cloudflare Workers (edge hosting & TLS), Neon PostgreSQL (inquiry storage), Upstash Redis (rate limiting), and Telegram Bot API (operator alert relay)."
+      },
+      "c4": {
+        "num": "04",
+        "title": "Retention & erasure rights",
+        "body": "Submitted contact inquiries expire automatically after 90 days. You may request access, correction, or earlier deletion at any time by emailing jameshendersondev@gmail.com."
+      },
+      "c5": {
+        "num": "05",
+        "title": "Cookies & telemetry",
+        "body": "Zero advertising cookies, fingerprinting, or third-party analytics scripts run on public routes. An optional __Host- HttpOnly cookie is used solely for operator sign-in on /admin, and Web Vitals beacons contain zero user identifiers."
+      }
+    }
+  },
+  "imprint": {
+    "metaTitle": "Imprint / Legal Notice — James Henderson",
+    "metaDescription": "Operator identification, contact details, and legal notice.",
+    "indexNum": "07",
+    "eyebrow": "LEGAL NOTICE",
+    "title": "Imprint & operator notice.",
+    "operatorLabel": "OPERATOR",
+    "operatorValue": "James Henderson — Full-Stack Software Engineer",
+    "emailLabel": "CONTACT EMAIL",
+    "addressLabel": "MAILING ADDRESS",
+    "locationLabel": "BASE / JURISDICTION",
+    "locationValue": "Colombo, Sri Lanka (remote international services)",
+    "noteTitle": "Accuracy & external links",
+    "noteBody": "Technical case studies link to public repositories hosted on GitHub. External sites remain the responsibility of their respective operators."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found on this drafting sheet.",
+    "body": "The link may have moved or the URL contains a typo. Return home or browse the published case studies.",
+    "plateAlt": "Empty blueprint tray illustration for missing page",
+    "homeCta": "Back to home",
+    "workCta": "View work"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "process": {
+    "metaTitle": "Arbeitsweise — Ablauf & Zusammenarbeit",
+    "metaDescription": "Klare schriftliche Meilensteine, asynchrone Zusammenarbeit, 100% Kunden-Rechteübertragung und verlässliche Übergabe.",
+    "indexNum": "02",
+    "eyebrow": "ABLAUF",
+    "title": "Planbare Arbeit, vorab dokumentiert.",
+    "subtitle": "Schriftliche Prüfpunkte vor jedem Merge, Deployment oder Rechnungsschritt — Antwort meist innerhalb eines Werktags (unter 24 Stunden).",
+    "plateAlt": "Zirkel-Illustration für strukturiertes Vorgehen",
+    "stagesHeading": "Vier Umsetzungsphasen",
+    "colStage": "PHASE",
+    "colDeliverables": "ERGEBNISSE",
+    "colClient": "BEITRAG KUNDENSEITE",
+    "colEvidence": "ABNAHMEBELEG",
+    "stages": {
+      "s1": {
+        "num": "01",
+        "title": "Umfang & Risiken",
+        "deliverables": "Schriftliche Spezifikation, Randfälle, Nicht-Ziele und Abnahmekriterien.",
+        "client": "30-Minuten-Prüfung asynchron oder im Erstgespräch.",
+        "evidence": "Freigegebener Leistungsumfang vor dem ersten Commit."
+      },
+      "s2": {
+        "num": "02",
+        "title": "Architektur",
+        "deliverables": "Datenbankschemas, API-Verträge, Sicherheitsheader und Staging-Vorschau.",
+        "client": "Prüfung des Datenmodells und Freigabe der Vorschau.",
+        "evidence": "ADRs gespeichert, CI grün und private Staging-URL aktiv."
+      },
+      "s3": {
+        "num": "03",
+        "title": "Umsetzung & QA",
+        "deliverables": "Kleine geprüfte Schritte mit Unit-, Integrations- und Browsertests.",
+        "client": "Regelmäßiges asynchrones Feedback in der Vorschau vor dem Merge.",
+        "evidence": "Typecheck, Lint, Secret-Scans und Playwright-Prüfungen grün."
+      },
+      "s4": {
+        "num": "04",
+        "title": "Start & Übergabe",
+        "deliverables": "Backup-Test, Runbook, klare Dokumentation und Kontenübergabe.",
+        "client": "Abnahme und Zieladresse für die Rechteübertragung.",
+        "evidence": "Live-Prüfungen bestanden und Eigentum zu 100% übertragen."
+      }
+    },
+    "modelsHeading": "Zusammenarbeitsmodelle",
+    "modelsSubtitle": "Umfang und Vergütung werden nach Ihrem Briefing schriftlich vereinbart — ohne versteckte Pauschalen.",
+    "models": {
+      "m1": {
+        "num": "01",
+        "title": "Festpreis-Projekt",
+        "body": "Geeignet für Websites, SaaS-MVPs oder Backend-Dienste mit klar abgegrenztem Ziel und festem Übergabemeilenstein."
+      },
+      "m2": {
+        "num": "02",
+        "title": "Bezahlter 2-Wochen-Pilot",
+        "body": "Starten Sie schlank mit einem Architektur-Audit, Sicherheits-Check oder einem abgegrenzten Feature vor einer längeren Bindung."
+      },
+      "m3": {
+        "num": "03",
+        "title": "Vollzeit-Remote-Rolle",
+        "body": "Mitarbeit in einem Engineering-Team für TypeScript-Web-Apps, Node/Edge-APIs und stabile PostgreSQL-Systeme."
+      }
+    },
+    "faqHeading": "Häufige Fragen & Garantien",
+    "faq": {
+      "q1": {
+        "question": "Wer besitzt Quellcode und Urheberrechte?",
+        "answer": "Bei Auftragsarbeiten erhalten Sie nach Abschluss zu 100% Eigentum und Rechte an Repository, Quellcode und Dokumentation."
+      },
+      "q2": {
+        "question": "Wie werden Qualitätsprüfungen durchgeführt?",
+        "answer": "Jeder Pull Request durchläuft Formatierung, striktes TypeScript, Dead-Code- und Secret-Scans, automatisierte Tests und Viewport-Prüfungen."
+      },
+      "q3": {
+        "question": "Welche Zeitzonen-Überlappung bieten Sie?",
+        "answer": "Standort Colombo (UTC+05:30) mit zuverlässiger Nachmittags-Überlappung zu EU- und UK-Teams sowie klaren asynchronen Updates weltweit."
+      },
+      "q4": {
+        "question": "Wie wird Datenschutz bei Anfragen umgesetzt?",
+        "answer": "Keine Werbe-Tracker oder Analyse-Cookies. Kontaktanfragen nutzen gekürzte IP-Subnetze, strikte Zugriffskontrollen und automatische Löschung nach 90 Tagen."
+      },
+      "q5": {
+        "question": "Was gehört zur Übergabe?",
+        "answer": "Vollständiger Repository-Transfer, Hosting-/DNS-Checkliste, Beschreibung aller Umgebungsvariablen, geprüfte Backup-Anleitung und lokale Startbefehle."
+      }
+    },
+    "ctaTitle": "Bereit für eine kurze Projektnotiz?",
+    "ctaBody": "Direkte technische Antwort werktags innerhalb von 24 Stunden.",
+    "ctaButton": "Kontakt aufnehmen"
+  },
+  "about": {
+    "metaTitle": "Über mich — James Henderson",
+    "metaDescription": "Hintergrund, Entwicklungsprinzipien, nachgewiesene Kurse und Remote-Arbeitsweise von James Henderson.",
+    "indexNum": "04",
+    "eyebrow": "ÜBER MICH",
+    "title": "Ruhige Entwicklung von der Oberfläche bis zur Datenbank.",
+    "thesis": "Ich bin James Henderson, Full-Stack-Softwareentwickler mit Fokus auf vorhersehbare TypeScript-Architekturen, relationale Datenintegrität und Fail-Closed-Sicherheitsgrenzen. Ich schätze schriftliche Klarheit, kleine geprüfte Schritte und wartbaren Code.",
+    "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
+    "portraitCaption": "James Henderson · Colombo, Sri Lanka",
+    "resumeCta": "Lebenslauf laden (PDF)",
+    "timelineHeading": "Stationen & Meilensteine",
+    "timeline": {
+      "t1": {
+        "period": "2026",
+        "title": "Edge-Identität, hexagonale Backends & Portfolio v2",
+        "body": "Aufbau von Axiom Auth (PASETO v4 auf Cloudflare Workers), Sonderix Core (Transactional Outbox + Stripe), ai-commit CLI und dieser einheitlichen Next.js-16-Plattform."
+      },
+      "t2": {
+        "period": "2025",
+        "title": "Mehrsprachige CMS- & Kundenplattformen",
+        "body": "Umsetzung dreisprachiger Next.js- und Sanity-CMS-Plattformen mit Nonce-CSP, geschütztem Datei-Proxy und strikter Zod-Validierung."
+      },
+      "t3": {
+        "period": "Grundlagen",
+        "title": "Full-Stack-Web & Informatik-Kurse",
+        "body": "Abschluss strukturierter Open-Learning-Kurse der University of Moratuwa zu Webdesign, Server-Grundlagen und sauberer Programmierpraxis."
+      }
+    },
+    "principlesHeading": "Entwicklungsprinzipien",
+    "principles": {
+      "p1": {
+        "num": "01",
+        "title": "Klare Grenzen",
+        "body": "Jeden HTTP-Body, Query-Parameter, Env-Wert und Datenbankübergang zur Laufzeit prüfen — keine stillen Fallbacks."
+      },
+      "p2": {
+        "num": "02",
+        "title": "Belegte Funktion",
+        "body": "Kritische Pfade mit echten Unit-, Integrations- und Browsertests absichern statt nur durch Lesen zu vermuten."
+      },
+      "p3": {
+        "num": "03",
+        "title": "Ruhige Kommunikation",
+        "body": "Knappe Spezifikationen, offene Abwägungen und verständliche Übergabedokumente ohne Rätselraten."
+      },
+      "p4": {
+        "num": "04",
+        "title": "Pragmatische Einfachheit",
+        "body": "Immer die einfachste Architektur wählen, die Sicherheit und Last sauber erfüllt, bevor zusätzliche Dienste dazukommen."
+      }
+    },
+    "certificationsHeading": "Grundlagenkurse",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — Nachweislinks über LinkedIn und Lebenslauf-PDF verfügbar.",
+    "certifications": {
+      "c1": "Web Design for Beginners",
+      "c2": "Front-End Web Development",
+      "c3": "Server-Side Web Programming",
+      "c4": "Python for Beginners"
+    },
+    "remoteHeading": "Zusammenarbeit",
+    "baseLabel": "STANDORT",
+    "baseValue": "Colombo, Sri Lanka",
+    "tzLabel": "ZEITZONE",
+    "tzValue": "UTC+05:30 (EU/UK-Nachmittagsüberlappung)",
+    "langLabel": "SPRACHEN",
+    "langValue": "Englisch (Arbeitssprache) · EN/DE-Website",
+    "linksLabel": "PROFILE"
+  },
+  "contact": {
+    "metaTitle": "Kontakt — James Henderson",
+    "metaDescription": "Projektnotiz, Remote-Rolle oder technische Frage direkt an James Henderson senden.",
+    "indexNum": "05",
+    "eyebrow": "KONTAKT",
+    "title": "Direktes Gespräch starten.",
+    "subtitle": "Teilen Sie kurz Ziel, Zeitrahmen oder offene Rolle. Direkte Antwort innerhalb eines Werktags — kein Newsletter, kein Automatik-Vertrieb.",
+    "plateAlt": "Versiegelte Brief-Illustration für Kontaktanfragen"
+  },
+  "privacy": {
+    "metaTitle": "Datenschutzhinweis — James Henderson",
+    "metaDescription": "Transparente Information zu IP-Pseudonymisierung, eingesetzten Diensten, Aufbewahrungsfristen und cookiefreien Kennzahlen.",
+    "indexNum": "06",
+    "eyebrow": "DATENSCHUTZ",
+    "title": "Minimale Daten, offen benannt.",
+    "updatedLabel": "STAND",
+    "plateAlt": "Schutzschild-Prisma-Illustration für den Datenschutzhinweis",
+    "clauses": {
+      "c1": {
+        "num": "01",
+        "title": "Verantwortlicher & Kontakt",
+        "body": "Diese Website wird von James Henderson (Colombo, Sri Lanka) betrieben. Für Auskunfts- oder Löschanfragen schreiben Sie an jameshendersondev@gmail.com."
+      },
+      "c2": {
+        "num": "02",
+        "title": "IP-Pseudonymisierung",
+        "body": "Klartext-IP-Adressen werden niemals gespeichert. Eingehende IPs werden auf /24 (IPv4) bzw. /48 (IPv6) gekürzt und ausschließlich zur Ratenbegrenzung mit einem Server-Pepper per SHA-256 gehasht."
+      },
+      "c3": {
+        "num": "03",
+        "title": "Eingesetzte Auftragsverarbeiter",
+        "body": "Anfragen und Betrieb laufen ausschließlich über Cloudflare Workers (Edge-Hosting & TLS), Neon PostgreSQL (Speicherung), Upstash Redis (Ratenbegrenzung) und die Telegram Bot API (Benachrichtigung)."
+      },
+      "c4": {
+        "num": "04",
+        "title": "Speicherdauer & Löschrechte",
+        "body": "Gespeicherte Kontaktanfragen laufen automatisch nach 90 Tagen ab. Auskunft, Berichtigung oder vorzeitige Löschung sind jederzeit per E-Mail an jameshendersondev@gmail.com möglich."
+      },
+      "c5": {
+        "num": "05",
+        "title": "Cookies & Telemetrie",
+        "body": "Auf öffentlichen Seiten laufen keine Werbe-Cookies, kein Fingerprinting und keine Drittanbieter-Tracker. Ein optionales __Host- HttpOnly-Cookie dient allein dem Admin-Login unter /admin; Web-Vitals-Signale enthalten keine Nutzerkennungen."
+      }
+    }
+  },
+  "imprint": {
+    "metaTitle": "Impressum — James Henderson",
+    "metaDescription": "Betreiberangaben, Kontaktdaten und rechtlicher Hinweis.",
+    "indexNum": "07",
+    "eyebrow": "RECHTLICHES",
+    "title": "Impressum & Betreiberangaben.",
+    "operatorLabel": "BETREIBER",
+    "operatorValue": "James Henderson — Full-Stack-Softwareentwickler",
+    "emailLabel": "E-MAIL",
+    "addressLabel": "POSTANSCHRIFT",
+    "locationLabel": "STANDORT / RECHTSRAUM",
+    "locationValue": "Colombo, Sri Lanka (internationale Remote-Leistungen)",
+    "noteTitle": "Richtigkeit & externe Links",
+    "noteBody": "Fallstudien verlinken auf öffentliche Repositories auf GitHub. Für Inhalte externer Seiten sind ausschließlich deren Betreiber verantwortlich."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Seite auf diesem Entwurfsblatt nicht gefunden.",
+    "body": "Der Link wurde möglicherweise verschoben oder enthält einen Tippfehler. Kehren Sie zur Startseite oder zu den Fallstudien zurück.",
+    "plateAlt": "Leere Blueprint-Ablage-Illustration für fehlende Seite",
+    "homeCta": "Zur Startseite",
+    "workCta": "Projekte ansehen"
+  }
+}
