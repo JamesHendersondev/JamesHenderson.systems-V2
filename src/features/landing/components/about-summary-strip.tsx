@@ -31,7 +31,7 @@ const AboutSummaryStrip = ({ labels, resumePdfPath }: AboutSummaryStripProps) =>
     <section aria-labelledby="about-strip-heading" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <DraftReveal className="border-t border-rule pt-12 md:pt-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)] lg:items-start lg:gap-16">
             <div className="space-y-6">
               <SectionIndex index={labels.index} label={labels.eyebrow} heading={labels.title} />
               <p className="max-w-[62ch] text-base leading-[1.68] text-pretty text-ink-body">

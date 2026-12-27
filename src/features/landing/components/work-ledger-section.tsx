@@ -67,7 +67,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
             <span className="text-right">{labels.colOpen}</span>
           </div>
 
-          <ul className="divide-y divide-rule border-t border-b md:border-t-0">
+          <ul className="divide-y border-t border-b border-rule md:border-t-0">
             {featuredProjects.map((project) => (
               <li key={project.slug}>
                 <Link

@@ -2,9 +2,9 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { featuredProjects } from "@/config/projects";
-import { validateInquiryDraft } from "@/features/landing/components/inquiry-sheet";
+import { validateInquiryDraft } from "@/features/landing/lib/inquiry-validation";
 
-const PUBLIC_ROOT = path.resolve(import.meta.dirname, "../../../../public");
+const PUBLIC_ROOT = path.resolve(import.meta.dirname, "../../../../../public");
 
 describe("landing assets", () => {
   it("resolves james.webp and every featured project plate on disk", () => {
