@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
-    "transition-colors duration-150 ease-[var(--ease-draft)]",
+    "transition-colors duration-150 ease-draft",
     "disabled:pointer-events-none disabled:opacity-50",
     "rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
   ],

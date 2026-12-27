@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useShellOverlays } from "@/components/providers/shell-overlays-provider";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
-import { isExternalHref, toSafeHref } from "@/lib/safe-href";
+import { toSafeHref } from "@/lib/safe-href";
 
 interface SiteFooterProps {
   readonly currentYear: number;
@@ -42,9 +42,8 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
               <a
                 key={item.label}
                 href={item.href}
-                {...(isExternalHref(item.href)
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : { target: "_blank", rel: "noopener noreferrer" })}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="transition-colors hover:text-ink"
               >
                 {item.label} ↗
