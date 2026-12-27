@@ -1,0 +1,39 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const A11Y_AUDIT_ROUTES = [
+  "/",
+  "/de",
+  "/work",
+  "/de/work",
+  "/work/axiom-auth",
+  "/process",
+  "/notes",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/imprint",
+] as const;
+
+test.describe("WCAG 2.2 AA Automated Accessibility Gate", () => {
+  for (const route of A11Y_AUDIT_ROUTES) {
+    test(`Route "${route}" satisfies WCAG 2.2 AA with zero critical or serious axe violations`, async ({
+      page,
+    }) => {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+
+      const axeResults = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+
+      const severeViolations = axeResults.violations.filter(
+        (violation) => violation.impact === "critical" || violation.impact === "serious",
+      );
+
+      expect(
+        severeViolations,
+        `Severe axe violations found on "${route}":\n${JSON.stringify(severeViolations, null, 2)}`,
+      ).toHaveLength(0);
+    });
+  }
+});

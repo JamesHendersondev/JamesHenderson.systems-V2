@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip/schema.json",
-  "ignore": ["open-next.config.ts"],
+  "ignore": ["open-next.config.ts", "playwright.config.ts", "e2e/**"],
   "ignoreDependencies": ["@secretlint/secretlint-rule-preset-recommend"],
   "ignoreExportsUsedInFile": true,
   "ignoreIssues": {
