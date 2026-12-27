@@ -1,11 +1,11 @@
 {
   "directory": {
     "metaTitle": "Ausgewählte Projekte & Projektberichte — James Henderson",
-    "metaDescription": "Vier öffentlich zugängliche Softwareprojekte aus den Bereichen Edge-Identität, hexagonale Backends, lokale CLI-Werkzeuge und mehrsprachige Webplattformen.",
+    "metaDescription": "Fünf öffentlich zugängliche Softwareprojekte aus den Bereichen Edge-Identität, hexagonale Backends, lokale CLI-Werkzeuge und mehrsprachige Webplattformen.",
     "index": "01",
     "eyebrow": "AUSGEWÄHLTE PROJEKTE",
     "title": "Öffentliche Projekte, klar dokumentiert.",
-    "subtitle": "Architekturentscheidungen, konkrete Abwägungen, behobene Fehler und nachvollziehbare Testergebnisse aus vier öffentlichen Repositories.",
+    "subtitle": "Architekturentscheidungen, konkrete Abwägungen, behobene Fehler und nachvollziehbare Testergebnisse aus fünf öffentlichen Repositories.",
     "filterLabel": "Projektberichte nach Bereich filtern",
     "filters": {
       "all": "Alle",
@@ -24,7 +24,7 @@
     "sourceRepo": "Repository",
     "plateAltSuffix": "isometrisches Architekturmodell",
     "emptyTitle": "Keine passenden Projektberichte gefunden",
-    "emptyBody": "Setzen Sie die Filter zurück, um alle vier Projekte anzuzeigen.",
+    "emptyBody": "Setzen Sie die Filter zurück, um alle fünf Projekte anzuzeigen.",
     "resetFilter": "Alle Projekte anzeigen",
     "ctaTitle": "Möchten Sie sehen, wie ich Projekte plane und umsetze?",
     "ctaBody": "Lesen Sie, wie ich Projekte in vier Phasen plane und umsetze, oder senden Sie mir eine kurze Projektbeschreibung.",
@@ -224,54 +224,54 @@
     },
     "jamesSystems": {
       "title": "JamesHenderson.systems V1",
-      "headline": "Zweisprachiges Portfolio-Monorepo der Version 1 als Grundlage für die heutige Einzel-App-Architektur der Version 2.",
-      "summary": "Turborepo-Monorepo mit separater Next.js-16-Webanwendung (Englisch und Deutsch, je zwölf JSON-Namespaces), Hono-v4-Cloudflare-Worker-API, gemeinsam genutzten Zod-Verträgen, Drizzle-Neon-PostgreSQL und Playwright-E2E-Tests.",
+      "headline": "Dual-Worker-Turborepo-Plattform mit Next.js 16, Hono v4 und gemeinsamen Zod-Verträgen.",
+      "summary": "Full-Stack-Monorepo zur klaren Trennung einer zweisprachigen Next.js-16-Webanwendung (Englisch und Deutsch, je 13 routenspezifische JSON-Namespaces) von einer Hono-v4-Cloudflare-Worker-API mit Drizzle Neon PostgreSQL und siebenstufiger Qualitätssicherung.",
       "role": "Alleiniger Full-Stack-Entwickler",
-      "projectType": "Portfolio-Monorepo v1",
-      "overviewBody": "Version 1 betrieb die Präsentationsschicht und die API in zwei getrennten Laufzeitumgebungen: apps/web (Next.js 16 App Router, Tailwind v4, Lenis, Clash Grotesk/Geist/JetBrains Mono, next-intl v4 in Englisch und Deutsch mit zwölf Namespaces) und apps/api (Hono-v4-Worker mit Drizzle/Neon-PostgreSQL, Upstash-Redis-Rate-Limiting und Telegram-Benachrichtigungen) samt packages/contracts, packages/db, packages/utils und packages/tsconfig.",
-      "whyHeading": "Wie die Erfahrungen mit v1 die Architektur von v2 geprägt haben",
-      "whyBody": "Der produktive Betrieb von v1 brachte schnell wichtige Erkenntnisse: Turborepo, Sherif, Cross-Origin-CORS-Rewrites und zwei Worker-Deployments bedeuteten unnötige Komplexität für ein persönliches Portfolio. Das v1-Audit deckte zudem fest eingebettete Fallback-Secrets, Fail-Open-PASETO-Prüfung ohne Schlüssel sowie statische Kennzahlen auf, die als Live-Telemetrie ausgegeben wurden. All das behebt v2 mit einem einzelnen Next.js-16-Worker, Fail-Closed-HMAC-Sitzungen und verifizierten Build-Daten.",
+      "projectType": "Monorepo-Webplattform",
+      "overviewBody": "Version 1 strukturierte die Plattform als pnpm/Turborepo-Workspace mit sauberen Paketgrenzen: apps/web (Next.js 16 App Router auf OpenNext, Tailwind v4, React 19, Lenis Smooth Scrolling, lokale Variable-Fonts und 13 isolierte next-intl-Namespaces je Sprache) kombiniert mit apps/api (Hono-v4-Cloudflare-Worker für Kontaktanfragen, Kürzung auf /24-IPv4- und /48-IPv6-Subnetze, Upstash-Redis-Rate-Limiting und Telegram-Benachrichtigungen per ctx.waitUntil). Gemeinsame Pakete bündeln Verträge, Datenbankschema, RFC-9457-Fehlerformate und TypeScript-Presets.",
+      "whyHeading": "Praxiserfahrung mit getrennten Laufzeit- und Paketgrenzen",
+      "whyBody": "Der Aufbau von V1 als Dual-Worker-Monorepo schärfte den disziplinierten Umgang mit Workspace-Abhängigkeiten via Sherif, Knip und Oxlint-Zyklusprüfung, sauberen Cross-Origin-CORS-Regeln zwischen beiden Workern sowie der Verifizierung von Ed25519-PASETO-v4-Tokens innerhalb von 128-MB-V8-Isolates.",
       "nodes": {
         "n1": {
           "label": "Webanwendung (Next.js 16)",
-          "contract": "Stellt lokalisierte Routen für Englisch und Deutsch bereit, deren Texte in zwölf JSON-Namespaces organisiert sind, nutzt Nonce-CSP und leitet /v1/*-Anfragen an die Edge-API weiter.",
-          "failure": "Zeigt bei Fehlern oder Timeouts eine klare Fehlermeldung mit einem mailto-Link als Alternative."
+          "contract": "Liefert zweisprachige Server-Komponenten über 13 isolierte JSON-Namespaces, dynamische CSP-Nonces über proxy.ts, HMAC-geschützte Admin-Ansichten und leitet /v1/*-Anfragen an den API-Worker weiter.",
+          "failure": "Zeigt bei Verbindungsfehlern oder Timeouts eine klare Fehlermeldung mit direktem E-Mail- und LinkedIn-Hinweis als Alternative."
         },
         "n2": {
           "label": "API-Worker (Hono v4)",
-          "contract": "Validiert /v1/contact mit gemeinsam genutzten Zod-Schemas, bildet Hashes der IP-Adressen, setzt mit Upstash die Ratenbegrenzung durch und versendet über waitUntil Benachrichtigungen an Telegram.",
-          "failure": "Liefert RFC-9457-Problem-Details bei Validierungs- (422) und Rate-Limit-Fehlern (429)."
+          "contract": "Validiert /v1/contact mit gemeinsamen Zod-Schemas, kürzt Client-IPs auf /24 oder /48 mit IP_HASH_PEPPER, begrenzt Anfragen über Upstash Redis, prüft PASETO-v4-Ed25519-Signaturen unter /v1/admin/* und plant Telegram-Hinweise per waitUntil.",
+          "failure": "Gibt RFC-9457-Problem-Details bei fehlerhaftem JSON (400), Validierungsfehlern (422), Rate-Limits (429), fehlenden Schlüsseln (500) und DB-Ausfällen (503) zurück."
         },
         "n3": {
           "label": "Neon Postgres & Redis",
-          "contract": "Speichert contact_submissions über Drizzle neon-http und verwaltet Ratenbegrenzungen für gleitende Zeitfenster per Upstash REST.",
-          "failure": "Meldet auf /health/ready bei fehlgeschlagener DB-Verbindung HTTP 503 DEGRADED."
+          "contract": "Speichert contact_submissions über Drizzle-neon-http-Pooling samt SQL-Migrationen und verwaltet Sliding-Window-Zähler über die Upstash-Redis-REST-Pipeline.",
+          "failure": "Bietet /health/live für die Isolat-Erreichbarkeit und /health/ready mit HTTP 503 bei gestörter PostgreSQL-Verbindung."
         }
       },
       "adrs": {
         "a1": {
-          "decision": "Dual-Worker-Monorepo (v1)",
-          "chosenOver": "Einzelne Next.js-App (umgesetzt in v2)",
-          "reason": "Ermöglichte praktische Erfahrungen mit CORS zwischen Workern, gemeinsam genutzten Workspace-Paketen und dem Turborepo-Caching über den gesamten Entwicklungsprozess hinweg.",
-          "tradeOff": "Der höhere Konfigurationsaufwand wurde in v2 bewusst durch den Einsatz eines einzelnen Workers reduziert."
+          "decision": "Dual-Worker-Turborepo-Monorepo",
+          "chosenOver": "Einzelne Next.js-Anwendung",
+          "reason": "Entkoppelte das Edge-API-Routing von der Benutzeroberfläche und erprobte Cross-Worker-CORS, gemeinsame Workspace-Pakete und Turborepo-Caching vollständig.",
+          "tradeOff": "Erhöhte den Koordinations-, Katalog- und Rewrite-Aufwand — in V2 bewusst zu einem einzelnen Worker vereinfacht."
         },
         "a2": {
-          "decision": "Gemeinsam genutztes Zod-Vertragspaket",
-          "chosenOver": "Doppelte Client-/Server-Typen",
-          "reason": "Stellte identische Validierung für /v1/contact und /api/vitals auf beiden Seiten sicher.",
-          "tradeOff": "Zusätzlicher Wartungsaufwand für die Workspace-Struktur, in v2 unter src/server/contracts/ vereinfacht."
+          "decision": "Gemeinsames @acme/contracts-Zod-Paket",
+          "chosenOver": "Doppelte Client- und Server-Typen",
+          "reason": "Stellte identische Validierungsregeln und typisierte DTOs für Formulare, /v1/contact und /api/vitals aus einer einzigen Quelle sicher.",
+          "tradeOff": "Zusätzliche Paket- und Export-Pflege, die in V2 unter src/server/contracts/ vereinfacht wurde."
         },
         "a3": {
-          "decision": "Statische siebenstufige CI-Pipeline",
-          "chosenOver": "Prüfung nur im PR-Review",
-          "reason": "Erzwingt bei jedem Push strenge TypeScript-Prüfungen sowie Vitest, Biome, Oxlint, Sherif, Knip und Secretlint.",
-          "tradeOff": "Etwas längere lokale Commit-Hooks von Lefthook, die dank nativer Rust-Werkzeuge dennoch schnell ausgeführt werden."
+          "decision": "Siebenstufiges Qualitäts-Gate",
+          "chosenOver": "Manuelles Linting im PR-Review",
+          "reason": "Automatisierte striktes TypeScript 7, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint bei jedem lokalen Commit und in CI.",
+          "tradeOff": "Etwas längere Pre-Commit-Hooks über Lefthook, abgefedert durch schnelle Rust-native Werkzeuge."
         }
       },
-      "failureTitle": "Fail-Open-Implementierungen, doppelte CSP-Header und statische Telemetrie: Ergebnisse des v1-Audits",
-      "failureBody": "Das v1-Audit deckte konkrete Mängel auf: fest eingebettete Passkey-Fallbacks in Admin-Routen, Fail-Open-Ed25519-Prüfung ohne ED25519_PUBLIC_KEY, doppelte CSP-Header aus next.config.ts und proxy.ts, ein statisches Salt (AXIOM_SALT_2026) auf rohen IPs, ein stiller In-Memory-Map-Fallback im Rate-Limiter, HTTP-400-Catch-All-Fehlerbehandlung, unescaped JSON-LD, ein nicht eingebundener Hold-Button auf der Landingpage, ein Tippfehler bei aseStudyHref und statische Messwerte, die als CRUX_RUM-Daten ausgegeben wurden. Version 2 behebt jeden dieser Punkte.",
-      "verificationSummary": "Direkt anhand des v1-Snapshots überprüft: 1 Vitest-Vertragsdatei (7 Testfälle in packages/contracts/src/contact.contract.test.ts) und 1 Playwright-E2E-Datei (4 Tests in e2e/portfolio.spec.ts; der Selektor #hold-progress-bar passt nicht mehr zu hold-button.tsx). Version 2 erweitert die Unit-Tests auf 12 Vitest-Suiten mit 52 Testfällen.",
-      "retro": "Version 2 setzt jede Audit-Lehre um: ein einzelnes Worker-Deployment, keine Fallback-Secrets, Kürzung auf /24 bei IPv4 und /48 bei IPv6 mit Server-Pepper, einschichtige Nonce-CSP mit x-nonce-Weiterleitung, JSON-LD mit korrekt maskierten Sonderzeichen, vollständige Sitemap sowie Sperrregeln für Admin-Seiten in der robots.txt, Fail-Closed-Ratenbegrenzung mit Redis und echte CI-Build-Metadaten."
+      "failureTitle": "Fail-Closed-Edge-Authentifizierung und nicht-blockierender Webhook-Versand",
+      "failureBody": "Die Edge-API kapselt externe Fehler sauber: Fehlende öffentliche Ed25519-Schlüssel brechen geschlossen mit HTTP 500 ab, fehlerhaftes JSON und Schemafehler werden als RFC-9457-Problem-Details (400 und 422) serialisiert und Telegram-Benachrichtigungen laufen asynchron in Cloudflares executionCtx.waitUntil, sodass die 201-Antwort nicht verzögert wird.",
+      "verificationSummary": "Verifiziert über 7 Vitest-Dateien mit 28 Testfällen für Zod-Verträge (6), HMAC-Session-TTL (4), IP-Subnetz-Hashing (2), Hono-Endpunkte & CORS (9), Rate-Limiter-Bereinigung (2), Fail-Closed-PASETO-v4-Middleware (3) und Origin-Allowlists (2) sowie 5 Playwright-E2E-Prüfungen.",
+      "retro": "Der Betrieb von V1 prägte direkt die Architektur von V2: Die Zusammenführung zweier Worker und von Turborepo in einen einheitlichen Next.js-16-Worker reduzierte CORS- und Deployment-Aufwand, ersetzte den In-Memory-Fallback im Rate-Limiter durch strenges Fail-Closed-Redis, hob die Passkey-Prüfung auf HMAC timingSafeEqual samt __Host-Cookies und überführte statische Notizen in ein dynamisches PostgreSQL-CMS."
     },
     "jamesSystemsV2": {
       "title": "JamesHenderson.systems V2",
@@ -321,7 +321,7 @@
       },
       "failureTitle": "Timing-Lecks, Umgehung von Ratenbegrenzungen und Speicherüberlauf",
       "failureBody": "Version 2 behebt Schwachstellen aus Version 1: Timing-Angriffe werden durch crypto.timingSafeEqual verhindert, unsichere In-Memory-Fallbacks durch strikte Redis-Zähler ersetzt und große Anfragedatenmengen durch Byte-Limits im Stream begrenzt.",
-      "verificationSummary": "12 Vitest-Testsuiten (52 Testfälle), echte Neon-PostgreSQL-Integrationstests (db.integration.test.ts), Prüfungen mehrerer Bildschirmgrößen (360px bis 1440px) und automatisierte Barrierefreiheitsprüfungen mit axe-core nach WCAG 2.2 AA.",
+      "verificationSummary": "12 Vitest-Testsuiten (52 Testfälle), echter Neon-PostgreSQL-Integrationstest (db.integration.test.ts), 10 Playwright-Tests für Responsivität und Interaktion (360px bis 1440px) sowie 11 automatisierte axe-core-WCAG-2.2-AA-Prüfungen (21 E2E-Prüfungen insgesamt).",
       "retro": "Zukünftige Versionen könnten optimistische UI-Aktualisierungen im Notizen-Manager ergänzen und Markdown serverseitig mit Edge-kompatiblem MDX kompilieren."
     }
   }

@@ -45,21 +45,24 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
             return (
               <DraftReveal key={project.slug} delay={idx * 0.05} className="flex">
                 <article className="group flex h-full w-full flex-col overflow-hidden rounded-sm border border-rule bg-surface transition-colors duration-150 ease-draft hover:border-ink/40">
-                  <div className="relative aspect-4/3 border-b border-rule bg-canvas-subtle p-6">
-                    <span className="absolute top-3 left-3 font-mono text-xs font-medium text-ink-muted tabular-nums">
+                  <div className="flex items-center justify-between gap-2 border-b border-rule bg-canvas-subtle px-4 py-2.5">
+                    <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                       {project.index}
                     </span>
-                    <span className="absolute top-3 right-3 rounded-xs border border-rule bg-surface px-2 py-0.5 font-mono text-xs text-ink-muted">
+                    <span className="rounded-xs border border-rule bg-surface px-2 py-0.5 font-mono text-xs text-ink-muted">
                       {labels.domains[project.domain]}
                     </span>
+                  </div>
+
+                  <div className="relative aspect-video overflow-hidden border-b border-rule bg-canvas-subtle">
                     <Image
                       src={project.platePath}
                       alt={`${project.name} — ${labels.plateAltSuffix}`}
-                      width={640}
-                      height={480}
+                      width={1344}
+                      height={756}
                       {...(isLcp ? { preload: true, fetchPriority: "high" as const } : {})}
-                      sizes="(max-width: 767px) 90vw, 45vw"
-                      className="h-full w-full object-contain pt-4 transition-transform duration-200 ease-draft group-hover:scale-[1.02]"
+                      sizes="(max-width: 767px) 92vw, 46vw"
+                      className="h-full w-full object-cover transition-transform duration-200 ease-draft group-hover:scale-[1.02]"
                     />
                   </div>
 
@@ -72,7 +75,7 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                         {project.testSummary}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-body">
+                    <p className="mt-2 pb-5 text-sm leading-relaxed text-ink-body">
                       {project.stackSummary}
                     </p>
 

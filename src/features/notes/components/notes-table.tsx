@@ -37,14 +37,14 @@ const NotesTable = ({ rows, cols, empty }: NotesTableProps) => (
       <DraftReveal>
         {rows.length === 0 ? (
           <div className="flex flex-col items-center rounded-sm border border-rule bg-surface px-6 py-12 text-center">
-            <div className="mb-5 w-48">
+            <div className="mb-6 aspect-4/3 w-56 overflow-hidden rounded-xs border border-rule bg-canvas-subtle">
               <Image
                 src="/images/plates/empty-state-blueprint.webp"
                 alt={empty.alt}
-                width={320}
-                height={240}
-                sizes="192px"
-                className="h-auto w-full object-contain"
+                width={1152}
+                height={864}
+                sizes="224px"
+                className="h-full w-full object-cover"
               />
             </div>
             <h2 className="text-lg font-semibold text-ink">{empty.title}</h2>

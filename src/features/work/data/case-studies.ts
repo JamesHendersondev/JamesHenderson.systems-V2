@@ -108,20 +108,28 @@ await runGit(["commit", "-F", "-"], { stdin: message });`,
     year: "2026",
     schematic: "monorepo-topology",
     codeSnippet: {
-      filename: "site-url.ts",
+      filename: "paseto.ts",
       lang: "typescript",
-      code: `const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+      code: `const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
 
-export const getProductionOrigin = (rawUrl?: string): URL => {
-  if (!rawUrl) {
-    throw new Error("NEXT_PUBLIC_SITE_URL must be set in production.");
-  }
-  const parsed = new URL(rawUrl);
-  if (parsed.protocol !== "https:" || LOOPBACK_HOSTS.has(parsed.hostname)) {
-    throw new Error("NEXT_PUBLIC_SITE_URL must be a public https origin.");
-  }
-  return parsed;
-};`,
+if (!publicKeyHex) {
+  return c.json(
+    toProblemDetails(
+      new AppError(500, "INTERNAL_SERVER_ERROR", "Authentication service key is not configured."),
+      c.req.path,
+    ),
+    500,
+  );
+}
+
+const rawToken = authHeader.slice(7);
+const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
+await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
+
+const payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as PasetoPayload;
+validateExpiration(payload.exp);
+c.set("auth", payload);
+await next();`,
     },
   },
   {

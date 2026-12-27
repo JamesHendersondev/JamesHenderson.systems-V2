@@ -49,8 +49,8 @@ export const featuredProjects: readonly FeaturedProject[] = [
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems",
     platePath: "/images/plates/james-systems-monorepo-model.webp",
     domain: "web",
-    stackSummary: "Next.js 16 · Turborepo · Dual-Worker · Hono · Drizzle",
-    testSummary: "7 unit + 4 E2E",
+    stackSummary: "Next.js 16 · Turborepo · Hono · Drizzle · Tailwind v4",
+    testSummary: "28 specs + 5 E2E",
   },
   {
     index: "05",
@@ -60,6 +60,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/james-systems-v2-model.webp",
     domain: "web",
     stackSummary: "Next.js 16 · OpenNext · Neon Postgres · Tailwind v4 · Upstash",
-    testSummary: "52 unit + 15 E2E",
+    testSummary: "52 specs + 21 E2E",
   },
 ] as const;

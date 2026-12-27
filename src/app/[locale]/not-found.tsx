@@ -9,14 +9,14 @@ const LocaleNotFound = async () => {
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto flex max-w-2xl flex-col items-center px-5 text-center sm:px-8">
-        <div className="mb-6 w-52">
+        <div className="mb-6 aspect-4/3 w-60 overflow-hidden rounded-xs border border-rule bg-canvas-subtle">
           <Image
             src="/images/plates/empty-state-blueprint.webp"
             alt={t("notFound.plateAlt")}
-            width={320}
-            height={240}
-            sizes="208px"
-            className="h-auto w-full object-contain"
+            width={1152}
+            height={864}
+            sizes="240px"
+            className="h-full w-full object-cover"
           />
         </div>
         <p className="font-mono text-xs font-medium text-ink-muted tabular-nums">

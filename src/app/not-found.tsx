@@ -6,14 +6,14 @@ const RootNotFound = () => (
   <html lang="en">
     <body className="bg-drafting-dots flex min-h-screen items-center justify-center px-5 py-20 text-ink">
       <main className="flex max-w-xl flex-col items-center rounded-sm border border-rule bg-surface p-10 text-center">
-        <div className="mb-5 w-48">
+        <div className="mb-6 aspect-4/3 w-56 overflow-hidden rounded-xs border border-rule bg-canvas-subtle">
           <Image
             src="/images/plates/empty-state-blueprint.webp"
             alt="Empty blueprint tray illustration"
-            width={320}
-            height={240}
-            sizes="192px"
-            className="h-auto w-full object-contain"
+            width={1152}
+            height={864}
+            sizes="224px"
+            className="h-full w-full object-cover"
           />
         </div>
         <p className="font-mono text-xs text-ink-muted tabular-nums">404</p>

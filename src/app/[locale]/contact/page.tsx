@@ -54,17 +54,17 @@ const ContactPage = async ({ params }: ContactPageProps) => {
             />
           </DraftReveal>
 
-          <figure className="mx-auto w-full max-w-55 rounded-xs border border-rule bg-surface p-2.5 md:mx-0 md:ml-auto md:max-w-65">
-            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-3">
+          <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
+            <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
               <Image
                 src="/images/plates/contact-correspondence-seal.webp"
                 alt={tPages("contact.plateAlt")}
-                width={440}
-                height={330}
+                width={1152}
+                height={864}
                 preload
                 fetchPriority="high"
-                sizes="(max-width: 767px) 220px, 260px"
-                className="h-full w-full object-contain"
+                sizes="(max-width: 767px) 240px, 288px"
+                className="h-full w-full object-cover"
               />
             </div>
           </figure>

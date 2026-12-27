@@ -1,11 +1,11 @@
 {
   "directory": {
     "metaTitle": "Selected Work & Case Studies — James Henderson",
-    "metaDescription": "Four public engineering builds spanning edge identity, hexagonal backends, local-first CLI tooling, and bilingual web platforms.",
+    "metaDescription": "Five public engineering builds spanning edge identity, hexagonal backends, local-first CLI tooling, and bilingual web platforms.",
     "index": "01",
     "eyebrow": "SELECTED WORK",
     "title": "Public builds, written down plainly.",
-    "subtitle": "Architectural decisions, real trade-offs, solved failure modes, and audited test breakdowns across four open-source repositories.",
+    "subtitle": "Architectural decisions, real trade-offs, solved failure modes, and audited test breakdowns across five open-source repositories.",
     "filterLabel": "Filter case studies by domain",
     "filters": {
       "all": "All",
@@ -24,7 +24,7 @@
     "sourceRepo": "Repository",
     "plateAltSuffix": "isometric architecture model plate",
     "emptyTitle": "No matching case studies",
-    "emptyBody": "Reset the domain filter to view all four builds.",
+    "emptyBody": "Reset the domain filter to view all five builds.",
     "resetFilter": "Show all builds",
     "ctaTitle": "Want to walk through how I scope and ship?",
     "ctaBody": "See the four-step delivery process or share a short brief.",
@@ -224,54 +224,54 @@
     },
     "jamesSystems": {
       "title": "JamesHenderson.systems V1",
-      "headline": "Bilingual portfolio v1 monorepo that informed this single-app v2 architecture.",
-      "summary": "Turborepo monorepo separating a Next.js 16 web app (EN/DE, 12 JSON namespaces each), Hono v4 Cloudflare Worker API, shared Zod contracts, Drizzle Neon PostgreSQL, and Playwright E2E checks.",
+      "headline": "Dual-worker Turborepo platform built with Next.js 16, Hono v4, and shared Zod contracts.",
+      "summary": "Full-stack monorepo decoupling a bilingual Next.js 16 web shell (EN/DE, 13 route-scoped JSON namespaces each) from a Hono v4 Cloudflare Worker API, sharing Zod schemas, Drizzle Neon PostgreSQL, and a 7-layer quality gate.",
       "role": "Solo Full-Stack Engineer",
-      "projectType": "Portfolio v1 monorepo",
-      "overviewBody": "Version 1 explored splitting presentation and API across two runtimes: apps/web (Next.js 16 App Router, Tailwind v4, Lenis, Clash Grotesk/Geist/JetBrains Mono, next-intl v4 EN/DE with 12 namespaces) and apps/api (Hono v4 Worker with Drizzle/Neon Postgres, Upstash Redis rate limiting, and Telegram alerts), sharing packages/contracts, packages/db, packages/utils, and packages/tsconfig.",
-      "whyHeading": "Why a dual-Worker v1 informed v2",
-      "whyBody": "Running v1 revealed real-world production lessons quickly: maintaining Turborepo, Sherif, cross-origin CORS rewrites, and two Worker deployments added unnecessary complexity for a single-owner portfolio. Auditing v1 also caught hardcoded fallback secrets, fail-open PASETO verification when a public key was absent, and static metrics styled as live telemetry — every one of which v2 eliminates with a single Next.js 16 Worker, fail-closed HMAC sessions, and verified provenance.",
+      "projectType": "Monorepo web platform",
+      "overviewBody": "Version 1 architected the platform as a pnpm/Turborepo workspace with clean package boundaries: apps/web (Next.js 16 App Router on OpenNext, Tailwind v4, React 19, Lenis smooth scrolling, local variable fonts, and 13 route-scoped next-intl namespaces per locale) paired with apps/api (Hono v4 Cloudflare Worker handling contact ingestion, /24 IPv4 and /48 IPv6 subnet pseudonymization, Upstash Redis rate limiting, and Telegram notifications via ctx.waitUntil). Shared libraries isolate contracts, database schema, RFC 9457 error formatting, and TypeScript compiler presets.",
+      "whyHeading": "Practicing multi-runtime workspace boundaries",
+      "whyBody": "Building V1 as a dual-Worker monorepo provided hands-on discipline in enforcing cross-package dependency boundaries with Sherif, Knip, and Oxlint cycle checks, wiring cross-origin CORS allowlists and rewrites cleanly between runtimes, and verifying Ed25519 PASETO v4 tokens inside 128 MB V8 isolates.",
       "nodes": {
         "n1": {
           "label": "Web App (Next.js 16)",
-          "contract": "Serves EN/DE localized routes across 12 JSON namespaces with nonce CSP and rewrites /v1/* requests to the edge API Worker.",
-          "failure": "Shows an explicit error banner with mailto fallback when edge dispatch fails or times out."
+          "contract": "Serves EN/DE Server Component routes across 13 scoped JSON namespaces, per-request CSP nonces via proxy.ts, HMAC-authenticated operator pages, and rewrites /v1/* traffic to the API Worker.",
+          "failure": "Displays an explicit inline error banner with direct email and LinkedIn fallback whenever edge dispatch fails or times out."
         },
         "n2": {
           "label": "API Worker (Hono v4)",
-          "contract": "Validates /v1/contact payloads with shared Zod schemas, hashes IPs, enforces Upstash rate limits, and dispatches Telegram alerts via waitUntil.",
-          "failure": "Returns RFC 9457 Problem Details on validation (422) and rate-limit (429) rejections."
+          "contract": "Validates /v1/contact payloads against shared Zod schemas, truncates client IPs to /24 or /48 with IP_HASH_PEPPER, applies Upstash Redis rate limiting, verifies PASETO v4 Ed25519 signatures on /v1/admin/*, and schedules Telegram alerts via waitUntil.",
+          "failure": "Returns RFC 9457 Problem Details for malformed JSON (400), validation errors (422), rate limits (429), missing keys (500), and DB outages (503)."
         },
         "n3": {
           "label": "Neon Postgres & Redis",
-          "contract": "Stores contact_submissions via Drizzle neon-http and tracks sliding-window rate limits in Upstash Redis REST.",
-          "failure": "Exposes /health/ready returning 503 DEGRADED when PostgreSQL fails connectivity checks."
+          "contract": "Persists contact_submissions through Drizzle neon-http pooling with SQL migrations and tracks sliding-window rate-limit counters through the Upstash Redis REST pipeline.",
+          "failure": "Exposes /health/live for isolate liveness and /health/ready returning HTTP 503 when PostgreSQL connectivity fails."
         }
       },
       "adrs": {
         "a1": {
-          "decision": "Dual-Worker monorepo (v1)",
-          "chosenOver": "Single Next.js app (adopted in v2)",
-          "reason": "Practiced cross-Worker CORS, shared workspace packages, and Turborepo caching end-to-end.",
-          "tradeOff": "Extra config and deployment coordination, intentionally collapsed into one Worker in v2."
+          "decision": "Dual-Worker Turborepo monorepo",
+          "chosenOver": "Single Next.js application",
+          "reason": "Decoupled edge API routing from the UI shell and exercised cross-Worker CORS, shared workspace packages, and Turborepo caching end-to-end.",
+          "tradeOff": "Added deployment coordination, workspace catalog maintenance, and cross-origin rewrite overhead — later collapsed into one Worker in V2."
         },
         "a2": {
-          "decision": "Shared Zod contracts package",
-          "chosenOver": "Duplicated client/server types",
-          "reason": "Guarantees /v1/contact and /api/vitals validate identical payload shapes on both sides.",
-          "tradeOff": "Added workspace boundary maintenance later simplified under src/server/contracts/."
+          "decision": "Shared @acme/contracts Zod package",
+          "chosenOver": "Duplicated client and server types",
+          "reason": "Enforced identical validation rules and typed DTOs across client forms, /v1/contact, and /api/vitals from one source of truth.",
+          "tradeOff": "Introduced internal package build and export wiring later flattened into src/server/contracts/ in V2."
         },
         "a3": {
-          "decision": "Static 7-layer CI pipeline",
-          "chosenOver": "Linting only on PR review",
-          "reason": "Enforced TypeScript strict checks, Vitest, Biome, Oxlint, Sherif, Knip, and Secretlint on every push.",
-          "tradeOff": "Slightly longer local commit hooks via Lefthook, kept fast with Rust-native tools."
+          "decision": "7-layer static and test gate",
+          "chosenOver": "Manual PR review linting",
+          "reason": "Automated TypeScript 7 strict compilation, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51, and Secretlint on every local commit and CI run.",
+          "tradeOff": "Longer pre-commit checks via Lefthook, mitigated by Rust-native formatters and linters."
         }
       },
-      "failureTitle": "Fail-open shortcuts, duplicate CSP, and static telemetry caught in v1 audit",
-      "failureBody": "Auditing v1 surfaced concrete defects: hardcoded passkey fallbacks in admin routes, fail-open Ed25519 verification when ED25519_PUBLIC_KEY was missing, duplicate CSP headers from both next.config.ts and proxy.ts, a static salt (AXIOM_SALT_2026) on raw IPs, silent in-memory Map rate-limit fallback, HTTP 400 catch-all error wrapping, unescaped JSON-LD, an unwired landing HoldButton, an aseStudyHref typo, and static numbers labeled CRUX_RUM. V2 fixes every one.",
-      "verificationSummary": "Audited directly from the v1 snapshot: 1 Vitest contract file (7 specs in packages/contracts/src/contact.contract.test.ts) and 1 Playwright E2E file (4 tests in e2e/portfolio.spec.ts, noting the #hold-progress-bar selector no longer matches hold-button.tsx). Version 2 expands unit coverage to 12 Vitest suites / 52 specs.",
-      "retro": "V2 applies every v1 audit lesson: single unified Worker deployment, zero fallback secrets, /24 IPv4 and /48 IPv6 subnet truncation with a secret pepper, single-layer nonce CSP with x-nonce forwarding, escaped JSON-LD, full sitemap and admin robots blocks, fail-closed Redis limiting, and CI-generated build provenance."
+      "failureTitle": "Fail-closed edge auth and non-blocking webhook dispatch",
+      "failureBody": "Edge API routes isolate external failures cleanly: missing Ed25519 public keys fail closed with HTTP 500 rather than bypassing verification, malformed JSON and schema errors serialize to RFC 9457 Problem Details (400 and 422), and Telegram alert delivery runs inside Cloudflare's executionCtx.waitUntil so external webhook latency never blocks a 201 persistence response.",
+      "verificationSummary": "Verified across 7 Vitest suites with 28 specs covering Zod contracts (6), HMAC session TTL (4), IP subnet hashing (2), Hono endpoints & CORS (9), rate limiter pruning (2), fail-closed PASETO v4 middleware (3), and origin allowlists (2), plus 5 Playwright E2E checks.",
+      "retro": "Operating V1 directly shaped V2's architecture: collapsing two Workers and Turborepo into one unified Next.js 16 Worker removed unnecessary CORS and deployment overhead, replaced the isolate in-memory rate-limit fallback with strict fail-closed Redis limiting, upgraded the admin passkey check to HMAC timingSafeEqual with __Host- cookies, and moved static research logs into a live bilingual PostgreSQL CMS."
     },
     "jamesSystemsV2": {
       "title": "JamesHenderson.systems V2",
@@ -321,7 +321,7 @@
       },
       "failureTitle": "Timing leaks, rate-limit bypasses, and isolate memory spikes",
       "failureBody": "Version 2 eliminates subtle flaws from Version 1: timing vulnerabilities are resolved with crypto.timingSafeEqual on HMAC digests, in-memory rate limiting fallbacks are replaced with strict fail-closed Redis counters, and large request bodies are bounded with stream-level byte limits.",
-      "verificationSummary": "12 Vitest suites (52 unit specs), real Neon PostgreSQL integration tests (db.integration.test.ts), multi-viewport responsive sweeps (360px to 1440px), and automated axe-core WCAG 2.2 AA accessibility audits.",
+      "verificationSummary": "12 Vitest suites (52 unit specs), real Neon PostgreSQL integration test (db.integration.test.ts), 10 Playwright responsive and interactive tests (360px to 1440px), and 11 automated axe-core WCAG 2.2 AA route audits (21 E2E checks total).",
       "retro": "Future iterations could add optimistic UI updates in the operator notes manager and compile Markdown on demand with edge-compatible MDX compilation rather than storing structured paragraph fields."
     }
   }

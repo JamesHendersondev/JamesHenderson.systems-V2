@@ -48,12 +48,12 @@ const DossierHeader = (props: DossierHeaderProps) => {
           <PrintSpecButton label={props.printLabel} />
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
           <DraftReveal immediate distance={8} className="space-y-5">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
               {props.index} · {props.title}
             </p>
-            <h1 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance text-ink">
+            <h1 className="text-[clamp(2rem,4.1vw,3.15rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-balance text-ink">
               {props.headline}
             </h1>
             <p className="max-w-[58ch] text-base leading-[1.65] text-pretty text-ink-body">
@@ -61,44 +61,44 @@ const DossierHeader = (props: DossierHeaderProps) => {
             </p>
           </DraftReveal>
 
-          <figure className="rounded-xs border border-rule bg-surface p-3">
-            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-5">
+          <figure className="overflow-hidden rounded-sm border border-rule bg-surface p-1.5">
+            <div className="aspect-video overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
               <Image
                 src={props.platePath}
                 alt={props.plateAlt}
-                width={640}
-                height={480}
+                width={1344}
+                height={756}
                 preload
                 fetchPriority="high"
-                sizes="(max-width: 1023px) 90vw, 420px"
-                className="h-full w-full object-contain"
+                sizes="(max-width: 1023px) 92vw, 520px"
+                className="h-full w-full object-cover"
               />
             </div>
           </figure>
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 rounded-sm border border-rule bg-surface text-xs sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="mt-10 grid grid-cols-2 rounded-sm border border-rule bg-surface text-xs sm:grid-cols-3 lg:grid-cols-[1fr_1fr_0.65fr_1.7fr_0.95fr_0.75fr]">
           <div className="border-r border-b border-rule p-4 lg:border-b-0">
             <dt className="font-mono text-ink-muted">{props.roleLabel}</dt>
-            <dd className="mt-1.5 font-medium text-ink">{props.roleValue}</dd>
+            <dd className="mt-1.5 leading-snug font-medium text-ink">{props.roleValue}</dd>
           </div>
           <div className="border-b border-rule p-4 sm:border-r lg:border-b-0">
             <dt className="font-mono text-ink-muted">{props.typeLabel}</dt>
-            <dd className="mt-1.5 font-medium text-ink">{props.typeValue}</dd>
+            <dd className="mt-1.5 leading-snug font-medium text-ink">{props.typeValue}</dd>
           </div>
           <div className="border-r border-b border-rule p-4 sm:border-r-0 lg:border-r lg:border-b-0">
             <dt className="font-mono text-ink-muted">{props.yearLabel}</dt>
-            <dd className="mt-1.5 font-mono font-medium text-ink tabular-nums">
+            <dd className="mt-1.5 font-mono leading-snug font-medium text-ink tabular-nums">
               {props.yearValue}
             </dd>
           </div>
           <div className="border-b border-rule p-4 sm:border-r sm:border-b-0">
             <dt className="font-mono text-ink-muted">{props.stackLabel}</dt>
-            <dd className="mt-1.5 font-medium text-ink">{props.stackValue}</dd>
+            <dd className="mt-1.5 leading-snug font-medium text-ink">{props.stackValue}</dd>
           </div>
           <div className="border-r border-rule p-4">
             <dt className="font-mono text-ink-muted">{props.testsLabel}</dt>
-            <dd className="mt-1.5 font-mono font-medium text-ink tabular-nums">
+            <dd className="mt-1.5 font-mono leading-snug font-medium text-ink tabular-nums">
               {props.testsValue}
             </dd>
           </div>
