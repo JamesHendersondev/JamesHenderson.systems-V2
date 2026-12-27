@@ -1,0 +1,81 @@
+{
+  "index": {
+    "metaTitle": "Forschungsnotizen & Technik-Log — James Henderson",
+    "metaDescription": "Kurze Fehleranalysen zu Transactional Outbox, PASETO-Rotation, V8-Isolate-Streaming, Argon2id-Grenzen und atomaren Nonces.",
+    "indexNum": "03",
+    "eyebrow": "TECHNISCHE NOTIZEN",
+    "title": "Kurze Notizen zu realen Fehlerbildern.",
+    "subtitle": "Knappe Umsetzungsnotizen für Entwickler, die konkrete Grenzen und klare Abwägungen statt Schlagwörtern schätzen.",
+    "plateAlt": "Archivordner-Illustration für technische Notizen",
+    "searchLabel": "Notizen durchsuchen",
+    "searchPlaceholder": "Nach Titel, Thema oder Nummer filtern…",
+    "filterLabel": "Notizen nach Thema filtern",
+    "topics": {
+      "all": "Alle",
+      "distributed-systems": "Verteilte Systeme",
+      "cryptography": "Kryptografie",
+      "edge-runtime": "Edge-Runtime",
+      "security": "Sicherheit",
+      "databases": "Datenbanken"
+    },
+    "cols": {
+      "date": "DATUM",
+      "id": "ID",
+      "title": "TITEL",
+      "topic": "THEMA",
+      "readTime": "LESEZEIT"
+    },
+    "minRead": "Min.",
+    "emptyAlt": "Leere Blueprint-Ablage-Illustration",
+    "emptyTitle": "Keine passenden Notizen",
+    "emptyBody": "Suchfeld leeren oder wieder alle Themen anzeigen.",
+    "resetFilter": "Filter zurücksetzen"
+  },
+  "essay": {
+    "backToNotes": "Alle Notizen",
+    "seriesPrefix": "NOTIZ",
+    "printNote": "Notiz drucken",
+    "minReadSuffix": "Min. Lesezeit",
+    "sidenoteHeading": "RANDNOTIZ",
+    "relatedStudyLabel": "Zugehörige Fallstudie",
+    "ctaPrompt": "Vor einer ähnlichen Grenz- oder Zuverlässigkeitsfrage?",
+    "ctaLink": "Gespräch starten"
+  },
+  "entries": {
+    "outboxCacheRace": {
+      "title": "Race-Conditions zwischen Outbox und Cache verhindern",
+      "summary": "Warum Dual-Writes bei Abstürzen auseinanderlaufen und wie eine lokale Transaktion Cache-Invalidierungen sichert.",
+      "p1": "PostgreSQL zu aktualisieren und direkt danach einen Redis-Schlüssel zu löschen funktioniert im Normalfall und scheitert bei Neustarts. Endet der Prozess nach dem Commit aber vor dem DEL-Aufruf, lesen Clients bis zum TTL-Ablauf veraltete Zustände.",
+      "p2": "Eine Transactional Outbox legt die Invalidierungsabsicht in derselben ACID-Transaktion ab. Ein Relay liest offene Einträge mit Retry-Backoff aus und markiert sie erst nach bestätigtem Redis-DEL als erledigt.",
+      "sidenote": "Cache-Schlüssel niemals innerhalb der DB-Transaktion löschen — bei einem späteren Rollback füllt ein paralleler Lesezugriff den Cache wieder mit altem Stand."
+    },
+    "pasetoClockSkew": {
+      "title": "Umgang mit Uhrabweichungen bei asymmetrischem PASETO",
+      "summary": "Ed25519-Verifizierung auf Edge-PoPs strikt halten, ohne unnötige 401-Fehler auszulösen.",
+      "p1": "Selbst sauber betriebene Server weichen um zweistellige Millisekunden ab. Wer frische Tokens ohne jeden Spielraum ablehnt, verwandelt normale NTP-Abweichungen zwischen Steuerebene und Edge-Worker in sporadische Abmeldungen.",
+      "p2": "Ein eng begrenztes Toleranzfenster ausschließlich auf dem nbf-Claim verhindert falsche Ablehnungen, während exp kurz bleibt und Schlüsselzustände explizit über active, retiring und revoked geführt werden.",
+      "sidenote": "Toleranzfenster stets eng halten (etwa 5–30 Sekunden). Große Fenster schwächen kurzlebige Zugriffs-Tokens unbemerkt ab."
+    },
+    "v8IsolateStreaming": {
+      "title": "Audit-Exporte im 128-MB-V8-Isolate streamen",
+      "summary": "Keyset-Paginierung und TransformStream-JSONL statt vollständiger Pufferung im Arbeitsspeicher.",
+      "p1": "Zehntausende Audit-Zeilen vor JSON.stringify in ein Array zu laden läuft lokal problemlos und beendet Edge-Isolates wegen Speichermangels. Allein die UTF-8-Konvertierung verdoppelt den Spitzenverbrauch.",
+      "p2": "Feste Batches über einen indizierten Cursor kombiniert mit einem TransformStream halten den Speicherverbrauch unabhängig von der Exportgröße konstant.",
+      "sidenote": "Kein SQL-OFFSET für große Exporte nutzen — PostgreSQL liest und verwirft übersprungene Zeilen auf jeder Seite erneut."
+    },
+    "argon2idMemoryBounds": {
+      "title": "WASM-Argon2id-Kosten in geteilten Runtimes begrenzen",
+      "summary": "Anmelde-Endpunkte bei parallelen Passwortprüfungen vor CPU- und Speicherengpässen schützen.",
+      "p1": "Speicherhartes Hashing schützt gespeicherte Passwörter offline, doch unbegrenzte parallele Login-Versuche sättigen kleine Container oder Isolates rasch. Jede Prüfung belegt reale Megabytes bis zur Freigabe.",
+      "p2": "Verteilte Ratenbegrenzung vor dem Hashing, ein klares Parallelitätslimit und ein Dummy-Hash bei unbekannten Konten schützen sowohl Verfügbarkeit als auch Antwortzeitverhalten.",
+      "sidenote": "Passwort-Byte-Längen immer vor dem Argon2id-Aufruf prüfen, damit übergroße Anfragen die Laufzeit nicht unnötig erhöhen."
+    },
+    "dpopAtomicNonce": {
+      "title": "Atomarer Einmal-Nonce-Verbrauch mit Redis-Lua",
+      "summary": "Prüf-und-Lösch-Rennen bei Proof-of-Possession- und Einmal-Refresh-Tokens ausschließen.",
+      "p1": "Getrennte GET- und DEL-Aufrufe aus der Anwendung öffnen ein kleines Zeitfenster, in dem zwei parallele Anfragen denselben gültigen Eintrag lesen und beide passieren.",
+      "p2": "Ein einzelnes Redis-Lua-Skript führt Lesen und Löschen untrennbar auf der Single-Thread-Schleife aus — genau eine Anfrage erhält den Datensatz, Duplikate scheitern geschlossen.",
+      "sidenote": "Nonce-TTLs stets fest begrenzen, damit ungenutzte Einträge automatisch ablaufen."
+    }
+  }
+}

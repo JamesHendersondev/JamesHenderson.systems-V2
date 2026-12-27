@@ -40,12 +40,9 @@ const DossierHeader = (props: DossierHeaderProps) => {
         >
           <Link
             href="/work"
-            className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors duration-150 ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
-            <ArrowLeft
-              aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-150 ease-draft group-hover:-translate-x-0.5"
-            />
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
             <span>{props.backLabel}</span>
           </Link>
           <PrintSpecButton label={props.printLabel} />
