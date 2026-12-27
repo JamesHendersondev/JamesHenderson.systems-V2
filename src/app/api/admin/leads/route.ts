@@ -3,6 +3,7 @@ import { AdminLeadsResponseSchema, toContactLeadDto } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { contactInquiries } from "@/server/db/schema/contact";
 import { AppError, createProblemResponse } from "@/server/errors";
+import { logger } from "@/server/logger";
 import {
   readSessionCookie,
   resolveAuthSecrets,
@@ -54,6 +55,7 @@ export const GET = async (request: Request): Promise<Response> => {
       headers: { "cache-control": "no-store" },
     });
   } catch (error) {
+    logger.error({ err: error }, "Failed to fetch admin leads from database");
     return createProblemResponse(error, { instance: "/api/admin/leads" });
   }
 };

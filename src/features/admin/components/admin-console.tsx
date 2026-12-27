@@ -67,18 +67,21 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
         return;
       }
       if (!response.ok) {
-        setErrorMessage(labels.serverError);
+        setErrorMessage(
+          "Database query failed. Run `pnpm check:services` to confirm the PostgreSQL schema exists.",
+        );
         return;
       }
       const parsed = AdminLeadsResponseSchema.safeParse(await response.json());
       if (parsed.success) {
         setLeadCount(parsed.data.total);
         setQueryLatencyMs(parsed.data.queryLatencyMs);
+        setErrorMessage("");
       }
     } catch {
-      setErrorMessage(labels.serverError);
+      setErrorMessage("Could not reach database endpoint.");
     }
-  }, [labels.serverError]);
+  }, []);
 
   useEffect(() => {
     const checkAuth = async () => {
