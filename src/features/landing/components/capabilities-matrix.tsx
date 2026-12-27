@@ -28,9 +28,12 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
       </DraftReveal>
 
       <DraftReveal delay={0.06} className="mt-10 md:mt-12">
-        <div className="grid grid-cols-1 divide-y divide-rule rounded-sm border bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid grid-cols-1 rounded-sm border border-rule bg-surface md:grid-cols-3">
           {labels.columns.map((column) => (
-            <div key={column.num} className="flex flex-col p-6 lg:p-10">
+            <div
+              key={column.num}
+              className="flex flex-col border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-10"
+            >
               <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                 {column.num}
               </span>
