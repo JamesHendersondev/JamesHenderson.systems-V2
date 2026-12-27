@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DraftReveal } from "@/components/ui/draft-reveal";
+import { SectionIndex } from "@/components/ui/section-index";
+import { siteConfig } from "@/config/site";
+import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
+import { routing } from "@/i18n/routing";
+
+export const instant = false;
+
+interface ContactPageProps {
+  readonly params: Promise<{ readonly locale: string }>;
+}
+
+export const generateMetadata = async ({ params }: ContactPageProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "pages" });
+  return {
+    title: t("contact.metaTitle"),
+    description: t("contact.metaDescription"),
+  };
+};
+
+const ContactPage = async ({ params }: ContactPageProps) => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  setRequestLocale(locale);
+  const tPages = await getTranslations({ locale, namespace: "pages" });
+  const tLanding = await getTranslations({ locale, namespace: "landing" });
+
+  return (
+    <>
+      <section className="pt-14 pb-2 sm:pt-16 md:pt-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
+          <DraftReveal immediate distance={8}>
+            <SectionIndex
+              index={tPages("contact.indexNum")}
+              label={tPages("contact.eyebrow")}
+              heading={tPages("contact.title")}
+              headingLevel="h1"
+              subtitle={tPages("contact.subtitle")}
+            />
+          </DraftReveal>
+
+          <figure className="mx-auto w-full max-w-55 rounded-xs border border-rule bg-surface p-2.5 md:mx-0 md:ml-auto md:max-w-65">
+            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-3">
+              <Image
+                src="/images/plates/contact-correspondence-seal.webp"
+                alt={tPages("contact.plateAlt")}
+                width={440}
+                height={330}
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 767px) 220px, 260px"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <InquirySheet
+        locale={locale}
+        email={siteConfig.email}
+        labels={{
+          index: tLanding("inquiry.index"),
+          eyebrow: tLanding("inquiry.eyebrow"),
+          title: tLanding("inquiry.title"),
+          note: tLanding("inquiry.note"),
+          emailLabel: tLanding("inquiry.emailLabel"),
+          copyEmail: tLanding("inquiry.copyEmail"),
+          emailCopied: tLanding("inquiry.emailCopied"),
+          copyFailed: tLanding("inquiry.copyFailed"),
+          availabilityLabel: tLanding("inquiry.availabilityLabel"),
+          availabilityValue: tLanding("inquiry.availabilityValue"),
+          responseLabel: tLanding("inquiry.responseLabel"),
+          responseValue: tLanding("inquiry.responseValue"),
+          nameLabel: tLanding("inquiry.nameLabel"),
+          namePlaceholder: tLanding("inquiry.namePlaceholder"),
+          emailFieldLabel: tLanding("inquiry.emailFieldLabel"),
+          emailPlaceholder: tLanding("inquiry.emailPlaceholder"),
+          messageLabel: tLanding("inquiry.messageLabel"),
+          messagePlaceholder: tLanding("inquiry.messagePlaceholder"),
+          honeypotLabel: tLanding("inquiry.honeypotLabel"),
+          verificationLabel: tLanding("inquiry.verificationLabel"),
+          verificationPending: tLanding("inquiry.verificationPending"),
+          verificationRequired: tLanding("inquiry.verificationRequired"),
+          submit: tLanding("inquiry.submit"),
+          submitting: tLanding("inquiry.submitting"),
+          successTitle: tLanding("inquiry.successTitle"),
+          successBody: tLanding("inquiry.successBody"),
+          errorGeneric: tLanding("inquiry.errorGeneric"),
+          errorNetwork: tLanding("inquiry.errorNetwork"),
+          privacyPrefix: tLanding("inquiry.privacyPrefix"),
+          privacyLink: tLanding("inquiry.privacyLink"),
+        }}
+      />
+    </>
+  );
+};
+
+export default ContactPage;
