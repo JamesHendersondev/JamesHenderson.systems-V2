@@ -92,7 +92,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   const studySummary = t(`studies.${key}.summary`);
 
   const overviewPanel = (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div className="rounded-sm border border-rule bg-surface p-6 sm:p-8">
         <h2 className="text-xl font-semibold tracking-tight text-ink">
           {t("dossier.overviewHeading")}
@@ -101,6 +101,19 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           {t(`studies.${key}.overviewBody`)}
         </p>
       </div>
+
+      <div className="rounded-sm border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text">
+          {t("dossier.whySectionLabel")}
+        </p>
+        <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">
+          {t(`studies.${key}.whyHeading`)}
+        </h3>
+        <p className="mt-3 max-w-[68ch] text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
+          {t(`studies.${key}.whyBody`)}
+        </p>
+      </div>
+
       <FailureModesSection
         heading={t("dossier.failureHeading")}
         failureTitle={t(`studies.${key}.failureTitle`)}

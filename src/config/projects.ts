@@ -19,8 +19,8 @@ export const featuredProjects: readonly FeaturedProject[] = [
     repoUrl: "https://github.com/JamesHendersondev/axiom-auth",
     platePath: "/images/plates/axiom-auth-model.webp",
     domain: "auth-edge",
-    stackSummary: "Cloudflare Workers · Hono · Postgres",
-    testSummary: "147 specs",
+    stackSummary: "Cloudflare Workers · Hono · Fastify · Drizzle · ClickHouse",
+    testSummary: "149 specs",
   },
   {
     index: "02",
@@ -29,7 +29,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     repoUrl: "https://github.com/JamesHendersondev/Sonderix-backend",
     platePath: "/images/plates/sonderix-core-model.webp",
     domain: "backend",
-    stackSummary: "Node · Express · Prisma · Redis",
+    stackSummary: "Node · Express v5 · Prisma v7 · Redis · BullMQ",
     testSummary: "187 specs",
   },
   {
@@ -39,7 +39,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     repoUrl: "https://github.com/JamesHendersondev/ai-commit-generator",
     platePath: "/images/plates/ai-commit-cli-model.webp",
     domain: "cli",
-    stackSummary: "TypeScript · Ollama · Commander",
+    stackSummary: "TypeScript · Ollama · Gemini · Commander · Zod",
     testSummary: "29 specs",
   },
   {
@@ -49,7 +49,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems",
     platePath: "/images/plates/james-systems-monorepo-model.webp",
     domain: "web",
-    stackSummary: "Next.js · Hono · Drizzle · Tailwind",
-    testSummary: "28 specs",
+    stackSummary: "Next.js 16 · Hono · Drizzle · Tailwind v4",
+    testSummary: "7 unit + 4 E2E",
   },
 ] as const;

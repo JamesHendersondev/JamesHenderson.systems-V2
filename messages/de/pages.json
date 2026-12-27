@@ -90,30 +90,41 @@
   },
   "about": {
     "metaTitle": "Über mich — James Henderson",
-    "metaDescription": "Hintergrund, Entwicklungsprinzipien, nachgewiesene Kurse und Remote-Arbeitsweise von James Henderson.",
+    "metaDescription": "Autodidaktischer Hintergrund, nachgewiesene Kurse der University of Moratuwa, Prinzipien und Remote-Arbeitsweise von James Henderson.",
     "indexNum": "04",
     "eyebrow": "ÜBER MICH",
     "title": "Ruhige Entwicklung von der Oberfläche bis zur Datenbank.",
-    "thesis": "Ich bin James Henderson, Full-Stack-Softwareentwickler mit Fokus auf vorhersehbare TypeScript-Architekturen, relationale Datenintegrität und Fail-Closed-Sicherheitsgrenzen. Ich schätze schriftliche Klarheit, kleine geprüfte Schritte und wartbaren Code.",
+    "thesis": "Ich bin James Henderson, autodidaktischer Full-Stack-Softwareentwickler mit Fokus auf vorhersehbare TypeScript-Architekturen, relationale Datenintegrität und Fail-Closed-Sicherheitsgrenzen. Ich schätze schriftliche Klarheit, kleine geprüfte Schritte und wartbaren Code.",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitCaption": "James Henderson · Colombo, Sri Lanka",
     "resumeCta": "Lebenslauf laden (PDF)",
+    "story": {
+      "heading": "Eigenständiger Werdegang",
+      "p1": "Mein Weg in die Softwareentwicklung war autodidaktisch statt akademisch. Frühe Rückschläge führten dazu, dass ich volle Verantwortung für meinen Lernweg übernahm — statt Hörsaal gab es Dokumentation, Prototypen und Tausende Stunden eigenständiger Entwicklungspraxis.",
+      "disciplineLabel": "KOMMUNIKATION & DISZIPLIN",
+      "p2": "Zudem habe ich über Jahre hinweg durch gezieltes Training und tägliche internationale Gespräche ein starkes Stottern überwunden. Dieselbe Ausdauer prägt heute meine Fehlersuche in komplexen Systemen: Ursache isolieren, Abwägungen klar aufschreiben und ruhig dranbleiben."
+    },
     "timelineHeading": "Stationen & Meilensteine",
     "timeline": {
       "t1": {
         "period": "2026",
         "title": "Edge-Identität, hexagonale Backends & Portfolio v2",
-        "body": "Aufbau von Axiom Auth (PASETO v4 auf Cloudflare Workers), Sonderix Core (Transactional Outbox + Stripe), ai-commit CLI und dieser einheitlichen Next.js-16-Plattform."
+        "body": "Aufbau von Axiom Auth (6 Apps / 7 Pakete, PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), Sonderix Core (9 hexagonale Module + Transactional Outbox + Stripe), ai-commit v4 CLI (lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform."
       },
       "t2": {
-        "period": "2025",
-        "title": "Mehrsprachige CMS- & Kundenplattformen",
-        "body": "Umsetzung dreisprachiger Next.js- und Sanity-CMS-Plattformen mit Nonce-CSP, geschütztem Datei-Proxy und strikter Zod-Validierung."
+        "period": "2025–2026",
+        "title": "Portfolio-v1-Monorepo & mehrsprachige CMS-Plattformen",
+        "body": "Umsetzung von JamesHenderson.systems v1 als Turborepo-Dual-Worker-Monorepo sowie mehrsprachiger Next.js- und Sanity-CMS-Plattformen mit Nonce-CSP, geschütztem Datei-Proxy und strikter Zod-Validierung."
       },
       "t3": {
-        "period": "Grundlagen",
-        "title": "Full-Stack-Web & Informatik-Kurse",
-        "body": "Abschluss strukturierter Open-Learning-Kurse der University of Moratuwa zu Webdesign, Server-Grundlagen und sauberer Programmierpraxis."
+        "period": "Mai–Jul 2023",
+        "title": "University of Moratuwa Open-Learning-Zertifikate",
+        "body": "Abschluss strukturierter Kurse zu Python, Webdesign, Front-End-Entwicklung, Server-Programmierung und professioneller Softwarepraxis."
+      },
+      "t4": {
+        "period": "2012 & Früher",
+        "title": "Hardware-Zerlegung & erste Kundenaufträge",
+        "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Zerlegen von Hardware in der 8. Klasse, erste Spiele in FPS Creator und eigenständig erlerntes Adobe After Effects für Video-Intros — erste Erfahrung mit digitalen Produkten für echte Kunden."
       }
     },
     "principlesHeading": "Entwicklungsprinzipien",
@@ -139,13 +150,29 @@
         "body": "Immer die einfachste Architektur wählen, die Sicherheit und Last sauber erfüllt, bevor zusätzliche Dienste dazukommen."
       }
     },
-    "certificationsHeading": "Grundlagenkurse",
+    "certificationsHeading": "Nachgewiesene Kurse",
     "certificationsNote": "University of Moratuwa (Open Learning Platform) — Nachweislinks über LinkedIn und Lebenslauf-PDF verfügbar.",
     "certifications": {
-      "c1": "Web Design for Beginners",
-      "c2": "Front-End Web Development",
-      "c3": "Server-Side Web Programming",
-      "c4": "Python for Beginners"
+      "c1": {
+        "title": "Professional Practice & Capstone",
+        "meta": "Jul 2023 · ID: JIHC8TEJBV"
+      },
+      "c2": {
+        "title": "Server-Side Web Programming",
+        "meta": "Mai 2023 · ID: CEoLjjuSUw"
+      },
+      "c3": {
+        "title": "Front-End Web Development",
+        "meta": "Mai 2023 · ID: FsnzDHzpr9"
+      },
+      "c4": {
+        "title": "Python Programming & Beginners",
+        "meta": "Mai 2023 · IDs: ltEgU7eqYG · MGYQrcXudd"
+      },
+      "c5": {
+        "title": "Web Design for Beginners",
+        "meta": "Mai 2023 · ID: NM9fzzZ6zc"
+      }
     },
     "remoteHeading": "Zusammenarbeit",
     "baseLabel": "STANDORT",

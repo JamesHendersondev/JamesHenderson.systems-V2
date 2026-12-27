@@ -90,30 +90,41 @@
   },
   "about": {
     "metaTitle": "About — James Henderson",
-    "metaDescription": "Background, engineering principles, verified coursework, and remote working style of James Henderson.",
+    "metaDescription": "Self-taught engineering background, verified University of Moratuwa credentials, principles, and remote working style of James Henderson.",
     "indexNum": "04",
     "eyebrow": "ABOUT",
     "title": "Calm engineering from interface to database.",
-    "thesis": "I am James Henderson, a full-stack software engineer focused on predictable TypeScript architectures, relational data integrity, and security boundaries that fail closed. I prefer written clarity, small verified increments, and systems a future team enjoys maintaining.",
+    "thesis": "I am James Henderson, a self-taught full-stack software engineer focused on predictable TypeScript architectures, relational data integrity, and security boundaries that fail closed. I prefer written clarity, small verified increments, and systems a future team enjoys maintaining.",
     "portraitAlt": "Portrait of James Henderson wearing glasses and a white collared shirt",
     "portraitCaption": "James Henderson · Colombo, Sri Lanka",
     "resumeCta": "Download resume (PDF)",
+    "story": {
+      "heading": "Self-directed path",
+      "p1": "My path into software was forged through independent study rather than a traditional degree. After early setbacks, I took full ownership of my education — trading the classroom for documentation, broken prototypes, and thousands of hours building real systems end-to-end.",
+      "disciplineLabel": "COMMUNICATION & DISCIPLINE",
+      "p2": "I also spent years systematically overcoming a severe stutter through daily exposure and speaking internationally online. That same approach defines my debugging work today: isolate the root cause, write trade-offs down plainly, and stay calm until the system behaves reliably."
+    },
     "timelineHeading": "Engineering milestones",
     "timeline": {
       "t1": {
         "period": "2026",
         "title": "Edge identity, hexagonal backends & portfolio v2",
-        "body": "Built Axiom Auth (PASETO v4 on Cloudflare Workers), Sonderix Core (Transactional Outbox + Stripe), ai-commit CLI, and this unified Next.js 16 platform."
+        "body": "Built Axiom Auth (6 apps / 7 shared packages, PASETO v4 on Cloudflare Workers + Fastify CQRS + ClickHouse), Sonderix Core (9 hexagonal modules + Transactional Outbox + Stripe), ai-commit v4 CLI (local Ollama + secret redaction), and this unified Next.js 16 portfolio."
       },
       "t2": {
-        "period": "2025",
-        "title": "Multilingual CMS & client web architecture",
-        "body": "Engineered trilingual Next.js + Sanity CMS platforms with nonce CSP headers, authenticated binary download proxies, and strict Zod validation."
+        "period": "2025–2026",
+        "title": "Portfolio v1 monorepo & multilingual CMS platforms",
+        "body": "Built JamesHenderson.systems v1 as a Turborepo dual-Worker monorepo alongside multilingual Next.js + Sanity CMS client platforms with nonce CSP, authenticated binary download proxies, and strict Zod validation."
       },
       "t3": {
-        "period": "Foundations",
-        "title": "Full-stack web & Python/CS coursework",
-        "body": "Completed structured University of Moratuwa open-learning modules spanning web design, server fundamentals, and programming discipline."
+        "period": "May–Jul 2023",
+        "title": "University of Moratuwa open-learning credentials",
+        "body": "Completed structured open-learning modules spanning Python, web design, front-end development, server-side web programming, and professional practice in software development."
+      },
+      "t4": {
+        "period": "2012 & Early",
+        "title": "Hardware dissection & first freelance work",
+        "body": "Started on a mini-laptop in Grade 6, moved to opening hardware by Grade 8, built early games in FPS Creator, and taught myself Adobe After Effects to sell custom video intros online — my first experience delivering digital products to real clients."
       }
     },
     "principlesHeading": "Engineering principles",
@@ -139,13 +150,29 @@
         "body": "Use the simplest architecture that satisfies security and scale constraints before reaching for extra services."
       }
     },
-    "certificationsHeading": "Foundational coursework",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — credential verification links available on LinkedIn and resume PDF.",
+    "certificationsHeading": "Verified coursework",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — credential verification links available via LinkedIn and resume PDF.",
     "certifications": {
-      "c1": "Web Design for Beginners",
-      "c2": "Front-End Web Development",
-      "c3": "Server-Side Web Programming",
-      "c4": "Python for Beginners"
+      "c1": {
+        "title": "Professional Practice & Capstone",
+        "meta": "Jul 2023 · ID: JIHC8TEJBV"
+      },
+      "c2": {
+        "title": "Server-Side Web Programming",
+        "meta": "May 2023 · ID: CEoLjjuSUw"
+      },
+      "c3": {
+        "title": "Front-End Web Development",
+        "meta": "May 2023 · ID: FsnzDHzpr9"
+      },
+      "c4": {
+        "title": "Python Programming & Beginners",
+        "meta": "May 2023 · IDs: ltEgU7eqYG · MGYQrcXudd"
+      },
+      "c5": {
+        "title": "Web Design for Beginners",
+        "meta": "May 2023 · ID: NM9fzzZ6zc"
+      }
     },
     "remoteHeading": "Working together",
     "baseLabel": "BASE",
