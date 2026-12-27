@@ -34,23 +34,26 @@ const SiteHeader = () => {
 
   return (
     <header className="sticky top-0 z-40 h-19 border-b border-rule bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:px-16">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-16">
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5"
+          className="inline-flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5 md:justify-self-start"
         >
           <BrandMark />
         </Link>
 
-        <nav aria-label={t("nav.label")} className="hidden items-center gap-7 md:flex">
+        <nav
+          aria-label={t("nav.label")}
+          className="hidden items-center md:flex md:gap-5 md:justify-self-center lg:gap-7"
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "text-sm font-medium transition-colors",
+                "text-sm font-medium whitespace-nowrap transition-colors",
                 isActive(item.href) ? "text-ink" : "text-ink-body hover:text-ink",
               )}
             >
@@ -59,8 +62,8 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
-          <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
+        <div className="hidden items-center gap-2.5 md:flex md:justify-self-end">
+          <Button asChild size="sm" variant="outline" className="hidden xl:inline-flex">
             <a
               href={siteConfig.links.resumePdf}
               target="_blank"
