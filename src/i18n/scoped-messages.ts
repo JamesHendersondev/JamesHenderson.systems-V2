@@ -1,6 +1,6 @@
 import type { AppLocale } from "@/i18n/routing";
 
-export const MESSAGE_NAMESPACES = ["common", "landing"] as const;
+export const MESSAGE_NAMESPACES = ["common", "landing", "work"] as const;
 export type MessageNamespace = (typeof MESSAGE_NAMESPACES)[number];
 
 type MessageDictionary = Record<string, unknown>;
@@ -18,6 +18,12 @@ const loadNamespace = async (
     }
     case "landing": {
       const mod = (await import(`../../messages/${locale}/landing.json`)) as {
+        default: MessageDictionary;
+      };
+      return mod.default;
+    }
+    case "work": {
+      const mod = (await import(`../../messages/${locale}/work.json`)) as {
         default: MessageDictionary;
       };
       return mod.default;
