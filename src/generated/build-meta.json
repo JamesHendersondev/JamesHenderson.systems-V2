@@ -1,0 +1,18 @@
+{
+  "gitShortSha": "dev",
+  "builtAt": "2026-12-20T00:00:00.000Z",
+  "landingJsBytes": null,
+  "isStub": true,
+  "stack": [
+    { "name": "Next.js", "version": "16.x", "license": "MIT" },
+    { "name": "React", "version": "19.x", "license": "MIT" },
+    { "name": "Tailwind CSS", "version": "4.x", "license": "MIT" },
+    { "name": "Drizzle ORM", "version": "0.45.x", "license": "Apache-2.0" },
+    { "name": "Zod", "version": "4.x", "license": "MIT" }
+  ],
+  "fonts": [
+    { "name": "Inter Variable", "license": "OFL-1.1" },
+    { "name": "JetBrains Mono Variable", "license": "OFL-1.1" },
+    { "name": "Newsreader Variable", "license": "OFL-1.1" }
+  ]
+}
