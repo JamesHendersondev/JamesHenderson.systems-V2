@@ -9,6 +9,7 @@ const mockRows = [
     email: "hannah@example.com",
     message: "Interested in a Next.js and PostgreSQL build.",
     locale: "en",
+    readAt: null,
     ipHash: "a".repeat(64),
     createdAt: new Date("2026-12-20T10:00:00.000Z"),
     expiresAt: new Date("2027-03-20T10:00:00.000Z"),
