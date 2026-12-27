@@ -1,4 +1,5 @@
 import type { routing } from "@/i18n/routing";
+import type adminMessages from "../../messages/en/admin.json";
 import type commonMessages from "../../messages/en/common.json";
 import type landingMessages from "../../messages/en/landing.json";
 import type notesMessages from "../../messages/en/notes.json";
@@ -14,6 +15,7 @@ declare module "next-intl" {
       work: typeof workMessages;
       notes: typeof notesMessages;
       pages: typeof pagesMessages;
+      admin: typeof adminMessages;
     };
   }
 }

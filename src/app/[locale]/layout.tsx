@@ -14,6 +14,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ShellOverlaysProvider } from "@/components/providers/shell-overlays-provider";
+import { WebVitalsBeacon } from "@/components/providers/web-vitals-beacon";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { getScopedMessages } from "@/i18n/scoped-messages";
@@ -51,6 +52,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
 
   setRequestLocale(locale);
   const headerStore = await headers();
+  const isRscNavigation = headerStore.get("rsc") === "1";
   const nonce = headerStore.get("x-nonce") ?? undefined;
   const messages = await getScopedMessages(locale, ["common"]);
   const t = await getTranslations({ locale, namespace: "common" });
@@ -65,12 +67,14 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
       className="h-full antialiased"
     >
       <head>
-        <script
-          suppressHydrationWarning
-          {...(nonce !== undefined ? { nonce } : {})}
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static constant theme bootstrapper with zero user input
-          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
-        />
+        {!isRscNavigation ? (
+          <script
+            suppressHydrationWarning
+            {...(nonce !== undefined ? { nonce } : {})}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: static constant theme bootstrapper with zero user input
+            dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+          />
+        ) : null}
       </head>
       <body className="bg-drafting-dots flex min-h-full flex-col text-ink">
         <a
@@ -89,6 +93,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
               <SiteFooter currentYear={currentYear} />
               <CommandPalette />
               <ColophonDrawer meta={buildMeta} />
+              <WebVitalsBeacon />
             </ShellOverlaysProvider>
           </MotionProvider>
         </NextIntlClientProvider>

@@ -1,12 +1,13 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle, type NeonHttpDatabase } from "drizzle-orm/neon-http";
 import { contactInquiries } from "@/server/db/schema/contact";
+import { notes } from "@/server/db/schema/note";
 import { getServerEnv } from "@/server/env";
 import { AppError } from "@/server/errors";
 
 const DEFAULT_DB_TIMEOUT_MS = 10_000;
 
-const schema = { contactInquiries };
+const schema = { contactInquiries, notes };
 
 export type AppDatabase = NeonHttpDatabase<typeof schema>;
 

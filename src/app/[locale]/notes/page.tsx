@@ -1,14 +1,22 @@
+import { desc } from "drizzle-orm";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NotesHeader } from "@/features/notes/components/notes-header";
 import { NotesTable } from "@/features/notes/components/notes-table";
-import { LAB_NOTES } from "@/features/notes/data/notes";
 import { filterNotes, parseNoteTopic, parseSearchQuery } from "@/features/notes/lib/notes-filter";
 import { routing } from "@/i18n/routing";
+import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
+import { createDbClient } from "@/server/db/client";
+import { notes } from "@/server/db/schema/note";
 
 export const instant = false;
+
+const TOPIC_SET = new Set<string>(NOTE_TOPICS);
+
+const toNoteTopic = (raw: string): NoteTopic =>
+  TOPIC_SET.has(raw) ? (raw as NoteTopic) : "distributed-systems";
 
 interface NotesPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -41,18 +49,25 @@ const NotesPage = async ({ params, searchParams }: NotesPageProps) => {
   const searchQuery = parseSearchQuery(query.q);
   const t = await getTranslations({ locale, namespace: "notes" });
 
-  const allRows = LAB_NOTES.map((note) => ({
-    id: note.id,
-    slug: note.slug,
-    topic: note.topic,
-    publishedAt: note.publishedAt,
-    title: t(`entries.${note.i18nKey}.title`),
-    summary: t(`entries.${note.i18nKey}.summary`),
-    topicLabel: t(`index.topics.${note.topic}`),
-    readTimeLabel: `${note.readTimeMinutes} ${t("index.minRead")}`,
-  }));
+  const db = createDbClient();
+  const dbRows = await db.select().from(notes).orderBy(desc(notes.publishedAt));
+
+  const allRows = dbRows.map((row, idx) => {
+    const topic = toNoteTopic(row.topic);
+    return {
+      id: String(dbRows.length - idx).padStart(2, "0"),
+      slug: row.slug,
+      topic,
+      publishedAt: row.publishedAt,
+      title: locale === "de" ? row.titleDe : row.titleEn,
+      summary: locale === "de" ? row.summaryDe : row.summaryEn,
+      topicLabel: t(`index.topics.${topic}`),
+      readTimeLabel: `${row.readTimeMinutes} ${t("index.minRead")}`,
+    };
+  });
 
   const filteredRows = filterNotes(allRows, activeTopic, searchQuery);
+  const hasFilters = activeTopic !== "all" || searchQuery !== "";
 
   return (
     <>
@@ -89,8 +104,8 @@ const NotesPage = async ({ params, searchParams }: NotesPageProps) => {
         }}
         empty={{
           alt: t("index.emptyAlt"),
-          title: t("index.emptyTitle"),
-          body: t("index.emptyBody"),
+          title: hasFilters ? t("index.emptyTitle") : t("index.emptyDbTitle"),
+          body: hasFilters ? t("index.emptyBody") : t("index.emptyDbBody"),
           resetLabel: t("index.resetFilter"),
         }}
       />

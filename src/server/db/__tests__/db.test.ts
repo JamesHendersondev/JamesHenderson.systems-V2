@@ -6,6 +6,7 @@ import {
   contactInquiries,
   type NewContactInquiryRow,
 } from "@/server/db/schema/contact";
+import { type NewNoteRow, type NoteRow, notes } from "@/server/db/schema/note";
 import { resetServerEnvCache } from "@/server/env";
 import { AppError } from "@/server/errors";
 
@@ -24,6 +25,7 @@ describe("server/db/schema/contact", () => {
       "message",
       "locale",
       "ipHash",
+      "readAt",
       "createdAt",
       "expiresAt",
     ]);
@@ -39,10 +41,47 @@ describe("server/db/schema/contact", () => {
       ...sampleInsert,
       id: "550e8400-e29b-41d4-a716-446655440000",
       locale: "en",
+      readAt: null,
       createdAt: new Date("2026-12-20T10:00:00.000Z"),
       expiresAt: new Date("2027-03-20T10:00:00.000Z"),
     };
     expect(sampleSelect.ipHash).toHaveLength(64);
+  });
+
+  it("defines notes table with expected bilingual columns", () => {
+    expect(getTableName(notes)).toBe("notes");
+    const cols = Object.keys(getTableColumns(notes));
+    expect(cols).toContain("slug");
+    expect(cols).toContain("titleEn");
+    expect(cols).toContain("titleDe");
+
+    const sampleInsert: NewNoteRow = {
+      slug: "sample-note",
+      topic: "security",
+      titleEn: "Sample Note",
+      titleDe: "Beispielnotiz",
+      summaryEn: "Short summary",
+      summaryDe: "Kurze Zusammenfassung",
+      p1En: "Paragraph one",
+      p1De: "Absatz eins",
+      p2En: "Paragraph two",
+      p2De: "Absatz zwei",
+      publishedAt: "2026-12-27",
+    };
+    const sampleSelect: NoteRow = {
+      ...sampleInsert,
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      sidenoteEn: null,
+      sidenoteDe: null,
+      codeSnippet: null,
+      codeFilename: null,
+      codeLang: "typescript",
+      readTimeMinutes: 5,
+      relatedCaseStudySlug: null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    expect(sampleSelect.slug).toBe("sample-note");
   });
 });
 
@@ -75,5 +114,6 @@ describe("server/db/client", () => {
   it("returns a typed Drizzle Neon HTTP client for valid postgres URLs", () => {
     const db: AppDatabase = createDbClient("postgresql://example.invalid/portfolio");
     expect(db.query.contactInquiries).toBeDefined();
+    expect(db.query.notes).toBeDefined();
   });
 });

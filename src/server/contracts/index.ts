@@ -10,10 +10,16 @@ export {
   ContactRequestSchema,
   type ContactSubmissionResponse,
   ContactSubmissionResponseSchema,
+  type PatchLeadRequest,
+  PatchLeadRequestSchema,
   SUPPORTED_LOCALES,
   toContactLeadDto,
 } from "@/server/contracts/contact";
 export {
+  type AdminNoteDto,
+  AdminNoteDtoSchema,
+  type AdminNoteInput,
+  AdminNoteSchema,
   CASE_STUDY_SLUGS,
   type CaseStudySlug,
   CaseStudySlugSchema,

@@ -29,7 +29,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify": "pnpm check:fix && pnpm oxlint && pnpm knip && pnpm typecheck && pnpm audit:i18n && CI=true pnpm test",
-    "analyze": "next build --analyze"
+    "check:services": "node scripts/verify-services.mjs",
+    "db:push": "drizzle-kit push",
+    "analyze": "next build --analyze",
+    "manage": "node scripts/index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
