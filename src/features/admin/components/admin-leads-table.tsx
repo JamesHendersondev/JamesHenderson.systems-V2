@@ -64,9 +64,11 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
   const [search, setSearch] = useState("");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [selectedLead, setSelectedLead] = useState<ContactLeadDto | null>(null);
+  const [actionError, setActionError] = useState("");
 
   const fetchLeads = useCallback(async () => {
     setState("loading");
+    setActionError("");
     try {
       const response = await fetch("/api/admin/leads", {
         method: "GET",
@@ -99,26 +101,30 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
 
   const toggleLeadRead = async (id: string, currentlyRead: boolean) => {
     const nextRead = !currentlyRead;
+    setActionError("");
     try {
       const res = await fetch(`/api/admin/leads?id=${id}`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ read: nextRead }),
+        signal: AbortSignal.timeout(8_000),
       });
-      if (res.ok) {
-        setLeads((prev) =>
-          prev.map((item) =>
-            item.id === id ? { ...item, readAt: nextRead ? new Date().toISOString() : null } : item,
-          ),
+      if (!res.ok) {
+        setActionError(labels.loadError);
+        return;
+      }
+      setLeads((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, readAt: nextRead ? new Date().toISOString() : null } : item,
+        ),
+      );
+      if (selectedLead?.id === id) {
+        setSelectedLead((curr) =>
+          curr ? { ...curr, readAt: nextRead ? new Date().toISOString() : null } : null,
         );
-        if (selectedLead?.id === id) {
-          setSelectedLead((curr) =>
-            curr ? { ...curr, readAt: nextRead ? new Date().toISOString() : null } : null,
-          );
-        }
       }
     } catch {
-      // Handled silently
+      setActionError(labels.loadError);
     }
   };
 
@@ -126,18 +132,22 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
     if (!window.confirm(labels.deleteConfirm)) {
       return;
     }
+    setActionError("");
     try {
       const res = await fetch(`/api/admin/leads?id=${id}`, {
         method: "DELETE",
+        signal: AbortSignal.timeout(8_000),
       });
-      if (res.ok) {
-        setLeads((prev) => prev.filter((item) => item.id !== id));
-        if (selectedLead?.id === id) {
-          setSelectedLead(null);
-        }
+      if (!res.ok) {
+        setActionError(labels.loadError);
+        return;
+      }
+      setLeads((prev) => prev.filter((item) => item.id !== id));
+      if (selectedLead?.id === id) {
+        setSelectedLead(null);
       }
     } catch {
-      // Handled silently
+      setActionError(labels.loadError);
     }
   };
 
@@ -201,13 +211,13 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
           </div>
         )}
 
-        {state === "error" && (
+        {(state === "error" || actionError !== "") && (
           <div
             role="alert"
             className="flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-4 text-sm text-error"
           >
             <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{labels.loadError}</span>
+            <span>{actionError !== "" ? actionError : labels.loadError}</span>
           </div>
         )}
 
@@ -246,14 +256,14 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                 <button
                   type="button"
                   onClick={() => setFilterMode("all")}
-                  className={`rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "all" ? "bg-ink text-canvas font-semibold" : "text-ink-muted hover:text-ink"}`}
+                  className={`rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "all" ? "bg-ink font-semibold text-canvas" : "text-ink-muted hover:text-ink"}`}
                 >
                   {labels.filterAll} ({leads.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setFilterMode("unread")}
-                  className={`flex items-center gap-1.5 rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "unread" ? "bg-signal text-canvas font-semibold" : "text-ink-muted hover:text-ink"}`}
+                  className={`flex items-center gap-1.5 rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "unread" ? "bg-signal font-semibold text-canvas" : "text-ink-muted hover:text-ink"}`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-signal" />
                   <span>
@@ -263,7 +273,7 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                 <button
                   type="button"
                   onClick={() => setFilterMode("read")}
-                  className={`rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "read" ? "bg-ink text-canvas font-semibold" : "text-ink-muted hover:text-ink"}`}
+                  className={`rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "read" ? "bg-ink font-semibold text-canvas" : "text-ink-muted hover:text-ink"}`}
                 >
                   {labels.filterRead}
                 </button>

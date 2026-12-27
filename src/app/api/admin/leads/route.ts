@@ -1,4 +1,5 @@
 import { desc, eq } from "drizzle-orm";
+import { z } from "zod";
 import {
   AdminLeadsResponseSchema,
   PatchLeadRequestSchema,
@@ -17,6 +18,7 @@ import {
 } from "@/server/security/session";
 
 const MAX_LEADS_RETURNED = 100;
+const UuidSchema = z.uuid();
 
 const assertAuthenticatedOperator = (request: Request): void => {
   const { sessionSecret } = resolveAuthSecrets();
@@ -29,6 +31,19 @@ const assertAuthenticatedOperator = (request: Request): void => {
       publicDetail: "Authentication required.",
     });
   }
+};
+
+const parseInquiryId = (request: Request): string => {
+  const raw = new URL(request.url).searchParams.get("id")?.trim();
+  const parsed = UuidSchema.safeParse(raw);
+  if (!parsed.success) {
+    throw new AppError("Invalid or missing inquiry UUID", {
+      status: 400,
+      code: "INVALID_PARAM",
+      publicDetail: "Valid inquiry ID is required.",
+    });
+  }
+  return parsed.data;
 };
 
 export const GET = async (request: Request): Promise<Response> => {
@@ -73,16 +88,7 @@ export const PATCH = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
     assertAuthenticatedOperator(request);
-
-    const url = new URL(request.url);
-    const id = url.searchParams.get("id")?.trim();
-    if (!id) {
-      throw new AppError("Missing inquiry id query parameter", {
-        status: 400,
-        code: "INVALID_PARAM",
-        publicDetail: "Inquiry ID is required.",
-      });
-    }
+    const id = parseInquiryId(request);
 
     const rawBody = await readJsonWithLimit(request, 16 * 1024);
     const parsed = PatchLeadRequestSchema.safeParse(rawBody);
@@ -128,16 +134,7 @@ export const DELETE = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
     assertAuthenticatedOperator(request);
-
-    const url = new URL(request.url);
-    const id = url.searchParams.get("id")?.trim();
-    if (!id) {
-      throw new AppError("Missing inquiry id query parameter", {
-        status: 400,
-        code: "INVALID_PARAM",
-        publicDetail: "Inquiry ID is required.",
-      });
-    }
+    const id = parseInquiryId(request);
 
     const db = createDbClient();
     const deleted = await db

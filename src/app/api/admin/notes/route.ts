@@ -1,4 +1,5 @@
 import { desc, eq } from "drizzle-orm";
+import { z } from "zod";
 import { AdminNoteDtoSchema, AdminNoteSchema } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
@@ -13,6 +14,7 @@ import {
 } from "@/server/security/session";
 
 const MAX_NOTE_BODY_BYTES = 64 * 1024;
+const UuidSchema = z.uuid();
 
 const assertAuthenticatedOperator = (request: Request): void => {
   const { sessionSecret } = resolveAuthSecrets();
@@ -25,6 +27,19 @@ const assertAuthenticatedOperator = (request: Request): void => {
       publicDetail: "Authentication required.",
     });
   }
+};
+
+const parseNoteId = (request: Request): string => {
+  const raw = new URL(request.url).searchParams.get("id")?.trim();
+  const parsed = UuidSchema.safeParse(raw);
+  if (!parsed.success) {
+    throw new AppError("Invalid or missing note UUID", {
+      status: 400,
+      code: "INVALID_PARAM",
+      publicDetail: "Valid note ID is required.",
+    });
+  }
+  return parsed.data;
 };
 
 const extractFieldErrors = (
@@ -174,16 +189,7 @@ export const PUT = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
     assertAuthenticatedOperator(request);
-
-    const url = new URL(request.url);
-    const id = url.searchParams.get("id")?.trim();
-    if (!id) {
-      throw new AppError("Missing note id", {
-        status: 400,
-        code: "INVALID_PARAM",
-        publicDetail: "Note ID required.",
-      });
-    }
+    const id = parseNoteId(request);
 
     const rawBody = await readJsonWithLimit(request, MAX_NOTE_BODY_BYTES);
     const parsed = AdminNoteSchema.safeParse(rawBody);
@@ -257,16 +263,7 @@ export const DELETE = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
     assertAuthenticatedOperator(request);
-
-    const url = new URL(request.url);
-    const id = url.searchParams.get("id")?.trim();
-    if (!id) {
-      throw new AppError("Missing note id", {
-        status: 400,
-        code: "INVALID_PARAM",
-        publicDetail: "Note ID required.",
-      });
-    }
+    const id = parseNoteId(request);
 
     const db = createDbClient();
     const deleted = await db.delete(notes).where(eq(notes.id, id)).returning({ id: notes.id });
