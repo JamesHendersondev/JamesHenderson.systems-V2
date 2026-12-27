@@ -7,6 +7,7 @@ import { NotesHeader } from "@/features/notes/components/notes-header";
 import { NotesTable } from "@/features/notes/components/notes-table";
 import { filterNotes, parseNoteTopic, parseSearchQuery } from "@/features/notes/lib/notes-filter";
 import { routing } from "@/i18n/routing";
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
@@ -32,9 +33,14 @@ export const generateMetadata = async ({ params }: NotesPageProps): Promise<Meta
     return {};
   }
   const t = await getTranslations({ locale, namespace: "notes" });
+  const title = t("index.metaTitle");
+  const description = t("index.metaDescription");
+
   return {
-    title: t("index.metaTitle"),
-    description: t("index.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/notes"),
+    openGraph: buildPageOpenGraph(locale, "/notes", title, description),
   };
 };
 

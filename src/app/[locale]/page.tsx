@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/ui/json-ld";
+import { getSiteUrl, siteConfig } from "@/config/site";
 import { AboutSummaryStrip } from "@/features/landing/components/about-summary-strip";
 import { ArchitecturePair } from "@/features/landing/components/architecture-pair";
 import { CapabilitiesMatrix } from "@/features/landing/components/capabilities-matrix";
@@ -10,10 +12,30 @@ import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { ProcessTimeline } from "@/features/landing/components/process-timeline";
 import { WorkLedgerSection } from "@/features/landing/components/work-ledger-section";
 import { routing } from "@/i18n/routing";
+import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
+
+export const instant = false;
 
 interface HomePageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }
+
+export const generateMetadata = async ({ params }: HomePageProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "landing" });
+  const title = locale === "de" ? `James Henderson — ${t("hero.headline")}` : siteConfig.title;
+  const description = locale === "de" ? t("hero.summary") : siteConfig.description;
+
+  return {
+    title,
+    description,
+    alternates: buildAlternates(locale, "/"),
+    openGraph: buildPageOpenGraph(locale, "/", title, description),
+  };
+};
 
 const HomePage = async ({ params }: HomePageProps) => {
   const { locale } = await params;
@@ -23,9 +45,12 @@ const HomePage = async ({ params }: HomePageProps) => {
 
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "landing" });
+  const siteUrl = getSiteUrl();
 
   return (
     <>
+      {siteUrl !== null ? <JsonLd data={buildPersonWebsiteJsonLd(siteUrl.origin)} /> : null}
+
       <HeroSection
         labels={{
           eyebrow: t("hero.eyebrow"),

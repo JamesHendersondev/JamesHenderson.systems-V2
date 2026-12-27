@@ -6,7 +6,9 @@ import { AuthGateSvg } from "@/components/schematics/auth-gate-svg";
 import { CommitPipelineSvg } from "@/components/schematics/commit-pipeline-svg";
 import { MonorepoTopologySvg } from "@/components/schematics/monorepo-topology-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
+import { JsonLd } from "@/components/ui/json-ld";
 import { featuredProjects } from "@/config/projects";
+import { getSiteUrl } from "@/config/site";
 import { AdrTable } from "@/features/work/components/adr-table";
 import { DossierHeader } from "@/features/work/components/dossier-header";
 import { DossierTabs } from "@/features/work/components/dossier-tabs";
@@ -20,6 +22,12 @@ import {
   type SchematicKind,
 } from "@/features/work/data/case-studies";
 import { routing } from "@/i18n/routing";
+import {
+  buildAlternates,
+  buildCreativeWorkJsonLd,
+  buildLocalizedPath,
+  buildPageOpenGraph,
+} from "@/lib/seo";
 
 export const instant = false;
 
@@ -55,9 +63,15 @@ export const generateMetadata = async ({ params }: CaseStudyPageProps): Promise<
     return {};
   }
   const t = await getTranslations({ locale, namespace: "work" });
+  const title = `${t(`studies.${study.i18nKey}.title`)} — James Henderson`;
+  const description = t(`studies.${study.i18nKey}.summary`);
+  const route = `/work/${study.project.slug}`;
+
   return {
-    title: `${t(`studies.${study.i18nKey}.title`)} — James Henderson`,
-    description: t(`studies.${study.i18nKey}.summary`),
+    title,
+    description,
+    alternates: buildAlternates(locale, route),
+    openGraph: buildPageOpenGraph(locale, route, title, description, "article"),
   };
 };
 
@@ -75,6 +89,9 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   const tCommon = await getTranslations({ locale, namespace: "common" });
   const key = study.i18nKey;
   const { prev, next } = getAdjacentCaseStudies(study.project.slug);
+  const siteUrl = getSiteUrl();
+  const studyTitle = t(`studies.${key}.title`);
+  const studySummary = t(`studies.${key}.summary`);
 
   const overviewPanel = (
     <div className="space-y-10">
@@ -128,7 +145,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           failure: t(`studies.${key}.nodes.n3.failure`),
         },
       ]}
-      svg={renderSchematic(study.schematic, t(`studies.${key}.title`), t(`studies.${key}.summary`))}
+      svg={renderSchematic(study.schematic, studyTitle, studySummary)}
     />
   );
 
@@ -179,13 +196,26 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
   return (
     <>
+      {siteUrl !== null ? (
+        <JsonLd
+          data={buildCreativeWorkJsonLd({
+            origin: siteUrl.origin,
+            url: `${siteUrl.origin}${buildLocalizedPath(locale, `/work/${study.project.slug}`)}`,
+            title: studyTitle,
+            summary: studySummary,
+            year: study.year,
+            repoUrl: study.project.repoUrl,
+          })}
+        />
+      ) : null}
+
       <DossierHeader
         index={study.project.index}
         backLabel={t("dossier.backToWork")}
         printLabel={t("dossier.printSheet")}
-        title={t(`studies.${key}.title`)}
+        title={studyTitle}
         headline={t(`studies.${key}.headline`)}
-        summary={t(`studies.${key}.summary`)}
+        summary={studySummary}
         platePath={study.project.platePath}
         plateAlt={`${study.project.name} — ${t("directory.plateAltSuffix")}`}
         roleLabel={t("dossier.roleLabel")}
