@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { SectionIndex } from "@/components/ui/section-index";
 import { routing } from "@/i18n/routing";
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
 export const instant = false;
 
@@ -21,9 +22,14 @@ export const generateMetadata = async ({ params }: PrivacyPageProps): Promise<Me
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pages" });
+  const title = t("privacy.metaTitle");
+  const description = t("privacy.metaDescription");
+
   return {
-    title: t("privacy.metaTitle"),
-    description: t("privacy.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/privacy"),
+    openGraph: buildPageOpenGraph(locale, "/privacy", title, description),
   };
 };
 

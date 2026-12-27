@@ -8,6 +8,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { routing } from "@/i18n/routing";
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
 export const instant = false;
 
@@ -21,9 +22,14 @@ export const generateMetadata = async ({ params }: ContactPageProps): Promise<Me
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pages" });
+  const title = t("contact.metaTitle");
+  const description = t("contact.metaDescription");
+
   return {
-    title: t("contact.metaTitle"),
-    description: t("contact.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/contact"),
+    openGraph: buildPageOpenGraph(locale, "/contact", title, description),
   };
 };
 
