@@ -1,10 +1,36 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-const PUBLIC_ROUTES = [
+const VIEWPORTS = [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 768, height: 1024 },
+  { width: 390, height: 844 },
+  { width: 360, height: 800 },
+] as const;
+
+const EN_CORE_ROUTES = [
   "/",
-  "/de",
   "/work",
+  "/process",
+  "/notes",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/imprint",
+] as const;
+
+const DE_CORE_ROUTES = [
+  "/de",
   "/de/work",
+  "/de/process",
+  "/de/notes",
+  "/de/about",
+  "/de/contact",
+  "/de/privacy",
+  "/de/imprint",
+] as const;
+
+const CASE_STUDY_ROUTES = [
   "/work/axiom-auth",
   "/de/work/axiom-auth",
   "/work/sonderix-core",
@@ -13,38 +39,46 @@ const PUBLIC_ROUTES = [
   "/de/work/ai-commit",
   "/work/james-systems",
   "/de/work/james-systems",
-  "/process",
-  "/de/process",
-  "/notes",
-  "/de/notes",
-  "/about",
-  "/de/about",
-  "/contact",
-  "/de/contact",
-  "/privacy",
-  "/de/privacy",
-  "/imprint",
-  "/de/imprint",
 ] as const;
 
-test.describe("Production Layout & Responsive Integrity", () => {
-  for (const route of PUBLIC_ROUTES) {
-    test(`Route "${route}" loads HTTP 200 with zero horizontal overflow`, async ({ page }) => {
-      const response = await page.goto(route, {
-        waitUntil: "domcontentloaded",
-      });
-      expect(response?.status()).toBe(200);
+const assertRoutesAcrossViewports = async (page: Page, routes: readonly string[]) => {
+  for (const route of routes) {
+    const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+    expect(response?.status(), `Expected 200 on ${route}`).toBe(200);
 
-      const hasOverflow = await page.evaluate(() => {
-        const root = document.documentElement;
-        return root.scrollWidth > root.clientWidth;
-      });
-      expect(
-        hasOverflow,
-        `Horizontal overflow detected on ${route} at viewport ${JSON.stringify(page.viewportSize())}`,
-      ).toBe(false);
-    });
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize(vp);
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(hasOverflow, `Horizontal overflow on ${route} at ${vp.width}x${vp.height}`).toBe(
+        false,
+      );
+    }
   }
+};
+
+test.describe("Production Layout & Responsive Integrity", () => {
+  test("EN core routes load 200 with zero horizontal overflow across 360-1440px", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await assertRoutesAcrossViewports(page, EN_CORE_ROUTES);
+  });
+
+  test("DE core routes load 200 with zero horizontal overflow across 360-1440px", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await assertRoutesAcrossViewports(page, DE_CORE_ROUTES);
+  });
+
+  test("EN/DE case study routes load 200 with zero horizontal overflow across 360-1440px", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await assertRoutesAcrossViewports(page, CASE_STUDY_ROUTES);
+  });
 
   test("Security headers are enforced on live HTML responses", async ({ page }) => {
     const response = await page.goto("/");
@@ -53,7 +87,6 @@ test.describe("Production Layout & Responsive Integrity", () => {
     const headers = response?.headers() ?? {};
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
-    expect(headers["content-security-policy"]).toBeDefined();
     expect(headers["content-security-policy"]).toContain("nonce-");
   });
 });
@@ -72,9 +105,7 @@ test.describe("Interactive Primitives & Navigation", () => {
     await expect(page).toHaveURL(/\/de\/work$/);
   });
 
-  test("Command palette opens on shortcut, filters, toggles theme, and closes on Escape", async ({
-    page,
-  }) => {
+  test("Command palette opens on shortcut, filters, and closes on Escape", async ({ page }) => {
     await page.goto("/");
 
     await page.keyboard.press("ControlOrMeta+KeyK");
@@ -85,7 +116,6 @@ test.describe("Interactive Primitives & Navigation", () => {
     await searchInput.fill("Axiom");
     await expect(dialog.getByText("Axiom Auth")).toBeVisible();
 
-    await searchInput.fill("");
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
@@ -95,10 +125,11 @@ test.describe("Interactive Primitives & Navigation", () => {
   }) => {
     await page.goto("/work/axiom-auth");
 
-    const printBtn = page.getByRole("button", {
-      name: /print spec sheet|datenblatt drucken/i,
-    });
-    await expect(printBtn).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: /print spec sheet|datenblatt drucken/i,
+      }),
+    ).toBeVisible();
 
     const overviewTab = page.getByRole("tab", { name: /overview|überblick/i });
     const archTab = page.getByRole("tab", {
@@ -127,10 +158,7 @@ test.describe("Interactive Primitives & Navigation", () => {
     const response = await page.goto("/admin");
     expect(response?.status()).toBe(200);
 
-    const robotsMeta = page.locator('meta[name="robots"]');
-    await expect(robotsMeta).toHaveAttribute("content", /noindex/i);
-
-    const passkeyInput = page.locator('input[type="password"]');
-    await expect(passkeyInput).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/i);
+    await expect(page.locator('input[type="password"]')).toBeVisible();
   });
 });

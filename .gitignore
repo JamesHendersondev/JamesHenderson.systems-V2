@@ -14,6 +14,7 @@ credentials.json
 .next/
 .open-next/
 .wrangler/
+cache/
 dist/
 build/
 coverage/

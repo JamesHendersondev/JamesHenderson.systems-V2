@@ -16,7 +16,8 @@
       "!dist",
       "!build",
       "!coverage",
-      "!.local"
+      "!.local",
+      "!cache"
     ]
   },
   "formatter": {
