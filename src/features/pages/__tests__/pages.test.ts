@@ -1,0 +1,29 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "../../../..");
+const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
+
+describe("phase 7 assets & legal copy", () => {
+  it("resolves process, contact, privacy, empty-state, and portrait assets", () => {
+    const requiredAssets = [
+      "images/james.webp",
+      "images/plates/process-drafting-compass.webp",
+      "images/plates/contact-correspondence-seal.webp",
+      "images/plates/security-shield-prism.webp",
+      "images/plates/empty-state-blueprint.webp",
+    ];
+
+    for (const relPath of requiredAssets) {
+      expect(existsSync(path.join(PUBLIC_ROOT, relPath)), `Missing asset: ${relPath}`).toBe(true);
+    }
+  });
+
+  it("keeps pages.json free of localhost URLs across en and de", () => {
+    const enRaw = readFileSync(path.join(REPO_ROOT, "messages/en/pages.json"), "utf8");
+    const deRaw = readFileSync(path.join(REPO_ROOT, "messages/de/pages.json"), "utf8");
+    expect(enRaw).not.toContain("localhost:3000");
+    expect(deRaw).not.toContain("localhost:3000");
+  });
+});
