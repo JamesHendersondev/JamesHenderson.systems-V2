@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { Input } from "@/components/ui/input";
 import { SectionIndex } from "@/components/ui/section-index";
+import { StatusBeacon } from "@/components/ui/status-beacon";
 import {
   type InquiryFieldErrors,
   type InquiryFieldKey,
@@ -432,15 +433,27 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
                       {labels.verificationLabel}
                     </span>
-                    <span className="font-mono text-xs">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs">
                       {altchaStatus === "verified" ? (
-                        <span className="text-verified">✓ Verified (Proof-of-Work)</span>
+                        <>
+                          <StatusBeacon variant="verified" pulse={false} />
+                          <span className="text-verified">Verified (Proof-of-Work)</span>
+                        </>
                       ) : altchaStatus === "solving" ? (
-                        <span className="text-signal-text">Verifying human session…</span>
+                        <>
+                          <StatusBeacon variant="signal" pulse={true} />
+                          <span className="text-signal-text">Verifying human session…</span>
+                        </>
                       ) : altchaStatus === "failed" ? (
-                        <span className="text-error">Unavailable — email directly</span>
+                        <>
+                          <StatusBeacon variant="error" pulse={false} />
+                          <span className="text-error">Unavailable — email directly</span>
+                        </>
                       ) : (
-                        <span>Ready</span>
+                        <>
+                          <StatusBeacon variant="muted" pulse={false} />
+                          <span>Ready</span>
+                        </>
                       )}
                     </span>
                   </div>
