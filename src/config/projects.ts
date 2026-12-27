@@ -20,7 +20,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/axiom-auth-model.webp",
     domain: "auth-edge",
     stackSummary: "Cloudflare Workers · Hono · Fastify · Drizzle · ClickHouse",
-    testSummary: "147 specs",
+    testSummary: "149 specs",
   },
   {
     index: "02",

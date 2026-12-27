@@ -109,7 +109,7 @@
       "t1": {
         "period": "2026",
         "title": "Edge-Identität, hexagonale Backends & Portfolio v2",
-        "body": "Aufbau von Axiom Auth (5 Apps / 7 Pakete, PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), Sonderix Core (9 hexagonale Module + Transactional Outbox + Stripe), ai-commit v4 CLI (lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform."
+        "body": "Aufbau von Axiom Auth (6 Apps / 7 Pakete, PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), Sonderix Core (9 hexagonale Module + Transactional Outbox + Stripe), ai-commit v4 CLI (lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform."
       },
       "t2": {
         "period": "2025–2026",

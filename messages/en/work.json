@@ -72,7 +72,7 @@
     "axiomAuth": {
       "title": "Axiom Auth",
       "headline": "Edge-native distributed identity with PASETO v4 tokens and CQRS control plane.",
-      "summary": "Turborepo monorepo with 5 apps (auth-edge, control-plane, audit-worker, email-worker, webhook-worker + console) and 7 shared packages covering Ed25519 KMS rotation, WASM Argon2id, M2M OAuth 2.1, and ClickHouse audit streaming.",
+      "summary": "Turborepo monorepo with 6 apps (auth-edge, control-plane, audit-worker, email-worker, webhook-worker, axiom-console) and 7 shared packages covering Ed25519 KMS rotation, WASM Argon2id, M2M OAuth 2.1, and ClickHouse audit streaming.",
       "role": "Solo Architect & Engineer",
       "projectType": "Open-source platform",
       "overviewBody": "After building a modular monolith in Sonderix Core, Axiom splits hot-path authentication onto Cloudflare Workers (Hono V8 isolates, 128 MB memory limit) while keeping tenant administration, key lifecycle, and bulk JSONL exports inside a Fastify + gRPC CQRS control plane. Features include fractal organization context switching, OIDC discovery, HIBP k-anonymity password checks (SHA-1 5-char prefix), Haversine impossible-travel detection (>1,000 km/h), device-fingerprint binding, and M2M client_credentials tokens.",
@@ -117,7 +117,7 @@
       },
       "failureTitle": "Race condition on single-use token consumption",
       "failureBody": "Separate read and delete commands allow concurrent requests presenting the same magic-link, recovery, or verification token to succeed twice. Moving both commands into one Redis Lua script (GET_AND_DEL_LUA) enforces atomic single-use burn on Redis's single-threaded loop.",
-      "verificationSummary": "53 root Vitest suites with 147 specs across auth-edge, control-plane, audit/email/webhook workers, core crypto, database isolation, protos, and axiom-node SDK (plus 1 standalone axiom-console UI suite with 2 specs).",
+      "verificationSummary": "53 root Vitest suites with 147 specs across auth-edge, control-plane, audit/email/webhook workers, core crypto, database isolation, protos, and axiom-node SDK, plus 1 standalone axiom-console UI suite with 2 specs (54 files / 149 specs total).",
       "retro": "If revisiting today, I would stop stream.consumer.ts from unconditionally ACKing failed messages inside catch blocks (routing retries to a dead-letter queue instead), replace the insecure gRPC server credential for production, enforce strict Zod/Valibot parity, and remove test-only any casts."
     },
     "sonderixCore": {
@@ -268,10 +268,10 @@
           "tradeOff": "Slightly longer local commit hooks via Lefthook, kept fast with Rust-native tools."
         }
       },
-      "failureTitle": "Fail-open shortcuts and static telemetry caught in v1 audit",
-      "failureBody": "Auditing v1 surfaced three critical defects: admin routes fell back to a hardcoded passkey string when env vars were unset, verifyPasetoMiddleware skipped Ed25519 signature verification if ED25519_PUBLIC_KEY was missing, and hardcoded numbers appeared under CRUX_RUM labels. V2 enforces fail-closed env validation, distinct HMAC session secrets, and real CI-generated build provenance.",
-      "verificationSummary": "Audited directly from the v1 repository: 1 Vitest contract test file (7 specs in packages/contracts) and 1 Playwright E2E spec (4 tests in e2e/portfolio.spec.ts). Version 2 expands automated unit coverage to 12 Vitest suites / 52 specs.",
-      "retro": "V2 applies every v1 audit lesson: single unified Worker deployment, zero fallback secrets, /24 IPv4 and /48 IPv6 subnet truncation with a secret pepper (instead of a hardcoded salt), proper x-nonce request-header forwarding, and zero static metrics presented as live RUM."
+      "failureTitle": "Fail-open shortcuts, duplicate CSP, and static telemetry caught in v1 audit",
+      "failureBody": "Auditing v1 surfaced concrete defects: hardcoded passkey fallbacks in admin routes, fail-open Ed25519 verification when ED25519_PUBLIC_KEY was missing, duplicate CSP headers from both next.config.ts and proxy.ts, a static salt (AXIOM_SALT_2026) on raw IPs, silent in-memory Map rate-limit fallback, HTTP 400 catch-all error wrapping, unescaped JSON-LD, an unwired landing HoldButton, an aseStudyHref typo, and static numbers labeled CRUX_RUM. V2 fixes every one.",
+      "verificationSummary": "Audited directly from the v1 snapshot: 1 Vitest contract file (7 specs in packages/contracts/src/contact.contract.test.ts) and 1 Playwright E2E file (4 tests in e2e/portfolio.spec.ts, noting the #hold-progress-bar selector no longer matches hold-button.tsx). Version 2 expands unit coverage to 12 Vitest suites / 52 specs.",
+      "retro": "V2 applies every v1 audit lesson: single unified Worker deployment, zero fallback secrets, /24 IPv4 and /48 IPv6 subnet truncation with a secret pepper, single-layer nonce CSP with x-nonce forwarding, escaped JSON-LD, full sitemap and admin robots blocks, fail-closed Redis limiting, and CI-generated build provenance."
     }
   }
 }

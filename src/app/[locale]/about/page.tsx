@@ -192,7 +192,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               {certs.map((cert) => (
                 <li
                   key={cert.key}
-                  className="flex flex-col gap-1 border-b border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-1 border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="font-medium text-ink">{cert.title}</span>
                   <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">

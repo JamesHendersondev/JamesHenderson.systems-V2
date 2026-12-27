@@ -72,7 +72,7 @@
     "axiomAuth": {
       "title": "Axiom Auth",
       "headline": "Edge-native verteilte Identität mit PASETO-v4-Tokens und CQRS-Steuerebene.",
-      "summary": "Turborepo-Monorepo mit 5 Apps (auth-edge, control-plane, audit-worker, email-worker, webhook-worker plus Konsole) und 7 geteilten Paketen für Ed25519-KMS-Rotation, WASM-Argon2id, M2M-OAuth-2.1 und ClickHouse-Audit-Streaming.",
+      "summary": "Turborepo-Monorepo mit 6 Apps (auth-edge, control-plane, audit-worker, email-worker, webhook-worker, axiom-console) und 7 geteilten Paketen für Ed25519-KMS-Rotation, WASM-Argon2id, M2M-OAuth-2.1 und ClickHouse-Audit-Streaming.",
       "role": "Solo-Architekt & Entwickler",
       "projectType": "Open-Source-Plattform",
       "overviewBody": "Nach dem modularen Monolithen in Sonderix Core trennt Axiom die schnelle Token-Prüfung auf Cloudflare Workers (Hono-V8-Isolate, 128 MB Speicherlimit) von Mandantenverwaltung, Schlüsselrotation und JSONL-Exporten in einer Fastify- und gRPC-CQRS-Steuerebene. Enthält fraktale Organisationswechsel, OIDC Discovery, HIBP-k-Anonymitätsprüfung (5-stelliges SHA-1-Präfix), Haversine-Reiseerkennung (>1.000 km/h), Geräte-Fingerprints und M2M-client_credentials-Tokens.",
@@ -117,7 +117,7 @@
       },
       "failureTitle": "Race-Condition beim Verbrauch von Einmal-Tokens",
       "failureBody": "Getrennte Lese- und Löschbefehle erlauben zwei parallelen Anfragen mit demselben Magic-Link-, Recovery- oder Verifizierungstoken doppelten Erfolg. Ein einzelnes Redis-Lua-Skript (GET_AND_DEL_LUA) erzwingt atomaren Einmalverbrauch.",
-      "verificationSummary": "53 Root-Vitest-Suiten mit 147 Specs für auth-edge, control-plane, audit-/email-/webhook-Worker, Core-Krypto, DB-Isolation, Protos und axiom-node SDK (plus 1 eigenständige axiom-console UI-Suite mit 2 Specs).",
+      "verificationSummary": "53 Root-Vitest-Suiten mit 147 Specs für auth-edge, control-plane, audit-/email-/webhook-Worker, Core-Krypto, DB-Isolation, Protos und axiom-node SDK, plus 1 eigenständige axiom-console UI-Suite mit 2 Specs (54 Dateien / 149 Specs gesamt).",
       "retro": "Beim Neustart würde ich in stream.consumer.ts fehlerhafte Nachrichten im catch-Block nicht mehr pauschal quittieren (stattdessen Dead-Letter-Queue), den unsicheren gRPC-Server für Produktion absichern, Zod/Valibot vereinheitlichen und Test-any-Casts entfernen."
     },
     "sonderixCore": {
@@ -268,10 +268,10 @@
           "tradeOff": "Etwas längere lokale Lefthook-Commits, schnell gehalten durch Rust-Werkzeuge."
         }
       },
-      "failureTitle": "Fail-Open-Abkürzungen und statische Telemetrie im v1-Audit",
-      "failureBody": "Das Audit von v1 deckte drei kritische Schwachstellen auf: Admin-Routen nutzten bei fehlender Umgebungsvariable ein hartcodiertes Passkey-Fallback, verifyPasetoMiddleware übersprang die Ed25519-Prüfung ohne ED25519_PUBLIC_KEY und feste Zahlen standen unter CRUX_RUM-Labels. Version 2 erzwingt Fail-Closed-Prüfungen, getrennte HMAC-Secrets und echte CI-Build-Metadaten.",
-      "verificationSummary": "Direkt aus dem v1-Repository geprüft: 1 Vitest-Vertragsdatei (7 Specs in packages/contracts) und 1 Playwright-E2E-Spec (4 Tests in e2e/portfolio.spec.ts). Version 2 erweitert die Unit-Tests auf 12 Vitest-Suiten / 52 Specs.",
-      "retro": "Version 2 setzt jede Audit-Lehre um: einzelnes Worker-Deployment, null Fallback-Secrets, /24-IPv4- und /48-IPv6-Subnetz-Kürzung mit Server-Pepper (statt festem Salt), saubere x-nonce-Header-Weiterleitung und keine statischen Werte als Live-RUM."
+      "failureTitle": "Fail-Open-Abkürzungen, doppelte CSP und statische Telemetrie im v1-Audit",
+      "failureBody": "Das v1-Audit deckte konkrete Fehler auf: fest eingebettete Passkey-Fallbacks in Admin-Routen, Fail-Open-Ed25519-Prüfung ohne ED25519_PUBLIC_KEY, doppelte CSP-Header aus next.config.ts und proxy.ts, festes Salt (AXIOM_SALT_2026) auf rohen IPs, stillen In-Memory-Map-Fallback im Rate-Limiter, HTTP-400-Catch-All, unescaped JSON-LD, einen nicht angebundenen Landing-HoldButton, einen Tippfehler bei aseStudyHref und statische Werte unter CRUX_RUM. Version 2 behebt alle.",
+      "verificationSummary": "Direkt aus dem v1-Snapshot geprüft: 1 Vitest-Vertragsdatei (7 Specs in packages/contracts/src/contact.contract.test.ts) und 1 Playwright-E2E-Datei (4 Tests in e2e/portfolio.spec.ts; der Selektor #hold-progress-bar passt nicht mehr zu hold-button.tsx). Version 2 erweitert die Unit-Tests auf 12 Vitest-Suiten / 52 Specs.",
+      "retro": "Version 2 setzt jede Audit-Lehre um: einzelnes Worker-Deployment, null Fallback-Secrets, /24-IPv4- und /48-IPv6-Subnetz-Kürzung mit Server-Pepper, einschichtige Nonce-CSP mit x-nonce-Weiterleitung, maskiertes JSON-LD, vollständige Sitemap und Admin-Robots-Sperren, Fail-Closed-Redis-Limiting und echte CI-Build-Metadaten."
     }
   }
 }
