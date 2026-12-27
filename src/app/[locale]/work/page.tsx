@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { featuredProjects } from "@/config/projects";
 import { DirectoryHeader } from "@/features/work/components/directory-header";
+import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
 import { WorkCardGrid } from "@/features/work/components/work-card-grid";
 import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
@@ -71,6 +72,12 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
             web: t("directory.domains.web"),
           },
         }}
+      />
+      <InlineCtaStrip
+        title={t("directory.ctaTitle")}
+        body={t("directory.ctaBody")}
+        processLabel={t("directory.ctaProcess")}
+        contactLabel={t("directory.ctaContact")}
       />
     </>
   );
