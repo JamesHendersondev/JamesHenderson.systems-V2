@@ -21,8 +21,12 @@ import {
 } from "@/features/work/data/case-studies";
 import { routing } from "@/i18n/routing";
 
+export const instant = false;
+
 export const generateStaticParams = () =>
-  featuredProjects.map((project) => ({ slug: project.slug }));
+  routing.locales.flatMap((locale) =>
+    featuredProjects.map((project) => ({ locale, slug: project.slug })),
+  );
 
 interface CaseStudyPageProps {
   readonly params: Promise<{ readonly locale: string; readonly slug: string }>;
