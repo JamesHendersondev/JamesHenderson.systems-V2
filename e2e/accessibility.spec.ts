@@ -7,6 +7,7 @@ const A11Y_AUDIT_ROUTES = [
   "/work",
   "/de/work",
   "/work/axiom-auth",
+  "/work/james-systems",
   "/process",
   "/notes",
   "/about",

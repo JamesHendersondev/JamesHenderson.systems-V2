@@ -33,7 +33,7 @@ const OpenGraphImage = () =>
         <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
           <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
             <title>James Henderson mark</title>
-            <rect x="2" y="2" width="11" height="11" stroke="#0e1525" strokeWidth="1.5" />
+            <rect x="2" y="2" width="11" height="11" stroke="#2563eb" strokeWidth="1.75" />
             <rect x="7" y="7" width="11" height="11" stroke="#0e1525" strokeWidth="1.5" />
           </svg>
           <span
@@ -53,7 +53,7 @@ const OpenGraphImage = () =>
             color: "#526074",
           }}
         >
-          COLOMBO · UTC+05:30
+          COLOMBO · UTC+05:30 · OPEN TO REMOTE ROLES
         </span>
       </div>
 
@@ -61,29 +61,30 @@ const OpenGraphImage = () =>
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: "24px",
-          maxWidth: "880px",
+          gap: "20px",
+          maxWidth: "940px",
         }}
       >
-        <div style={{ width: "56px", height: "4px", backgroundColor: "#2563eb" }} />
+        <div style={{ width: "64px", height: "4px", backgroundColor: "#2563eb" }} />
         <div
           style={{
-            fontSize: "64px",
+            fontSize: "62px",
             fontWeight: 600,
             lineHeight: 1.04,
             letterSpacing: "-0.04em",
           }}
         >
-          Clear software from interface to database.
+          Full-Stack Software Engineer
         </div>
         <div
           style={{
-            fontSize: "26px",
-            lineHeight: 1.45,
+            fontSize: "28px",
+            lineHeight: 1.4,
             color: "#475569",
           }}
         >
-          TypeScript backends, clean APIs, and fast web apps — built to stay calm and maintainable.
+          Clear software from interface to database. Reliable TypeScript web applications, backend
+          services, and data-intensive systems.
         </div>
       </div>
 
@@ -98,7 +99,7 @@ const OpenGraphImage = () =>
           color: "#526074",
         }}
       >
-        <span>FULL-STACK SOFTWARE ENGINEER</span>
+        <span>TYPESCRIPT · NEXT.JS · NODE.JS · POSTGRESQL · CLOUDFLARE</span>
         <span>EN / DE</span>
       </div>
     </div>,

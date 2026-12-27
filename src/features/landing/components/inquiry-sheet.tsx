@@ -274,7 +274,12 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
           <div className="mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-sm border border-rule bg-surface lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)]">
             <div className="flex flex-col justify-between gap-8 border-b border-rule bg-canvas-subtle/50 p-7 sm:p-10 lg:border-r lg:border-b-0">
               <div className="space-y-4">
-                <SectionIndex index={labels.index} label={labels.eyebrow} heading={labels.title} />
+                <SectionIndex
+                  index={labels.index}
+                  label={labels.eyebrow}
+                  heading={labels.title}
+                  headingId="inquiry-heading"
+                />
                 <p className="text-sm leading-[1.65] text-pretty text-ink-body">{labels.note}</p>
               </div>
 

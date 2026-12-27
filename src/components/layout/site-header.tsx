@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Download, Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -18,6 +18,14 @@ const SiteHeader = () => {
   const pathname = usePathname();
   const { setCommandOpen } = useShellOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState("Ctrl+K");
+
+  useEffect(() => {
+    const isApple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
+    if (isApple) {
+      setShortcutLabel("⌘K");
+    }
+  }, []);
 
   const navItems = [
     { href: "/work", label: t("nav.work") },
@@ -62,8 +70,18 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex md:justify-self-end">
-          <Button asChild size="sm" variant="outline" className="hidden xl:inline-flex">
+        <div className="hidden items-center gap-2 md:flex md:justify-self-end">
+          <button
+            type="button"
+            onClick={handleOpenCommand}
+            aria-label={t("nav.openCommandPalette")}
+            title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
+            className="hidden h-9 items-center gap-1.5 rounded-sm border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted transition-colors duration-150 ease-draft hover:border-ink/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal lg:inline-flex"
+          >
+            <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <kbd className="font-mono text-[11px]">{shortcutLabel}</kbd>
+          </button>
+          <Button asChild size="sm" variant="outline" className="hidden px-2.5 xl:inline-flex">
             <a
               href={siteConfig.links.resumePdf}
               target="_blank"

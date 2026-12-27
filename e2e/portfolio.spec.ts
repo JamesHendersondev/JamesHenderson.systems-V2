@@ -39,8 +39,6 @@ const CASE_STUDY_ROUTES = [
   "/de/work/ai-commit",
   "/work/james-systems",
   "/de/work/james-systems",
-  "/work/james-systems-v2",
-  "/de/work/james-systems-v2",
 ] as const;
 
 const assertRoutesAcrossViewports = async (page: Page, routes: readonly string[]) => {
@@ -97,6 +95,43 @@ test.describe("Production Layout & Responsive Integrity", () => {
     expect(res.status()).toBe(200);
     expect(res.headers()["content-type"] ?? "").toContain("application/pdf");
   });
+
+  test("SEO endpoints, Open Graph, Twitter Card, favicon, and custom 404 respond properly", async ({
+    page,
+    request,
+  }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.status()).toBe(200);
+
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.status()).toBe(200);
+    const xml = await sitemap.text();
+    expect(xml).toContain("/work/james-systems");
+    expect(xml).not.toContain("james-systems-v2");
+
+    const favicon = await request.get("/favicon.ico");
+    expect(favicon.status()).toBe(200);
+
+    const notFoundRes = await request.get("/this-route-should-return-404");
+    expect(notFoundRes.status()).toBe(404);
+
+    await page.goto("/");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /\/opengraph-image/,
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+  });
+
+  test("Legacy /work/james-systems-v2 redirects permanently to unified /work/james-systems", async ({
+    page,
+  }) => {
+    await page.goto("/work/james-systems-v2");
+    await expect(page).toHaveURL(/\/work\/james-systems$/);
+  });
 });
 
 test.describe("Interactive Primitives & Navigation", () => {
@@ -113,10 +148,12 @@ test.describe("Interactive Primitives & Navigation", () => {
     await expect(page).toHaveURL(/\/de\/work$/);
   });
 
-  test("Command palette opens on shortcut, filters, and closes on Escape", async ({ page }) => {
+  test("Command palette opens on Ctrl+K, visible header button, and closes on Escape", async ({
+    page,
+  }) => {
     await page.goto("/");
 
-    await page.keyboard.press("ControlOrMeta+KeyK");
+    await page.keyboard.press("Control+KeyK");
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
@@ -124,6 +161,15 @@ test.describe("Interactive Primitives & Navigation", () => {
     await searchInput.fill("Axiom");
     await expect(dialog.getByText("Axiom Auth")).toBeVisible();
 
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    const headerIndexBtn = page.getByRole("button", {
+      name: /open command index|befehlspalette öffnen/i,
+    });
+    await expect(headerIndexBtn).toBeVisible();
+    await headerIndexBtn.click();
+    await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });

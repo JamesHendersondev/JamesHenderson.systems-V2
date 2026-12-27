@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { CaliperLine, DraftReveal } from "@/components/ui/draft-reveal";
+import { siteConfig } from "@/config/site";
 
 export interface HeroLabels {
   readonly eyebrow: string;
@@ -9,6 +10,7 @@ export interface HeroLabels {
   readonly summary: string;
   readonly primaryCta: string;
   readonly secondaryCta: string;
+  readonly contactCta: string;
   readonly portraitAlt: string;
   readonly portraitName: string;
   readonly portraitLocation: string;
@@ -48,21 +50,32 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
           </DraftReveal>
 
           <DraftReveal immediate delay={0.1} distance={10}>
-            <p className="max-w-[44ch] text-[clamp(1.05rem,1.35vw,1.1875rem)] leading-[1.55] text-pretty text-ink-body">
+            <p className="max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.1875rem)] leading-[1.58] text-pretty text-ink-body">
               {labels.summary}
             </p>
           </DraftReveal>
 
           <DraftReveal immediate delay={0.15} distance={10}>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
               <Button asChild size="lg" variant="primary">
-                <a href="#inquiry">{labels.primaryCta}</a>
+                <a
+                  href={siteConfig.links.resumePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="James_Henderson_Resume.pdf"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  <span>{labels.primaryCta}</span>
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href="#work">{labels.secondaryCta}</a>
               </Button>
               <a
-                href="#work"
-                className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-signal-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                href="#inquiry"
+                className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-signal-text transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
-                <span>{labels.secondaryCta}</span>
+                <span>{labels.contactCta}</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform duration-150 ease-draft group-hover:translate-x-0.5"

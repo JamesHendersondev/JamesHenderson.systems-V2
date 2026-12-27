@@ -25,11 +25,18 @@ export const generateStaticParams = () => routing.locales.map((locale) => ({ loc
 export const generateMetadata = async (): Promise<Metadata> => {
   const siteUrl = getSiteUrl();
   const fallbackUrl = new URL("https://web-2.jameshenderson.workers.dev");
+  const baseUrl = siteUrl ?? fallbackUrl;
 
   return {
-    metadataBase: siteUrl ?? fallbackUrl,
+    metadataBase: baseUrl,
     title: siteConfig.title,
     description: siteConfig.description,
+    twitter: {
+      card: "summary_large_image",
+      title: siteConfig.title,
+      description: siteConfig.description,
+      images: [`${baseUrl.origin}/opengraph-image`],
+    },
   };
 };
 

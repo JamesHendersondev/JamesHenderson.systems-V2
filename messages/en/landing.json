@@ -1,35 +1,55 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK ENGINEER · COLOMBO",
+    "eyebrow": "FULL-STACK TYPESCRIPT ENGINEER · COLOMBO",
     "headline": "Clear software from interface to database.",
-    "summary": "TypeScript backends, clean APIs, and fast web apps — built to stay calm and maintainable.",
-    "primaryCta": "Start a project",
-    "secondaryCta": "View work",
+    "summary": "Full-Stack TypeScript Engineer focused on reliable web applications, backend services, and data-intensive systems.",
+    "primaryCta": "View résumé",
+    "secondaryCta": "Explore projects",
+    "contactCta": "Discuss a role",
     "portraitAlt": "Portrait of James Henderson wearing glasses and a crisp white collared shirt",
     "portraitName": "James Henderson",
     "portraitLocation": "Colombo · UTC+05:30",
-    "availability": "Open to remote roles & client projects",
-    "scrollHint": "Scroll to selected work"
+    "availability": "Open to full-time remote engineering roles (EU/UK afternoon overlap)",
+    "scrollHint": "Explore selected projects"
+  },
+  "snapshot": {
+    "heading": "Professional snapshot",
+    "locationLabel": "LOCATION",
+    "locationValue": "Colombo, Sri Lanka",
+    "timezoneLabel": "TIMEZONE",
+    "timezoneValue": "UTC+05:30 · EU/UK overlap",
+    "rolesLabel": "TARGET ROLES",
+    "rolesValue": "Full-Stack · Backend · Platform",
+    "availabilityLabel": "AVAILABILITY",
+    "availabilityValue": "Full-time remote roles",
+    "stackLabel": "PRIMARY STACK",
+    "stackValue": "TypeScript · Next.js · Node · PostgreSQL"
   },
   "work": {
     "index": "01",
-    "eyebrow": "SELECTED WORK",
+    "eyebrow": "SELECTED PROJECTS",
     "title": "Built in the open.",
     "viewAll": "View all case studies",
     "colNumber": "NO.",
     "colProject": "PROJECT",
-    "colStack": "FOCUS & STACK",
+    "colStack": "PRIMARY STACK",
     "colTests": "TESTS",
     "colOpen": "OPEN",
     "openRowAriaPrefix": "Open case study for",
-    "footerNote": "All source code public on GitHub | Automated test counts audited from repository test suites",
-    "githubLabel": "github.com/JamesHendersondev"
+    "footerNote": "All source code public on GitHub | Test counts audited directly from repository test suites",
+    "githubLabel": "github.com/JamesHendersondev",
+    "descriptions": {
+      "axiomAuth": "Multi-tenant authentication and identity platform exploring edge verification, key rotation, and audit streaming.",
+      "sonderixCore": "Modular backend platform demonstrating transactional consistency, Stripe billing workflows, and background processing.",
+      "aiCommit": "Local-first developer CLI tool for AI-assisted Git commit workflows with secret redaction and tree-drift guards.",
+      "jamesSystems": "Personal engineering platform evolving from a dual-Worker Turborepo monorepo (V1) into a unified Next.js 16 Worker (V2)."
+    }
   },
   "architecture": {
     "index": "02",
     "eyebrow": "ENGINEERING APPROACH",
     "title": "How hard problems stay boring.",
-    "subtitle": "Two real patterns I apply whenever data integrity or security matters.",
+    "subtitle": "Two core patterns applied whenever data integrity or security matters.",
     "fig02Label": "FIG. 02 — ATOMIC EVENT RELAY",
     "fig02SvgTitle": "Atomic Event Relay diagram",
     "fig02SvgDesc": "A database commit writes state and an outbox row inside one transaction, then an idempotent relay worker delivers side effects.",
@@ -43,95 +63,132 @@
     "fig03Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
     "fig03Link": "See in Axiom Auth"
   },
-  "process": {
+  "background": {
     "index": "03",
-    "eyebrow": "DELIVERY PROCESS",
-    "title": "Predictable from brief to handover.",
-    "subtitle": "Clear written checkpoints before code is merged, deployed, or billed.",
-    "footerNote": "Start with a short written brief or a 20-minute intro call — typical reply within one business day.",
-    "cta": "Read full process",
+    "eyebrow": "EXPERIENCE & EDUCATION",
+    "title": "Self-directed path, backed by shipped systems.",
+    "subtitle": "Independent engineering practice paired with verified foundational coursework.",
+    "experienceLabel": "EXPERIENCE",
+    "educationLabel": "EDUCATION & CREDENTIALS",
+    "readAbout": "Read full background & certificate IDs",
+    "experience": {
+      "e1": {
+        "period": "2025–2026",
+        "title": "Independent Full-Stack & Systems Engineer",
+        "kind": "PUBLIC REPOSITORIES & CLIENT PLATFORMS",
+        "summary": "Designed, implemented, and tested public TypeScript systems spanning Cloudflare Workers, Node.js, PostgreSQL, Redis, and multilingual Next.js platforms with strict CI gates."
+      },
+      "e2": {
+        "period": "Pre-2023",
+        "title": "Freelance Media Production",
+        "kind": "COMMERCIAL DELIVERY",
+        "summary": "Taught myself Adobe After Effects to deliver custom video intros to online clients — early hands-on experience managing expectations, deadlines, and reliable delivery."
+      }
+    },
+    "education": {
+      "ed1": {
+        "period": "May–Jul 2023",
+        "title": "University of Moratuwa (Open Learning)",
+        "kind": "5 VERIFIED CERTIFICATES",
+        "summary": "Completed structured modules in Full-Stack Web Programming (Server-Side & Front-End), Python, Web Design, and Professional Practice & Capstone."
+      },
+      "ed2": {
+        "period": "Ongoing",
+        "title": "Self-Directed Systems Study",
+        "kind": "RFC SPECS & RUNTIME INTERNALS",
+        "summary": "Deep study of official runtime documentation, security specifications (PASETO, RFC 9449 DPoP, RFC 9457), PostgreSQL transactions, and automated testing strategies."
+      }
+    }
+  },
+  "process": {
+    "index": "04",
+    "eyebrow": "HOW I WORK",
+    "title": "Disciplined from spec to production.",
+    "subtitle": "Small, documented, verifiable increments that keep engineering teams moving calmly.",
+    "footerNote": "Interested in freelance collaboration or technical pilots? Detailed engagement options live on the Process page.",
+    "cta": "View delivery process",
     "steps": {
       "s01": {
         "num": "01",
-        "title": "Scope & risks",
-        "desc": "Written spec outlining goals, edge cases, and deliverables before writing code."
+        "title": "Spec & constraints",
+        "desc": "Write down goals, failure modes, and non-goals early so trade-offs are explicit before coding starts."
       },
       "s02": {
         "num": "02",
         "title": "Architecture",
-        "desc": "Database schemas, API contracts, security headers, and a private staging preview."
+        "desc": "Design relational schemas, typed API contracts, and fail-closed security boundaries first."
       },
       "s03": {
         "num": "03",
-        "title": "Build & tests",
-        "desc": "Small reviewed increments backed by unit, integration, and browser checks."
+        "title": "Build & verify",
+        "desc": "Ship small PRs backed by strict typecheck, linting, secret scans, unit, integration, and E2E tests."
       },
       "s04": {
         "num": "04",
-        "title": "Launch & handover",
-        "desc": "Verified backups, clean documentation, and full ownership transfer to your team."
+        "title": "Operate & document",
+        "desc": "Pair deployments with health checks, structured redacted logs, backup drills, and clear docs."
       }
     }
   },
   "capabilities": {
-    "index": "04",
-    "eyebrow": "CAPABILITIES",
-    "title": "What I can build for your team.",
-    "caption": "Also experienced with Hono, Prisma, Stripe webhooks, and Linux CI automation.",
+    "index": "05",
+    "eyebrow": "CORE STRENGTHS",
+    "title": "Areas where I contribute immediately.",
+    "caption": "Also experienced with Hono, Prisma, Stripe webhooks, OpenTelemetry, and Linux CI automation.",
     "columns": {
       "c01": {
         "num": "01",
-        "title": "Web interfaces",
-        "body": "Marketing platforms, SaaS dashboards, admin portals, and bilingual interfaces tuned for accessibility and fast load times.",
+        "title": "Web applications",
+        "body": "Accessible React and Next.js interfaces, bilingual apps, dashboards, and internal tools tuned for predictable performance.",
         "stack": "Next.js · React · TypeScript · Tailwind"
       },
       "c02": {
         "num": "02",
-        "title": "APIs & data",
-        "body": "Typed backend services, authentication flows, payment webhooks, background queues, and relational schema design.",
+        "title": "Backend APIs & data",
+        "body": "Typed backend services, authentication flows, payment webhooks, transactional outboxes, queues, and relational schema design.",
         "stack": "Node.js · PostgreSQL · Drizzle · Redis"
       },
       "c03": {
         "num": "03",
-        "title": "Reliability",
-        "body": "Automated test suites, strict CSP and security headers, secret scanning, and calm maintainable handover documentation.",
+        "title": "Security & reliability",
+        "body": "Fail-closed auth checks, strict nonce CSP, automated test suites, secret scanning, and clear operational runbooks.",
         "stack": "Vitest · Playwright · Cloudflare · CI"
       }
     }
   },
   "aboutStrip": {
-    "index": "05",
+    "index": "06",
     "eyebrow": "WORKING STYLE",
     "title": "Calm problem\u2011solving, written clearly.",
-    "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I work asynchronously with founders and product teams — explaining trade-offs plainly and shipping code teams enjoy maintaining.",
+    "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I communicate async in clear written updates, document trade-offs openly, and ship maintainable code.",
     "baseLabel": "BASE",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "TIMEZONE",
     "timezoneValue": "UTC+05:30 (EU/UK overlap)",
-    "workLabel": "WORK",
-    "workValue": "Remote worldwide",
+    "workLabel": "ROLE TYPE",
+    "workValue": "Full-time remote preferred",
     "readBio": "Read full bio & background",
-    "resumeCta": "Download resume (PDF)"
+    "resumeCta": "Download résumé (PDF)"
   },
   "inquiry": {
-    "index": "06",
+    "index": "07",
     "eyebrow": "GET IN TOUCH",
-    "title": "Tell me what you are building.",
-    "note": "Share a quick project note, role details, or technical question. No mailing lists, no sales scripts.",
+    "title": "Hiring or have a question? Get in touch.",
+    "note": "Share details about an open engineering role, team context, or technical question. No mailing lists, no automated drip messages.",
     "emailLabel": "EMAIL",
     "copyEmail": "Copy",
     "emailCopied": "Copied",
     "copyFailed": "Failed",
     "availabilityLabel": "AVAILABILITY",
-    "availabilityValue": "Open for freelance & remote roles",
+    "availabilityValue": "Open to full-time remote roles",
     "responseLabel": "RESPONSE",
     "responseValue": "Within one business day",
     "nameLabel": "Name or company",
     "namePlaceholder": "Hannah Brooks or North Field",
     "emailFieldLabel": "Email address",
     "emailPlaceholder": "you@company.com",
-    "messageLabel": "Project or role summary",
-    "messagePlaceholder": "Outline what you are building, timeline, or open technical questions.",
+    "messageLabel": "Role details or message",
+    "messagePlaceholder": "Share role context, team focus, or questions you would like to discuss.",
     "honeypotLabel": "Website",
     "verificationLabel": "Human verification",
     "verificationPending": "Protected by self-hosted Proof-of-Work verification.",
@@ -139,7 +196,7 @@
     "submit": "Send message",
     "submitting": "Sending…",
     "successTitle": "Message received",
-    "successBody": "Thank you — your inquiry was stored and I will reply within one business day.",
+    "successBody": "Thank you — your message was stored and I will reply within one business day.",
     "errorGeneric": "Your message could not be sent right now. Please email me directly or try again shortly.",
     "errorNetwork": "Connection timed out before reaching the server. Please try again or email directly.",
     "privacyPrefix": "No tracking cookies · Replies sent directly · Auto-deleted after 90 days.",

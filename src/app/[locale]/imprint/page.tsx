@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 const OFFICIAL_JURISDICTION_ADDRESS = "Colombo 00700, Western Province, Sri Lanka";
 
@@ -27,6 +27,7 @@ export const generateMetadata = async ({ params }: ImprintPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/imprint"),
     openGraph: buildPageOpenGraph(locale, "/imprint", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

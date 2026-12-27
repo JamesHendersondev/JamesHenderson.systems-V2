@@ -11,7 +11,12 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
-import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
+import {
+  buildAlternates,
+  buildPageOpenGraph,
+  buildPageTwitter,
+  buildPersonWebsiteJsonLd,
+} from "@/lib/seo";
 
 interface AboutPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -31,6 +36,7 @@ export const generateMetadata = async ({ params }: AboutPageProps): Promise<Meta
     description,
     alternates: buildAlternates(locale, "/about"),
     openGraph: buildPageOpenGraph(locale, "/about", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

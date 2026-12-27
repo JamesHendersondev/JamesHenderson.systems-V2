@@ -17,7 +17,7 @@
     "mobileTitle": "Navigation",
     "mobileDescription": "Jump to portfolio routes, resume, or command index.",
     "switchLocale": "Switch language",
-    "openCommandPalette": "Open command index"
+    "openCommandPalette": "Open command index (Ctrl+K or ⌘K)"
   },
   "footer": {
     "label": "Footer navigation",
@@ -27,7 +27,7 @@
     "linkedin": "LinkedIn",
     "privacy": "Privacy",
     "imprint": "Imprint",
-    "commandIndex": "⌘K Index",
+    "commandIndex": "⌘K / Ctrl+K Index",
     "colophon": "Colophon"
   },
   "command": {

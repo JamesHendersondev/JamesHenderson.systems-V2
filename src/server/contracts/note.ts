@@ -14,7 +14,6 @@ export const CASE_STUDY_SLUGS = [
   "sonderix-core",
   "ai-commit",
   "james-systems",
-  "james-systems-v2",
 ] as const;
 
 export const NoteTopicSchema = z.enum(NOTE_TOPICS);

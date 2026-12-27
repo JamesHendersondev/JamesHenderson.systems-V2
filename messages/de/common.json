@@ -17,7 +17,7 @@
     "mobileTitle": "Navigation",
     "mobileDescription": "Zu Portfolio-Seiten, Lebenslauf oder Befehlspalette wechseln.",
     "switchLocale": "Sprache wechseln",
-    "openCommandPalette": "Befehlspalette öffnen"
+    "openCommandPalette": "Befehlspalette öffnen (Strg+K oder ⌘K)"
   },
   "footer": {
     "label": "Navigation im Fußbereich",
@@ -27,7 +27,7 @@
     "linkedin": "LinkedIn",
     "privacy": "Datenschutz",
     "imprint": "Impressum",
-    "commandIndex": "⌘K Befehle",
+    "commandIndex": "⌘K / Strg+K Befehle",
     "colophon": "Build-Infos"
   },
   "command": {

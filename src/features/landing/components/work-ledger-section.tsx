@@ -4,6 +4,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { featuredProjects } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { toSafeHref } from "@/lib/safe-href";
+import type { CaseStudySlug } from "@/server/contracts";
 
 export interface WorkLedgerLabels {
   readonly index: string;
@@ -18,6 +19,7 @@ export interface WorkLedgerLabels {
   readonly openRowAriaPrefix: string;
   readonly footerNote: string;
   readonly githubLabel: string;
+  readonly descriptions: Readonly<Record<CaseStudySlug, string>>;
 }
 
 interface WorkLedgerSectionProps {
@@ -40,6 +42,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
             index={labels.index}
             label={labels.eyebrow}
             heading={labels.title}
+            headingId="selected-work-heading"
             aside={
               <Link
                 href="/work"
@@ -58,7 +61,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
         <DraftReveal delay={0.06} className="mt-10 md:mt-12">
           <div
             aria-hidden="true"
-            className="hidden border-b border-rule pb-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:grid md:grid-cols-[36px_minmax(0,1.45fr)_minmax(0,1.25fr)_minmax(0,0.7fr)_28px] md:gap-5 lg:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1.55fr)_minmax(0,0.8fr)_48px] lg:gap-4"
+            className="hidden border-b border-rule pb-3 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted md:grid md:grid-cols-[36px_minmax(0,1.55fr)_minmax(0,1.15fr)_minmax(0,0.8fr)_28px] md:gap-5 lg:grid-cols-[52px_minmax(0,1.45fr)_minmax(0,1.3fr)_minmax(0,0.85fr)_40px] lg:gap-4"
           >
             <span>{labels.colNumber}</span>
             <span>{labels.colProject}</span>
@@ -69,10 +72,10 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
 
           <ul className="border-y border-rule md:border-t-0">
             {featuredProjects.map((project) => (
-              <li key={project.slug} className="border-b border-rule">
+              <li key={project.slug} className="border-b border-rule last:border-b-0">
                 <Link
                   href={`/work/${project.slug}`}
-                  className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[36px_minmax(0,1.45fr)_minmax(0,1.25fr)_minmax(0,0.7fr)_28px] md:items-center md:gap-5 md:px-4 md:py-6 lg:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1.55fr)_minmax(0,0.8fr)_48px] lg:gap-4"
+                  className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[36px_minmax(0,1.55fr)_minmax(0,1.15fr)_minmax(0,0.8fr)_28px] md:items-center md:gap-5 md:px-4 md:py-6 lg:grid-cols-[52px_minmax(0,1.45fr)_minmax(0,1.3fr)_minmax(0,0.85fr)_40px] lg:gap-4"
                 >
                   <div className="flex items-center justify-between md:block">
                     <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
@@ -84,10 +87,15 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
                     />
                   </div>
 
-                  <span className="min-w-0 wrap-break-word text-base font-semibold tracking-tight text-ink">
-                    <span className="sr-only">{labels.openRowAriaPrefix} </span>
-                    {project.name}
-                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <span className="block wrap-break-word text-base font-semibold tracking-tight text-ink">
+                      <span className="sr-only">{labels.openRowAriaPrefix} </span>
+                      {project.name}
+                    </span>
+                    <p className="text-sm leading-snug text-ink-body">
+                      {labels.descriptions[project.slug]}
+                    </p>
+                  </div>
 
                   <span className="min-w-0 text-sm text-ink-body">{project.stackSummary}</span>
 

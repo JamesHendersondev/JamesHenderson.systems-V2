@@ -10,7 +10,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { ProcessFaq } from "@/features/process/components/process-faq";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface ProcessPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -30,6 +30,7 @@ export const generateMetadata = async ({ params }: ProcessPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/process"),
     openGraph: buildPageOpenGraph(locale, "/process", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

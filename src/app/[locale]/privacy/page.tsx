@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { SectionIndex } from "@/components/ui/section-index";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 const PRIVACY_UPDATED_ISO = "2026-12-27";
 
@@ -28,6 +28,7 @@ export const generateMetadata = async ({ params }: PrivacyPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/privacy"),
     openGraph: buildPageOpenGraph(locale, "/privacy", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

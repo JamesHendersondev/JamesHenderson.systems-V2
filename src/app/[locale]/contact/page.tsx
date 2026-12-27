@@ -8,7 +8,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface ContactPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -28,6 +28,7 @@ export const generateMetadata = async ({ params }: ContactPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/contact"),
     openGraph: buildPageOpenGraph(locale, "/contact", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

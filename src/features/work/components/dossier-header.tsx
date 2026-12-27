@@ -26,10 +26,13 @@ export interface DossierHeaderProps {
   readonly testsValue: string;
   readonly repoLabel: string;
   readonly repoUrl: string;
+  readonly liveLabel: string;
+  readonly liveUrl: string | null;
 }
 
 const DossierHeader = (props: DossierHeaderProps) => {
   const safeRepoUrl = toSafeHref(props.repoUrl);
+  const safeLiveUrl = props.liveUrl !== null ? toSafeHref(props.liveUrl) : null;
 
   return (
     <section className="pt-12 pb-10 sm:pt-14 md:pt-16">
@@ -77,7 +80,7 @@ const DossierHeader = (props: DossierHeaderProps) => {
           </figure>
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 rounded-sm border border-rule bg-surface text-xs sm:grid-cols-3 lg:grid-cols-[1fr_1fr_0.65fr_1.7fr_0.95fr_0.75fr]">
+        <dl className="mt-10 grid grid-cols-2 rounded-sm border border-rule bg-surface text-xs sm:grid-cols-3 lg:grid-cols-[1fr_1fr_0.6fr_1.65fr_0.95fr_0.95fr]">
           <div className="border-r border-b border-rule p-4 lg:border-b-0">
             <dt className="font-mono text-ink-muted">{props.roleLabel}</dt>
             <dd className="mt-1.5 leading-snug font-medium text-ink">{props.roleValue}</dd>
@@ -104,7 +107,7 @@ const DossierHeader = (props: DossierHeaderProps) => {
           </div>
           <div className="p-4">
             <dt className="font-mono text-ink-muted">{props.repoLabel}</dt>
-            <dd className="mt-1.5">
+            <dd className="mt-1.5 flex flex-col gap-1">
               {safeRepoUrl !== null ? (
                 <a
                   href={safeRepoUrl}
@@ -118,6 +121,17 @@ const DossierHeader = (props: DossierHeaderProps) => {
               ) : (
                 <span className="text-ink-muted">—</span>
               )}
+              {safeLiveUrl !== null ? (
+                <a
+                  href={safeLiveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-ink-body hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  <span>{props.liveLabel}</span>
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              ) : null}
             </dd>
           </div>
         </dl>

@@ -36,6 +36,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => (
           index={labels.index}
           label={labels.eyebrow}
           heading={labels.title}
+          headingId="architecture-heading"
           subtitle={labels.subtitle}
         />
       </DraftReveal>

@@ -5,14 +5,17 @@ import { DraftReveal } from "@/components/ui/draft-reveal";
 import type { FeaturedProject } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { toSafeHref } from "@/lib/safe-href";
+import type { CaseStudySlug } from "@/server/contracts";
 
 export interface WorkCardGridLabels {
   readonly readCaseStudy: string;
   readonly sourceRepo: string;
+  readonly liveDemo: string;
   readonly plateAltSuffix: string;
   readonly emptyTitle: string;
   readonly emptyBody: string;
   readonly resetFilter: string;
+  readonly descriptions: Readonly<Record<CaseStudySlug, string>>;
   readonly domains: {
     readonly "auth-edge": string;
     readonly backend: string;
@@ -41,6 +44,7 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {projects.map((project, idx) => {
             const safeRepoUrl = toSafeHref(project.repoUrl);
+            const safeLiveUrl = project.liveUrl !== null ? toSafeHref(project.liveUrl) : null;
             const isLcp = idx === 0;
             return (
               <DraftReveal key={project.slug} delay={idx * 0.05} className="flex">
@@ -75,7 +79,10 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                         {project.testSummary}
                       </span>
                     </div>
-                    <p className="mt-2 pb-5 text-sm leading-relaxed text-ink-body">
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink">
+                      {labels.descriptions[project.slug]}
+                    </p>
+                    <p className="mt-2 pb-5 font-mono text-xs leading-relaxed text-ink-muted">
                       {project.stackSummary}
                     </p>
 
@@ -90,17 +97,30 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                           className="h-4 w-4 transition-transform duration-150 ease-draft group-hover/link:translate-x-0.5"
                         />
                       </Link>
-                      {safeRepoUrl !== null ? (
-                        <a
-                          href={safeRepoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-                        >
-                          <span>{labels.sourceRepo}</span>
-                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </a>
-                      ) : null}
+                      <div className="flex items-center gap-4">
+                        {safeLiveUrl !== null ? (
+                          <a
+                            href={safeLiveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                          >
+                            <span>{labels.liveDemo}</span>
+                            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </a>
+                        ) : null}
+                        {safeRepoUrl !== null ? (
+                          <a
+                            href={safeRepoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                          >
+                            <span>{labels.sourceRepo}</span>
+                            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </a>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
                 </article>

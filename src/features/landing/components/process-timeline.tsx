@@ -32,6 +32,7 @@ const ProcessTimeline = ({ labels }: ProcessTimelineProps) => (
           index={labels.index}
           label={labels.eyebrow}
           heading={labels.title}
+          headingId="process-heading"
           subtitle={labels.subtitle}
         />
       </DraftReveal>

@@ -7,7 +7,7 @@ import { NotesHeader } from "@/features/notes/components/notes-header";
 import { NotesTable } from "@/features/notes/components/notes-table";
 import { filterNotes, parseNoteTopic, parseSearchQuery } from "@/features/notes/lib/notes-filter";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
@@ -39,6 +39,7 @@ export const generateMetadata = async ({ params }: NotesPageProps): Promise<Meta
     description,
     alternates: buildAlternates(locale, "/notes"),
     openGraph: buildPageOpenGraph(locale, "/notes", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

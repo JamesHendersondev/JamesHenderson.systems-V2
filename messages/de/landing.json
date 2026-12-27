@@ -1,15 +1,29 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK-ENTWICKLER · COLOMBO",
+    "eyebrow": "FULL-STACK-TYPESCRIPT-ENTWICKLER · COLOMBO",
     "headline": "Durchdachte Software – von der Benutzeroberfläche bis zur Datenbank.",
-    "summary": "TypeScript-Backends, saubere APIs und schnelle Webanwendungen – durchdacht entwickelt und langfristig wartbar.",
-    "primaryCta": "Projekt starten",
+    "summary": "Full-Stack-TypeScript-Entwickler mit Fokus auf zuverlässige Webanwendungen, Backend-Dienste und datenintensive Systeme.",
+    "primaryCta": "Lebenslauf ansehen",
     "secondaryCta": "Projekte ansehen",
+    "contactCta": "Über eine Stelle sprechen",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitName": "James Henderson",
     "portraitLocation": "Colombo · UTC+05:30",
-    "availability": "Offen für Remote-Stellen und Kundenprojekte",
+    "availability": "Offen für Remote-Vollzeitstellen im Software Engineering (EU/UK-Überschneidung)",
     "scrollHint": "Zu den Projekten scrollen"
+  },
+  "snapshot": {
+    "heading": "Kurzprofil",
+    "locationLabel": "STANDORT",
+    "locationValue": "Colombo, Sri Lanka",
+    "timezoneLabel": "ZEITZONE",
+    "timezoneValue": "UTC+05:30 · EU/UK-Überschneidung",
+    "rolesLabel": "ZIELPOSITIONEN",
+    "rolesValue": "Full-Stack · Backend · Platform",
+    "availabilityLabel": "VERFÜGBARKEIT",
+    "availabilityValue": "Remote-Vollzeitstellen",
+    "stackLabel": "HAUPT-STACK",
+    "stackValue": "TypeScript · Next.js · Node · PostgreSQL"
   },
   "work": {
     "index": "01",
@@ -18,12 +32,18 @@
     "viewAll": "Alle Projektberichte ansehen",
     "colNumber": "NR.",
     "colProject": "PROJEKT",
-    "colStack": "FOKUS & STACK",
+    "colStack": "HAUPT-STACK",
     "colTests": "TESTS",
     "colOpen": "ÖFFNEN",
     "openRowAriaPrefix": "Projektbericht öffnen für",
-    "footerNote": "Der Quellcode ist öffentlich auf GitHub verfügbar | Die Anzahl der automatisierten Tests wurde direkt anhand der Testsuiten in den Repositories überprüft",
-    "githubLabel": "github.com/JamesHendersondev"
+    "footerNote": "Der Quellcode ist öffentlich auf GitHub verfügbar | Testanzahlen wurden direkt in den Testsuiten der Repositories geprüft",
+    "githubLabel": "github.com/JamesHendersondev",
+    "descriptions": {
+      "axiomAuth": "Mandantenfähige Authentifizierungs- und Identitätsplattform mit Edge-Verifizierung, Schlüsselrotation und Audit-Streaming.",
+      "sonderixCore": "Modulare Backend-Plattform für transaktionale Konsistenz, Stripe-Abrechnungsabläufe und Hintergrundverarbeitung.",
+      "aiCommit": "Lokales Entwickler-CLI für KI-gestützte Git-Commit-Workflows mit Secret-Maskierung und Tree-Drift-Schutz.",
+      "jamesSystems": "Persönliche Engineering-Plattform – weiterentwickelt vom Dual-Worker-Turborepo (V1) zu einem einzelnen Next.js-16-Worker (V2)."
+    }
   },
   "architecture": {
     "index": "02",
@@ -43,95 +63,132 @@
     "fig03Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
     "fig03Link": "In Axiom Auth ansehen"
   },
-  "process": {
+  "background": {
     "index": "03",
-    "eyebrow": "ARBEITSABLAUF",
-    "title": "Von der Projektbeschreibung bis zur Übergabe – klar geplant.",
-    "subtitle": "Klare schriftliche Freigabepunkte, bevor Code zusammengeführt, bereitgestellt oder abgerechnet wird.",
-    "footerNote": "Alles beginnt mit einer kurzen schriftlichen Projektbeschreibung oder einem 20-minütigen Erstgespräch. In der Regel melde ich mich innerhalb eines Werktags.",
-    "cta": "Vollständigen Ablauf lesen",
+    "eyebrow": "ERFAHRUNG & QUALIFIKATION",
+    "title": "Eigenständiger Weg, belegt durch echte Systeme.",
+    "subtitle": "Praktische Systementwicklung kombiniert mit verifizierten Grundlagenzertifikaten.",
+    "experienceLabel": "ERFAHRUNG",
+    "educationLabel": "AUSBILDUNG & ZERTIFIKATE",
+    "readAbout": "Vollständiges Profil & Zertifikats-IDs",
+    "experience": {
+      "e1": {
+        "period": "2025–2026",
+        "title": "Selbstständiger Full-Stack- & Systementwickler",
+        "kind": "ÖFFENTLICHE REPOSITORIES & PLATTFORMEN",
+        "summary": "Entwurf, Umsetzung und Tests öffentlicher TypeScript-Systeme mit Cloudflare Workers, Node.js, PostgreSQL, Redis und mehrsprachigen Next.js-Plattformen samt strengen CI-Gates."
+      },
+      "e2": {
+        "period": "Vor 2023",
+        "title": "Freiberufliche Medienproduktion",
+        "kind": "KOMMERZIELLE UMSETZUNG",
+        "summary": "Selbst erlerntes Adobe After Effects für individuelle Video-Intros für Online-Kunden — frühe Praxiserfahrung mit Terminen, Abstimmungen und verlässlicher Lieferung."
+      }
+    },
+    "education": {
+      "ed1": {
+        "period": "Mai–Jul 2023",
+        "title": "University of Moratuwa (Open Learning)",
+        "kind": "5 VERIFIZIERTE ZERTIFIKATE",
+        "summary": "Strukturierte Kurse zu Full-Stack-Webprogrammierung (Server-Side & Front-End), Python, Webdesign sowie Professional Practice & Capstone."
+      },
+      "ed2": {
+        "period": "Laufend",
+        "title": "Eigenständiges Systemstudium",
+        "kind": "RFC-SPEZIFIKATIONEN & LAUFZEIT-INTERNA",
+        "summary": "Vertieftes Studium offizieller Laufzeitdokumentation, Sicherheitsstandards (PASETO, RFC 9449 DPoP, RFC 9457), PostgreSQL-Transaktionen und Teststrategien."
+      }
+    }
+  },
+  "process": {
+    "index": "04",
+    "eyebrow": "ARBEITSWEISE",
+    "title": "Strukturiert von der Spezifikation bis zum Betrieb.",
+    "subtitle": "Kleine, dokumentierte und geprüfte Entwicklungsschritte für ruhige Zusammenarbeit im Team.",
+    "footerNote": "Interesse an einem Pilotprojekt oder einer freiberuflichen Zusammenarbeit? Details dazu finden Sie auf der Ablauf-Seite.",
+    "cta": "Projektablauf ansehen",
     "steps": {
       "s01": {
         "num": "01",
-        "title": "Projektumfang & Risiken",
-        "desc": "Schriftliche Spezifikation mit Zielen, Sonderfällen und konkreten Ergebnissen, bevor die Entwicklung beginnt."
+        "title": "Spezifikation & Risiken",
+        "desc": "Ziele, Fehlerfälle und Nicht-Ziele frühzeitig festhalten, damit Abwägungen vor dem ersten Commit klar sind."
       },
       "s02": {
         "num": "02",
         "title": "Architektur",
-        "desc": "Datenbankschemata, API-Verträge, Sicherheits-Header und eine geschützte Staging-Umgebung."
+        "desc": "Relationale Schemata, typisierte API-Verträge und Fail-Closed-Sicherheitsgrenzen sauber entwerfen."
       },
       "s03": {
         "num": "03",
-        "title": "Umsetzung & Tests",
-        "desc": "Kleine, geprüfte Entwicklungsschritte, abgesichert durch Unit-, Integrations- und Browsertests."
+        "title": "Umsetzung & Prüfung",
+        "desc": "Kleine PRs mit strikter Typprüfung, Linting, Secret-Scans sowie Unit-, Integrations- und E2E-Tests."
       },
       "s04": {
         "num": "04",
-        "title": "Produktivsetzung & Übergabe",
-        "desc": "Geprüfte Backups, verständliche Dokumentation und die vollständige Übertragung der vereinbarten Rechte und Zugänge an Ihr Team."
+        "title": "Betrieb & Dokumentation",
+        "desc": "Deployments mit Health-Checks, strukturierten Logs ohne Secrets, Backup-Tests und klarer Dokumentation."
       }
     }
   },
   "capabilities": {
-    "index": "04",
-    "eyebrow": "LEISTUNGEN",
-    "title": "Was ich für Ihr Team entwickle.",
-    "caption": "Außerdem habe ich Erfahrung mit Hono, Prisma, Stripe-Webhooks und Linux-CI-Automatisierung.",
+    "index": "05",
+    "eyebrow": "SCHWERPUNKTE",
+    "title": "Bereiche, in denen ich sofort beitragen kann.",
+    "caption": "Außerdem vertraut mit Hono, Prisma, Stripe-Webhooks, OpenTelemetry und Linux-CI-Automatisierung.",
     "columns": {
       "c01": {
         "num": "01",
-        "title": "Web-Oberflächen",
-        "body": "Marketing-Plattformen, SaaS-Dashboards, Admin-Portale und zweisprachige Oberflächen mit besonderem Augenmerk auf Barrierefreiheit und schnelle Ladezeiten.",
+        "title": "Webanwendungen",
+        "body": "Barrierefreie React- und Next.js-Oberflächen, mehrsprachige Anwendungen, Dashboards und interne Werkzeuge mit verlässlicher Performance.",
         "stack": "Next.js · React · TypeScript · Tailwind"
       },
       "c02": {
         "num": "02",
-        "title": "APIs & Daten",
-        "body": "Typsichere Backend-Dienste, Authentifizierungsabläufe, Zahlungs-Webhooks, Hintergrundwarteschlangen und relationale Datenbankschemata.",
+        "title": "Backend-APIs & Daten",
+        "body": "Typsichere Backend-Dienste, Authentifizierung, Zahlungs-Webhooks, Transactional Outbox, Queues und relationale Datenbankschemata.",
         "stack": "Node.js · PostgreSQL · Drizzle · Redis"
       },
       "c03": {
         "num": "03",
-        "title": "Zuverlässigkeit",
-        "body": "Automatisierte Tests, strenge CSP- und Sicherheits-Header, Scans auf offengelegte Zugangsdaten und übersichtliche Übergabedokumentation.",
+        "title": "Sicherheit & Zuverlässigkeit",
+        "body": "Fail-Closed-Authentifizierung, strenge Nonce-CSP, automatisierte Tests, Secret-Scans und klare Betriebshandbücher.",
         "stack": "Vitest · Playwright · Cloudflare · CI"
       }
     }
   },
   "aboutStrip": {
-    "index": "05",
-    "eyebrow": "ARBEITSWEISE",
+    "index": "06",
+    "eyebrow": "ARBEITSSTIL",
     "title": "Sorgfältige Problemlösung, klar dokumentiert.",
-    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf verlässliche TypeScript-Architekturen und relationale Datenintegrität. Ich arbeite asynchron mit Gründerteams und Produktabteilungen zusammen. Technische Entscheidungen und Abwägungen erkläre ich nachvollziehbar und liefere Code, den Teams gerne weiterentwickeln.",
+    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf verlässliche TypeScript-Architekturen und relationale Datenintegrität. Ich kommuniziere asynchron mit klaren schriftlichen Updates und dokumentiere Abwägungen transparent.",
     "baseLabel": "STANDORT",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "ZEITZONE",
-    "timezoneValue": "UTC+05:30 (Überschneidung mit EU- und UK-Arbeitszeiten)",
-    "workLabel": "ARBEITSMODELL",
-    "workValue": "Remote weltweit",
+    "timezoneValue": "UTC+05:30 (EU/UK-Überschneidung)",
+    "workLabel": "ANSTELLUNGSART",
+    "workValue": "Remote-Vollzeit bevorzugt",
     "readBio": "Vollständiges Profil lesen",
     "resumeCta": "Lebenslauf laden (PDF)"
   },
   "inquiry": {
-    "index": "06",
+    "index": "07",
     "eyebrow": "KONTAKT",
-    "title": "Erzählen Sie mir, was Sie planen.",
-    "note": "Senden Sie mir eine kurze Projektbeschreibung, Angaben zur gewünschten Rolle oder eine technische Frage. Kein Newsletter, keine standardisierten Verkaufsmails.",
+    "title": "Stelle zu besetzen oder eine Frage? Melden Sie sich.",
+    "note": "Teilen Sie kurz Details zu einer offenen Stelle, dem Teamkontext oder einer technischen Frage. Kein Newsletter, keine automatisierten Serienmails.",
     "emailLabel": "E-MAIL",
     "copyEmail": "Kopieren",
     "emailCopied": "Kopiert",
     "copyFailed": "Kopieren fehlgeschlagen",
     "availabilityLabel": "VERFÜGBARKEIT",
-    "availabilityValue": "Offen für Freelance-Projekte und Remote-Stellen",
+    "availabilityValue": "Offen für Remote-Vollzeitstellen",
     "responseLabel": "ANTWORTZEIT",
     "responseValue": "Innerhalb eines Werktags",
     "nameLabel": "Name oder Unternehmen",
     "namePlaceholder": "Anna Müller oder Nordfeld GmbH",
     "emailFieldLabel": "E-Mail-Adresse",
     "emailPlaceholder": "sie@unternehmen.de",
-    "messageLabel": "Projekt- oder Stellenbeschreibung",
-    "messagePlaceholder": "Beschreiben Sie kurz Ihr Ziel, den Zeitrahmen oder offene technische Fragen.",
+    "messageLabel": "Stellendetails oder Nachricht",
+    "messagePlaceholder": "Beschreiben Sie kurz den Rollenkontext, das Team oder Ihre Frage.",
     "honeypotLabel": "Website",
     "verificationLabel": "Menschliche Prüfung",
     "verificationPending": "Geschützt durch eine selbst betriebene Proof-of-Work-Prüfung.",
@@ -139,7 +196,7 @@
     "submit": "Nachricht senden",
     "submitting": "Wird gesendet…",
     "successTitle": "Nachricht eingegangen",
-    "successBody": "Vielen Dank! Ihre Anfrage ist eingegangen. Ich melde mich innerhalb eines Werktags bei Ihnen.",
+    "successBody": "Vielen Dank! Ihre Nachricht ist eingegangen. Ich melde mich innerhalb eines Werktags bei Ihnen.",
     "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie mir direkt per E-Mail oder versuchen Sie es später erneut.",
     "errorNetwork": "Die Verbindung zum Server hat zu lange gedauert. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.",
     "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort von mir · Automatische Löschung nach 90 Tagen.",

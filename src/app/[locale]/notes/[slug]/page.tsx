@@ -15,6 +15,7 @@ import {
   buildAlternates,
   buildLocalizedPath,
   buildPageOpenGraph,
+  buildPageTwitter,
   buildTechArticleJsonLd,
 } from "@/lib/seo";
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
@@ -58,6 +59,7 @@ export const generateMetadata = async ({ params }: NoteEssayPageProps): Promise<
     description,
     alternates: buildAlternates(locale, route),
     openGraph: buildPageOpenGraph(locale, route, title, description, "article"),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 

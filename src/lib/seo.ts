@@ -56,6 +56,28 @@ export const buildPageOpenGraph = (
   };
 };
 
+export const buildPageTwitter = (
+  locale: AppLocale,
+  title: string,
+  description: string,
+): Metadata["twitter"] => {
+  const siteUrl = getSiteUrl();
+  const imageUrl = siteUrl !== null ? `${siteUrl.origin}/opengraph-image` : "/opengraph-image";
+
+  return {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [
+      {
+        url: imageUrl,
+        alt:
+          locale === "de" ? `${siteConfig.name} — Full-Stack-Softwareentwickler` : siteConfig.title,
+      },
+    ],
+  };
+};
+
 export const serializeJsonLd = (data: unknown): string =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
@@ -67,14 +89,32 @@ export const buildPersonWebsiteJsonLd = (origin: string) => ({
       "@id": `${origin}/#person`,
       name: siteConfig.name,
       jobTitle: siteConfig.role,
+      description:
+        "Full-Stack TypeScript Engineer focused on reliable web applications, backend services, and data-intensive systems.",
       url: origin,
       sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+      homeLocation: {
+        "@type": "Place",
+        name: siteConfig.location,
+      },
+      knowsAbout: [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Redis",
+        "Cloudflare Workers",
+        "Web Security",
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${origin}/#website`,
       url: origin,
       name: siteConfig.title,
+      description: siteConfig.description,
       inLanguage: ["en", "de"],
       publisher: { "@id": `${origin}/#person` },
     },

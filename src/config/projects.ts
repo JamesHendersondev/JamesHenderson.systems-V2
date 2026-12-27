@@ -5,6 +5,7 @@ export interface FeaturedProject {
   readonly slug: CaseStudySlug;
   readonly name: string;
   readonly repoUrl: string;
+  readonly liveUrl: string | null;
   readonly platePath: string;
   readonly domain: "auth-edge" | "backend" | "cli" | "web";
   readonly stackSummary: string;
@@ -17,49 +18,43 @@ export const featuredProjects: readonly FeaturedProject[] = [
     slug: "axiom-auth",
     name: "Axiom Auth",
     repoUrl: "https://github.com/JamesHendersondev/axiom-auth",
+    liveUrl: null,
     platePath: "/images/plates/axiom-auth-model.webp",
     domain: "auth-edge",
     stackSummary: "Cloudflare Workers · Hono · Fastify · Drizzle · ClickHouse",
-    testSummary: "149 specs",
+    testSummary: "54 suites · 149 specs",
   },
   {
     index: "02",
     slug: "sonderix-core",
     name: "Sonderix Core",
     repoUrl: "https://github.com/JamesHendersondev/Sonderix-backend",
+    liveUrl: null,
     platePath: "/images/plates/sonderix-core-model.webp",
     domain: "backend",
-    stackSummary: "Node · Express v5 · Prisma v7 · Redis · BullMQ",
-    testSummary: "187 specs",
+    stackSummary: "Node.js · Express v5 · Prisma v7 · Redis · BullMQ",
+    testSummary: "32 suites · 187 specs",
   },
   {
     index: "03",
     slug: "ai-commit",
     name: "ai-commit",
     repoUrl: "https://github.com/JamesHendersondev/ai-commit-generator",
+    liveUrl: null,
     platePath: "/images/plates/ai-commit-cli-model.webp",
     domain: "cli",
     stackSummary: "TypeScript · Ollama · Gemini · Commander · Zod",
-    testSummary: "29 specs",
+    testSummary: "9 suites · 29 specs",
   },
   {
     index: "04",
     slug: "james-systems",
-    name: "JamesHenderson.systems V1",
-    repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems",
-    platePath: "/images/plates/james-systems-monorepo-model.webp",
-    domain: "web",
-    stackSummary: "Next.js 16 · Turborepo · Hono · Drizzle · Tailwind v4",
-    testSummary: "28 specs + 5 E2E",
-  },
-  {
-    index: "05",
-    slug: "james-systems-v2",
-    name: "JamesHenderson.systems V2",
+    name: "JamesHenderson.systems",
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems-V2",
+    liveUrl: "https://web-2.jameshenderson.workers.dev",
     platePath: "/images/plates/james-systems-v2-model.webp",
     domain: "web",
-    stackSummary: "Next.js 16 · OpenNext · Neon Postgres · Tailwind v4 · Upstash",
-    testSummary: "52 specs + 21 E2E",
+    stackSummary: "Next.js 16 · OpenNext · Drizzle · Neon · Upstash · Tailwind v4",
+    testSummary: "52 specs · 24 E2E",
   },
 ] as const;
