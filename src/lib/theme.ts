@@ -3,7 +3,7 @@ export type ThemeMode = "light" | "dark";
 export const THEME_STORAGE_KEY = "theme";
 
 export const THEME_INIT_SCRIPT =
-  "(()=>{try{const s=localStorage.getItem('theme');const d=s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=d;}catch{document.documentElement.dataset.theme='light';}})();";
+  "(()=>{try{const q=new URLSearchParams(location.search).get('theme');const s=q==='dark'||q==='light'?q:localStorage.getItem('theme');const d=s==='dark'||s==='light'?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=d;}catch{document.documentElement.dataset.theme='light';}})();";
 
 export const readDocumentTheme = (): ThemeMode => {
   if (typeof document === "undefined") {

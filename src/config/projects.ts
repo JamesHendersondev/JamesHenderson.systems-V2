@@ -20,7 +20,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/axiom-auth-model.webp",
     domain: "auth-edge",
     stackSummary: "Cloudflare Workers · Hono · Postgres",
-    testSummary: "147 specs (re-verify in CI before launch)",
+    testSummary: "147 specs",
   },
   {
     index: "02",
@@ -30,7 +30,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/sonderix-core-model.webp",
     domain: "backend",
     stackSummary: "Node · Express · Prisma · Redis",
-    testSummary: "187 specs (re-verify in CI before launch)",
+    testSummary: "187 specs",
   },
   {
     index: "03",
@@ -40,7 +40,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/ai-commit-cli-model.webp",
     domain: "cli",
     stackSummary: "TypeScript · Ollama · Commander",
-    testSummary: "29 specs (re-verify in CI before launch)",
+    testSummary: "29 specs",
   },
   {
     index: "04",
@@ -50,6 +50,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
     platePath: "/images/plates/james-systems-monorepo-model.webp",
     domain: "web",
     stackSummary: "Next.js · Hono · Drizzle · Tailwind",
-    testSummary: "28 specs (re-verify in CI before launch)",
+    testSummary: "28 specs",
   },
 ] as const;

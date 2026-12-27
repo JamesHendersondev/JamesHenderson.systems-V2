@@ -18,8 +18,8 @@ import {
 } from "@/server/contracts";
 
 const validContactPayload = {
-  name: "Priya Perera",
-  email: "  PRIYA@Example.COM ",
+  name: "Hannah Brooks",
+  email: "  HANNAH@Example.COM ",
   message: "We need a TypeScript API and PostgreSQL schema review.",
   locale: "en",
   website: "",
@@ -31,7 +31,7 @@ describe("server/contracts/contact", () => {
     const result = ContactRequestSchema.safeParse(validContactPayload);
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data.email).toBe("priya@example.com");
+      expect(result.data.email).toBe("hannah@example.com");
       expect(result.data.website).toBe("");
     }
     expect(SUPPORTED_LOCALES).toEqual(["en", "de"]);
@@ -119,8 +119,8 @@ describe("server/contracts/contact", () => {
     const expiresAt = new Date("2027-03-20T10:00:00.000Z");
     const rawRow = {
       id: "550e8400-e29b-41d4-a716-446655440000",
-      name: "Priya Perera",
-      email: "priya@example.com",
+      name: "Hannah Brooks",
+      email: "hannah@example.com",
       message: "Looking for help with a Next.js and Drizzle project.",
       locale: "en",
       ipHash: "a".repeat(64),

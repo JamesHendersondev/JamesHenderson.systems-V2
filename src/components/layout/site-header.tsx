@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useShellOverlays } from "@/components/providers/shell-overlays-provider";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
@@ -33,11 +34,11 @@ const SiteHeader = () => {
 
   return (
     <header className="sticky top-0 z-40 h-19 border-b border-rule bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:px-16">
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-ink"
+          className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-ink sm:gap-2.5"
         >
           <BrandMark className="h-5 w-5 shrink-0 text-ink" />
           <span>{t("brand.name")}</span>
@@ -59,14 +60,16 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
           <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
           <Button asChild size="sm" variant="primary">
             <Link href="/contact">{t("nav.contact")}</Link>
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden">
+          <ThemeToggle />
           <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>
@@ -90,10 +93,7 @@ const SiteHeader = () => {
                 <Dialog.Description className="sr-only">
                   {t("nav.mobileDescription")}
                 </Dialog.Description>
-                <nav
-                  aria-label={t("nav.label")}
-                  className="mt-6 flex flex-col divide-y divide-rule-subtle"
-                >
+                <nav aria-label={t("nav.label")} className="mt-6 flex flex-col">
                   {[
                     { href: "/work", label: t("nav.work") },
                     { href: "/process", label: t("nav.process") },
@@ -103,8 +103,9 @@ const SiteHeader = () => {
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
                       onClick={() => setMobileOpen(false)}
-                      className="py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
+                      className="border-b border-rule-subtle py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
                     >
                       {item.label}
                     </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { domAnimation, LazyMotion } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
 interface MotionProviderProps {
@@ -8,9 +8,11 @@ interface MotionProviderProps {
 }
 
 const MotionProvider = ({ children }: MotionProviderProps) => (
-  <LazyMotion features={domAnimation} strict>
-    {children}
-  </LazyMotion>
+  <MotionConfig reducedMotion="user">
+    <LazyMotion features={domAnimation} strict>
+      {children}
+    </LazyMotion>
+  </MotionConfig>
 );
 
 export { MotionProvider };

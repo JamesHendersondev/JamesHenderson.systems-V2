@@ -29,8 +29,8 @@ describe("server/db/schema/contact", () => {
     ]);
 
     const sampleInsert: NewContactInquiryRow = {
-      name: "Priya Perera",
-      email: "priya@example.com",
+      name: "Hannah Brooks",
+      email: "hannah@example.com",
       message: "Checking schema insert type contract.",
       locale: "en",
       ipHash: "a".repeat(64),

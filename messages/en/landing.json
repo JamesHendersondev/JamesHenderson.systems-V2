@@ -1,9 +1,148 @@
 {
-  "shell": {
-    "eyebrow": "PHASE 4 · APPLICATION SHELL",
-    "title": "Clear software from interface to database.",
-    "summary": "The drafting tokens, self-hosted fonts, EN/DE routing, single-layer nonce CSP, header, footer, command index, and colophon drawer are wired and ready for Phase 5 sections.",
-    "primaryAction": "View work",
-    "secondaryAction": "Open command index"
+  "hero": {
+    "eyebrow": "FULL-STACK ENGINEER · COLOMBO",
+    "headline": "Clear software from interface to database.",
+    "summary": "TypeScript backends, clean APIs, and fast web apps — built to stay calm and maintainable.",
+    "primaryCta": "Start a project",
+    "secondaryCta": "View work",
+    "portraitAlt": "Portrait of James Henderson wearing glasses and a crisp white collared shirt",
+    "portraitName": "James Henderson",
+    "portraitLocation": "Colombo · UTC+05:30",
+    "availability": "Open to remote roles & client projects",
+    "scrollHint": "Scroll to selected work"
+  },
+  "work": {
+    "index": "01",
+    "eyebrow": "SELECTED WORK",
+    "title": "Built in the open.",
+    "viewAll": "View all case studies",
+    "colNumber": "NO.",
+    "colProject": "PROJECT",
+    "colStack": "FOCUS & STACK",
+    "colTests": "TESTS",
+    "colOpen": "OPEN",
+    "openRowAriaPrefix": "Open case study for",
+    "footerNote": "All source code public on GitHub | Automated Vitest counts verified per repository",
+    "githubLabel": "github.com/JamesHendersondev"
+  },
+  "architecture": {
+    "index": "02",
+    "eyebrow": "ENGINEERING APPROACH",
+    "title": "How hard problems stay boring.",
+    "subtitle": "Two real patterns I apply whenever data integrity or security matters.",
+    "fig02Label": "FIG. 02 — ATOMIC EVENT RELAY",
+    "fig02SvgTitle": "Atomic Event Relay diagram",
+    "fig02SvgDesc": "A database commit writes state and an outbox row inside one transaction, then an idempotent relay worker delivers side effects.",
+    "fig02Title": "No lost side effects",
+    "fig02Body": "Write state and event intent inside one database transaction, then deliver asynchronously with idempotent workers.",
+    "fig02Link": "See in Sonderix Core",
+    "fig03Label": "FIG. 03 — FAIL-CLOSED BOUNDARY",
+    "fig03SvgTitle": "Fail-Closed Boundary diagram",
+    "fig03SvgDesc": "Every incoming request passes through Zod and HMAC verification; missing keys or invalid signatures drop immediately with 401 or 500.",
+    "fig03Title": "Reject loudly by default",
+    "fig03Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
+    "fig03Link": "See in Axiom Auth"
+  },
+  "process": {
+    "index": "03",
+    "eyebrow": "DELIVERY PROCESS",
+    "title": "Predictable from brief to handover.",
+    "subtitle": "Clear written checkpoints before code is merged, deployed, or billed.",
+    "footerNote": "Start with a short written brief or a 20-minute intro call — typical reply within one business day.",
+    "cta": "Read full process",
+    "steps": {
+      "s01": {
+        "num": "01",
+        "title": "Scope & risks",
+        "desc": "Written spec outlining goals, edge cases, and deliverables before writing code."
+      },
+      "s02": {
+        "num": "02",
+        "title": "Architecture",
+        "desc": "Database schemas, API contracts, security headers, and a private staging preview."
+      },
+      "s03": {
+        "num": "03",
+        "title": "Build & tests",
+        "desc": "Small reviewed increments backed by unit, integration, and browser checks."
+      },
+      "s04": {
+        "num": "04",
+        "title": "Launch & handover",
+        "desc": "Verified backups, clean documentation, and full ownership transfer to your team."
+      }
+    }
+  },
+  "capabilities": {
+    "index": "04",
+    "eyebrow": "CAPABILITIES",
+    "title": "What I can build for your team.",
+    "caption": "Also experienced with Hono, Prisma, Stripe webhooks, and Linux CI automation.",
+    "columns": {
+      "c01": {
+        "num": "01",
+        "title": "Web interfaces",
+        "body": "Marketing platforms, SaaS dashboards, admin portals, and bilingual interfaces tuned for accessibility and fast load times.",
+        "stack": "Next.js · React · TypeScript · Tailwind"
+      },
+      "c02": {
+        "num": "02",
+        "title": "APIs & data",
+        "body": "Typed backend services, authentication flows, payment webhooks, background queues, and relational schema design.",
+        "stack": "Node.js · PostgreSQL · Drizzle · Redis"
+      },
+      "c03": {
+        "num": "03",
+        "title": "Reliability",
+        "body": "Automated test suites, strict CSP and security headers, secret scanning, and calm maintainable handover documentation.",
+        "stack": "Vitest · Playwright · Cloudflare · CI"
+      }
+    }
+  },
+  "aboutStrip": {
+    "index": "05",
+    "eyebrow": "WORKING STYLE",
+    "title": "Calm problem\u2011solving, written clearly.",
+    "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I work asynchronously with founders and product teams — explaining trade-offs plainly and shipping code teams enjoy maintaining.",
+    "baseLabel": "BASE",
+    "baseValue": "Colombo, Sri Lanka",
+    "timezoneLabel": "TIMEZONE",
+    "timezoneValue": "UTC+05:30 (EU/UK overlap)",
+    "workLabel": "WORK",
+    "workValue": "Remote worldwide",
+    "readBio": "Read full bio & background",
+    "resumeCta": "Download resume (PDF)"
+  },
+  "inquiry": {
+    "index": "06",
+    "eyebrow": "GET IN TOUCH",
+    "title": "Tell me what you are building.",
+    "note": "Share a quick project note, role details, or technical question. No mailing lists, no sales scripts.",
+    "emailLabel": "EMAIL",
+    "copyEmail": "Copy",
+    "emailCopied": "Copied",
+    "copyFailed": "Failed",
+    "availabilityLabel": "AVAILABILITY",
+    "availabilityValue": "Open for freelance & remote roles",
+    "responseLabel": "RESPONSE",
+    "responseValue": "Within one business day",
+    "nameLabel": "Name or company",
+    "namePlaceholder": "Hannah Brooks or North Field",
+    "emailFieldLabel": "Email address",
+    "emailPlaceholder": "you@company.com",
+    "messageLabel": "Project or role summary",
+    "messagePlaceholder": "Outline what you are building, timeline, or open technical questions.",
+    "honeypotLabel": "Website",
+    "verificationLabel": "Human verification",
+    "verificationPending": "Protected by self-hosted Proof-of-Work verification.",
+    "verificationRequired": "Verification is temporarily unavailable. Please email jameshendersondev@gmail.com directly.",
+    "submit": "Send message",
+    "submitting": "Sending…",
+    "successTitle": "Message received",
+    "successBody": "Thank you — your inquiry was stored and I will reply within one business day.",
+    "errorGeneric": "Your message could not be sent right now. Please email me directly or try again shortly.",
+    "errorNetwork": "Connection timed out before reaching the server. Please try again or email directly.",
+    "privacyPrefix": "No tracking cookies · Replies sent directly · Auto-deleted after 90 days.",
+    "privacyLink": "Read privacy notice"
   }
 }

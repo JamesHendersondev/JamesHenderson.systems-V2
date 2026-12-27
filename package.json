@@ -28,6 +28,7 @@
     "provenance:stub": "node scripts/generate-build-meta-stub.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "pnpm check && pnpm oxlint && pnpm knip && pnpm typecheck && pnpm audit:i18n && CI=true pnpm test",
     "analyze": "next build --analyze"
   },
   "dependencies": {
@@ -62,7 +63,6 @@
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
-    "@types/pino": "^7.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
