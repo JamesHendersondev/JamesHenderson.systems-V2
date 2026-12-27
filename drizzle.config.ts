@@ -31,7 +31,7 @@ const databaseUrl = process.env.DATABASE_URL?.trim();
 
 const drizzleConfig = defineConfig({
   dialect: "postgresql",
-  schema: "./src/server/db/schema/contact.ts",
+  schema: "./src/server/db/schema/*.ts",
   out: "./src/server/db/migrations",
   strict: true,
   verbose: true,

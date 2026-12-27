@@ -16,5 +16,19 @@
   ],
   "vars": {
     "DEPLOYMENT_ENV": "local"
+  },
+  "env": {
+    "staging": {
+      "name": "jameshenderson-systems-v2-staging",
+      "vars": {
+        "DEPLOYMENT_ENV": "staging"
+      },
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "jameshenderson-systems-v2-staging"
+        }
+      ]
+    }
   }
 }

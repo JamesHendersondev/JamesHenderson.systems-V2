@@ -25,14 +25,17 @@
     "knip": "knip",
     "secretlint": "secretlint \"**/*\"",
     "audit:i18n": "node scripts/audit-i18n.mjs",
-    "provenance:stub": "node scripts/generate-build-meta-stub.mjs",
+    "provenance": "node scripts/generate-provenance.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:integration": "vitest run src/server/db/__tests__/db.integration.test.ts",
     "verify": "pnpm check:fix && pnpm oxlint && pnpm knip && pnpm typecheck && pnpm audit:i18n && CI=true pnpm test",
     "check:services": "node scripts/verify-services.mjs",
+    "manage": "node scripts/index.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "analyze": "next build --analyze",
-    "manage": "node scripts/index.mjs"
+    "analyze": "next build --analyze"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",

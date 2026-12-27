@@ -44,11 +44,22 @@ jobs:
       - name: Check Oxlint rules and import cycles
         run: pnpm exec oxlint --config .oxlintrc.json .
 
+      - name: Verify EN/DE dictionary parity
+        run: pnpm audit:i18n
+
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Run Vitest
         run: CI=true pnpm test
+
+      - name: Verify production Next.js build & provenance
+        env:
+          NEXT_PUBLIC_SITE_URL: https://example.invalid
+          NODE_OPTIONS: "--max-old-space-size=2048"
+        run: |
+          pnpm build
+          pnpm provenance
 
       - name: Audit high-severity dependencies
         run: pnpm audit --audit-level=high
