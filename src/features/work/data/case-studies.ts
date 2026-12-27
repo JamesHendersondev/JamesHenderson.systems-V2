@@ -1,0 +1,133 @@
+import type { SupportedCodeLang } from "@/components/ui/code-block";
+import { type FeaturedProject, featuredProjects } from "@/config/projects";
+import type { CaseStudySlug } from "@/server/contracts";
+
+export type StudyI18nKey = "axiomAuth" | "sonderixCore" | "aiCommit" | "jamesSystems";
+export type SchematicKind = "auth-gate" | "outbox-relay" | "commit-pipeline" | "monorepo-topology";
+
+export interface CaseStudyEntry {
+  readonly project: FeaturedProject;
+  readonly i18nKey: StudyI18nKey;
+  readonly year: string;
+  readonly schematic: SchematicKind;
+  readonly codeSnippet: {
+    readonly filename: string;
+    readonly lang: SupportedCodeLang;
+    readonly code: string;
+  };
+}
+
+const requireProject = (slug: CaseStudySlug): FeaturedProject => {
+  const found = featuredProjects.find((project) => project.slug === slug);
+  if (found === undefined) {
+    throw new Error(`Missing featured project config for slug: ${slug}`);
+  }
+  return found;
+};
+
+export const CASE_STUDIES: readonly CaseStudyEntry[] = [
+  {
+    project: requireProject("axiom-auth"),
+    i18nKey: "axiomAuth",
+    year: "2026",
+    schematic: "auth-gate",
+    codeSnippet: {
+      filename: "refresh-rotate.ts",
+      lang: "typescript",
+      code: `const GET_AND_DEL_LUA = \`
+  local val = redis.call("GET", KEYS[1])
+  if val then
+    redis.call("DEL", KEYS[1])
+  end
+  return val
+\`;
+
+const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
+  const record = await redis.eval(GET_AND_DEL_LUA, [tokenKey]);
+  if (!record) return null; // Replay or expired token fails closed
+  return record;
+};`,
+    },
+  },
+  {
+    project: requireProject("sonderix-core"),
+    i18nKey: "sonderixCore",
+    year: "2026",
+    schematic: "outbox-relay",
+    codeSnippet: {
+      filename: "update-with-outbox.ts",
+      lang: "typescript",
+      code: `await prisma.$transaction(async (tx) => {
+  const updated = await tx.user.update({
+    where: { id: userId },
+    data: patch,
+  });
+
+  await tx.cacheInvalidationEvent.create({
+    data: {
+      key: \`user:\${updated.id}\`,
+      status: "PENDING",
+    },
+  });
+});`,
+    },
+  },
+  {
+    project: requireProject("ai-commit"),
+    i18nKey: "aiCommit",
+    year: "2026",
+    schematic: "commit-pipeline",
+    codeSnippet: {
+      filename: "safe-commit.ts",
+      lang: "typescript",
+      code: `const beforeTree = await runGit(["write-tree"]);
+const message = await generateCommitMessage(redactSecrets(stagedDiff));
+const afterTree = await runGit(["write-tree"]);
+
+if (beforeTree !== afterTree) {
+  throw new Error("Staged index changed during inference; aborting commit.");
+}
+
+await runGit(["commit", "-F", "-"], { stdin: message });`,
+    },
+  },
+  {
+    project: requireProject("james-systems"),
+    i18nKey: "jamesSystems",
+    year: "2026",
+    schematic: "monorepo-topology",
+    codeSnippet: {
+      filename: "site-url.ts",
+      lang: "typescript",
+      code: `const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+
+export const getProductionOrigin = (rawUrl?: string): URL => {
+  if (!rawUrl) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be set in production.");
+  }
+  const parsed = new URL(rawUrl);
+  if (parsed.protocol !== "https:" || LOOPBACK_HOSTS.has(parsed.hostname)) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be a public https origin.");
+  }
+  return parsed;
+};`,
+    },
+  },
+] as const;
+
+export const getCaseStudyBySlug = (slug: string): CaseStudyEntry | null =>
+  CASE_STUDIES.find((entry) => entry.project.slug === slug) ?? null;
+
+export const getAdjacentCaseStudies = (
+  slug: CaseStudySlug,
+): { readonly prev: CaseStudyEntry; readonly next: CaseStudyEntry } => {
+  const index = CASE_STUDIES.findIndex((entry) => entry.project.slug === slug);
+  const safeIndex = index === -1 ? 0 : index;
+  const total = CASE_STUDIES.length;
+  const prev = CASE_STUDIES[(safeIndex - 1 + total) % total];
+  const next = CASE_STUDIES[(safeIndex + 1) % total];
+  if (prev === undefined || next === undefined) {
+    throw new Error("CASE_STUDIES must contain at least one entry.");
+  }
+  return { prev, next };
+};

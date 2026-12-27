@@ -1,6 +1,7 @@
 import type { routing } from "@/i18n/routing";
 import type commonMessages from "../../messages/en/common.json";
 import type landingMessages from "../../messages/en/landing.json";
+import type workMessages from "../../messages/en/work.json";
 
 declare module "next-intl" {
   interface AppConfig {
@@ -8,6 +9,7 @@ declare module "next-intl" {
     Messages: {
       common: typeof commonMessages;
       landing: typeof landingMessages;
+      work: typeof workMessages;
     };
   }
 }

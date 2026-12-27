@@ -1,0 +1,132 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { DraftReveal } from "@/components/ui/draft-reveal";
+import { PrintSpecButton } from "@/features/work/components/print-spec-button";
+import { Link } from "@/i18n/navigation";
+import { toSafeHref } from "@/lib/safe-href";
+
+export interface DossierHeaderProps {
+  readonly index: string;
+  readonly backLabel: string;
+  readonly printLabel: string;
+  readonly title: string;
+  readonly headline: string;
+  readonly summary: string;
+  readonly platePath: string;
+  readonly plateAlt: string;
+  readonly roleLabel: string;
+  readonly roleValue: string;
+  readonly typeLabel: string;
+  readonly typeValue: string;
+  readonly yearLabel: string;
+  readonly yearValue: string;
+  readonly stackLabel: string;
+  readonly stackValue: string;
+  readonly testsLabel: string;
+  readonly testsValue: string;
+  readonly repoLabel: string;
+  readonly repoUrl: string;
+}
+
+const DossierHeader = (props: DossierHeaderProps) => {
+  const safeRepoUrl = toSafeHref(props.repoUrl);
+
+  return (
+    <section className="pt-12 pb-10 sm:pt-14 md:pt-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+        <div
+          data-print-hide="true"
+          className="mb-8 flex flex-wrap items-center justify-between gap-4"
+        >
+          <Link
+            href="/work"
+            className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          >
+            <ArrowLeft
+              aria-hidden="true"
+              className="h-3.5 w-3.5 transition-transform duration-150 ease-draft group-hover:-translate-x-0.5"
+            />
+            <span>{props.backLabel}</span>
+          </Link>
+          <PrintSpecButton label={props.printLabel} />
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)] lg:gap-14">
+          <DraftReveal immediate distance={8} className="space-y-5">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
+              {props.index} · {props.title}
+            </p>
+            <h1 className="text-[clamp(2rem,4.4vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-balance text-ink">
+              {props.headline}
+            </h1>
+            <p className="max-w-[58ch] text-base leading-[1.65] text-pretty text-ink-body">
+              {props.summary}
+            </p>
+          </DraftReveal>
+
+          <figure className="rounded-xs border border-rule bg-surface p-3">
+            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-5">
+              <Image
+                src={props.platePath}
+                alt={props.plateAlt}
+                width={640}
+                height={480}
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 1023px) 90vw, 420px"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </figure>
+        </div>
+
+        <dl className="mt-10 grid grid-cols-2 rounded-sm border border-rule bg-surface text-xs sm:grid-cols-3 lg:grid-cols-6">
+          <div className="border-r border-b border-rule p-4 lg:border-b-0">
+            <dt className="font-mono text-ink-muted">{props.roleLabel}</dt>
+            <dd className="mt-1.5 font-medium text-ink">{props.roleValue}</dd>
+          </div>
+          <div className="border-b border-rule p-4 sm:border-r lg:border-b-0">
+            <dt className="font-mono text-ink-muted">{props.typeLabel}</dt>
+            <dd className="mt-1.5 font-medium text-ink">{props.typeValue}</dd>
+          </div>
+          <div className="border-r border-b border-rule p-4 sm:border-r-0 lg:border-r lg:border-b-0">
+            <dt className="font-mono text-ink-muted">{props.yearLabel}</dt>
+            <dd className="mt-1.5 font-mono font-medium text-ink tabular-nums">
+              {props.yearValue}
+            </dd>
+          </div>
+          <div className="border-b border-rule p-4 sm:border-r sm:border-b-0">
+            <dt className="font-mono text-ink-muted">{props.stackLabel}</dt>
+            <dd className="mt-1.5 font-medium text-ink">{props.stackValue}</dd>
+          </div>
+          <div className="border-r border-rule p-4">
+            <dt className="font-mono text-ink-muted">{props.testsLabel}</dt>
+            <dd className="mt-1.5 font-mono font-medium text-ink tabular-nums">
+              {props.testsValue}
+            </dd>
+          </div>
+          <div className="p-4">
+            <dt className="font-mono text-ink-muted">{props.repoLabel}</dt>
+            <dd className="mt-1.5">
+              {safeRepoUrl !== null ? (
+                <a
+                  href={safeRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-signal-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <span className="text-ink-muted">—</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+};
+
+export { DossierHeader };

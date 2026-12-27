@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { featuredProjects } from "@/config/projects";
+import { DirectoryHeader } from "@/features/work/components/directory-header";
+import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
+import { WorkCardGrid } from "@/features/work/components/work-card-grid";
+import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
+import { routing } from "@/i18n/routing";
+
+export const instant = false;
+
+interface WorkPageProps {
+  readonly params: Promise<{ readonly locale: string }>;
+  readonly searchParams: Promise<{
+    readonly domain?: string | readonly string[];
+  }>;
+}
+
+export const generateMetadata = async ({ params }: WorkPageProps): Promise<Metadata> => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+  const t = await getTranslations({ locale, namespace: "work" });
+  return {
+    title: t("directory.metaTitle"),
+    description: t("directory.metaDescription"),
+  };
+};
+
+const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+  setRequestLocale(locale);
+  const query = await searchParams;
+  const activeDomain = parseWorkFilterDomain(query.domain);
+  const visibleProjects = filterProjectsByDomain(featuredProjects, activeDomain);
+  const t = await getTranslations({ locale, namespace: "work" });
+
+  return (
+    <>
+      <DirectoryHeader
+        index={t("directory.index")}
+        eyebrow={t("directory.eyebrow")}
+        title={t("directory.title")}
+        subtitle={t("directory.subtitle")}
+        activeDomain={activeDomain}
+        filterLabels={{
+          filterLabel: t("directory.filterLabel"),
+          all: t("directory.filters.all"),
+          "auth-edge": t("directory.filters.authEdge"),
+          backend: t("directory.filters.backend"),
+          cli: t("directory.filters.cli"),
+          web: t("directory.filters.web"),
+        }}
+      />
+      <WorkCardGrid
+        projects={visibleProjects}
+        labels={{
+          readCaseStudy: t("directory.readCaseStudy"),
+          sourceRepo: t("directory.sourceRepo"),
+          plateAltSuffix: t("directory.plateAltSuffix"),
+          emptyTitle: t("directory.emptyTitle"),
+          emptyBody: t("directory.emptyBody"),
+          resetFilter: t("directory.resetFilter"),
+          domains: {
+            "auth-edge": t("directory.domains.authEdge"),
+            backend: t("directory.domains.backend"),
+            cli: t("directory.domains.cli"),
+            web: t("directory.domains.web"),
+          },
+        }}
+      />
+      <InlineCtaStrip
+        title={t("directory.ctaTitle")}
+        body={t("directory.ctaBody")}
+        processLabel={t("directory.ctaProcess")}
+        contactLabel={t("directory.ctaContact")}
+      />
+    </>
+  );
+};
+
+export default WorkPage;
