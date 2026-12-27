@@ -1,0 +1,79 @@
+{
+  "brand": {
+    "name": "James Henderson",
+    "homeAria": "James Henderson — Home"
+  },
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "label": "Primary navigation",
+    "work": "Work",
+    "notes": "Notes",
+    "about": "About",
+    "process": "Process",
+    "contact": "Contact",
+    "resume": "Resume PDF",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mobileTitle": "Navigation",
+    "mobileDescription": "Jump to portfolio routes, resume, or command index.",
+    "switchLocale": "Switch language",
+    "openCommandPalette": "Open command index"
+  },
+  "footer": {
+    "label": "Footer navigation",
+    "process": "Process",
+    "resume": "Resume",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "commandIndex": "⌘K Index",
+    "colophon": "Colophon"
+  },
+  "command": {
+    "title": "Command index",
+    "description": "Navigate pages, copy email, switch language, or change theme.",
+    "placeholder": "Jump to page or action…",
+    "empty": "No matching routes or actions.",
+    "groupPages": "Pages",
+    "groupProjects": "Case studies",
+    "groupActions": "Actions",
+    "home": "Home",
+    "work": "Work",
+    "process": "Process",
+    "notes": "Notes",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "copyEmail": "Copy email address",
+    "emailCopied": "Email copied",
+    "copyFailed": "Copy failed",
+    "openResume": "Open printable resume PDF",
+    "toggleThemeLight": "Switch to light drafting theme",
+    "toggleThemeDark": "Switch to dark blueprint theme",
+    "switchLocale": "Switch language to Deutsch"
+  },
+  "colophon": {
+    "title": "Colophon & build provenance",
+    "description": "Verified build details and honesty notes for this deployment.",
+    "close": "Close colophon",
+    "commit": "Git commit",
+    "builtAt": "Built at (UTC)",
+    "landingBytes": "Landing JS bytes",
+    "stubNote": "Dev stub active — real byte counts are measured during CI in Phase 9.",
+    "stackHeading": "Core stack",
+    "fontsHeading": "Self-hosted fonts",
+    "honestyHeading": "Privacy & accuracy note",
+    "honestyBody": "Zero tracking cookies, zero fabricated metrics, and static inline SVG schematics."
+  },
+  "codeBlock": {
+    "copy": "Copy code",
+    "copied": "Copied",
+    "copyFailed": "Failed"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "brand": {
+    "name": "James Henderson",
+    "homeAria": "James Henderson — Startseite"
+  },
+  "skipToContent": "Zum Hauptinhalt springen",
+  "nav": {
+    "label": "Hauptnavigation",
+    "work": "Projekte",
+    "notes": "Notizen",
+    "about": "Über mich",
+    "process": "Ablauf",
+    "contact": "Kontakt",
+    "resume": "Lebenslauf PDF",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "mobileTitle": "Navigation",
+    "mobileDescription": "Zu Portfolio-Seiten, Lebenslauf oder Befehlsindex wechseln.",
+    "switchLocale": "Sprache wechseln",
+    "openCommandPalette": "Befehlsindex öffnen"
+  },
+  "footer": {
+    "label": "Fußzeilen-Navigation",
+    "process": "Ablauf",
+    "resume": "Lebenslauf",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "commandIndex": "⌘K Index",
+    "colophon": "Kolophon"
+  },
+  "command": {
+    "title": "Befehlsindex",
+    "description": "Seiten öffnen, E-Mail kopieren, Sprache oder Design umschalten.",
+    "placeholder": "Zu Seite oder Aktion springen…",
+    "empty": "Keine passenden Seiten oder Aktionen.",
+    "groupPages": "Seiten",
+    "groupProjects": "Fallstudien",
+    "groupActions": "Aktionen",
+    "home": "Startseite",
+    "work": "Projekte",
+    "process": "Ablauf",
+    "notes": "Notizen",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
+    "copyEmail": "E-Mail-Adresse kopieren",
+    "emailCopied": "E-Mail kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "openResume": "Druckbaren Lebenslauf (PDF) öffnen",
+    "toggleThemeLight": "Zum hellen Entwurfsthema wechseln",
+    "toggleThemeDark": "Zum dunklen Blueprint-Thema wechseln",
+    "switchLocale": "Sprache auf Englisch wechseln"
+  },
+  "colophon": {
+    "title": "Kolophon & Build-Herkunft",
+    "description": "Geprüfte Build-Angaben und Hinweise für diese Bereitstellung.",
+    "close": "Kolophon schließen",
+    "commit": "Git-Commit",
+    "builtAt": "Erstellt am (UTC)",
+    "landingBytes": "Startseite JS-Bytes",
+    "stubNote": "Entwicklungs-Platzhalter aktiv — reale Byte-Werte werden in Phase 9 per CI gemessen.",
+    "stackHeading": "Kern-Stack",
+    "fontsHeading": "Selbst gehostete Schriften",
+    "honestyHeading": "Hinweis zu Datenschutz & Genauigkeit",
+    "honestyBody": "Keine Tracking-Cookies, keine erfundenen Kennzahlen und statische Inline-SVG-Diagramme."
+  },
+  "codeBlock": {
+    "copy": "Code kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Fehler"
+  },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel"
+  }
+}

@@ -1,0 +1,34 @@
+@media print {
+  header,
+  footer,
+  [data-print-hide="true"] {
+    display: none;
+  }
+
+  html,
+  body,
+  .bg-drafting-dots {
+    background: #ffffff;
+    background-image: none;
+    color: #0e1525;
+  }
+
+  main {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  pre,
+  figure,
+  section,
+  article,
+  svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #0e1525;
+    text-decoration: underline;
+  }
+}
