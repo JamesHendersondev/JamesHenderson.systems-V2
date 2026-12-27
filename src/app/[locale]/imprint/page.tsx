@@ -5,8 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
-
-export const instant = false;
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
 const PENDING_MAILING_ADDRESS = "[CONFIRM BEFORE LAUNCH]";
 
@@ -20,9 +19,14 @@ export const generateMetadata = async ({ params }: ImprintPageProps): Promise<Me
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pages" });
+  const title = t("imprint.metaTitle");
+  const description = t("imprint.metaDescription");
+
   return {
-    title: t("imprint.metaTitle"),
-    description: t("imprint.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/imprint"),
+    openGraph: buildPageOpenGraph(locale, "/imprint", title, description),
   };
 };
 

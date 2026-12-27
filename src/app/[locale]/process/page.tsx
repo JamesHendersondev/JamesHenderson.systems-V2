@@ -10,8 +10,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { ProcessFaq } from "@/features/process/components/process-faq";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-
-export const instant = false;
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
 interface ProcessPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -23,9 +22,14 @@ export const generateMetadata = async ({ params }: ProcessPageProps): Promise<Me
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pages" });
+  const title = t("process.metaTitle");
+  const description = t("process.metaDescription");
+
   return {
-    title: t("process.metaTitle"),
-    description: t("process.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/process"),
+    openGraph: buildPageOpenGraph(locale, "/process", title, description),
   };
 };
 
@@ -109,7 +113,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
               {stages.map((stage) => (
                 <li
                   key={stage.key}
-                  className="grid grid-cols-1 gap-4 border-b border-rule p-5 text-sm md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
+                  className="grid grid-cols-1 gap-4 border-rule p-5 text-sm last:border-b-0 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
                 >
                   <div>
                     <p className="font-mono text-xs text-ink-muted tabular-nums">{stage.num}</p>

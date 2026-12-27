@@ -5,8 +5,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminNotesManager } from "@/features/admin/components/admin-notes-manager";
 import { routing } from "@/i18n/routing";
 
-export const instant = false;
-
 interface AdminNotesPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

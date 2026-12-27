@@ -5,8 +5,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminConsole } from "@/features/admin/components/admin-console";
 import { routing } from "@/i18n/routing";
 
-export const instant = false;
-
 interface AdminPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

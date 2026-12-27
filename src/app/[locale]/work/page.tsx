@@ -8,8 +8,7 @@ import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
 import { WorkCardGrid } from "@/features/work/components/work-card-grid";
 import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
-
-export const instant = false;
+import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
 interface WorkPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -24,9 +23,14 @@ export const generateMetadata = async ({ params }: WorkPageProps): Promise<Metad
     return {};
   }
   const t = await getTranslations({ locale, namespace: "work" });
+  const title = t("directory.metaTitle");
+  const description = t("directory.metaDescription");
+
   return {
-    title: t("directory.metaTitle"),
-    description: t("directory.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/work"),
+    openGraph: buildPageOpenGraph(locale, "/work", title, description),
   };
 };
 

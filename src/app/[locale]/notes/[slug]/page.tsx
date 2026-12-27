@@ -4,16 +4,22 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { SupportedCodeLang } from "@/components/ui/code-block";
+import { JsonLd } from "@/components/ui/json-ld";
 import { featuredProjects } from "@/config/projects";
+import { getSiteUrl } from "@/config/site";
 import { EssayFooterNav } from "@/features/notes/components/essay-footer-nav";
 import { MonographHeader } from "@/features/notes/components/monograph-header";
 import { TufteEssay } from "@/features/notes/components/tufte-essay";
 import { routing } from "@/i18n/routing";
+import {
+  buildAlternates,
+  buildLocalizedPath,
+  buildPageOpenGraph,
+  buildTechArticleJsonLd,
+} from "@/lib/seo";
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
-
-export const instant = false;
 
 const TOPIC_SET = new Set<string>(NOTE_TOPICS);
 const LANG_SET = new Set<string>(["typescript", "tsx", "bash", "json", "sql", "yaml"]);
@@ -43,9 +49,15 @@ export const generateMetadata = async ({ params }: NoteEssayPageProps): Promise<
   if (note === null) {
     return {};
   }
+  const title = `${locale === "de" ? note.titleDe : note.titleEn} — James Henderson`;
+  const description = locale === "de" ? note.summaryDe : note.summaryEn;
+  const route = `/notes/${note.slug}`;
+
   return {
-    title: `${locale === "de" ? note.titleDe : note.titleEn} — James Henderson`,
-    description: locale === "de" ? note.summaryDe : note.summaryEn,
+    title,
+    description,
+    alternates: buildAlternates(locale, route),
+    openGraph: buildPageOpenGraph(locale, route, title, description, "article"),
   };
 };
 
@@ -69,16 +81,32 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
       ? featuredProjects.find((p) => p.slug === note.relatedCaseStudySlug)
       : undefined;
 
+  const title = locale === "de" ? note.titleDe : note.titleEn;
+  const summary = locale === "de" ? note.summaryDe : note.summaryEn;
   const sidenote = locale === "de" ? note.sidenoteDe : note.sidenoteEn;
   const codeLang = toCodeLang(note.codeLang);
+  const siteUrl = getSiteUrl();
 
   return (
     <>
+      {siteUrl !== null ? (
+        <JsonLd
+          data={buildTechArticleJsonLd({
+            origin: siteUrl.origin,
+            url: `${siteUrl.origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
+            title,
+            summary,
+            publishedAt: note.publishedAt,
+            locale,
+          })}
+        />
+      ) : null}
+
       <MonographHeader
         backLabel={t("essay.backToNotes")}
         printLabel={t("essay.printNote")}
         seriesLabel={`${t("essay.seriesPrefix")} · ${topicLabel}`}
-        title={locale === "de" ? note.titleDe : note.titleEn}
+        title={title}
         publishedAt={note.publishedAt}
         readTimeLabel={`${note.readTimeMinutes} ${t("essay.minReadSuffix")}`}
       />

@@ -6,12 +6,12 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { JsonLd } from "@/components/ui/json-ld";
 import { SectionIndex } from "@/components/ui/section-index";
-import { siteConfig } from "@/config/site";
+import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
-
-export const instant = false;
+import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
 
 interface AboutPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -23,9 +23,14 @@ export const generateMetadata = async ({ params }: AboutPageProps): Promise<Meta
     return {};
   }
   const t = await getTranslations({ locale, namespace: "pages" });
+  const title = t("about.metaTitle");
+  const description = t("about.metaDescription");
+
   return {
-    title: t("about.metaTitle"),
-    description: t("about.metaDescription"),
+    title,
+    description,
+    alternates: buildAlternates(locale, "/about"),
+    openGraph: buildPageOpenGraph(locale, "/about", title, description),
   };
 };
 
@@ -39,6 +44,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
   const resumeHref = toSafeHref(siteConfig.links.resumePdf);
   const githubHref = toSafeHref(siteConfig.links.github);
   const linkedinHref = toSafeHref(siteConfig.links.linkedin);
+  const siteUrl = getSiteUrl();
 
   const timeline = (["t1", "t2", "t3"] as const).map((key) => ({
     key,
@@ -61,6 +67,8 @@ const AboutPage = async ({ params }: AboutPageProps) => {
 
   return (
     <>
+      {siteUrl !== null ? <JsonLd data={buildPersonWebsiteJsonLd(siteUrl.origin)} /> : null}
+
       <section className="pt-14 pb-16 sm:pt-16 md:pt-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16 lg:px-16">
           <DraftReveal immediate distance={8} className="space-y-6">
@@ -158,7 +166,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             </p>
             <ul className="mt-5 border-y border-rule text-sm">
               {certs.map((cert) => (
-                <li key={cert.key} className="border-b border-rule py-3 text-ink">
+                <li key={cert.key} className="border-rule py-3 text-ink last:border-b-0">
                   {cert.label}
                 </li>
               ))}

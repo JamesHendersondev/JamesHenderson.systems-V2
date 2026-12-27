@@ -1,3 +1,4 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ContactRequestSchema, ContactSubmissionResponseSchema } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { contactInquiries } from "@/server/db/schema/contact";
@@ -13,6 +14,16 @@ import { notifyNewLead } from "@/server/services/telegram-notifier";
 const MAX_CONTACT_BODY_BYTES = 100 * 1024;
 const CONTACT_LIMIT = 5;
 const CONTACT_WINDOW_SECONDS = 10 * 60;
+
+const scheduleBackgroundTask = async (task: Promise<unknown>): Promise<void> => {
+  try {
+    const { ctx } = await getCloudflareContext({ async: true });
+    ctx.waitUntil(task);
+  } catch {
+    // Local Node/Vitest has no Cloudflare Worker execution context; notifyNewLead logs its own errors.
+    void task;
+  }
+};
 
 export const POST = async (request: Request): Promise<Response> => {
   try {
@@ -101,14 +112,16 @@ export const POST = async (request: Request): Promise<Response> => {
       });
     }
 
-    void notifyNewLead({
-      id: leadRecord.id,
-      name: parsed.data.name,
-      email: parsed.data.email,
-      message: parsed.data.message,
-      locale: parsed.data.locale,
-      ipHash,
-    });
+    await scheduleBackgroundTask(
+      notifyNewLead({
+        id: leadRecord.id,
+        name: parsed.data.name,
+        email: parsed.data.email,
+        message: parsed.data.message,
+        locale: parsed.data.locale,
+        ipHash,
+      }),
+    );
 
     const responsePayload = ContactSubmissionResponseSchema.parse({
       id: leadRecord.id,
