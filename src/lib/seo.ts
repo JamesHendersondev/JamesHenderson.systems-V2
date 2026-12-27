@@ -43,6 +43,7 @@ export const buildPageOpenGraph = (
   const siteUrl = getSiteUrl();
   const localizedPath = buildLocalizedPath(locale, routePath);
   const url = siteUrl !== null ? `${siteUrl.origin}${localizedPath}` : localizedPath;
+  const imageUrl = siteUrl !== null ? `${siteUrl.origin}/opengraph-image` : "/opengraph-image";
 
   return {
     title,
@@ -51,6 +52,7 @@ export const buildPageOpenGraph = (
     siteName: siteConfig.name,
     locale: locale === "de" ? "de_DE" : "en_US",
     type,
+    images: [{ url: imageUrl, width: 1200, height: 630, alt: siteConfig.title }],
   };
 };
 

@@ -1,5 +1,6 @@
 import { desc } from "drizzle-orm";
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { featuredProjects } from "@/config/projects";
 import { getSiteUrl } from "@/config/site";
 import { buildLocalizedPath } from "@/lib/seo";
@@ -27,6 +28,7 @@ const resolveOriginForSitemap = (): string => {
 };
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
+  await connection();
   const origin = resolveOriginForSitemap();
   const entries: MetadataRoute.Sitemap = [];
 

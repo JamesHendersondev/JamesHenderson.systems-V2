@@ -26,6 +26,7 @@
     "secretlint": "secretlint \"**/*\"",
     "audit:i18n": "node scripts/audit-i18n.mjs",
     "provenance": "node scripts/generate-provenance.mjs",
+    "smoke:staging": "node scripts/smoke-staging.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:integration": "vitest run src/server/db/__tests__/db.integration.test.ts",
