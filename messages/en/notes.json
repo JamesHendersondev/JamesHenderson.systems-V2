@@ -1,0 +1,81 @@
+{
+  "index": {
+    "metaTitle": "Research Notes & Engineering Log — James Henderson",
+    "metaDescription": "Short failure-simulation notes covering transactional outboxes, PASETO rotation, V8 isolate streaming, Argon2id bounds, and atomic nonces.",
+    "indexNum": "03",
+    "eyebrow": "ENGINEERING NOTES",
+    "title": "Short notes on real failure modes.",
+    "subtitle": "Concise implementation logs written for engineers who prefer concrete constraints and explicit trade-offs over buzzwords.",
+    "plateAlt": "Archival binder illustration for engineering notes",
+    "searchLabel": "Search notes",
+    "searchPlaceholder": "Filter by title, topic, or note number…",
+    "filterLabel": "Filter notes by topic",
+    "topics": {
+      "all": "All",
+      "distributed-systems": "Distributed systems",
+      "cryptography": "Cryptography",
+      "edge-runtime": "Edge runtime",
+      "security": "Security",
+      "databases": "Databases"
+    },
+    "cols": {
+      "date": "DATE",
+      "id": "ID",
+      "title": "TITLE",
+      "topic": "TOPIC",
+      "readTime": "READ"
+    },
+    "minRead": "min",
+    "emptyAlt": "Empty blueprint tray illustration",
+    "emptyTitle": "No notes match this filter",
+    "emptyBody": "Clear the search box or switch back to all topics.",
+    "resetFilter": "Reset filters"
+  },
+  "essay": {
+    "backToNotes": "All notes",
+    "seriesPrefix": "NOTE",
+    "printNote": "Print note",
+    "minReadSuffix": "min read",
+    "sidenoteHeading": "MARGIN NOTE",
+    "relatedStudyLabel": "Related case study",
+    "ctaPrompt": "Working through a similar boundary or reliability issue?",
+    "ctaLink": "Start a conversation"
+  },
+  "entries": {
+    "outboxCacheRace": {
+      "title": "Preventing outbox and cache race conditions",
+      "summary": "Why dual writes diverge after crashes and how one local transaction keeps cache invalidation durable.",
+      "p1": "Updating PostgreSQL and deleting a Redis key in two sequential awaits works during happy-path tests and breaks under real restarts. If the process terminates after the commit returns but before Redis receives the DEL, clients keep reading stale authorization or billing state until TTL expiration.",
+      "p2": "A transactional outbox stores the invalidation intent in the same ACID commit as the domain row. A lightweight relay then reads pending events with retry backoff and marks them processed only after Redis acknowledges the delete.",
+      "sidenote": "Never delete cache keys inside the database transaction itself — if the transaction rolls back afterward, a concurrent reader repopulates the cache with pre-rollback state."
+    },
+    "pasetoClockSkew": {
+      "title": "Handling clock skew in asymmetric PASETO verification",
+      "summary": "Keeping Ed25519 public-key verification strict across edge PoPs without causing spurious 401 bursts.",
+      "p1": "Even well-maintained servers drift by tens of milliseconds across regions. Rejecting freshly minted tokens with zero leeway turns normal NTP drift between a control plane and an edge Worker into intermittent login loops.",
+      "p2": "Allow a tiny explicit leeway window strictly on the nbf (not-before) claim while keeping exp capped tightly and rotation states tracked explicitly across active, retiring, and revoked keys.",
+      "sidenote": "Keep leeway asymmetric or tightly bounded (for example 5–30 seconds). Large leeway windows silently weaken short-lived access-token revocation guarantees."
+    },
+    "v8IsolateStreaming": {
+      "title": "Streaming audit exports inside a 128 MB V8 isolate",
+      "summary": "Using keyset pagination and TransformStream JSONL instead of buffering full result sets in Worker memory.",
+      "p1": "Loading tens of thousands of audit records into an array before calling JSON.stringify works on a laptop and crashes edge isolates with out-of-memory kills. The response buffer alone doubles peak allocation when converting objects to UTF-8 bytes.",
+      "p2": "Fetching fixed batches ordered by an indexed cursor and encoding each line straight into a TransformStream keeps heap pressure flat regardless of total export length.",
+      "sidenote": "Avoid SQL OFFSET for large exports — PostgreSQL still scans and discards skipped rows on every page, slowing each subsequent batch linearly."
+    },
+    "argon2idMemoryBounds": {
+      "title": "Bounding WASM Argon2id cost in shared runtimes",
+      "summary": "Protecting authentication endpoints from CPU and memory exhaustion during concurrent password checks.",
+      "p1": "Memory-hard hashing protects stored credentials offline, but unbounded parallel login attempts can quickly starve a small container or isolate. Every password check allocates real megabytes until garbage collection catches up.",
+      "p2": "Apply distributed rate limiting before hashing, enforce a strict concurrency ceiling around Argon2id execution, and run a dummy hash verification when an account lookup misses so timing does not leak user existence.",
+      "sidenote": "Always check password byte length limits before calling Argon2id so multi-megabyte request bodies cannot spike hashing time."
+    },
+    "dpopAtomicNonce": {
+      "title": "Atomic single-use nonce consumption with Redis Lua",
+      "summary": "Eliminating check-then-delete replay races on proof-of-possession and single-use refresh tokens.",
+      "p1": "Issuing GET followed by DEL from application code creates a tiny window where two parallel requests with the same token both observe a valid entry. Under retries or replay bursts, both requests pass.",
+      "p2": "Executing read and delete inside a single Redis Lua script makes the transition strictly atomic on Redis's single-threaded command loop — only one caller receives the stored record while duplicates fail closed.",
+      "sidenote": "Bound nonce TTL strictly so unredeemed entries expire automatically instead of growing Redis memory without limit."
+    }
+  }
+}

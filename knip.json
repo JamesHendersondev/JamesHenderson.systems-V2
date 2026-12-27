@@ -3,7 +3,6 @@
   "ignore": ["open-next.config.ts"],
   "ignoreDependencies": [
     "@secretlint/secretlint-rule-preset-recommend",
-    "@fontsource-variable/newsreader",
     "@radix-ui/react-accordion"
   ],
   "ignoreExportsUsedInFile": true,
