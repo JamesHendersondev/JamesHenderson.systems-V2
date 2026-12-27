@@ -39,6 +39,7 @@ const AdminLeadsPage = async ({ params }: AdminLeadsPageProps) => {
         backToConsole: t("leads.backToConsole"),
         searchLabel: t("leads.searchLabel"),
         searchPlaceholder: t("leads.searchPlaceholder"),
+        showingLabel: t("leads.showingLabel"),
         colDate: t("leads.colDate"),
         colName: t("leads.colName"),
         colEmail: t("leads.colEmail"),
@@ -56,6 +57,10 @@ const AdminLeadsPage = async ({ params }: AdminLeadsPageProps) => {
         dialogExpires: t("leads.dialogExpires"),
         dialogLocale: t("leads.dialogLocale"),
         dialogMessage: t("leads.dialogMessage"),
+        replyEmail: t("leads.replyEmail"),
+        copyEmail: t("leads.copyEmail"),
+        emailCopied: t("leads.emailCopied"),
+        copyFailed: t("leads.copyFailed"),
         refresh: t("leads.refresh"),
       }}
     />

@@ -111,11 +111,17 @@ const envSchema = z
 
     if (data.UPSTASH_REDIS_REST_URL !== undefined) {
       const redisUrl = parseUrlSafe(data.UPSTASH_REDIS_REST_URL);
-      if (redisUrl === undefined || (isProd && redisUrl.protocol !== "https:")) {
+      if (redisUrl === undefined) {
         ctx.addIssue({
           code: "custom",
           path: ["UPSTASH_REDIS_REST_URL"],
-          message: isProd ? "Must be a valid https URL in production" : "Must be a valid URL",
+          message: "Must be a valid URL",
+        });
+      } else if (isProd && redisUrl.protocol !== "https:") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["UPSTASH_REDIS_REST_URL"],
+          message: "Must be a valid https URL in production",
         });
       }
     }

@@ -24,13 +24,35 @@ interface UpstashPipelineEntry {
   readonly error?: unknown;
 }
 
-export const checkRateLimit = async (options: RateLimitOptions): Promise<RateLimitResult> => {
-  const env =
-    options.redisUrl === undefined || options.redisToken === undefined ? getServerEnv() : null;
-  const baseUrl = (options.redisUrl ?? env?.UPSTASH_REDIS_REST_URL)?.trim().replace(/\/+$/, "");
-  const token = (options.redisToken ?? env?.UPSTASH_REDIS_REST_TOKEN)?.trim();
+interface ResolvedUpstashCredentials {
+  readonly url: string;
+  readonly token: string;
+}
 
-  if (!baseUrl || !token) {
+const resolveUpstashCredentials = (
+  explicitUrl?: string,
+  explicitToken?: string,
+): ResolvedUpstashCredentials => {
+  const env = explicitUrl === undefined || explicitToken === undefined ? getServerEnv() : null;
+  let rawUrl = (explicitUrl ?? env?.UPSTASH_REDIS_REST_URL)?.trim() ?? "";
+  let token = (explicitToken ?? env?.UPSTASH_REDIS_REST_TOKEN)?.trim() ?? "";
+
+  // Auto-recover if a TCP connection string (redis:// or rediss://) was configured instead of the REST URL
+  if (rawUrl.startsWith("redis://") || rawUrl.startsWith("rediss://")) {
+    try {
+      const parsed = new URL(rawUrl);
+      rawUrl = `https://${parsed.hostname}`;
+      if (!token && parsed.password) {
+        token = decodeURIComponent(parsed.password);
+      }
+    } catch {
+      // Fall through to error below
+    }
+  }
+
+  const url = rawUrl.replace(/\/+$/, "");
+
+  if (!url || !token) {
     throw new AppError("Upstash Redis rate-limiter credentials are missing", {
       status: 503,
       code: "RATE_LIMIT_UNAVAILABLE",
@@ -38,6 +60,22 @@ export const checkRateLimit = async (options: RateLimitOptions): Promise<RateLim
     });
   }
 
+  if (!url.startsWith("https://") && !url.startsWith("http://")) {
+    throw new AppError(
+      "UPSTASH_REDIS_REST_URL must start with https:// (copy from Upstash Console -> REST API tab, not the TCP redis:// string)",
+      {
+        status: 503,
+        code: "RATE_LIMIT_CONFIG_ERROR",
+        publicDetail: "Rate limiting configuration is invalid.",
+      },
+    );
+  }
+
+  return { url, token };
+};
+
+export const checkRateLimit = async (options: RateLimitOptions): Promise<RateLimitResult> => {
+  const { url: baseUrl, token } = resolveUpstashCredentials(options.redisUrl, options.redisToken);
   const fetchFn = options.fetchImpl ?? fetch;
   let response: Response;
 
