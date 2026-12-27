@@ -2,8 +2,19 @@ import type { SupportedCodeLang } from "@/components/ui/code-block";
 import { type FeaturedProject, featuredProjects } from "@/config/projects";
 import type { CaseStudySlug } from "@/server/contracts";
 
-export type StudyI18nKey = "axiomAuth" | "sonderixCore" | "aiCommit" | "jamesSystems";
-export type SchematicKind = "auth-gate" | "outbox-relay" | "commit-pipeline" | "monorepo-topology";
+export type StudyI18nKey =
+  | "axiomAuth"
+  | "sonderixCore"
+  | "aiCommit"
+  | "jamesSystems"
+  | "jamesSystemsV2";
+
+export type SchematicKind =
+  | "auth-gate"
+  | "outbox-relay"
+  | "commit-pipeline"
+  | "monorepo-topology"
+  | "unified-worker";
 
 export interface CaseStudyEntry {
   readonly project: FeaturedProject;
@@ -110,6 +121,39 @@ export const getProductionOrigin = (rawUrl?: string): URL => {
     throw new Error("NEXT_PUBLIC_SITE_URL must be a public https origin.");
   }
   return parsed;
+};`,
+    },
+  },
+  {
+    project: requireProject("james-systems-v2"),
+    i18nKey: "jamesSystemsV2",
+    year: "2026",
+    schematic: "unified-worker",
+    codeSnippet: {
+      filename: "security-session.ts",
+      lang: "typescript",
+      code: `export const resolveAuthSecrets = (overrides?: Partial<AuthSecrets>): AuthSecrets => {
+  const env = getServerEnv();
+  const passkey = (overrides?.passkey ?? env?.ADMIN_PASSKEY)?.trim();
+  const sessionSecret = (overrides?.sessionSecret ?? env?.ADMIN_SESSION_SECRET)?.trim();
+
+  if (!passkey || !sessionSecret) {
+    throw new AppError("ADMIN_PASSKEY or ADMIN_SESSION_SECRET is missing", {
+      status: 500,
+      code: "AUTH_CONFIG_ERROR",
+      publicDetail: "Authentication configuration is incomplete.",
+    });
+  }
+
+  if (passkey === sessionSecret) {
+    throw new AppError("ADMIN_SESSION_SECRET must differ from ADMIN_PASSKEY", {
+      status: 500,
+      code: "AUTH_CONFIG_ERROR",
+      publicDetail: "Authentication configuration is invalid.",
+    });
+  }
+
+  return { passkey, sessionSecret };
 };`,
     },
   },

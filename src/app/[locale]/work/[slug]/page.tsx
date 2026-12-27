@@ -6,6 +6,7 @@ import { AuthGateSvg } from "@/components/schematics/auth-gate-svg";
 import { CommitPipelineSvg } from "@/components/schematics/commit-pipeline-svg";
 import { MonorepoTopologySvg } from "@/components/schematics/monorepo-topology-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
+import { UnifiedWorkerSvg } from "@/components/schematics/unified-worker-svg";
 import { JsonLd } from "@/components/ui/json-ld";
 import { featuredProjects } from "@/config/projects";
 import { getSiteUrl } from "@/config/site";
@@ -48,6 +49,8 @@ const renderSchematic = (kind: SchematicKind, title: string, description: string
       return <CommitPipelineSvg title={title} description={description} />;
     case "monorepo-topology":
       return <MonorepoTopologySvg title={title} description={description} />;
+    case "unified-worker":
+      return <UnifiedWorkerSvg title={title} description={description} />;
   }
 };
 

@@ -223,7 +223,7 @@
       "retro": "Ich würde einen strukturierten JSON-Dry-Run einschließlich der genauen Anzahl maskierter Zeilen ergänzen und den Binärpfad im prepare-commit-msg-Hook dynamisch auflösen, statt den Repo-Pfad fest einzubetten."
     },
     "jamesSystems": {
-      "title": "JamesHenderson.systems",
+      "title": "JamesHenderson.systems V1",
       "headline": "Zweisprachiges Portfolio-Monorepo der Version 1 als Grundlage für die heutige Einzel-App-Architektur der Version 2.",
       "summary": "Turborepo-Monorepo mit separater Next.js-16-Webanwendung (Englisch und Deutsch, je zwölf JSON-Namespaces), Hono-v4-Cloudflare-Worker-API, gemeinsam genutzten Zod-Verträgen, Drizzle-Neon-PostgreSQL und Playwright-E2E-Tests.",
       "role": "Alleiniger Full-Stack-Entwickler",
@@ -272,6 +272,57 @@
       "failureBody": "Das v1-Audit deckte konkrete Mängel auf: fest eingebettete Passkey-Fallbacks in Admin-Routen, Fail-Open-Ed25519-Prüfung ohne ED25519_PUBLIC_KEY, doppelte CSP-Header aus next.config.ts und proxy.ts, ein statisches Salt (AXIOM_SALT_2026) auf rohen IPs, ein stiller In-Memory-Map-Fallback im Rate-Limiter, HTTP-400-Catch-All-Fehlerbehandlung, unescaped JSON-LD, ein nicht eingebundener Hold-Button auf der Landingpage, ein Tippfehler bei aseStudyHref und statische Messwerte, die als CRUX_RUM-Daten ausgegeben wurden. Version 2 behebt jeden dieser Punkte.",
       "verificationSummary": "Direkt anhand des v1-Snapshots überprüft: 1 Vitest-Vertragsdatei (7 Testfälle in packages/contracts/src/contact.contract.test.ts) und 1 Playwright-E2E-Datei (4 Tests in e2e/portfolio.spec.ts; der Selektor #hold-progress-bar passt nicht mehr zu hold-button.tsx). Version 2 erweitert die Unit-Tests auf 12 Vitest-Suiten mit 52 Testfällen.",
       "retro": "Version 2 setzt jede Audit-Lehre um: ein einzelnes Worker-Deployment, keine Fallback-Secrets, Kürzung auf /24 bei IPv4 und /48 bei IPv6 mit Server-Pepper, einschichtige Nonce-CSP mit x-nonce-Weiterleitung, JSON-LD mit korrekt maskierten Sonderzeichen, vollständige Sitemap sowie Sperrregeln für Admin-Seiten in der robots.txt, Fail-Closed-Ratenbegrenzung mit Redis und echte CI-Build-Metadaten."
+    },
+    "jamesSystemsV2": {
+      "title": "JamesHenderson.systems V2",
+      "headline": "Einheitliche Next.js-16-Edge-Architektur mit Fail-Closed-Sicherheit und technischer Ästhetik.",
+      "summary": "Bereitstellung als einzelner Next.js-16-Worker auf Cloudflare Workers via OpenNext mit dynamischen zweisprachigen Notizen, selbst gehostetem ALTCHA-Proof-of-Work und barrierefreiem Design.",
+      "role": "Alleiniger Full-Stack-Entwickler",
+      "projectType": "Produktions-Webplattform",
+      "overviewBody": "Version 2 führt das frühere Dual-Worker-Monorepo zu einer einzigen Next.js-16-Anwendung auf Cloudflare Workers zusammen. Sie bietet ein technisches Designsystem mit hellem Zeichenpapier- und dunklem Blueprint-Modus, selbst gehostetes ALTCHA-Proof-of-Work, Subnet-Hashing für /24- und /48-Präfixe mit Server-Pepper, Fail-Closed-Ratenbegrenzung mit Upstash Redis und eine geschützte Admin-Konsole für Anfragen und technische Notizen.",
+      "whyHeading": "Warum eine einheitliche Architektur gewählt wurde",
+      "whyBody": "Der Betrieb zweier getrennter Worker für Web und API führte zu unnötigen CORS-Anfragen, Deployment-Aufwand und Konfigurationsabweichungen. Die Zusammenführung in eine einzige Next.js-16-Laufzeitumgebung behält saubere Modulgrenzen bei, eliminiert Latenzen zwischen den Workern und stellt automatisierte Qualitätsprüfungen sicher.",
+      "nodes": {
+        "n1": {
+          "label": "App Shell (Next.js 16)",
+          "contract": "Liefert zweisprachige Server-Komponenten mit isolierten Sprachpaketen, Nonce-CSP in proxy.ts und semantischen Design-Tokens.",
+          "failure": "Unbehandelte Fehler fangen lokale Error-Boundaries ab; unbekannte Pfade leiten auf gestaltete 404-Seiten."
+        },
+        "n2": {
+          "label": "Sicherheits-Gate & ALTCHA",
+          "contract": "Prüft Same-Origin-Header, löst und verifiziert SHA-256-Proof-of-Work-Aufgaben und hasht Subnetze vor dem Schreiben in die Datenbank.",
+          "failure": "Abgelaufene Aufgaben oder manipulierte Origins werden sofort mit 403 oder 422 Problem Details abgewiesen."
+        },
+        "n3": {
+          "label": "Datenbank & Konsole",
+          "contract": "Drizzle ORM über Neon PostgreSQL mit CHECK-Constraints, automatischer 90-Tage-Löschung und geschützter Admin-Konsole mit __Host-Cookies.",
+          "failure": "Unauthentifizierte Zugriffe auf Admin-Routen scheitern geschlossen mit 401, ohne die Datenbank abzufragen."
+        }
+      },
+      "adrs": {
+        "a1": {
+          "decision": "Einzelner einheitlicher Cloudflare Worker",
+          "chosenOver": "Dual-Worker-Monorepo (v1)",
+          "reason": "Vermeidet CORS-Preflights zwischen Workern, Rewrite-Hops und doppelte Bereitstellungspipelines.",
+          "tradeOff": "Server- und Client-Code liegen in einem Projekt und erfordern disziplinierte Verzeichnisgrenzen."
+        },
+        "a2": {
+          "decision": "Selbst gehostetes ALTCHA-Proof-of-Work",
+          "chosenOver": "Drittanbieter wie reCAPTCHA oder Turnstile",
+          "reason": "Schützt das Kontaktformular vor automatisierter Überflutung ohne externe Tracking-Cookies oder Fremdskripte.",
+          "tradeOff": "Erfordert eine kurze clientseitige Rechenzeit vor dem Absenden des Formulars."
+        },
+        "a3": {
+          "decision": "Strenge Fail-Closed-Ratenbegrenzung",
+          "chosenOver": "In-Memory-Fallback-Maps",
+          "reason": "Stellt sicher, dass Ratenbegrenzungen Isolat-Neustarts überstehen, ohne Sicherheitslücken bei Redis-Ausfällen zu öffnen.",
+          "tradeOff": "Setzt die Erreichbarkeit von Upstash Redis voraus und liefert 503 bei Nichtverfügbarkeit."
+        }
+      },
+      "failureTitle": "Timing-Lecks, Umgehung von Ratenbegrenzungen und Speicherüberlauf",
+      "failureBody": "Version 2 behebt Schwachstellen aus Version 1: Timing-Angriffe werden durch crypto.timingSafeEqual verhindert, unsichere In-Memory-Fallbacks durch strikte Redis-Zähler ersetzt und große Anfragedatenmengen durch Byte-Limits im Stream begrenzt.",
+      "verificationSummary": "12 Vitest-Testsuiten (52 Testfälle), echte Neon-PostgreSQL-Integrationstests (db.integration.test.ts), Prüfungen mehrerer Bildschirmgrößen (360px bis 1440px) und automatisierte Barrierefreiheitsprüfungen mit axe-core nach WCAG 2.2 AA.",
+      "retro": "Zukünftige Versionen könnten optimistische UI-Aktualisierungen im Notizen-Manager ergänzen und Markdown serverseitig mit Edge-kompatiblem MDX kompilieren."
     }
   }
 }

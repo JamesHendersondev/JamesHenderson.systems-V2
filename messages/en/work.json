@@ -223,7 +223,7 @@
       "retro": "I would add a structured dry-run JSON summary including exact redacted line counts and make the prepare-commit-msg hook resolve its binary path dynamically rather than embedding an absolute repo root path."
     },
     "jamesSystems": {
-      "title": "JamesHenderson.systems",
+      "title": "JamesHenderson.systems V1",
       "headline": "Bilingual portfolio v1 monorepo that informed this single-app v2 architecture.",
       "summary": "Turborepo monorepo separating a Next.js 16 web app (EN/DE, 12 JSON namespaces each), Hono v4 Cloudflare Worker API, shared Zod contracts, Drizzle Neon PostgreSQL, and Playwright E2E checks.",
       "role": "Solo Full-Stack Engineer",
@@ -272,6 +272,57 @@
       "failureBody": "Auditing v1 surfaced concrete defects: hardcoded passkey fallbacks in admin routes, fail-open Ed25519 verification when ED25519_PUBLIC_KEY was missing, duplicate CSP headers from both next.config.ts and proxy.ts, a static salt (AXIOM_SALT_2026) on raw IPs, silent in-memory Map rate-limit fallback, HTTP 400 catch-all error wrapping, unescaped JSON-LD, an unwired landing HoldButton, an aseStudyHref typo, and static numbers labeled CRUX_RUM. V2 fixes every one.",
       "verificationSummary": "Audited directly from the v1 snapshot: 1 Vitest contract file (7 specs in packages/contracts/src/contact.contract.test.ts) and 1 Playwright E2E file (4 tests in e2e/portfolio.spec.ts, noting the #hold-progress-bar selector no longer matches hold-button.tsx). Version 2 expands unit coverage to 12 Vitest suites / 52 specs.",
       "retro": "V2 applies every v1 audit lesson: single unified Worker deployment, zero fallback secrets, /24 IPv4 and /48 IPv6 subnet truncation with a secret pepper, single-layer nonce CSP with x-nonce forwarding, escaped JSON-LD, full sitemap and admin robots blocks, fail-closed Redis limiting, and CI-generated build provenance."
+    },
+    "jamesSystemsV2": {
+      "title": "JamesHenderson.systems V2",
+      "headline": "Unified Next.js 16 edge architecture with fail-closed security and Tufte drafting aesthetics.",
+      "summary": "Single-worker Next.js 16 App Router deployment on Cloudflare Workers via OpenNext, integrating dynamic bilingual PostgreSQL notes, self-hosted ALTCHA proof-of-work, and automated accessibility gates.",
+      "role": "Solo Full-Stack Engineer",
+      "projectType": "Production web platform",
+      "overviewBody": "Version 2 collapses the dual-worker monorepo from Version 1 into a single cohesive Next.js 16 application running on Cloudflare Workers. It introduces an architectural drafting design system in light drafting paper and dark blueprint modes, self-hosted ALTCHA proof-of-work challenge verification, /24 and /48 IP subnet hashing with a secret server pepper, fail-closed Upstash Redis rate limiting, and an authenticated operator console for managing inquiries and technical monographs.",
+      "whyHeading": "Why collapse to a unified architecture",
+      "whyBody": "Operating two separate Workers for web and API introduced unnecessary CORS hops, deployment coordination overhead, and configuration drift for a portfolio. Unifying presentation and API into one Next.js 16 runtime preserves strict domain boundaries under server modules while eliminating cross-worker latency, reducing cold-start overhead, and establishing zero-warning automated quality gates.",
+      "nodes": {
+        "n1": {
+          "label": "App Shell (Next.js 16)",
+          "contract": "Serves bilingual RSC pages with route-scoped message bundles, single-layer nonce CSP in proxy.ts, and semantic drafting design tokens.",
+          "failure": "Uncaught exceptions trigger localized error boundaries, while unknown paths route to custom 404 sheets."
+        },
+        "n2": {
+          "label": "Security Gate & ALTCHA",
+          "contract": "Validates same-origin CSRF headers, solves and verifies SHA-256 proof-of-work challenges, and hashes subnets before database writes.",
+          "failure": "Expired challenges or forged origins reject immediately with 403 or 422 Problem Details."
+        },
+        "n3": {
+          "label": "Database & Console",
+          "contract": "Drizzle ORM over Neon PostgreSQL with CHECK constraints, 90-day auto-expiry, and an authenticated operator console with __Host- cookies.",
+          "failure": "Unauthenticated access to operator routes fails closed with 401 without contacting the database."
+        }
+      },
+      "adrs": {
+        "a1": {
+          "decision": "Single unified Cloudflare Worker",
+          "chosenOver": "Dual-worker monorepo (v1)",
+          "reason": "Eliminates cross-worker CORS preflights, URL rewrite hops, and dual deploy pipelines.",
+          "tradeOff": "Server and client code reside in one repository requiring disciplined directory boundaries."
+        },
+        "a2": {
+          "decision": "Self-hosted ALTCHA Proof-of-Work",
+          "chosenOver": "Third-party reCAPTCHA or Turnstile",
+          "reason": "Protects the contact endpoint against automated bot submissions without external tracking cookies or third-party scripts.",
+          "tradeOff": "Adds a brief client-side proof-of-work computation before form submission."
+        },
+        "a3": {
+          "decision": "Strict fail-closed rate limiting",
+          "chosenOver": "In-memory fallback maps",
+          "reason": "Guarantees rate limits survive edge isolate recycles without creating security bypasses when Redis degrades.",
+          "tradeOff": "Requires Upstash Redis availability, returning 503 if the rate-limiter is unreachable."
+        }
+      },
+      "failureTitle": "Timing leaks, rate-limit bypasses, and isolate memory spikes",
+      "failureBody": "Version 2 eliminates subtle flaws from Version 1: timing vulnerabilities are resolved with crypto.timingSafeEqual on HMAC digests, in-memory rate limiting fallbacks are replaced with strict fail-closed Redis counters, and large request bodies are bounded with stream-level byte limits.",
+      "verificationSummary": "12 Vitest suites (52 unit specs), real Neon PostgreSQL integration tests (db.integration.test.ts), multi-viewport responsive sweeps (360px to 1440px), and automated axe-core WCAG 2.2 AA accessibility audits.",
+      "retro": "Future iterations could add optimistic UI updates in the operator notes manager and compile Markdown on demand with edge-compatible MDX compilation rather than storing structured paragraph fields."
     }
   }
 }

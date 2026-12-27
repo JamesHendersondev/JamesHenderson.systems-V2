@@ -39,6 +39,8 @@ const CASE_STUDY_ROUTES = [
   "/de/work/ai-commit",
   "/work/james-systems",
   "/de/work/james-systems",
+  "/work/james-systems-v2",
+  "/de/work/james-systems-v2",
 ] as const;
 
 const assertRoutesAcrossViewports = async (page: Page, routes: readonly string[]) => {
