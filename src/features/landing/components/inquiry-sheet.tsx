@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
@@ -67,16 +67,96 @@ const clearFieldError = (prev: InquiryFieldErrors, field: InquiryFieldKey): Inqu
 };
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
+type AltchaState = "unsolved" | "solving" | "verified" | "failed";
+
+const solveChallenge = async (
+  challenge: string,
+  salt: string,
+  maxNumber: number,
+): Promise<number | null> => {
+  const enc = new TextEncoder();
+  const hexTarget = challenge.toLowerCase();
+
+  for (let num = 0; num <= maxNumber; num++) {
+    const data = enc.encode(`${salt}${num}`);
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    const hex = Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    if (hex === hexTarget) {
+      return num;
+    }
+  }
+  return null;
+};
 
 const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
-  const [altchaToken] = useState("");
+  const [altchaToken, setAltchaToken] = useState("");
+  const [altchaStatus, setAltchaStatus] = useState<AltchaState>("unsolved");
   const [fieldErrors, setFieldErrors] = useState<InquiryFieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [bannerMessage, setBannerMessage] = useState("");
+
+  const triggerVerification = useCallback(async () => {
+    if (altchaStatus === "solving" || altchaStatus === "verified") {
+      return;
+    }
+    setAltchaStatus("solving");
+
+    try {
+      const res = await fetch("/api/altcha", {
+        method: "GET",
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (!res.ok) {
+        setAltchaStatus("failed");
+        return;
+      }
+
+      const challenge = (await res.json()) as {
+        readonly algorithm: string;
+        readonly challenge: string;
+        readonly maxnumber: number;
+        readonly salt: string;
+        readonly signature: string;
+      };
+
+      const solvedNumber = await solveChallenge(
+        challenge.challenge,
+        challenge.salt,
+        challenge.maxnumber,
+      );
+
+      if (solvedNumber === null) {
+        setAltchaStatus("failed");
+        return;
+      }
+
+      const payload = {
+        algorithm: challenge.algorithm,
+        challenge: challenge.challenge,
+        number: solvedNumber,
+        salt: challenge.salt,
+        signature: challenge.signature,
+      };
+
+      const base64Token = btoa(JSON.stringify(payload));
+      setAltchaToken(base64Token);
+      setAltchaStatus("verified");
+    } catch {
+      setAltchaStatus("failed");
+    }
+  }, [altchaStatus]);
+
+  useEffect(() => {
+    void triggerVerification();
+  }, [triggerVerification]);
 
   const validateSingleField = (field: "name" | "email" | "message") => {
     const result = validateInquiryDraft({
@@ -268,6 +348,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       hasError={fieldErrors.name !== undefined}
                       aria-invalid={fieldErrors.name !== undefined}
                       aria-describedby={fieldErrors.name !== undefined ? "err-name" : undefined}
+                      onFocus={() => void triggerVerification()}
                       onBlur={() => validateSingleField("name")}
                       onChange={(event) => {
                         setName(event.target.value);
@@ -296,6 +377,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       hasError={fieldErrors.email !== undefined}
                       aria-invalid={fieldErrors.email !== undefined}
                       aria-describedby={fieldErrors.email !== undefined ? "err-email" : undefined}
+                      onFocus={() => void triggerVerification()}
                       onBlur={() => validateSingleField("email")}
                       onChange={(event) => {
                         setEmailInput(event.target.value);
@@ -324,6 +406,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       aria-describedby={
                         fieldErrors.message !== undefined ? "err-message" : undefined
                       }
+                      onFocus={() => void triggerVerification()}
                       onBlur={() => validateSingleField("message")}
                       onChange={(event) => {
                         setMessage(event.target.value);
@@ -345,11 +428,21 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     )}
                   </div>
 
-                  <div className="rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs leading-relaxed text-ink-muted">
+                  <div className="flex items-center justify-between rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs text-ink-muted">
                     <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
                       {labels.verificationLabel}
                     </span>
-                    <p className="mt-0.5">{labels.verificationPending}</p>
+                    <span className="font-mono text-xs">
+                      {altchaStatus === "verified" ? (
+                        <span className="text-verified">✓ Verified (Proof-of-Work)</span>
+                      ) : altchaStatus === "solving" ? (
+                        <span className="text-signal-text">Verifying human session…</span>
+                      ) : altchaStatus === "failed" ? (
+                        <span className="text-error">Unavailable — email directly</span>
+                      ) : (
+                        <span>Ready</span>
+                      )}
+                    </span>
                   </div>
 
                   {status === "error" && bannerMessage !== "" && (
@@ -367,7 +460,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       type="submit"
                       size="lg"
                       variant="primary"
-                      disabled={isBusy}
+                      disabled={isBusy || altchaStatus === "solving"}
                       className="w-full sm:w-auto sm:self-start"
                     >
                       <span>{isBusy ? labels.submitting : labels.submit}</span>
