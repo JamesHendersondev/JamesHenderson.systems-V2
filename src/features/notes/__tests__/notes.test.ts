@@ -1,41 +1,58 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { getNoteBySlug, LAB_NOTES } from "@/features/notes/data/notes";
-import { filterNotes, parseNoteTopic, parseSearchQuery } from "@/features/notes/lib/notes-filter";
-import { NoteMetadataSchema } from "@/server/contracts";
-import enNotes from "../../../../messages/en/notes.json";
+import {
+  filterNotes,
+  parseNoteTopic,
+  parseSearchQuery,
+  type SearchableNote,
+} from "@/features/notes/lib/notes-filter";
+import { AdminNoteSchema } from "@/server/contracts";
 
 const PUBLIC_ROOT = path.resolve(import.meta.dirname, "../../../../public");
 
-describe("notes assets & metadata", () => {
-  it("verifies plate assets exist and all 5 notes pass NoteMetadataSchema", () => {
+describe("notes assets & AdminNoteSchema", () => {
+  it("verifies plate assets exist and validates note payloads", () => {
     expect(existsSync(path.join(PUBLIC_ROOT, "images/plates/notes-archival-binder.webp"))).toBe(
       true,
     );
     expect(existsSync(path.join(PUBLIC_ROOT, "images/plates/empty-state-blueprint.webp"))).toBe(
       true,
     );
-    expect(LAB_NOTES).toHaveLength(5);
 
-    for (const note of LAB_NOTES) {
-      const copy = enNotes.entries[note.i18nKey];
-      const parsed = NoteMetadataSchema.safeParse({
-        id: note.id,
-        slug: note.slug,
-        title: copy.title,
-        summary: copy.summary,
-        topic: note.topic,
-        publishedAt: note.publishedAt,
-        readTimeMinutes: note.readTimeMinutes,
-        locale: "en",
-        relatedCaseStudySlug: note.relatedCaseStudySlug,
-      });
-      expect(parsed.success, `Invalid metadata for ${note.slug}`).toBe(true);
+    const valid = AdminNoteSchema.safeParse({
+      slug: "outbox-cache-race",
+      topic: "distributed-systems",
+      titleEn: "Outbox race",
+      titleDe: "Outbox-Rennen",
+      summaryEn: "Short summary",
+      summaryDe: "Kurze Zusammenfassung",
+      p1En: "Paragraph one",
+      p1De: "Absatz eins",
+      p2En: "Paragraph two",
+      p2De: "Absatz zwei",
+      publishedAt: "2026-12-27",
+      relatedCaseStudySlug: "",
+    });
+    expect(valid.success).toBe(true);
+    if (valid.success) {
+      expect(valid.data.relatedCaseStudySlug).toBeUndefined();
     }
 
-    expect(getNoteBySlug("outbox-cache-race")?.id).toBe("01");
-    expect(getNoteBySlug("missing-note")).toBeNull();
+    const badSlug = AdminNoteSchema.safeParse({
+      slug: "Bad Slug!",
+      topic: "security",
+      titleEn: "Title",
+      titleDe: "Titel",
+      summaryEn: "Summary",
+      summaryDe: "Zusammenfassung",
+      p1En: "Paragraph one",
+      p1De: "Absatz eins",
+      p2En: "Paragraph two",
+      p2De: "Absatz zwei",
+      publishedAt: "2026-12-27",
+    });
+    expect(badSlug.success).toBe(false);
   });
 });
 
@@ -46,16 +63,25 @@ describe("notes filter helpers", () => {
     expect(parseSearchQuery("  paseto  ")).toBe("paseto");
     expect(parseSearchQuery("a".repeat(200))).toHaveLength(120);
 
-    const searchable = LAB_NOTES.map((note) => ({
-      id: note.id,
-      slug: note.slug,
-      topic: note.topic,
-      title: enNotes.entries[note.i18nKey].title,
-      summary: enNotes.entries[note.i18nKey].summary,
-    }));
+    const searchable: readonly SearchableNote[] = [
+      {
+        id: "01",
+        slug: "outbox-cache-race",
+        topic: "distributed-systems",
+        title: "Outbox cache race",
+        summary: "Transactional outbox details",
+      },
+      {
+        id: "02",
+        slug: "v8-isolate-streaming",
+        topic: "edge-runtime",
+        title: "V8 streaming",
+        summary: "Keyset pagination stream",
+      },
+    ];
 
-    expect(filterNotes(searchable, "all", "")).toHaveLength(5);
-    expect(filterNotes(searchable, "cryptography", "")).toHaveLength(2);
+    expect(filterNotes(searchable, "all", "")).toHaveLength(2);
+    expect(filterNotes(searchable, "edge-runtime", "")).toHaveLength(1);
     expect(filterNotes(searchable, "all", "stream").map((n) => n.slug)).toEqual([
       "v8-isolate-streaming",
     ]);

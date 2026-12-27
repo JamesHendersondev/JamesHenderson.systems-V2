@@ -1,3 +1,4 @@
+/* cspell:words sidenote sidenotes */
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
@@ -50,7 +51,7 @@ interface AdminNotesManagerProps {
   readonly labels: AdminNotesManagerLabels;
 }
 
-const EMPTY_FORM: AdminNoteInput = {
+const buildEmptyForm = (): AdminNoteInput => ({
   slug: "",
   topic: "distributed-systems",
   publishedAt: new Date().toISOString().slice(0, 10),
@@ -68,30 +69,45 @@ const EMPTY_FORM: AdminNoteInput = {
   codeFilename: "",
   codeLang: "typescript",
   codeSnippet: "",
-};
+});
 
 const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
   const [notes, setNotes] = useState<readonly AdminNoteDto[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<AdminNoteInput>(EMPTY_FORM);
+  const [form, setForm] = useState<AdminNoteInput>(buildEmptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   const fetchNotes = useCallback(async () => {
     setLoading(true);
+    setLoadError("");
     try {
       const res = await fetch("/api/admin/notes", { cache: "no-store" });
-      if (res.ok) {
-        const body = (await res.json()) as {
-          readonly notes: readonly AdminNoteDto[];
-        };
-        setNotes(body.notes);
+      if (res.status === 401) {
+        setLoadError("Sign in on /admin to manage notes.");
+        return;
       }
+      if (!res.ok) {
+        const problem = (await res.json().catch(() => null)) as {
+          readonly detail?: unknown;
+        } | null;
+        setLoadError(
+          typeof problem?.detail === "string"
+            ? problem.detail
+            : "Could not load notes. Run `pnpm check:services` to ensure the database schema is synced.",
+        );
+        return;
+      }
+      const body = (await res.json()) as {
+        readonly notes: readonly AdminNoteDto[];
+      };
+      setNotes(body.notes);
     } catch {
-      setErrorMsg("Failed to load notes");
+      setLoadError("Failed to connect to /api/admin/notes.");
     } finally {
       setLoading(false);
     }
@@ -103,7 +119,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
 
   const openNewDialog = () => {
     setEditingId(null);
-    setForm(EMPTY_FORM);
+    setForm(buildEmptyForm());
     setErrorMsg("");
     setDialogOpen(true);
   };
@@ -144,7 +160,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
         setNotes((prev) => prev.filter((n) => n.id !== id));
       }
     } catch {
-      // Handled silently
+      setLoadError("Failed to delete note.");
     }
   };
 
@@ -167,7 +183,18 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
       if (!res.ok) {
         const problem = (await res.json().catch(() => null)) as {
           readonly detail?: unknown;
+          readonly fields?: Readonly<Record<string, string>>;
         } | null;
+
+        if (problem?.fields !== undefined) {
+          const summary = Object.entries(problem.fields)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join(" · ");
+          if (summary !== "") {
+            setErrorMsg(summary);
+            return;
+          }
+        }
         setErrorMsg(typeof problem?.detail === "string" ? problem.detail : "Save failed");
         return;
       }
@@ -213,6 +240,16 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
         </div>
 
         <SectionIndex label={labels.eyebrow} heading={labels.title} headingLevel="h1" />
+
+        {loadError !== "" && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-4 text-sm text-error"
+          >
+            <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{loadError}</span>
+          </div>
+        )}
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full max-w-md">
@@ -304,9 +341,14 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
             <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
             <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(94vw,740px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-md border border-rule bg-surface p-6 shadow-sm sm:p-8">
               <div className="flex items-center justify-between border-b border-rule pb-4">
-                <Dialog.Title className="text-lg font-semibold text-ink">
-                  {editingId ? labels.editNote : labels.newNote}
-                </Dialog.Title>
+                <div>
+                  <Dialog.Title className="text-lg font-semibold text-ink">
+                    {editingId ? labels.editNote : labels.newNote}
+                  </Dialog.Title>
+                  <Dialog.Description className="sr-only">
+                    {editingId ? labels.editNote : labels.newNote}
+                  </Dialog.Description>
+                </div>
                 <Dialog.Close asChild>
                   <Button size="icon" variant="ghost">
                     <X aria-hidden="true" className="h-4 w-4" />
@@ -590,6 +632,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       <option value="bash">bash</option>
                       <option value="json">json</option>
                       <option value="sql">sql</option>
+                      <option value="yaml">yaml</option>
                     </select>
                   </div>
                 </div>
@@ -606,7 +649,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                     rows={4}
                     value={form.codeSnippet ?? ""}
                     onChange={(e) => setForm((p) => ({ ...p, codeSnippet: e.target.value }))}
-                    className="w-full font-mono rounded-sm border border-rule bg-surface p-2 text-xs text-ink"
+                    className="w-full rounded-sm border border-rule bg-surface p-2 font-mono text-xs text-ink"
                   />
                 </div>
 

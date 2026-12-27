@@ -3,6 +3,7 @@ import { AdminNoteDtoSchema, AdminNoteSchema } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
 import { AppError, createProblemResponse } from "@/server/errors";
+import { logger } from "@/server/logger";
 import { readJsonWithLimit } from "@/server/security/body-limit";
 import { verifySameOrigin } from "@/server/security/origin-guard";
 import {
@@ -24,6 +25,44 @@ const assertAuthenticatedOperator = (request: Request): void => {
       publicDetail: "Authentication required.",
     });
   }
+};
+
+const extractFieldErrors = (
+  issues: readonly {
+    readonly path: readonly PropertyKey[];
+    readonly message: string;
+  }[],
+): Record<string, string> => {
+  const fields: Record<string, string> = {};
+  for (const issue of issues) {
+    const key = issue.path[0];
+    if (typeof key === "string" && fields[key] === undefined) {
+      fields[key] = issue.message;
+    }
+  }
+  return fields;
+};
+
+const toNullableText = (value: string | undefined): string | null => {
+  if (value === undefined) {
+    return null;
+  }
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed;
+};
+
+const isUniqueViolation = (error: unknown): boolean => {
+  if (typeof error !== "object" || error === null) {
+    return false;
+  }
+  const record = error as { readonly code?: unknown; readonly cause?: unknown };
+  if (record.code === "23505") {
+    return true;
+  }
+  if (typeof record.cause === "object" && record.cause !== null) {
+    return (record.cause as { readonly code?: unknown }).code === "23505";
+  }
+  return false;
 };
 
 export const GET = async (request: Request): Promise<Response> => {
@@ -63,6 +102,7 @@ export const GET = async (request: Request): Promise<Response> => {
       { status: 200, headers: { "cache-control": "no-store" } },
     );
   } catch (error) {
+    logger.error({ err: error }, "Failed to fetch admin notes");
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -75,10 +115,13 @@ export const POST = async (request: Request): Promise<Response> => {
     const rawBody = await readJsonWithLimit(request, MAX_NOTE_BODY_BYTES);
     const parsed = AdminNoteSchema.safeParse(rawBody);
     if (!parsed.success) {
+      const fields = extractFieldErrors(parsed.error.issues);
+      const firstError = Object.values(fields)[0] ?? "Invalid note form submission.";
       throw new AppError("Invalid note payload", {
         status: 422,
         code: "VALIDATION_ERROR",
-        publicDetail: "Invalid note form submission.",
+        publicDetail: firstError,
+        fields,
       });
     }
 
@@ -96,10 +139,13 @@ export const POST = async (request: Request): Promise<Response> => {
         p1De: parsed.data.p1De,
         p2En: parsed.data.p2En,
         p2De: parsed.data.p2De,
-        sidenoteEn: parsed.data.sidenoteEn ?? null,
-        sidenoteDe: parsed.data.sidenoteDe ?? null,
-        codeSnippet: parsed.data.codeSnippet ?? null,
-        codeFilename: parsed.data.codeFilename ?? null,
+        sidenoteEn: toNullableText(parsed.data.sidenoteEn),
+        sidenoteDe: toNullableText(parsed.data.sidenoteDe),
+        codeSnippet:
+          parsed.data.codeSnippet !== undefined && parsed.data.codeSnippet.trim() !== ""
+            ? parsed.data.codeSnippet
+            : null,
+        codeFilename: toNullableText(parsed.data.codeFilename),
         codeLang: parsed.data.codeLang,
         readTimeMinutes: parsed.data.readTimeMinutes,
         relatedCaseStudySlug: parsed.data.relatedCaseStudySlug ?? null,
@@ -109,6 +155,17 @@ export const POST = async (request: Request): Promise<Response> => {
 
     return Response.json({ created: true, note: inserted[0] }, { status: 201 });
   } catch (error) {
+    if (isUniqueViolation(error)) {
+      return createProblemResponse(
+        new AppError("Duplicate note slug", {
+          status: 409,
+          code: "CONFLICT",
+          publicDetail: "A note with that slug already exists.",
+        }),
+        { instance: "/api/admin/notes" },
+      );
+    }
+    logger.error({ err: error }, "Failed to create admin note");
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -131,10 +188,13 @@ export const PUT = async (request: Request): Promise<Response> => {
     const rawBody = await readJsonWithLimit(request, MAX_NOTE_BODY_BYTES);
     const parsed = AdminNoteSchema.safeParse(rawBody);
     if (!parsed.success) {
+      const fields = extractFieldErrors(parsed.error.issues);
+      const firstError = Object.values(fields)[0] ?? "Invalid note form submission.";
       throw new AppError("Invalid note payload", {
         status: 422,
         code: "VALIDATION_ERROR",
-        publicDetail: "Invalid note form submission.",
+        publicDetail: firstError,
+        fields,
       });
     }
 
@@ -152,10 +212,13 @@ export const PUT = async (request: Request): Promise<Response> => {
         p1De: parsed.data.p1De,
         p2En: parsed.data.p2En,
         p2De: parsed.data.p2De,
-        sidenoteEn: parsed.data.sidenoteEn ?? null,
-        sidenoteDe: parsed.data.sidenoteDe ?? null,
-        codeSnippet: parsed.data.codeSnippet ?? null,
-        codeFilename: parsed.data.codeFilename ?? null,
+        sidenoteEn: toNullableText(parsed.data.sidenoteEn),
+        sidenoteDe: toNullableText(parsed.data.sidenoteDe),
+        codeSnippet:
+          parsed.data.codeSnippet !== undefined && parsed.data.codeSnippet.trim() !== ""
+            ? parsed.data.codeSnippet
+            : null,
+        codeFilename: toNullableText(parsed.data.codeFilename),
         codeLang: parsed.data.codeLang,
         readTimeMinutes: parsed.data.readTimeMinutes,
         relatedCaseStudySlug: parsed.data.relatedCaseStudySlug ?? null,
@@ -175,6 +238,17 @@ export const PUT = async (request: Request): Promise<Response> => {
 
     return Response.json({ updated: true, id }, { status: 200 });
   } catch (error) {
+    if (isUniqueViolation(error)) {
+      return createProblemResponse(
+        new AppError("Duplicate note slug", {
+          status: 409,
+          code: "CONFLICT",
+          publicDetail: "A note with that slug already exists.",
+        }),
+        { instance: "/api/admin/notes" },
+      );
+    }
+    logger.error({ err: error }, "Failed to update admin note");
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -207,6 +281,7 @@ export const DELETE = async (request: Request): Promise<Response> => {
 
     return Response.json({ deleted: true, id }, { status: 200 });
   } catch (error) {
+    logger.error({ err: error }, "Failed to delete admin note");
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };

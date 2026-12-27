@@ -31,7 +31,6 @@ loadEnvFile(".env");
 const green = (text) => `\x1b[32m${text}\x1b[0m`;
 const red = (text) => `\x1b[31m${text}\x1b[0m`;
 const cyan = (text) => `\x1b[36m${text}\x1b[0m`;
-const dim = (text) => `\x1b[2m${text}\x1b[0m`;
 
 const normalizeRedisUrl = (rawUrl, rawToken) => {
   let url = (rawUrl || "").trim();
@@ -234,85 +233,11 @@ const testPostgres = async () => {
       )
     `;
 
-    const countNotes = await sql`SELECT count(*)::int AS count FROM notes`;
-    const notesCount = countNotes[0]?.count ?? 0;
-
-    if (notesCount === 0) {
-      process.stdout.write(
-        `  ${dim("Seeding 5 baseline lab notes into PostgreSQL table notes...")}\n`,
-      );
-      const enNotes = JSON.parse(
-        readFileSync(path.resolve(import.meta.dirname, "../messages/en/notes.json"), "utf8"),
-      );
-      const deNotes = JSON.parse(
-        readFileSync(path.resolve(import.meta.dirname, "../messages/de/notes.json"), "utf8"),
-      );
-
-      const baseline = [
-        {
-          slug: "outbox-cache-race",
-          topic: "distributed-systems",
-          publishedAt: "2026-10-14",
-          readTime: 6,
-          related: "sonderix-core",
-          key: "outboxCacheRace",
-        },
-        {
-          slug: "paseto-clock-skew",
-          topic: "cryptography",
-          publishedAt: "2026-11-02",
-          readTime: 5,
-          related: "axiom-auth",
-          key: "pasetoClockSkew",
-        },
-        {
-          slug: "v8-isolate-streaming",
-          topic: "edge-runtime",
-          publishedAt: "2026-11-19",
-          readTime: 5,
-          related: "axiom-auth",
-          key: "v8IsolateStreaming",
-        },
-        {
-          slug: "argon2id-memory-bounds",
-          topic: "security",
-          publishedAt: "2026-12-03",
-          readTime: 4,
-          related: "axiom-auth",
-          key: "argon2idMemoryBounds",
-        },
-        {
-          slug: "dpop-atomic-nonce",
-          topic: "cryptography",
-          publishedAt: "2026-12-18",
-          readTime: 5,
-          related: "axiom-auth",
-          key: "dpopAtomicNonce",
-        },
-      ];
-
-      for (const item of baseline) {
-        const en = enNotes.entries[item.key];
-        const de = deNotes.entries[item.key];
-        await sql`
-          INSERT INTO notes (
-            slug, topic, title_en, title_de, summary_en, summary_de,
-            p1_en, p1_de, p2_en, p2_de, sidenote_en, sidenote_de,
-            read_time_minutes, related_case_study_slug, published_at
-          ) VALUES (
-            ${item.slug}, ${item.topic}, ${en.title}, ${de.title}, ${en.summary}, ${de.summary},
-            ${en.p1}, ${de.p1}, ${en.p2}, ${de.p2}, ${en.sidenote}, ${de.sidenote},
-            ${item.readTime}, ${item.related}, ${item.publishedAt}
-          ) ON CONFLICT (slug) DO NOTHING
-        `;
-      }
-    }
-
     const countInquiries = await sql`SELECT count(*)::int AS count FROM contact_inquiries`;
-    const finalNotes = await sql`SELECT count(*)::int AS count FROM notes`;
+    const countNotes = await sql`SELECT count(*)::int AS count FROM notes`;
 
     process.stdout.write(
-      `  ${green("✓ PASS:")} Database synced (contact_inquiries: ${countInquiries[0]?.count ?? 0} rows, notes: ${finalNotes[0]?.count ?? 0} published)\n`,
+      `  ${green("✓ PASS:")} Database synced (contact_inquiries: ${countInquiries[0]?.count ?? 0} rows, notes: ${countNotes[0]?.count ?? 0} rows)\n`,
     );
     return true;
   } catch (err) {
