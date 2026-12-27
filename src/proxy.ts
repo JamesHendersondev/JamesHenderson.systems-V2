@@ -68,13 +68,16 @@ export const proxy = (request: NextRequest): NextResponse => {
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
 
-  const resolvedLocale = intlResponse.headers.get("x-middleware-request-x-next-intl-locale");
-
-  if (resolvedLocale !== null) {
-    requestHeaders.set("x-next-intl-locale", resolvedLocale);
+  for (const [key, value] of intlResponse.headers.entries()) {
+    const lower = key.toLowerCase();
+    if (lower.startsWith("x-middleware-request-")) {
+      requestHeaders.set(lower.slice("x-middleware-request-".length), value);
+    }
   }
+
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
 
   const rewriteTarget = intlResponse.headers.get("x-middleware-rewrite");
 
@@ -93,7 +96,9 @@ export const proxy = (request: NextRequest): NextResponse => {
     if (
       lower === "set-cookie" ||
       lower === "x-middleware-rewrite" ||
-      lower === "x-middleware-next"
+      lower === "x-middleware-next" ||
+      lower === "x-middleware-override-headers" ||
+      lower.startsWith("x-middleware-request-")
     ) {
       continue;
     }
