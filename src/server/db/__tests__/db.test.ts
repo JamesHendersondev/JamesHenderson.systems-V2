@@ -39,6 +39,7 @@ describe("server/db/schema/contact", () => {
       ...sampleInsert,
       id: "550e8400-e29b-41d4-a716-446655440000",
       locale: "en",
+      readAt: null,
       createdAt: new Date("2026-12-20T10:00:00.000Z"),
       expiresAt: new Date("2027-03-20T10:00:00.000Z"),
     };

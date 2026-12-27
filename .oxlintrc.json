@@ -12,7 +12,7 @@
   },
   "overrides": [
     {
-      "files": ["src/app/**/layout.tsx"],
+      "files": ["src/app/**/layout.tsx", "src/app/not-found.tsx"],
       "rules": {
         "import/no-unassigned-import": "off"
       }

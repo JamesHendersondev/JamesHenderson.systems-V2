@@ -22,8 +22,6 @@ const AltchaPayloadSchema = z.object({
   signature: z.string().regex(/^[0-9a-f]{64}$/),
 });
 
-export type AltchaPayload = z.infer<typeof AltchaPayloadSchema>;
-
 const computeSha256Hex = (data: string): string =>
   createHash("sha256").update(data, "utf8").digest("hex");
 

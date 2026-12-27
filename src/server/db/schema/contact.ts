@@ -10,6 +10,7 @@ export const contactInquiries = pgTable(
     message: text("message").notNull(),
     locale: varchar("locale", { length: 2 }).default("en").notNull(),
     ipHash: varchar("ip_hash", { length: 64 }).notNull(),
+    readAt: timestamp("read_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     expiresAt: timestamp("expires_at", { withTimezone: true })
       .default(sql`now() + interval '90 days'`)

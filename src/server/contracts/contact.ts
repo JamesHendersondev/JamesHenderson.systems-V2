@@ -57,8 +57,13 @@ export const ContactLeadDtoSchema = z.object({
   email: z.email(),
   message: z.string().min(1).max(5000),
   locale: ContactLocaleSchema,
+  readAt: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),
   expiresAt: z.iso.datetime(),
+});
+
+export const PatchLeadRequestSchema = z.object({
+  read: z.boolean(),
 });
 
 export const AdminLeadsResponseSchema = z.object({
@@ -73,6 +78,7 @@ export type ContactRequest = z.infer<typeof ContactRequestSchema>;
 export type ContactSubmissionResponse = z.infer<typeof ContactSubmissionResponseSchema>;
 export type ContactLeadDto = z.infer<typeof ContactLeadDtoSchema>;
 export type AdminLeadsResponse = z.infer<typeof AdminLeadsResponseSchema>;
+export type PatchLeadRequest = z.infer<typeof PatchLeadRequestSchema>;
 
 export const toContactLeadDto = (row: {
   readonly id: string;
@@ -80,6 +86,7 @@ export const toContactLeadDto = (row: {
   readonly email: string;
   readonly message: string;
   readonly locale: string;
+  readonly readAt?: Date | null;
   readonly createdAt: Date;
   readonly expiresAt: Date;
 }): ContactLeadDto =>
@@ -89,6 +96,7 @@ export const toContactLeadDto = (row: {
     email: row.email,
     message: row.message,
     locale: row.locale,
+    readAt: row.readAt ? row.readAt.toISOString() : null,
     createdAt: row.createdAt.toISOString(),
     expiresAt: row.expiresAt.toISOString(),
   });
