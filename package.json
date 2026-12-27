@@ -1,6 +1,6 @@
 {
   "name": "jameshenderson-systems-v2",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.10.1",
@@ -27,6 +27,8 @@
     "audit:i18n": "node scripts/audit-i18n.mjs",
     "provenance": "node scripts/generate-provenance.mjs",
     "smoke:staging": "node scripts/smoke-staging.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:worker": "node scripts/deploy.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:integration": "vitest run src/server/db/__tests__/db.integration.test.ts",

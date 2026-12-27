@@ -1,100 +1,100 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK ENTWICKLER · COLOMBO",
-    "headline": "Klare Software von der Oberfläche bis zur Datenbank.",
-    "summary": "TypeScript-Backends, saubere APIs und schnelle Web-Apps — klar und wartbar gebaut.",
+    "eyebrow": "FULL-STACK-ENTWICKLER · COLOMBO",
+    "headline": "Durchdachte Software – von der Benutzeroberfläche bis zur Datenbank.",
+    "summary": "TypeScript-Backends, saubere APIs und schnelle Webanwendungen – durchdacht entwickelt und langfristig wartbar.",
     "primaryCta": "Projekt starten",
     "secondaryCta": "Projekte ansehen",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitName": "James Henderson",
     "portraitLocation": "Colombo · UTC+05:30",
-    "availability": "Verfügbar für Remote-Rollen & Kundenprojekte",
+    "availability": "Offen für Remote-Stellen und Kundenprojekte",
     "scrollHint": "Zu den Projekten scrollen"
   },
   "work": {
     "index": "01",
     "eyebrow": "AUSGEWÄHLTE PROJEKTE",
-    "title": "Offen entwickelt.",
-    "viewAll": "Alle Fallstudien ansehen",
+    "title": "Offen und nachvollziehbar entwickelt.",
+    "viewAll": "Alle Projektberichte ansehen",
     "colNumber": "NR.",
     "colProject": "PROJEKT",
     "colStack": "FOKUS & STACK",
     "colTests": "TESTS",
     "colOpen": "ÖFFNEN",
-    "openRowAriaPrefix": "Fallstudie öffnen für",
-    "footerNote": "Quellcode öffentlich auf GitHub | Automatisierte Testzahlen direkt aus den Repositories geprüft",
+    "openRowAriaPrefix": "Projektbericht öffnen für",
+    "footerNote": "Der Quellcode ist öffentlich auf GitHub verfügbar | Die Anzahl der automatisierten Tests wurde direkt anhand der Testsuiten in den Repositories überprüft",
     "githubLabel": "github.com/JamesHendersondev"
   },
   "architecture": {
     "index": "02",
     "eyebrow": "TECHNISCHER ANSATZ",
-    "title": "Wie komplexe Probleme ruhig bleiben.",
-    "subtitle": "Zwei praxiserprobte Muster, sobald Datenintegrität oder Sicherheit zählt.",
+    "title": "Wie komplexe Probleme beherrschbar bleiben.",
+    "subtitle": "Zwei praxiserprobte Ansätze für Situationen, in denen Datenintegrität oder Sicherheit entscheidend sind.",
     "fig02Label": "ABB. 02 — ATOMARES EVENT-RELAY",
-    "fig02SvgTitle": "Diagramm Atomares Event-Relay",
-    "fig02SvgDesc": "Ein Datenbank-Commit schreibt Zustand und Outbox-Eintrag in einer Transaktion; ein idempotenter Worker liefert Nebeneffekte aus.",
-    "fig02Title": "Keine verlorenen Nebeneffekte",
-    "fig02Body": "Zustand und Ereignisabsicht werden in einer Transaktion gespeichert und anschließend asynchron sowie idempotent ausgeliefert.",
+    "fig02SvgTitle": "Diagramm zum atomaren Event-Relay",
+    "fig02SvgDesc": "Ein Datenbank-Commit speichert die Zustandsänderung und den zugehörigen Outbox-Eintrag gemeinsam in einer Transaktion. Anschließend verarbeitet ein idempotenter Worker die Folgeaktionen.",
+    "fig02Title": "Keine verlorenen Folgeaktionen",
+    "fig02Body": "Zustandsänderung und zugehöriges Ereignis werden gemeinsam in einer Datenbanktransaktion gespeichert. Anschließend verarbeitet ein idempotenter Worker das Ereignis asynchron.",
     "fig02Link": "In Sonderix Core ansehen",
     "fig03Label": "ABB. 03 — FAIL-CLOSED-GRENZE",
-    "fig03SvgTitle": "Diagramm Fail-Closed-Grenze",
-    "fig03SvgDesc": "Jede Anfrage durchläuft Zod- und HMAC-Prüfung; fehlende Schlüssel oder ungültige Signaturen werden sofort mit 401 oder 500 abgewiesen.",
-    "fig03Title": "Im Zweifel laut ablehnen",
-    "fig03Body": "Signaturen, Mandantengrenzen und Eingabeschemata werden bei jeder Anfrage geprüft — fehlende Secrets scheitern sofort geschlossen.",
+    "fig03SvgTitle": "Diagramm zur Fail-Closed-Grenze",
+    "fig03SvgDesc": "Jede eingehende Anfrage wird mit Zod validiert und per HMAC geprüft. Fehlende Schlüssel oder ungültige Signaturen führen dazu, dass die Anfrage sofort mit HTTP 401 oder 500 abgewiesen wird.",
+    "fig03Title": "Im Zweifel konsequent ablehnen",
+    "fig03Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
     "fig03Link": "In Axiom Auth ansehen"
   },
   "process": {
     "index": "03",
-    "eyebrow": "ABLÄUFE",
-    "title": "Planbar vom Briefing bis zur Übergabe.",
-    "subtitle": "Klare schriftliche Prüfpunkte vor jedem Merge, Deployment oder Rechnungsschritt.",
-    "footerNote": "Start mit kurzer schriftlicher Beschreibung oder 20-Minuten-Gespräch — Antwort meist innerhalb eines Werktags.",
+    "eyebrow": "ARBEITSABLAUF",
+    "title": "Von der Projektbeschreibung bis zur Übergabe – klar geplant.",
+    "subtitle": "Klare schriftliche Freigabepunkte, bevor Code zusammengeführt, bereitgestellt oder abgerechnet wird.",
+    "footerNote": "Alles beginnt mit einer kurzen schriftlichen Projektbeschreibung oder einem 20-minütigen Erstgespräch. In der Regel melde ich mich innerhalb eines Werktags.",
     "cta": "Vollständigen Ablauf lesen",
     "steps": {
       "s01": {
         "num": "01",
-        "title": "Umfang & Risiken",
-        "desc": "Schriftliche Spezifikation mit Zielen, Randfällen und Ergebnissen vor der ersten Zeile Code."
+        "title": "Projektumfang & Risiken",
+        "desc": "Schriftliche Spezifikation mit Zielen, Sonderfällen und konkreten Ergebnissen, bevor die Entwicklung beginnt."
       },
       "s02": {
         "num": "02",
         "title": "Architektur",
-        "desc": "Datenbankschemas, API-Verträge, Sicherheitsheader und eine private Staging-Vorschau."
+        "desc": "Datenbankschemata, API-Verträge, Sicherheits-Header und eine geschützte Staging-Umgebung."
       },
       "s03": {
         "num": "03",
         "title": "Umsetzung & Tests",
-        "desc": "Kleine geprüfte Schritte, abgesichert durch Unit-, Integrations- und Browsertests."
+        "desc": "Kleine, geprüfte Entwicklungsschritte, abgesichert durch Unit-, Integrations- und Browsertests."
       },
       "s04": {
         "num": "04",
-        "title": "Start & Übergabe",
-        "desc": "Geprüfte Backups, klare Dokumentation und vollständige Rechteübergabe an Ihr Team."
+        "title": "Produktivsetzung & Übergabe",
+        "desc": "Geprüfte Backups, verständliche Dokumentation und die vollständige Übertragung der vereinbarten Rechte und Zugänge an Ihr Team."
       }
     }
   },
   "capabilities": {
     "index": "04",
     "eyebrow": "LEISTUNGEN",
-    "title": "Was ich für Ihr Team umsetze.",
-    "caption": "Zudem erfahren mit Hono, Prisma, Stripe-Webhooks und Linux-CI-Automatisierung.",
+    "title": "Was ich für Ihr Team entwickle.",
+    "caption": "Außerdem habe ich Erfahrung mit Hono, Prisma, Stripe-Webhooks und Linux-CI-Automatisierung.",
     "columns": {
       "c01": {
         "num": "01",
         "title": "Web-Oberflächen",
-        "body": "Marketing-Plattformen, SaaS-Dashboards, Admin-Portale und zweisprachige Oberflächen mit Fokus auf Barrierefreiheit und Tempo.",
+        "body": "Marketing-Plattformen, SaaS-Dashboards, Admin-Portale und zweisprachige Oberflächen mit besonderem Augenmerk auf Barrierefreiheit und schnelle Ladezeiten.",
         "stack": "Next.js · React · TypeScript · Tailwind"
       },
       "c02": {
         "num": "02",
         "title": "APIs & Daten",
-        "body": "Typisierte Backend-Dienste, Authentifizierung, Zahlungs-Webhooks, Hintergrund-Queues und relationale Datenmodelle.",
+        "body": "Typsichere Backend-Dienste, Authentifizierungsabläufe, Zahlungs-Webhooks, Hintergrundwarteschlangen und relationale Datenbankschemata.",
         "stack": "Node.js · PostgreSQL · Drizzle · Redis"
       },
       "c03": {
         "num": "03",
         "title": "Zuverlässigkeit",
-        "body": "Automatisierte Testsuiten, strikte CSP- und Sicherheitsheader, Secret-Scans und wartbare Übergabedokumentation.",
+        "body": "Automatisierte Tests, strenge CSP- und Sicherheits-Header, Scans auf offengelegte Zugangsdaten und übersichtliche Übergabedokumentation.",
         "stack": "Vitest · Playwright · Cloudflare · CI"
       }
     }
@@ -102,13 +102,13 @@
   "aboutStrip": {
     "index": "05",
     "eyebrow": "ARBEITSWEISE",
-    "title": "Ruhige Problemlösung, klar dokumentiert.",
-    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf vorhersehbare TypeScript-Architekturen und relationale Datenintegrität. Ich arbeite asynchron mit Gründerteams und Produktabteilungen — Abwägungen erkläre ich sachlich und liefere Code, den Teams gern pflegen.",
+    "title": "Sorgfältige Problemlösung, klar dokumentiert.",
+    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf verlässliche TypeScript-Architekturen und relationale Datenintegrität. Ich arbeite asynchron mit Gründerteams und Produktabteilungen zusammen. Technische Entscheidungen und Abwägungen erkläre ich nachvollziehbar und liefere Code, den Teams gerne weiterentwickeln.",
     "baseLabel": "STANDORT",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "ZEITZONE",
-    "timezoneValue": "UTC+05:30 (EU/UK-Überlappung)",
-    "workLabel": "MODELL",
+    "timezoneValue": "UTC+05:30 (Überschneidung mit EU- und UK-Arbeitszeiten)",
+    "workLabel": "ARBEITSMODELL",
     "workValue": "Remote weltweit",
     "readBio": "Vollständiges Profil lesen",
     "resumeCta": "Lebenslauf laden (PDF)"
@@ -117,32 +117,32 @@
     "index": "06",
     "eyebrow": "KONTAKT",
     "title": "Erzählen Sie mir, was Sie planen.",
-    "note": "Schicken Sie eine kurze Projektnotiz, Rollendetails oder eine technische Frage. Kein Newsletter, kein Verkaufsgespräch.",
+    "note": "Senden Sie mir eine kurze Projektbeschreibung, Angaben zur gewünschten Rolle oder eine technische Frage. Kein Newsletter, keine standardisierten Verkaufsmails.",
     "emailLabel": "E-MAIL",
     "copyEmail": "Kopieren",
     "emailCopied": "Kopiert",
-    "copyFailed": "Fehler",
+    "copyFailed": "Kopieren fehlgeschlagen",
     "availabilityLabel": "VERFÜGBARKEIT",
-    "availabilityValue": "Offen für Freelance & Remote-Rollen",
+    "availabilityValue": "Offen für Freelance-Projekte und Remote-Stellen",
     "responseLabel": "ANTWORTZEIT",
     "responseValue": "Innerhalb eines Werktags",
     "nameLabel": "Name oder Unternehmen",
     "namePlaceholder": "Anna Müller oder Nordfeld GmbH",
     "emailFieldLabel": "E-Mail-Adresse",
     "emailPlaceholder": "sie@unternehmen.de",
-    "messageLabel": "Projekt- oder Rollenübersicht",
-    "messagePlaceholder": "Beschreiben Sie kurz Ziel, Zeitrahmen oder offene technische Fragen.",
+    "messageLabel": "Projekt- oder Stellenbeschreibung",
+    "messagePlaceholder": "Beschreiben Sie kurz Ihr Ziel, den Zeitrahmen oder offene technische Fragen.",
     "honeypotLabel": "Website",
     "verificationLabel": "Menschliche Prüfung",
-    "verificationPending": "Geschützt durch selbst gehostete Proof-of-Work-Prüfung.",
+    "verificationPending": "Geschützt durch eine selbst betriebene Proof-of-Work-Prüfung.",
     "verificationRequired": "Die Prüfung ist vorübergehend nicht verfügbar. Bitte schreiben Sie direkt an jameshendersondev@gmail.com.",
     "submit": "Nachricht senden",
     "submitting": "Wird gesendet…",
     "successTitle": "Nachricht eingegangen",
-    "successBody": "Vielen Dank — Ihre Anfrage wurde gespeichert; Sie erhalten innerhalb eines Werktags Antwort.",
-    "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie direkt per E-Mail oder versuchen Sie es später erneut.",
-    "errorNetwork": "Zeitüberschreitung beim Verbindungsaufbau. Bitte erneut versuchen oder direkt per E-Mail schreiben.",
-    "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort · Automatische Löschung nach 90 Tagen.",
+    "successBody": "Vielen Dank! Ihre Anfrage ist eingegangen. Ich melde mich innerhalb eines Werktags bei Ihnen.",
+    "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie mir direkt per E-Mail oder versuchen Sie es später erneut.",
+    "errorNetwork": "Die Verbindung zum Server hat zu lange gedauert. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.",
+    "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort von mir · Automatische Löschung nach 90 Tagen.",
     "privacyLink": "Datenschutzhinweis lesen"
   }
 }
