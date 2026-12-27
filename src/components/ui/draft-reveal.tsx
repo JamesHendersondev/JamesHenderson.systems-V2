@@ -1,6 +1,6 @@
 "use client";
 
-import { m } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 const DRAFT_EASE = [0.22, 1, 0.36, 1] as const;
@@ -20,6 +20,16 @@ const DraftReveal = ({
   distance = 12,
   immediate = false,
 }: DraftRevealProps) => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
+  if (prefersReducedMotion) {
+    return (
+      <m.div initial={false} animate={{ opacity: 1, y: 0 }} className={className}>
+        {children}
+      </m.div>
+    );
+  }
+
   if (immediate) {
     return (
       <m.div
@@ -52,15 +62,21 @@ interface CaliperLineProps {
   readonly origin?: "left" | "right";
 }
 
-const CaliperLine = ({ className, delay = 0.08, origin = "left" }: CaliperLineProps) => (
-  <m.span
-    aria-hidden="true"
-    initial={{ scaleX: 0 }}
-    animate={{ scaleX: 1 }}
-    transition={{ duration: 0.65, delay, ease: DRAFT_EASE }}
-    style={{ transformOrigin: origin }}
-    className={className}
-  />
-);
+const CaliperLine = ({ className, delay = 0.08, origin = "left" }: CaliperLineProps) => {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
+  return (
+    <m.span
+      aria-hidden="true"
+      initial={prefersReducedMotion ? false : { scaleX: 0 }}
+      animate={{ scaleX: 1 }}
+      transition={
+        prefersReducedMotion ? { duration: 0 } : { duration: 0.65, delay, ease: DRAFT_EASE }
+      }
+      style={{ transformOrigin: origin }}
+      className={className}
+    />
+  );
+};
 
 export { CaliperLine, DraftReveal };

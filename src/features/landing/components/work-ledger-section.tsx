@@ -34,7 +34,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="scroll-mt-20 py-20 md:py-28"
+      className="scroll-mt-20 overflow-x-clip py-20 md:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <DraftReveal>
@@ -99,7 +99,7 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
 
                   <span className="min-w-0 text-sm text-ink-body">{project.stackSummary}</span>
 
-                  <span className="whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums">
+                  <span className="font-mono text-xs text-ink-muted tabular-nums md:whitespace-normal lg:whitespace-nowrap">
                     {project.testSummary}
                   </span>
 

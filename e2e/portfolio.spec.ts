@@ -90,32 +90,47 @@ test.describe("Production Layout & Responsive Integrity", () => {
     expect(headers["content-security-policy"]).toContain("nonce-");
   });
 
-  test("Resume PDF endpoint returns HTTP 200 application/pdf", async ({ request }) => {
-    const res = await request.get("/James_Henderson_Resume.pdf");
-    expect(res.status()).toBe(200);
-    expect(res.headers()["content-type"] ?? "").toContain("application/pdf");
+  test("Resume PDF endpoint returns HTTP 200 application/pdf", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const pdf = await page.evaluate(async () => {
+      const res = await fetch("/James_Henderson_Resume.pdf");
+      return {
+        status: res.status,
+        contentType: res.headers.get("content-type") ?? "",
+      };
+    });
+    expect(pdf.status).toBe(200);
+    expect(pdf.contentType).toContain("application/pdf");
   });
 
   test("SEO endpoints, Open Graph, Twitter Card, favicon, and custom 404 respond properly", async ({
     page,
-    request,
   }) => {
-    const robots = await request.get("/robots.txt");
-    expect(robots.status()).toBe(200);
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
-    const sitemap = await request.get("/sitemap.xml");
-    expect(sitemap.status()).toBe(200);
-    const xml = await sitemap.text();
-    expect(xml).toContain("/work/james-systems");
-    expect(xml).not.toContain("james-systems-v2");
+    const seo = await page.evaluate(async () => {
+      const [robots, sitemap, favicon, notFound] = await Promise.all([
+        fetch("/robots.txt"),
+        fetch("/sitemap.xml"),
+        fetch("/favicon.ico"),
+        fetch("/this-route-should-return-404"),
+      ]);
+      return {
+        robotsStatus: robots.status,
+        sitemapStatus: sitemap.status,
+        sitemapXml: await sitemap.text(),
+        faviconStatus: favicon.status,
+        notFoundStatus: notFound.status,
+      };
+    });
 
-    const favicon = await request.get("/favicon.ico");
-    expect(favicon.status()).toBe(200);
+    expect(seo.robotsStatus).toBe(200);
+    expect(seo.sitemapStatus).toBe(200);
+    expect(seo.sitemapXml).toContain("/work/james-systems");
+    expect(seo.sitemapXml).not.toContain("james-systems-v2");
+    expect(seo.faviconStatus).toBe(200);
+    expect(seo.notFoundStatus).toBe(404);
 
-    const notFoundRes = await request.get("/this-route-should-return-404");
-    expect(notFoundRes.status()).toBe(404);
-
-    await page.goto("/");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
       /\/opengraph-image/,
@@ -209,10 +224,10 @@ test.describe("Interactive Primitives & Navigation", () => {
   });
 
   test("Admin route requires authentication and emits noindex meta", async ({ page }) => {
-    const response = await page.goto("/admin");
+    const response = await page.goto("/admin", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/i);
-    await expect(page.locator('input[type="password"]')).toBeVisible();
+    await expect(page.locator('input[type="password"]')).toBeVisible({ timeout: 15_000 });
   });
 });

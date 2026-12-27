@@ -100,8 +100,8 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
   const overviewPanel = (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <article className="rounded-sm border border-rule bg-surface p-6 sm:p-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
           <h2 className="text-xl font-semibold tracking-tight text-ink">
             {t("dossier.overviewHeading")}
           </h2>
@@ -110,7 +110,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           </p>
         </article>
 
-        <article className="rounded-sm border border-rule bg-surface p-6 sm:p-8">
+        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
           <h2 className="text-xl font-semibold tracking-tight text-ink">
             {t("dossier.problemHeading")}
           </h2>
@@ -120,8 +120,8 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         </article>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <article className="rounded-sm border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <article className="min-w-0 wrap-break-word rounded-sm border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text">
             {t("dossier.contributionHeading")}
           </p>
@@ -133,7 +133,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           </p>
         </article>
 
-        <article className="rounded-sm border border-rule bg-surface p-6 sm:p-8">
+        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-verified">
             {t("dossier.impactHeading")}
           </p>
@@ -148,7 +148,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
       {study.evolutionPlatePath !== null ? (
         <div className="grid grid-cols-1 items-center gap-8 rounded-sm border border-rule bg-surface p-6 sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
-          <div className="space-y-2.5">
+          <div className="min-w-0 wrap-break-word space-y-2.5">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
               {t("dossier.evolutionEyebrow")}
             </p>

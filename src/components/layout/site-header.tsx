@@ -41,19 +41,19 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-19 border-b border-rule bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-16">
+    <header className="sticky top-0 z-40 h-19 overflow-x-clip border-b border-rule bg-canvas/90 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-10 xl:px-16">
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5 md:justify-self-start"
+          className="inline-flex min-h-9 shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5 md:justify-self-start"
         >
           <BrandMark />
         </Link>
 
         <nav
           aria-label={t("nav.label")}
-          className="hidden items-center md:flex md:gap-5 md:justify-self-center lg:gap-7"
+          className="hidden items-center md:flex md:gap-4 md:justify-self-center lg:gap-7"
         >
           {navItems.map((item) => (
             <Link
@@ -61,7 +61,7 @@ const SiteHeader = () => {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "text-sm font-medium whitespace-nowrap transition-colors",
+                "inline-flex min-h-9 items-center text-sm font-medium whitespace-nowrap transition-colors",
                 isActive(item.href) ? "text-ink" : "text-ink-body hover:text-ink",
               )}
             >
@@ -74,11 +74,11 @@ const SiteHeader = () => {
           <button
             type="button"
             onClick={handleOpenCommand}
-            aria-label={t("nav.openCommandPalette")}
             title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
             className="hidden h-9 items-center gap-1.5 rounded-sm border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted transition-colors duration-150 ease-draft hover:border-ink/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal lg:inline-flex"
           >
             <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sr-only">{t("nav.openCommandPalette")} </span>
             <kbd className="font-mono text-[11px]">{shortcutLabel}</kbd>
           </button>
           <Button asChild size="sm" variant="outline" className="hidden px-2.5 xl:inline-flex">
