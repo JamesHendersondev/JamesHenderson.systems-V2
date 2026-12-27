@@ -57,9 +57,9 @@ const AdminPage = async ({ params }: AdminPageProps) => {
         rateLimitValue: t("console.rateLimitValue"),
         statsInquiries: t("console.statsInquiries"),
         statsLatency: t("console.statsLatency"),
-        statsRelay: t("console.statsRelay"),
-        relayStatusNote: t("console.relayStatusNote"),
+        statsNotes: t("console.statsNotes"),
         leadsLink: t("console.leadsLink"),
+        notesLink: t("console.notesLink"),
         sessionExpires: t("console.sessionExpires"),
       }}
     />

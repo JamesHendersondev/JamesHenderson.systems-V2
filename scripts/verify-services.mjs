@@ -44,7 +44,7 @@ const normalizeRedisUrl = (rawUrl, rawToken) => {
         token = decodeURIComponent(parsed.password);
       }
     } catch {
-      // Handled in test
+      // Handled in caller
     }
   }
   return { url: url.replace(/\/+$/, ""), token };
@@ -95,7 +95,6 @@ const testRedis = async () => {
       process.stdout.write(
         `  ${green("✓ PASS:")} Redis SET -> GET -> DEL atomic pipeline verified (${latency} ms)\n`,
       );
-      process.stdout.write(`  ${dim(`Endpoint: ${url}`)}\n`);
       return true;
     }
 
@@ -145,7 +144,6 @@ const testTelegram = async () => {
       process.stdout.write(
         `  ${green("✓ PASS:")} Telegram alert sent to Chat ID ${chatId} (${latency} ms)\n`,
       );
-      process.stdout.write(`  ${dim("Check your Telegram app to see the message.")}\n`);
       return true;
     }
 
@@ -160,7 +158,7 @@ const testTelegram = async () => {
 };
 
 const testPostgres = async () => {
-  process.stdout.write(`\n${cyan("[3/3] Checking Neon PostgreSQL & Creating Schema...")}\n`);
+  process.stdout.write(`\n${cyan("[3/3] Checking Neon PostgreSQL & Syncing Schemas...")}\n`);
   const dbUrl = (process.env.DATABASE_URL || "").trim();
 
   if (!dbUrl) {
@@ -181,8 +179,6 @@ const testPostgres = async () => {
       `  ${green("✓ Connected:")} Database "${ping[0].db_name}" reached over HTTPS (${pingLatency} ms)\n`,
     );
 
-    process.stdout.write(`  ${dim("Applying schema for table contact_inquiries...")}\n`);
-
     await sql`
       CREATE TABLE IF NOT EXISTS contact_inquiries (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -191,6 +187,7 @@ const testPostgres = async () => {
         message TEXT NOT NULL,
         locale VARCHAR(2) NOT NULL DEFAULT 'en',
         ip_hash VARCHAR(64) NOT NULL,
+        read_at TIMESTAMPTZ,
         created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
         expires_at TIMESTAMPTZ NOT NULL DEFAULT (now() + interval '90 days'),
         CONSTRAINT contact_inquiries_locale_check CHECK (locale in ('en', 'de')),
@@ -198,6 +195,8 @@ const testPostgres = async () => {
         CONSTRAINT contact_inquiries_message_len_check CHECK (char_length(message) <= 5000)
       )
     `;
+
+    await sql`ALTER TABLE contact_inquiries ADD COLUMN IF NOT EXISTS read_at TIMESTAMPTZ`;
 
     await sql`
       CREATE INDEX IF NOT EXISTS contact_inquiries_created_at_desc_idx
@@ -209,11 +208,111 @@ const testPostgres = async () => {
       ON contact_inquiries (expires_at)
     `;
 
-    const countResult = await sql`SELECT count(*)::int AS count FROM contact_inquiries`;
-    const rowCount = countResult[0]?.count ?? 0;
+    await sql`
+      CREATE TABLE IF NOT EXISTS notes (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        slug VARCHAR(120) NOT NULL UNIQUE,
+        topic VARCHAR(40) NOT NULL,
+        title_en VARCHAR(160) NOT NULL,
+        title_de VARCHAR(160) NOT NULL,
+        summary_en VARCHAR(320) NOT NULL,
+        summary_de VARCHAR(320) NOT NULL,
+        p1_en TEXT NOT NULL,
+        p1_de TEXT NOT NULL,
+        p2_en TEXT NOT NULL,
+        p2_de TEXT NOT NULL,
+        sidenote_en TEXT,
+        sidenote_de TEXT,
+        code_snippet TEXT,
+        code_filename VARCHAR(80),
+        code_lang VARCHAR(20) DEFAULT 'typescript',
+        read_time_minutes INTEGER DEFAULT 5 NOT NULL,
+        related_case_study_slug VARCHAR(60),
+        published_at VARCHAR(10) NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      )
+    `;
+
+    const countNotes = await sql`SELECT count(*)::int AS count FROM notes`;
+    const notesCount = countNotes[0]?.count ?? 0;
+
+    if (notesCount === 0) {
+      process.stdout.write(
+        `  ${dim("Seeding 5 baseline lab notes into PostgreSQL table notes...")}\n`,
+      );
+      const enNotes = JSON.parse(
+        readFileSync(path.resolve(import.meta.dirname, "../messages/en/notes.json"), "utf8"),
+      );
+      const deNotes = JSON.parse(
+        readFileSync(path.resolve(import.meta.dirname, "../messages/de/notes.json"), "utf8"),
+      );
+
+      const baseline = [
+        {
+          slug: "outbox-cache-race",
+          topic: "distributed-systems",
+          publishedAt: "2026-10-14",
+          readTime: 6,
+          related: "sonderix-core",
+          key: "outboxCacheRace",
+        },
+        {
+          slug: "paseto-clock-skew",
+          topic: "cryptography",
+          publishedAt: "2026-11-02",
+          readTime: 5,
+          related: "axiom-auth",
+          key: "pasetoClockSkew",
+        },
+        {
+          slug: "v8-isolate-streaming",
+          topic: "edge-runtime",
+          publishedAt: "2026-11-19",
+          readTime: 5,
+          related: "axiom-auth",
+          key: "v8IsolateStreaming",
+        },
+        {
+          slug: "argon2id-memory-bounds",
+          topic: "security",
+          publishedAt: "2026-12-03",
+          readTime: 4,
+          related: "axiom-auth",
+          key: "argon2idMemoryBounds",
+        },
+        {
+          slug: "dpop-atomic-nonce",
+          topic: "cryptography",
+          publishedAt: "2026-12-18",
+          readTime: 5,
+          related: "axiom-auth",
+          key: "dpopAtomicNonce",
+        },
+      ];
+
+      for (const item of baseline) {
+        const en = enNotes.entries[item.key];
+        const de = deNotes.entries[item.key];
+        await sql`
+          INSERT INTO notes (
+            slug, topic, title_en, title_de, summary_en, summary_de,
+            p1_en, p1_de, p2_en, p2_de, sidenote_en, sidenote_de,
+            read_time_minutes, related_case_study_slug, published_at
+          ) VALUES (
+            ${item.slug}, ${item.topic}, ${en.title}, ${de.title}, ${en.summary}, ${de.summary},
+            ${en.p1}, ${de.p1}, ${en.p2}, ${de.p2}, ${en.sidenote}, ${de.sidenote},
+            ${item.readTime}, ${item.related}, ${item.publishedAt}
+          ) ON CONFLICT (slug) DO NOTHING
+        `;
+      }
+    }
+
+    const countInquiries = await sql`SELECT count(*)::int AS count FROM contact_inquiries`;
+    const finalNotes = await sql`SELECT count(*)::int AS count FROM notes`;
 
     process.stdout.write(
-      `  ${green("✓ PASS:")} Table "contact_inquiries" is live (currently ${rowCount} rows stored)\n`,
+      `  ${green("✓ PASS:")} Database synced (contact_inquiries: ${countInquiries[0]?.count ?? 0} rows, notes: ${finalNotes[0]?.count ?? 0} published)\n`,
     );
     return true;
   } catch (err) {
@@ -235,9 +334,6 @@ const run = async () => {
   if (redisOk && telegramOk && postgresOk) {
     process.stdout.write(
       `${green("ALL SYSTEMS OPERATIONAL:")} Redis, Telegram, and PostgreSQL are ready.\n`,
-    );
-    process.stdout.write(
-      `${dim("Now refresh /admin in your browser to view the inquiry stats.")}\n\n`,
     );
     process.exit(0);
   } else {

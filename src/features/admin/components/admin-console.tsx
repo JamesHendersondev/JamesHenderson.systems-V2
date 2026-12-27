@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowRight, Eye, EyeOff, Lock, LogOut, RefreshCw, ShieldAlert } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  FileText,
+  Lock,
+  LogOut,
+  RefreshCw,
+  ShieldAlert,
+} from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { Button } from "@/components/ui/button";
@@ -33,9 +42,9 @@ export interface AdminConsoleLabels {
   readonly rateLimitValue: string;
   readonly statsInquiries: string;
   readonly statsLatency: string;
-  readonly statsRelay: string;
-  readonly relayStatusNote: string;
+  readonly statsNotes: string;
   readonly leadsLink: string;
+  readonly notesLink: string;
   readonly sessionExpires: string;
 }
 
@@ -54,32 +63,47 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
   const [expiresAt, setExpiresAt] = useState("");
   const [leadCount, setLeadCount] = useState<number | null>(null);
   const [queryLatencyMs, setQueryLatencyMs] = useState<number | null>(null);
+  const [notesCount, setNotesCount] = useState<number | null>(null);
 
   const loadSummary = useCallback(async () => {
     try {
-      const response = await fetch("/api/admin/leads", {
-        method: "GET",
-        cache: "no-store",
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (response.status === 401) {
+      const [leadsRes, notesRes] = await Promise.all([
+        fetch("/api/admin/leads", {
+          method: "GET",
+          cache: "no-store",
+          signal: AbortSignal.timeout(10_000),
+        }),
+        fetch("/api/admin/notes", {
+          method: "GET",
+          cache: "no-store",
+          signal: AbortSignal.timeout(10_000),
+        }),
+      ]);
+
+      if (leadsRes.status === 401 || notesRes.status === 401) {
         setState("signed-out");
         return;
       }
-      if (!response.ok) {
-        setErrorMessage(
-          "Database query failed. Run `pnpm check:services` to confirm the PostgreSQL schema exists.",
-        );
-        return;
+
+      if (leadsRes.ok) {
+        const parsedLeads = AdminLeadsResponseSchema.safeParse(await leadsRes.json());
+        if (parsedLeads.success) {
+          setLeadCount(parsedLeads.data.total);
+          setQueryLatencyMs(parsedLeads.data.queryLatencyMs);
+        }
       }
-      const parsed = AdminLeadsResponseSchema.safeParse(await response.json());
-      if (parsed.success) {
-        setLeadCount(parsed.data.total);
-        setQueryLatencyMs(parsed.data.queryLatencyMs);
-        setErrorMessage("");
+
+      if (notesRes.ok) {
+        const notesData = (await notesRes.json()) as {
+          readonly total?: unknown;
+        };
+        if (typeof notesData.total === "number") {
+          setNotesCount(notesData.total);
+        }
       }
+      setErrorMessage("");
     } catch {
-      setErrorMessage("Could not reach database endpoint.");
+      setErrorMessage("Could not load summary statistics from database.");
     }
   }, []);
 
@@ -163,6 +187,7 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
     }
     setLeadCount(null);
     setQueryLatencyMs(null);
+    setNotesCount(null);
     setExpiresAt("");
     setState("signed-out");
   };
@@ -315,22 +340,50 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
             </p>
           </div>
           <div className="p-6 sm:p-8">
-            <p className="font-mono text-xs text-ink-muted">{labels.statsRelay}</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-body">{labels.relayStatusNote}</p>
+            <p className="font-mono text-xs text-ink-muted">{labels.statsNotes}</p>
+            <p className="mt-3 font-mono text-3xl font-semibold text-ink tabular-nums">
+              {notesCount !== null ? String(notesCount) : "—"}
+            </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-sm border border-rule bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="font-mono text-xs text-ink-muted tabular-nums">
-            {expiresAt !== "" ? `${labels.sessionExpires}: ${expiresAt}` : labels.cookieValue}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="flex flex-col justify-between gap-4 rounded-sm border border-rule bg-surface p-6">
+            <div>
+              <h2 className="text-base font-semibold text-ink">{labels.leadsLink}</h2>
+              <p className="mt-1 text-xs text-ink-body">
+                Inspect, reply to, mark read/unread, and delete incoming contact submissions.
+              </p>
+            </div>
+            <Button asChild size="md" variant="primary" className="self-start">
+              <Link href="/admin/leads">
+                <span>{labels.leadsLink}</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
-          <Button asChild size="md" variant="primary" className="shrink-0">
-            <Link href="/admin/leads">
-              <span>{labels.leadsLink}</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </Button>
+
+          <div className="flex flex-col justify-between gap-4 rounded-sm border border-rule bg-surface p-6">
+            <div>
+              <h2 className="text-base font-semibold text-ink">{labels.notesLink}</h2>
+              <p className="mt-1 text-xs text-ink-body">
+                Create, edit, and publish engineering notes directly to the PostgreSQL database.
+              </p>
+            </div>
+            <Button asChild size="md" variant="outline" className="self-start">
+              <Link href="/admin/notes">
+                <FileText aria-hidden="true" className="h-4 w-4" />
+                <span>{labels.notesLink}</span>
+              </Link>
+            </Button>
+          </div>
         </div>
+
+        {expiresAt !== "" && (
+          <p className="font-mono text-xs text-ink-muted tabular-nums">
+            {labels.sessionExpires}: {expiresAt}
+          </p>
+        )}
       </div>
     </section>
   );
