@@ -75,6 +75,22 @@ textarea::placeholder {
   color: var(--color-ink-muted);
 }
 
+.theme-icon-light {
+  display: block;
+}
+
+.theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-dark {
+  display: block;
+}
+
 .bg-drafting-dots {
   background-color: var(--color-canvas);
   background-image: radial-gradient(var(--color-canvas-dot) 1px, transparent 1px);
