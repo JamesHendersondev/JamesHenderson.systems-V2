@@ -5,5 +5,151 @@
     "summary": "Design-Tokens, selbst gehostete Schriften, EN/DE-Routing, Nonce-CSP, Kopfzeile, Fußzeile, Befehlsindex und Kolophon sind aktiv und bereit für die Abschnitte aus Phase 5.",
     "primaryAction": "Projekte ansehen",
     "secondaryAction": "Befehlsindex öffnen"
+  },
+  "hero": {
+    "eyebrow": "FULL-STACK ENTWICKLER · COLOMBO",
+    "headline": "Klare Software von der Oberfläche bis zur Datenbank.",
+    "summary": "TypeScript-Backends, saubere APIs und schnelle Web-Apps — klar und wartbar gebaut.",
+    "primaryCta": "Projekt starten",
+    "secondaryCta": "Projekte ansehen",
+    "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
+    "portraitName": "James Henderson",
+    "portraitLocation": "Colombo · UTC+05:30",
+    "availability": "Verfügbar für Remote-Rollen & Kundenprojekte",
+    "scrollHint": "Zu den Projekten scrollen"
+  },
+  "work": {
+    "index": "01",
+    "eyebrow": "AUSGEWÄHLTE PROJEKTE",
+    "title": "Offen entwickelt.",
+    "viewAll": "Alle Fallstudien ansehen",
+    "colNumber": "NR.",
+    "colProject": "PROJEKT",
+    "colStack": "FOKUS & STACK",
+    "colTests": "TESTS",
+    "colOpen": "ÖFFNEN",
+    "openRowAriaPrefix": "Fallstudie öffnen für",
+    "footerNote": "Quellcode öffentlich auf GitHub | Automatisierte Vitest-Zahlen je Repository geprüft",
+    "githubLabel": "github.com/JamesHendersondev"
+  },
+  "architecture": {
+    "index": "02",
+    "eyebrow": "TECHNISCHER ANSATZ",
+    "title": "Wie komplexe Probleme ruhig bleiben.",
+    "subtitle": "Zwei praxiserprobte Muster, sobald Datenintegrität oder Sicherheit zählt.",
+    "fig02Label": "ABB. 02 — ATOMARES EVENT-RELAY",
+    "fig02SvgTitle": "Diagramm Atomares Event-Relay",
+    "fig02SvgDesc": "Ein Datenbank-Commit schreibt Zustand und Outbox-Eintrag in einer Transaktion; ein idempotenter Worker liefert Nebeneffekte aus.",
+    "fig02Title": "Keine verlorenen Nebeneffekte",
+    "fig02Body": "Zustand und Ereignisabsicht werden in einer Transaktion gespeichert und anschließend asynchron sowie idempotent ausgeliefert.",
+    "fig02Link": "In Sonderix Core ansehen",
+    "fig03Label": "ABB. 03 — FAIL-CLOSED-GRENZE",
+    "fig03SvgTitle": "Diagramm Fail-Closed-Grenze",
+    "fig03SvgDesc": "Jede Anfrage durchläuft Zod- und HMAC-Prüfung; fehlende Schlüssel oder ungültige Signaturen werden sofort mit 401 oder 500 abgewiesen.",
+    "fig03Title": "Im Zweifel laut ablehnen",
+    "fig03Body": "Signaturen, Mandantengrenzen und Eingabeschemata werden bei jeder Anfrage geprüft — fehlende Secrets scheitern sofort geschlossen.",
+    "fig03Link": "In Axiom Auth ansehen"
+  },
+  "process": {
+    "index": "03",
+    "eyebrow": "ABLÄUFE",
+    "title": "Planbar vom Briefing bis zur Übergabe.",
+    "subtitle": "Klare schriftliche Prüfpunkte vor jedem Merge, Deployment oder Rechnungsschritt.",
+    "footerNote": "Start mit kurzer schriftlicher Beschreibung oder 20-Minuten-Gespräch — Antwort meist innerhalb eines Werktags.",
+    "cta": "Vollständigen Ablauf lesen",
+    "steps": {
+      "s01": {
+        "num": "01",
+        "title": "Umfang & Risiken",
+        "desc": "Schriftliche Spezifikation mit Zielen, Randfällen und Ergebnissen vor der ersten Zeile Code."
+      },
+      "s02": {
+        "num": "02",
+        "title": "Architektur",
+        "desc": "Datenbankschemas, API-Verträge, Sicherheitsheader und eine private Staging-Vorschau."
+      },
+      "s03": {
+        "num": "03",
+        "title": "Umsetzung & Tests",
+        "desc": "Kleine geprüfte Schritte, abgesichert durch Unit-, Integrations- und Browsertests."
+      },
+      "s04": {
+        "num": "04",
+        "title": "Start & Übergabe",
+        "desc": "Geprüfte Backups, klare Dokumentation und vollständige Rechteübergabe an Ihr Team."
+      }
+    }
+  },
+  "capabilities": {
+    "index": "04",
+    "eyebrow": "LEISTUNGEN",
+    "title": "Was ich für Ihr Team umsetze.",
+    "caption": "Zudem erfahren mit Hono, Prisma, Stripe-Webhooks und Linux-CI-Automatisierung.",
+    "columns": {
+      "c01": {
+        "num": "01",
+        "title": "Web-Oberflächen",
+        "body": "Marketing-Plattformen, SaaS-Dashboards, Admin-Portale und zweisprachige Oberflächen mit Fokus auf Barrierefreiheit und Tempo.",
+        "stack": "Next.js · React · TypeScript · Tailwind"
+      },
+      "c02": {
+        "num": "02",
+        "title": "APIs & Daten",
+        "body": "Typisierte Backend-Dienste, Authentifizierung, Zahlungs-Webhooks, Hintergrund-Queues und relationale Datenmodelle.",
+        "stack": "Node.js · PostgreSQL · Drizzle · Redis"
+      },
+      "c03": {
+        "num": "03",
+        "title": "Zuverlässigkeit",
+        "body": "Automatisierte Testsuiten, strikte CSP- und Sicherheitsheader, Secret-Scans und wartbare Übergabedokumentation.",
+        "stack": "Vitest · Playwright · Cloudflare · CI"
+      }
+    }
+  },
+  "aboutStrip": {
+    "index": "05",
+    "eyebrow": "ARBEITSWEISE",
+    "title": "Ruhige Problemlösung, klar dokumentiert.",
+    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf vorhersehbare TypeScript-Architekturen und relationale Datenintegrität. Ich arbeite asynchron mit Gründerteams und Produktabteilungen — Abwägungen erkläre ich sachlich und liefere Code, den Teams gern pflegen.",
+    "baseLabel": "STANDORT",
+    "baseValue": "Colombo, Sri Lanka",
+    "timezoneLabel": "ZEITZONE",
+    "timezoneValue": "UTC+05:30 (EU/UK-Überlappung)",
+    "workLabel": "MODELL",
+    "workValue": "Remote weltweit",
+    "readBio": "Vollständiges Profil lesen",
+    "resumeCta": "Lebenslauf laden (PDF)"
+  },
+  "inquiry": {
+    "index": "06",
+    "eyebrow": "KONTAKT",
+    "title": "Erzählen Sie mir, was Sie planen.",
+    "note": "Schicken Sie eine kurze Projektnotiz, Rollendetails oder eine technische Frage. Kein Newsletter, kein Verkaufsgespräch.",
+    "emailLabel": "E-MAIL",
+    "copyEmail": "Kopieren",
+    "emailCopied": "Kopiert",
+    "copyFailed": "Fehler",
+    "availabilityLabel": "VERFÜGBARKEIT",
+    "availabilityValue": "Offen für Freelance & Remote-Rollen",
+    "responseLabel": "ANTWORTZEIT",
+    "responseValue": "Innerhalb eines Werktags",
+    "nameLabel": "Name oder Unternehmen",
+    "namePlaceholder": "Anna Müller oder Nordfeld GmbH",
+    "emailFieldLabel": "E-Mail-Adresse",
+    "emailPlaceholder": "sie@unternehmen.de",
+    "messageLabel": "Projekt- oder Rollenübersicht",
+    "messagePlaceholder": "Beschreiben Sie kurz Ziel, Zeitrahmen oder offene technische Fragen.",
+    "honeypotLabel": "Website",
+    "verificationLabel": "Menschliche Prüfung",
+    "verificationPending": "Die selbst gehostete ALTCHA-Prüfung wird hier verbunden, sobald die Server-Route bereitsteht.",
+    "verificationRequired": "Der Versand pausiert, bis die Server-Prüfung (/api/altcha) aus Phase 3 verbunden ist.",
+    "submit": "Nachricht senden",
+    "submitting": "Wird gesendet…",
+    "successTitle": "Nachricht eingegangen",
+    "successBody": "Vielen Dank — Ihre Anfrage wurde gespeichert; Sie erhalten innerhalb eines Werktags Antwort.",
+    "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie direkt per E-Mail oder versuchen Sie es später erneut.",
+    "errorNetwork": "Zeitüberschreitung beim Verbindungsaufbau. Bitte erneut versuchen oder direkt per E-Mail schreiben.",
+    "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort · Automatische Löschung nach 90 Tagen.",
+    "privacyLink": "Datenschutzhinweis lesen"
   }
 }
