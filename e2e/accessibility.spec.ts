@@ -20,6 +20,7 @@ test.describe("WCAG 2.2 AA Automated Accessibility Gate", () => {
     test(`Route "${route}" satisfies WCAG 2.2 AA with zero critical or serious axe violations`, async ({
       page,
     }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route, { waitUntil: "domcontentloaded" });
 
       const axeResults = await new AxeBuilder({ page })

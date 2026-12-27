@@ -110,16 +110,21 @@ textarea::placeholder {
   background-color: var(--shiki-light-bg);
 }
 
-/* Darken github-light orange (#E36209, 3.48:1) to meet WCAG 2.2 AA 4.5:1 on white surfaces */
+/* Override github-light orange (#E36209, 3.48:1) to #b34700 (5.50:1) directly so it beats inline CSS custom properties */
 .shiki span[style*="--shiki-light:#E36209"],
 .shiki span[style*="--shiki-light:#e36209"] {
-  --shiki-light: #b34700;
+  color: #b34700;
 }
 
 [data-theme="dark"] .shiki,
 [data-theme="dark"] .shiki span {
   color: var(--shiki-dark);
   background-color: var(--shiki-dark-bg);
+}
+
+[data-theme="dark"] .shiki span[style*="--shiki-light:#E36209"],
+[data-theme="dark"] .shiki span[style*="--shiki-light:#e36209"] {
+  color: var(--shiki-dark);
 }
 
 @media (prefers-reduced-motion: no-preference) {
