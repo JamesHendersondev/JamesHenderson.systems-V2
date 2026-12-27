@@ -15,7 +15,11 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
   const { setCommandOpen, setColophonOpen } = useShellOverlays();
 
   const externalLinks = [
-    { href: toSafeHref(siteConfig.links.resumePdf), label: t("footer.resume") },
+    {
+      href: toSafeHref(siteConfig.links.resumePdf),
+      label: t("footer.resume"),
+      download: "James_Henderson_Resume.pdf",
+    },
     { href: toSafeHref(siteConfig.links.github), label: t("footer.github") },
     {
       href: toSafeHref(siteConfig.links.linkedin),
@@ -44,6 +48,7 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                {...("download" in item && item.download ? { download: item.download } : {})}
                 className="transition-colors hover:text-ink"
               >
                 {item.label} ↗

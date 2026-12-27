@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, Search, X } from "lucide-react";
+import { Download, Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -38,10 +38,9 @@ const SiteHeader = () => {
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-ink sm:gap-2.5"
+          className="inline-flex shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5"
         >
-          <BrandMark className="h-5 w-5 shrink-0 text-ink" />
-          <span>{t("brand.name")}</span>
+          <BrandMark />
         </Link>
 
         <nav aria-label={t("nav.label")} className="hidden items-center gap-7 md:flex">
@@ -61,6 +60,17 @@ const SiteHeader = () => {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
+          <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex">
+            <a
+              href={siteConfig.links.resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="James_Henderson_Resume.pdf"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("nav.resume")}</span>
+            </a>
+          </Button>
           <ThemeToggle />
           <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
           <Button asChild size="sm" variant="primary">
@@ -114,6 +124,7 @@ const SiteHeader = () => {
                     href={siteConfig.links.resumePdf}
                     target="_blank"
                     rel="noopener noreferrer"
+                    download="James_Henderson_Resume.pdf"
                     className="py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
                   >
                     {t("nav.resume")} ↗

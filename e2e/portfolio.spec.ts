@@ -89,6 +89,12 @@ test.describe("Production Layout & Responsive Integrity", () => {
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
     expect(headers["content-security-policy"]).toContain("nonce-");
   });
+
+  test("Resume PDF endpoint returns HTTP 200 application/pdf", async ({ request }) => {
+    const res = await request.get("/James_Henderson_Resume.pdf");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"] ?? "").toContain("application/pdf");
+  });
 });
 
 test.describe("Interactive Primitives & Navigation", () => {
@@ -112,7 +118,7 @@ test.describe("Interactive Primitives & Navigation", () => {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
-    const searchInput = dialog.getByPlaceholder(/jump to page|zu seite/i);
+    const searchInput = dialog.getByPlaceholder(/jump to page|zu einer seite/i);
     await searchInput.fill("Axiom");
     await expect(dialog.getByText("Axiom Auth")).toBeVisible();
 

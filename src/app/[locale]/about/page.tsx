@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -84,9 +84,14 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             </p>
             {resumeHref !== null ? (
               <Button asChild size="md" variant="primary">
-                <a href={resumeHref} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={resumeHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="James_Henderson_Resume.pdf"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4" />
                   <span>{t("about.resumeCta")}</span>
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </a>
               </Button>
             ) : null}
