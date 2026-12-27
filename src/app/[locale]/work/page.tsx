@@ -10,8 +10,6 @@ import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/l
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
-export const instant = false;
-
 interface WorkPageProps {
   readonly params: Promise<{ readonly locale: string }>;
   readonly searchParams: Promise<{

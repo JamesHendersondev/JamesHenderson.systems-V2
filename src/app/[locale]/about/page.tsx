@@ -13,8 +13,6 @@ import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
 import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
 
-export const instant = false;
-
 interface AboutPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

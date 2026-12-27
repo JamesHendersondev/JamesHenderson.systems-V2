@@ -14,8 +14,6 @@ import { WorkLedgerSection } from "@/features/landing/components/work-ledger-sec
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
 
-export const instant = false;
-
 interface HomePageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

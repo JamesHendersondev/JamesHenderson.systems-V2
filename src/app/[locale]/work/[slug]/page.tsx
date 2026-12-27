@@ -29,8 +29,6 @@ import {
   buildPageOpenGraph,
 } from "@/lib/seo";
 
-export const instant = false;
-
 export const generateStaticParams = () =>
   routing.locales.flatMap((locale) =>
     featuredProjects.map((project) => ({ locale, slug: project.slug })),

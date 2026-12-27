@@ -7,8 +7,6 @@ import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
-export const instant = false;
-
 const PENDING_MAILING_ADDRESS = "[CONFIRM BEFORE LAUNCH]";
 
 interface ImprintPageProps {

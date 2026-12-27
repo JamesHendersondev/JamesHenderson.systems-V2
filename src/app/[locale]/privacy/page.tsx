@@ -8,8 +8,6 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
-export const instant = false;
-
 const PRIVACY_UPDATED_ISO = "2026-12-27";
 
 interface PrivacyPageProps {

@@ -15,7 +15,9 @@ const assertOk = (condition, label) => {
 const run = async () => {
   process.stdout.write(`Running staging smoke checks against ${targetOrigin}\n`);
 
-  const home1 = await fetch(`${targetOrigin}/`, { signal: AbortSignal.timeout(10_000) });
+  const home1 = await fetch(`${targetOrigin}/`, {
+    signal: AbortSignal.timeout(10_000),
+  });
   assertOk(home1.status === 200, "GET / returns 200");
 
   const csp1 = home1.headers.get("content-security-policy") ?? "";
@@ -26,19 +28,24 @@ const run = async () => {
   );
   assertOk(home1.headers.get("strict-transport-security") !== null, "HSTS header present");
 
-  const home2 = await fetch(`${targetOrigin}/`, { signal: AbortSignal.timeout(10_000) });
+  const home2 = await fetch(`${targetOrigin}/`, {
+    signal: AbortSignal.timeout(10_000),
+  });
   const csp2 = home2.headers.get("content-security-policy") ?? "";
   assertOk(csp1 !== csp2, "CSP nonce rotates per request");
 
-  const health = await fetch(`${targetOrigin}/api/health`, { signal: AbortSignal.timeout(10_000) });
+  const health = await fetch(`${targetOrigin}/api/health`, {
+    signal: AbortSignal.timeout(10_000),
+  });
   assertOk(health.status === 200, "GET /api/health returns 200 READY");
 
   const og = await fetch(`${targetOrigin}/opengraph-image`, {
     signal: AbortSignal.timeout(10_000),
   });
+  const ogContentType = og.headers.get("content-type") ?? "";
   assertOk(
-    og.status === 200 && (og.headers.get("content-type") ?? "").includes("image/png"),
-    "GET /opengraph-image returns 200 image/png",
+    og.status === 200 && ogContentType.includes("image/png"),
+    `GET /opengraph-image returns 200 image/png (got HTTP ${og.status}, content-type: "${ogContentType}")`,
   );
 
   const sitemap = await fetch(`${targetOrigin}/sitemap.xml`, {
@@ -50,7 +57,9 @@ const run = async () => {
     "GET /sitemap.xml clean",
   );
 
-  const robots = await fetch(`${targetOrigin}/robots.txt`, { signal: AbortSignal.timeout(10_000) });
+  const robots = await fetch(`${targetOrigin}/robots.txt`, {
+    signal: AbortSignal.timeout(10_000),
+  });
   assertOk(robots.status === 200, "GET /robots.txt returns 200");
 
   const unauthLeads = await fetch(`${targetOrigin}/api/admin/leads`, {

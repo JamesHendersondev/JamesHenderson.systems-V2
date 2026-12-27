@@ -10,8 +10,6 @@ import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
-export const instant = false;
-
 interface ContactPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

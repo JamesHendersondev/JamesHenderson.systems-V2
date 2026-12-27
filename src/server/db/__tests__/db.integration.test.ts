@@ -7,9 +7,11 @@ import { contactInquiries } from "@/server/db/schema/contact";
 import { notes } from "@/server/db/schema/note";
 
 const INTEGRATION_URL = process.env.INTEGRATION_DATABASE_URL?.trim();
+const HAS_REAL_URL =
+  Boolean(INTEGRATION_URL) && !INTEGRATION_URL?.includes("<") && !INTEGRATION_URL?.includes(">");
 const MIGRATIONS_DIR = path.resolve(import.meta.dirname, "../migrations");
 
-describe.runIf(Boolean(INTEGRATION_URL))("server/db real-PostgreSQL integration", () => {
+describe.runIf(HAS_REAL_URL)("server/db real-PostgreSQL integration", () => {
   let db: AppDatabase;
   const createdInquiryIds: string[] = [];
   const createdNoteIds: string[] = [];

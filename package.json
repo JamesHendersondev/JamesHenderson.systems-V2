@@ -34,7 +34,7 @@
     "check:services": "node scripts/verify-services.mjs",
     "manage": "node scripts/index.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "node scripts/db-migrate.mjs",
     "db:push": "drizzle-kit push",
     "analyze": "next build --analyze"
   },

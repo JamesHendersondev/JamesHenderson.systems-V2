@@ -12,8 +12,6 @@ import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
 
-export const instant = false;
-
 const TOPIC_SET = new Set<string>(NOTE_TOPICS);
 
 const toNoteTopic = (raw: string): NoteTopic =>

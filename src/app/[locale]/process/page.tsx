@@ -12,8 +12,6 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
 
-export const instant = false;
-
 interface ProcessPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }

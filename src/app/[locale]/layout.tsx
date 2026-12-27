@@ -2,7 +2,6 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "@/styles/globals.css";
 import type { Metadata } from "next";
-import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -21,22 +20,17 @@ import { getScopedMessages } from "@/i18n/scoped-messages";
 import { getBuildMeta } from "@/lib/build-meta";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
-export const instant = false;
-
-const siteUrl = getSiteUrl();
-
-export const metadata: Metadata = {
-  ...(siteUrl !== null ? { metadataBase: siteUrl } : {}),
-  title: siteConfig.title,
-  description: siteConfig.description,
-};
-
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }));
 
-const getCurrentYear = async (): Promise<number> => {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
+export const generateMetadata = async (): Promise<Metadata> => {
+  const siteUrl = getSiteUrl();
+  const fallbackUrl = new URL("https://web-2.jameshenderson.workers.dev");
+
+  return {
+    metadataBase: siteUrl ?? fallbackUrl,
+    title: siteConfig.title,
+    description: siteConfig.description,
+  };
 };
 
 interface LocaleLayoutProps {
@@ -57,7 +51,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
   const messages = await getScopedMessages(locale, ["common"]);
   const t = await getTranslations({ locale, namespace: "common" });
   const buildMeta = getBuildMeta();
-  const currentYear = await getCurrentYear();
+  const currentYear = new Date().getFullYear();
 
   return (
     <html

@@ -33,10 +33,14 @@ describe("lib/safe-href", () => {
 });
 
 describe("lib/build-meta", () => {
-  it("validates generated build-meta.json stub and rejects bad payloads", () => {
+  it("validates generated build-meta.json (stub or real provenance) and rejects bad payloads", () => {
     const meta = getBuildMeta();
-    expect(meta.isStub).toBe(true);
-    expect(meta.landingJsBytes).toBeNull();
+    if (meta.isStub) {
+      expect(meta.landingJsBytes).toBeNull();
+    } else {
+      expect(typeof meta.landingJsBytes).toBe("number");
+      expect(meta.landingJsBytes).toBeGreaterThanOrEqual(0);
+    }
 
     expect(() =>
       parseBuildMeta({
