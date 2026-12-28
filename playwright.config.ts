@@ -12,7 +12,7 @@ const playwrightConfig = defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : 4,
+  workers: 2,
   timeout: 30_000,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {

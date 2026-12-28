@@ -1,24 +1,27 @@
-import { createHighlighterCore, type HighlighterCore } from "shiki/core";
+import { createHighlighterCore, type HighlighterCore, type LanguageInput } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { CopyButton } from "@/components/ui/copy-button";
 import { cn } from "@/lib/cn";
 
 export type SupportedCodeLang = "typescript" | "tsx" | "bash" | "json" | "sql" | "yaml";
 
+const LANG_LOADERS: Readonly<Record<SupportedCodeLang, LanguageInput>> = {
+  typescript: () => import("shiki/langs/typescript.mjs"),
+  tsx: () => import("shiki/langs/tsx.mjs"),
+  bash: () => import("shiki/langs/bash.mjs"),
+  json: () => import("shiki/langs/json.mjs"),
+  sql: () => import("shiki/langs/sql.mjs"),
+  yaml: () => import("shiki/langs/yaml.mjs"),
+};
+
 let highlighterPromise: Promise<HighlighterCore> | undefined;
+const loadedLangs = new Map<SupportedCodeLang, Promise<void>>();
 
 const getHighlighter = (): Promise<HighlighterCore> => {
   if (highlighterPromise === undefined) {
     highlighterPromise = createHighlighterCore({
       themes: [import("shiki/themes/github-light.mjs"), import("shiki/themes/github-dark.mjs")],
-      langs: [
-        import("shiki/langs/typescript.mjs"),
-        import("shiki/langs/tsx.mjs"),
-        import("shiki/langs/bash.mjs"),
-        import("shiki/langs/json.mjs"),
-        import("shiki/langs/sql.mjs"),
-        import("shiki/langs/yaml.mjs"),
-      ],
+      langs: [],
       engine: createJavaScriptRegexEngine(),
     });
   }
@@ -30,6 +33,13 @@ export const renderHighlightedCode = async (
   lang: SupportedCodeLang,
 ): Promise<string> => {
   const highlighter = await getHighlighter();
+  let langPromise = loadedLangs.get(lang);
+  if (langPromise === undefined) {
+    langPromise = highlighter.loadLanguage(LANG_LOADERS[lang]);
+    loadedLangs.set(lang, langPromise);
+  }
+  await langPromise;
+
   return highlighter.codeToHtml(code, {
     lang,
     themes: {

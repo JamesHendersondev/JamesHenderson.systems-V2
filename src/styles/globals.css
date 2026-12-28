@@ -60,9 +60,12 @@
 html {
   background-color: var(--color-canvas);
   color: var(--color-ink);
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
   overflow-x: clip;
+}
+
+html:not(.lenis-smooth) {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -75,10 +78,6 @@ body {
 html.lenis,
 html.lenis body {
   height: auto;
-}
-
-html.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
 }
 
 html.lenis.lenis-stopped {
@@ -178,7 +177,7 @@ textarea::placeholder {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not(.lenis-smooth) {
     scroll-behavior: auto;
   }
 }
