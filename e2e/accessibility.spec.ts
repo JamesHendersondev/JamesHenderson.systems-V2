@@ -14,6 +14,11 @@ const A11Y_AUDIT_ROUTES = [
   "/contact",
   "/privacy",
   "/imprint",
+  "/?theme=dark",
+  "/work?theme=dark",
+  "/work/james-systems?theme=dark",
+  "/notes?theme=dark",
+  "/contact?theme=dark",
 ] as const;
 
 test.describe("WCAG 2.2 AA Automated Accessibility Gate", () => {

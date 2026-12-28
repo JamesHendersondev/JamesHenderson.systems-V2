@@ -107,7 +107,7 @@ textarea::placeholder {
 .shiki,
 .shiki span {
   color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
+  background-color: transparent;
 }
 
 /* Override github-light orange (#E36209, 3.48:1) to #b34700 (5.50:1) to meet WCAG AA */
@@ -119,12 +119,18 @@ textarea::placeholder {
 [data-theme="dark"] .shiki,
 [data-theme="dark"] .shiki span {
   color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
+  background-color: transparent;
 }
 
 [data-theme="dark"] .shiki span[style*="--shiki-light:#E36209"],
 [data-theme="dark"] .shiki span[style*="--shiki-light:#e36209"] {
   color: var(--shiki-dark);
+}
+
+/* Override github-dark muted comments (#6A737D) to #94a3b8 (6.8:1 on #111c30) for WCAG AA */
+[data-theme="dark"] .shiki span[style*="--shiki-dark:#6A737D"],
+[data-theme="dark"] .shiki span[style*="--shiki-dark:#6a737d"] {
+  color: #94a3b8;
 }
 
 @media (prefers-reduced-motion: no-preference) {

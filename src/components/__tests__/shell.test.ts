@@ -4,9 +4,17 @@ import { getSiteUrl } from "@/config/site";
 import { getBuildMeta, parseBuildMeta } from "@/lib/build-meta";
 import { cn } from "@/lib/cn";
 import { isExternalHref, toSafeHref } from "@/lib/safe-href";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 afterEach(() => {
   vi.unstubAllEnvs();
+});
+
+describe("lib/theme", () => {
+  it("defaults strictly to light without checking OS prefers-color-scheme", () => {
+    expect(THEME_INIT_SCRIPT).not.toContain("prefers-color-scheme");
+    expect(THEME_INIT_SCRIPT).toContain("?'dark':'light'");
+  });
 });
 
 describe("lib/safe-href", () => {

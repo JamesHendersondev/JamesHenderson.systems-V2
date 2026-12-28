@@ -150,6 +150,21 @@ test.describe("Production Layout & Responsive Integrity", () => {
 });
 
 test.describe("Interactive Primitives & Navigation", () => {
+  test("Default theme is light even when OS prefers dark mode, and toggle switches to dark", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+    const toggle = page.getByRole("button", {
+      name: /switch to dark|zum dunklen blueprint-design/i,
+    });
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  });
+
   test("Locale switch preserves current route path", async ({ page }) => {
     await page.goto("/work");
     await expect(page).toHaveURL(/\/work$/);
