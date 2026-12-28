@@ -27,7 +27,10 @@
     "statsNotes": "VERÖFFENTLICHTE NOTIZEN",
     "leadsLink": "Anfragen verwalten",
     "notesLink": "Notizen verwalten",
-    "sessionExpires": "Sitzung läuft ab"
+    "sessionExpires": "Sitzung läuft ab",
+    "statsLoadError": "Statistiken konnten nicht aus der Datenbank geladen werden.",
+    "leadsDesc": "Eingehende Kontaktanfragen prüfen, beantworten, als gelesen markieren oder löschen.",
+    "notesDesc": "Technische Notizen erstellen, bearbeiten und direkt in PostgreSQL veröffentlichen."
   },
   "leads": {
     "metaTitle": "Kontaktanfragen — Admin-Konsole",
@@ -105,6 +108,16 @@
     "formSidenoteDe": "Randnotiz (DE, optional)",
     "formCodeFilename": "Code-Dateiname (optional)",
     "formCodeLang": "Programmiersprache",
-    "formCodeSnippet": "Code-Ausschnitt (optional)"
+    "formCodeSnippet": "Code-Ausschnitt (optional)",
+    "loading": "Notizen werden geladen…",
+    "unauthenticated": "Melden Sie sich unter /admin an, um Notizen zu verwalten.",
+    "loadError": "Notizen konnten nicht geladen werden. Prüfen Sie das Datenbankschema über `pnpm check:services`.",
+    "connectError": "Verbindung zu /api/admin/notes fehlgeschlagen.",
+    "deleteError": "Notiz konnte nicht gelöscht werden.",
+    "saveError": "Speichern fehlgeschlagen.",
+    "networkError": "Netzwerkfehler beim Speichern der Notiz.",
+    "editActionLabel": "Notiz bearbeiten",
+    "deleteActionLabel": "Notiz löschen",
+    "refreshLabel": "Notizen aktualisieren"
   }
 }

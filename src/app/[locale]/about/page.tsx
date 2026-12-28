@@ -197,13 +197,21 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               {t("about.certificationsHeading")}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              {t("about.certificationsNote")}
+              {t("about.certificationsNote")}{" "}
+              <a
+                href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-signal-text hover:underline"
+              >
+                {t("about.verifyPortalLink")} ↗
+              </a>
             </p>
             <ul className="mt-5 border-y border-rule text-sm">
               {certs.map((cert) => (
                 <li
                   key={cert.key}
-                  className="flex flex-col gap-1 border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-1 border-b border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="font-medium text-ink">{cert.title}</span>
                   <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">

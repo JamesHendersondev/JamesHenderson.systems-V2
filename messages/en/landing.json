@@ -89,7 +89,7 @@
       "ed1": {
         "period": "May–Jul 2023",
         "title": "University of Moratuwa (Open Learning)",
-        "kind": "5 VERIFIED CERTIFICATES",
+        "kind": "6 VERIFIED CERTIFICATES",
         "summary": "Completed structured modules in Full-Stack Web Programming (Server-Side & Front-End), Python, Web Design, and Professional Practice & Capstone."
       },
       "ed2": {
@@ -159,7 +159,7 @@
   "aboutStrip": {
     "index": "06",
     "eyebrow": "WORKING STYLE",
-    "title": "Calm problem\u2011solving, written clearly.",
+    "title": "Calm problem‑solving, written clearly.",
     "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I communicate async in clear written updates, document trade-offs openly, and ship maintainable code.",
     "baseLabel": "BASE",
     "baseValue": "Colombo, Sri Lanka",
@@ -200,6 +200,11 @@
     "errorGeneric": "Your message could not be sent right now. Please email me directly or try again shortly.",
     "errorNetwork": "Connection timed out before reaching the server. Please try again or email directly.",
     "privacyPrefix": "No tracking cookies · Replies sent directly · Auto-deleted after 90 days.",
-    "privacyLink": "Read privacy notice"
+    "privacyLink": "Read privacy notice",
+    "verificationVerified": "Verified (Proof-of-Work)",
+    "verificationSolving": "Verifying human session…",
+    "verificationFailed": "Unavailable — email directly",
+    "verificationReady": "Checks automatically",
+    "verificationRetry": "Retry"
   }
 }

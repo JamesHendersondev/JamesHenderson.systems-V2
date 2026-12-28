@@ -151,7 +151,7 @@
       }
     },
     "certificationsHeading": "Verified coursework",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — credential verification links available via LinkedIn and resume PDF.",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 6 verified certificate IDs above.",
     "certifications": {
       "c1": {
         "title": "Professional Practice & Capstone",
@@ -181,7 +181,8 @@
     "tzValue": "UTC+05:30 (EU/UK afternoon overlap)",
     "langLabel": "LANGUAGES",
     "langValue": "English working language · EN/DE site",
-    "linksLabel": "PROFILES"
+    "linksLabel": "PROFILES",
+    "verifyPortalLink": "Verify on open.uom.lk"
   },
   "contact": {
     "metaTitle": "Contact — James Henderson",
@@ -219,7 +220,7 @@
       "c4": {
         "num": "04",
         "title": "Retention & erasure rights",
-        "body": "Submitted contact inquiries expire automatically after 90 days. You may request access, correction, or earlier deletion at any time by emailing jameshendersondev@gmail.com."
+        "body": "Submitted contact inquiries are filtered out once expired and purged automatically after 90 days on inquiry writes, readiness checks, and admin queries. You may request access, correction, or earlier deletion at any time by emailing jameshendersondev@gmail.com."
       },
       "c5": {
         "num": "05",
@@ -237,11 +238,12 @@
     "operatorLabel": "OPERATOR",
     "operatorValue": "James Henderson — Full-Stack Software Engineer",
     "emailLabel": "CONTACT EMAIL",
-    "addressLabel": "MAILING ADDRESS",
+    "addressLabel": "CORRESPONDENCE",
     "locationLabel": "BASE / JURISDICTION",
     "locationValue": "Colombo, Sri Lanka (remote international services)",
     "noteTitle": "Accuracy & external links",
-    "noteBody": "Technical case studies link to public repositories hosted on GitHub. External sites remain the responsibility of their respective operators."
+    "noteBody": "Technical case studies link to public repositories hosted on GitHub. External sites remain the responsibility of their respective operators.",
+    "addressValue": "Direct correspondence via the email address above; a physical mailing address for formal legal notices is provided upon verified request."
   },
   "notFound": {
     "code": "404",

@@ -24,7 +24,11 @@ const ProcessFaq = ({ heading, items }: ProcessFaqProps) => (
         className="mt-6 rounded-sm border border-rule bg-surface"
       >
         {items.map((item) => (
-          <Accordion.Item key={item.id} value={item.id} className="border-rule last:border-b-0">
+          <Accordion.Item
+            key={item.id}
+            value={item.id}
+            className="border-b border-rule last:border-b-0"
+          >
             <Accordion.Header>
               <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-ink transition-colors duration-150 ease-draft hover:bg-canvas-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal sm:px-6 sm:text-base">
                 <span>{item.question}</span>

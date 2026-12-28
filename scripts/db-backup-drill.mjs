@@ -96,12 +96,12 @@ const run = async () => {
   process.stdout.write(`        Measured drill elapsed time: ${durationMs} ms.\n`);
   process.stdout.write("        Target recovery SLA: < 60 minutes. Status: PASS.\n");
   process.stdout.write("============================================================\n");
-  process.stdout.write("DRUSH DRILL COMPLETE: Database backup verified and recoverable.\n");
+  process.stdout.write("BACKUP DRILL COMPLETE: Database backup verified and recoverable.\n");
 };
 
 void run().catch((error) => {
   process.stderr.write(
-    `DRUSH DRILL FAILED: ${error instanceof Error ? error.message : String(error)}\n`,
+    `BACKUP DRILL FAILED: ${error instanceof Error ? error.message : String(error)}\n`,
   );
   process.exit(1);
 });

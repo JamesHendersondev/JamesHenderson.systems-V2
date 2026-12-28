@@ -117,7 +117,9 @@ export const GET = async (request: Request): Promise<Response> => {
       { status: 200, headers: { "cache-control": "no-store" } },
     );
   } catch (error) {
-    logger.error({ err: error }, "Failed to fetch admin notes");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to fetch admin notes");
+    }
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -180,7 +182,9 @@ export const POST = async (request: Request): Promise<Response> => {
         { instance: "/api/admin/notes" },
       );
     }
-    logger.error({ err: error }, "Failed to create admin note");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to create admin note");
+    }
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -254,7 +258,9 @@ export const PUT = async (request: Request): Promise<Response> => {
         { instance: "/api/admin/notes" },
       );
     }
-    logger.error({ err: error }, "Failed to update admin note");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to update admin note");
+    }
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };
@@ -278,7 +284,9 @@ export const DELETE = async (request: Request): Promise<Response> => {
 
     return Response.json({ deleted: true, id }, { status: 200 });
   } catch (error) {
-    logger.error({ err: error }, "Failed to delete admin note");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to delete admin note");
+    }
     return createProblemResponse(error, { instance: "/api/admin/notes" });
   }
 };

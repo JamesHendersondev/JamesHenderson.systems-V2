@@ -59,6 +59,9 @@ const AdminPage = async ({ params }: AdminPageProps) => {
         leadsLink: t("console.leadsLink"),
         notesLink: t("console.notesLink"),
         sessionExpires: t("console.sessionExpires"),
+        statsLoadError: t("console.statsLoadError"),
+        leadsDesc: t("console.leadsDesc"),
+        notesDesc: t("console.notesDesc"),
       }}
     />
   );

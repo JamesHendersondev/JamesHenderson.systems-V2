@@ -7,8 +7,6 @@ import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
-const OFFICIAL_JURISDICTION_ADDRESS = "Colombo 00700, Western Province, Sri Lanka";
-
 interface ImprintPageProps {
   readonly params: Promise<{ readonly locale: string }>;
 }
@@ -67,9 +65,7 @@ const ImprintPage = async ({ params }: ImprintPageProps) => {
           </div>
           <div className="border-b border-rule p-5">
             <dt className="font-mono text-xs text-ink-muted">{t("imprint.addressLabel")}</dt>
-            <dd className="mt-1.5 font-mono text-xs text-ink-body">
-              {OFFICIAL_JURISDICTION_ADDRESS}
-            </dd>
+            <dd className="mt-1.5 text-ink-body">{t("imprint.addressValue")}</dd>
           </div>
           <div className="p-5">
             <dt className="font-mono text-xs text-ink-muted">{t("imprint.locationLabel")}</dt>

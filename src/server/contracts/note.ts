@@ -56,7 +56,7 @@ export const AdminNoteSchema = z.object({
     .union([CaseStudySlugSchema, z.literal("")])
     .transform((value) => (value === "" ? undefined : value))
     .optional(),
-  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD."),
+  publishedAt: z.iso.date("Date must be a valid YYYY-MM-DD date."),
 });
 
 export const AdminNoteDtoSchema = AdminNoteSchema.extend({

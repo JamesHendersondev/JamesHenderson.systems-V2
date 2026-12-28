@@ -37,7 +37,7 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
           {labels.columns.map((column) => (
             <div
               key={column.num}
-              className="flex flex-col border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-10"
+              className="flex flex-col border-b border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-10"
             >
               <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                 {column.num}

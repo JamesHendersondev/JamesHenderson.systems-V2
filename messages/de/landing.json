@@ -89,7 +89,7 @@
       "ed1": {
         "period": "Mai–Jul 2023",
         "title": "University of Moratuwa (Open Learning)",
-        "kind": "5 VERIFIZIERTE ZERTIFIKATE",
+        "kind": "6 VERIFIZIERTE ZERTIFIKATE",
         "summary": "Strukturierte Kurse zu Full-Stack-Webprogrammierung (Server-Side & Front-End), Python, Webdesign sowie Professional Practice & Capstone."
       },
       "ed2": {
@@ -200,6 +200,11 @@
     "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie mir direkt per E-Mail oder versuchen Sie es später erneut.",
     "errorNetwork": "Die Verbindung zum Server hat zu lange gedauert. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.",
     "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort von mir · Automatische Löschung nach 90 Tagen.",
-    "privacyLink": "Datenschutzhinweis lesen"
+    "privacyLink": "Datenschutzhinweis lesen",
+    "verificationVerified": "Verifiziert (Proof-of-Work)",
+    "verificationSolving": "Menschliche Sitzung wird geprüft…",
+    "verificationFailed": "Nicht verfügbar — bitte mailen",
+    "verificationReady": "Automatische Prüfung",
+    "verificationRetry": "Erneut"
   }
 }

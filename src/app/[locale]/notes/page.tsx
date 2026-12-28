@@ -10,7 +10,8 @@ import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
-import { notes } from "@/server/db/schema/note";
+import { type NoteRow, notes } from "@/server/db/schema/note";
+import { logger } from "@/server/logger";
 
 const TOPIC_SET = new Set<string>(NOTE_TOPICS);
 
@@ -54,8 +55,16 @@ const NotesPage = async ({ params, searchParams }: NotesPageProps) => {
   const searchQuery = parseSearchQuery(query.q);
   const t = await getTranslations({ locale, namespace: "notes" });
 
-  const db = createDbClient();
-  const dbRows = await db.select().from(notes).orderBy(desc(notes.publishedAt));
+  let dbRows: readonly NoteRow[] = [];
+  let dbUnavailable = false;
+
+  try {
+    const db = createDbClient();
+    dbRows = await db.select().from(notes).orderBy(desc(notes.publishedAt));
+  } catch (error) {
+    dbUnavailable = true;
+    logger.error({ err: error }, "Failed to load notes archive from PostgreSQL");
+  }
 
   const allRows = dbRows.map((row, idx) => {
     const topic = toNoteTopic(row.topic);
@@ -100,6 +109,7 @@ const NotesPage = async ({ params, searchParams }: NotesPageProps) => {
       />
       <NotesTable
         rows={filteredRows}
+        {...(dbUnavailable ? { dbErrorMessage: t("index.dbError") } : {})}
         cols={{
           date: t("index.cols.date"),
           id: t("index.cols.id"),

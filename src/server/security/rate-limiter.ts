@@ -29,7 +29,7 @@ interface ResolvedUpstashCredentials {
   readonly token: string;
 }
 
-const resolveUpstashCredentials = (
+export const resolveUpstashCredentials = (
   explicitUrl?: string,
   explicitToken?: string,
 ): ResolvedUpstashCredentials => {

@@ -45,6 +45,16 @@ export interface AdminNotesManagerLabels {
   readonly formCodeFilename: string;
   readonly formCodeLang: string;
   readonly formCodeSnippet: string;
+  readonly loading: string;
+  readonly unauthenticated: string;
+  readonly loadError: string;
+  readonly connectError: string;
+  readonly deleteError: string;
+  readonly saveError: string;
+  readonly networkError: string;
+  readonly editActionLabel: string;
+  readonly deleteActionLabel: string;
+  readonly refreshLabel: string;
 }
 
 interface AdminNotesManagerProps {
@@ -88,18 +98,14 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
     try {
       const res = await fetch("/api/admin/notes", { cache: "no-store" });
       if (res.status === 401) {
-        setLoadError("Sign in on /admin to manage notes.");
+        setLoadError(labels.unauthenticated);
         return;
       }
       if (!res.ok) {
         const problem = (await res.json().catch(() => null)) as {
           readonly detail?: unknown;
         } | null;
-        setLoadError(
-          typeof problem?.detail === "string"
-            ? problem.detail
-            : "Could not load notes. Run `pnpm check:services` to ensure the database schema is synced.",
-        );
+        setLoadError(typeof problem?.detail === "string" ? problem.detail : labels.loadError);
         return;
       }
       const body = (await res.json()) as {
@@ -107,11 +113,11 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
       };
       setNotes(body.notes);
     } catch {
-      setLoadError("Failed to connect to /api/admin/notes.");
+      setLoadError(labels.connectError);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [labels.connectError, labels.loadError, labels.unauthenticated]);
 
   useEffect(() => {
     void fetchNotes();
@@ -160,7 +166,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
         setNotes((prev) => prev.filter((n) => n.id !== id));
       }
     } catch {
-      setLoadError("Failed to delete note.");
+      setLoadError(labels.deleteError);
     }
   };
 
@@ -195,14 +201,14 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
             return;
           }
         }
-        setErrorMsg(typeof problem?.detail === "string" ? problem.detail : "Save failed");
+        setErrorMsg(typeof problem?.detail === "string" ? problem.detail : labels.saveError);
         return;
       }
 
       setDialogOpen(false);
       await fetchNotes();
     } catch {
-      setErrorMsg("Network error saving note");
+      setErrorMsg(labels.networkError);
     } finally {
       setSubmitting(false);
     }
@@ -229,7 +235,13 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
             <span>{labels.backToConsole}</span>
           </Link>
           <div className="flex items-center gap-3">
-            <Button type="button" size="sm" variant="outline" onClick={() => void fetchNotes()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              aria-label={labels.refreshLabel}
+              onClick={() => void fetchNotes()}
+            >
               <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
             </Button>
             <Button type="button" size="sm" variant="primary" onClick={openNewDialog}>
@@ -272,7 +284,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
 
         {loading ? (
           <output className="block rounded-sm border border-rule bg-surface p-6 font-mono text-xs text-ink-muted">
-            Loading notes…
+            {labels.loading}
           </output>
         ) : filtered.length === 0 ? (
           <div className="rounded-sm border border-rule bg-surface p-10 text-center">
@@ -316,6 +328,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       type="button"
                       size="icon"
                       variant="ghost"
+                      aria-label={labels.editActionLabel}
                       onClick={() => openEditDialog(note)}
                     >
                       <Edit3 aria-hidden="true" className="h-4 w-4" />
@@ -324,6 +337,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       type="button"
                       size="icon"
                       variant="ghost"
+                      aria-label={labels.deleteActionLabel}
                       onClick={() => void handleDelete(note.id)}
                       className="text-ink-muted hover:text-error"
                     >

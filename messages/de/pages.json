@@ -151,7 +151,7 @@
       }
     },
     "certificationsHeading": "Nachgewiesene Kursabschlüsse",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — Links zu den Nachweisen finden Sie auf LinkedIn und in meinem Lebenslauf (PDF).",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 6 verifizierte Zertifikats-IDs.",
     "certifications": {
       "c1": {
         "title": "Professional Practice & Capstone",
@@ -181,7 +181,8 @@
     "tzValue": "UTC+05:30 (Überschneidung mit den Arbeitszeiten europäischer und britischer Teams am Nachmittag)",
     "langLabel": "SPRACHEN",
     "langValue": "Englisch als Arbeitssprache · Zweisprachige Website (Englisch/Deutsch)",
-    "linksLabel": "PROFILE"
+    "linksLabel": "PROFILE",
+    "verifyPortalLink": "Auf open.uom.lk prüfen"
   },
   "contact": {
     "metaTitle": "Kontakt — James Henderson",
@@ -219,7 +220,7 @@
       "c4": {
         "num": "04",
         "title": "Aufbewahrungsdauer & Löschung",
-        "body": "Gespeicherte Kontaktanfragen werden nach 90 Tagen automatisch gelöscht. Sie können jederzeit per E-Mail an jameshendersondev@gmail.com Auskunft oder Berichtigung verlangen oder eine vorzeitige Löschung beantragen."
+        "body": "Gespeicherte Kontaktanfragen werden nach Ablauf von 90 Tagen ausgefiltert und bei neuen Anfragen, Bereitschaftsprüfungen sowie Admin-Abfragen automatisch gelöscht. Sie können jederzeit per E-Mail an jameshendersondev@gmail.com Auskunft, Berichtigung oder vorzeitige Löschung verlangen."
       },
       "c5": {
         "num": "05",
@@ -237,11 +238,12 @@
     "operatorLabel": "BETREIBER",
     "operatorValue": "James Henderson — Full-Stack-Softwareentwickler",
     "emailLabel": "E-MAIL",
-    "addressLabel": "POSTANSCHRIFT",
+    "addressLabel": "ERREICHBARKEIT & ANSCHRIFT",
     "locationLabel": "STANDORT / RECHTLICHE ZUSTÄNDIGKEIT",
     "locationValue": "Colombo, Sri Lanka (internationale Remote-Leistungen)",
     "noteTitle": "Angaben & externe Links",
-    "noteBody": "Projektberichte verlinken auf öffentliche Repositories auf GitHub. Für die Inhalte externer Seiten sind ausschließlich deren jeweilige Betreiber verantwortlich."
+    "noteBody": "Projektberichte verlinken auf öffentliche Repositories auf GitHub. Für die Inhalte externer Seiten sind ausschließlich deren jeweilige Betreiber verantwortlich.",
+    "addressValue": "Direkte Korrespondenz über die obige E-Mail-Adresse; eine ladungsfähige Postanschrift für formelle rechtliche Hinweise wird auf begründete Anfrage mitgeteilt."
   },
   "notFound": {
     "code": "404",

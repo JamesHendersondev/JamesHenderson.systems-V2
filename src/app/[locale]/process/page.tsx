@@ -114,7 +114,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
               {stages.map((stage) => (
                 <li
                   key={stage.key}
-                  className="grid grid-cols-1 gap-4 border-rule p-5 text-sm last:border-b-0 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
+                  className="grid grid-cols-1 gap-4 border-b border-rule p-5 text-sm last:border-b-0 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
                 >
                   <div>
                     <p className="font-mono text-xs text-ink-muted tabular-nums">{stage.num}</p>
@@ -157,7 +157,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
             {models.map((model) => (
               <div
                 key={model.key}
-                className="border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-8"
+                className="border-b border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-8"
               >
                 <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                   {model.num}

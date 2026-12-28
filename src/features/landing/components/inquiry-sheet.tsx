@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { ArrowRight, CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
@@ -43,6 +43,11 @@ export interface InquiryLabels {
   readonly verificationLabel: string;
   readonly verificationPending: string;
   readonly verificationRequired: string;
+  readonly verificationVerified: string;
+  readonly verificationSolving: string;
+  readonly verificationFailed: string;
+  readonly verificationReady: string;
+  readonly verificationRetry: string;
   readonly submit: string;
   readonly submitting: string;
   readonly successTitle: string;
@@ -92,6 +97,8 @@ const solveChallenge = async (
 };
 
 const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const altchaStatusRef = useRef<AltchaState>("unsolved");
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
   const [message, setMessage] = useState("");
@@ -102,61 +109,91 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [bannerMessage, setBannerMessage] = useState("");
 
-  const triggerVerification = useCallback(async () => {
-    if (altchaStatus === "solving" || altchaStatus === "verified") {
-      return;
-    }
-    setAltchaStatus("solving");
+  const updateAltchaStatus = useCallback((next: AltchaState) => {
+    altchaStatusRef.current = next;
+    setAltchaStatus(next);
+  }, []);
 
-    try {
-      const res = await fetch("/api/altcha", {
-        method: "GET",
-        cache: "no-store",
-        signal: AbortSignal.timeout(8000),
-      });
-
-      if (!res.ok) {
-        setAltchaStatus("failed");
+  const triggerVerification = useCallback(
+    async (force = false) => {
+      if (
+        !force &&
+        (altchaStatusRef.current === "solving" || altchaStatusRef.current === "verified")
+      ) {
         return;
       }
+      setAltchaToken("");
+      updateAltchaStatus("solving");
 
-      const challenge = (await res.json()) as {
-        readonly algorithm: string;
-        readonly challenge: string;
-        readonly maxnumber: number;
-        readonly salt: string;
-        readonly signature: string;
-      };
+      try {
+        const res = await fetch("/api/altcha", {
+          method: "GET",
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000),
+        });
 
-      const solvedNumber = await solveChallenge(
-        challenge.challenge,
-        challenge.salt,
-        challenge.maxnumber,
-      );
+        if (!res.ok) {
+          updateAltchaStatus("failed");
+          return;
+        }
 
-      if (solvedNumber === null) {
-        setAltchaStatus("failed");
-        return;
+        const challenge = (await res.json()) as {
+          readonly algorithm: string;
+          readonly challenge: string;
+          readonly maxnumber: number;
+          readonly salt: string;
+          readonly signature: string;
+        };
+
+        const solvedNumber = await solveChallenge(
+          challenge.challenge,
+          challenge.salt,
+          challenge.maxnumber,
+        );
+
+        if (solvedNumber === null) {
+          updateAltchaStatus("failed");
+          return;
+        }
+
+        const payload = {
+          algorithm: challenge.algorithm,
+          challenge: challenge.challenge,
+          number: solvedNumber,
+          salt: challenge.salt,
+          signature: challenge.signature,
+        };
+
+        const base64Token = btoa(JSON.stringify(payload));
+        setAltchaToken(base64Token);
+        updateAltchaStatus("verified");
+      } catch {
+        updateAltchaStatus("failed");
       }
-
-      const payload = {
-        algorithm: challenge.algorithm,
-        challenge: challenge.challenge,
-        number: solvedNumber,
-        salt: challenge.salt,
-        signature: challenge.signature,
-      };
-
-      const base64Token = btoa(JSON.stringify(payload));
-      setAltchaToken(base64Token);
-      setAltchaStatus("verified");
-    } catch {
-      setAltchaStatus("failed");
-    }
-  }, [altchaStatus]);
+    },
+    [updateAltchaStatus],
+  );
 
   useEffect(() => {
-    void triggerVerification();
+    const target = sectionRef.current;
+    if (target === null || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void triggerVerification(false);
+        }
+      },
+      { rootMargin: "160px 0px" },
+    );
+
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+    };
   }, [triggerVerification]);
 
   const validateSingleField = (field: "name" | "email" | "message") => {
@@ -197,6 +234,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     if (altchaToken.trim() === "") {
       setStatus("error");
       setBannerMessage(labels.verificationRequired);
+      void triggerVerification(true);
       return;
     }
 
@@ -207,6 +245,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     if (!fullParsed.success) {
       setStatus("error");
       setBannerMessage(labels.verificationRequired);
+      void triggerVerification(true);
       return;
     }
 
@@ -221,6 +260,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
 
       if (!response.ok) {
         const problem = (await response.json().catch(() => null)) as {
+          readonly code?: unknown;
           readonly detail?: unknown;
           readonly fields?: Readonly<Record<string, string>>;
         } | null;
@@ -234,6 +274,15 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
             }
           }
           setFieldErrors(serverErrors);
+        }
+
+        if (
+          problem?.code === "VERIFICATION_FAILED" ||
+          problem?.code === "VERIFICATION_UNAVAILABLE" ||
+          problem?.fields?.altcha !== undefined ||
+          response.status === 503
+        ) {
+          void triggerVerification(true);
         }
 
         setStatus("error");
@@ -257,6 +306,8 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
       setEmailInput("");
       setMessage("");
       setWebsite("");
+      setAltchaToken("");
+      updateAltchaStatus("unsolved");
       setStatus("success");
     } catch (error) {
       const isTimeout = error instanceof DOMException && error.name === "TimeoutError";
@@ -268,7 +319,12 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
   const isBusy = status === "submitting";
 
   return (
-    <section id="inquiry" aria-labelledby="inquiry-heading" className="scroll-mt-20 py-20 md:py-28">
+    <section
+      ref={sectionRef}
+      id="inquiry"
+      aria-labelledby="inquiry-heading"
+      className="scroll-mt-20 py-20 md:py-28"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <DraftReveal>
           <div className="mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-sm border border-rule bg-surface lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)]">
@@ -354,7 +410,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       hasError={fieldErrors.name !== undefined}
                       aria-invalid={fieldErrors.name !== undefined}
                       aria-describedby={fieldErrors.name !== undefined ? "err-name" : undefined}
-                      onFocus={() => void triggerVerification()}
+                      onFocus={() => void triggerVerification(false)}
                       onBlur={() => validateSingleField("name")}
                       onChange={(event) => {
                         setName(event.target.value);
@@ -383,7 +439,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       hasError={fieldErrors.email !== undefined}
                       aria-invalid={fieldErrors.email !== undefined}
                       aria-describedby={fieldErrors.email !== undefined ? "err-email" : undefined}
-                      onFocus={() => void triggerVerification()}
+                      onFocus={() => void triggerVerification(false)}
                       onBlur={() => validateSingleField("email")}
                       onChange={(event) => {
                         setEmailInput(event.target.value);
@@ -412,7 +468,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       aria-describedby={
                         fieldErrors.message !== undefined ? "err-message" : undefined
                       }
-                      onFocus={() => void triggerVerification()}
+                      onFocus={() => void triggerVerification(false)}
                       onBlur={() => validateSingleField("message")}
                       onChange={(event) => {
                         setMessage(event.target.value);
@@ -434,7 +490,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs text-ink-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs text-ink-muted">
                     <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
                       {labels.verificationLabel}
                     </span>
@@ -442,22 +498,30 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                       {altchaStatus === "verified" ? (
                         <>
                           <StatusBeacon variant="verified" pulse={false} />
-                          <span className="text-verified">Verified (Proof-of-Work)</span>
+                          <span className="text-verified">{labels.verificationVerified}</span>
                         </>
                       ) : altchaStatus === "solving" ? (
                         <>
                           <StatusBeacon variant="signal" pulse={true} />
-                          <span className="text-signal-text">Verifying human session…</span>
+                          <span className="text-signal-text">{labels.verificationSolving}</span>
                         </>
                       ) : altchaStatus === "failed" ? (
                         <>
                           <StatusBeacon variant="error" pulse={false} />
-                          <span className="text-error">Unavailable — email directly</span>
+                          <span className="text-error">{labels.verificationFailed}</span>
+                          <button
+                            type="button"
+                            onClick={() => void triggerVerification(true)}
+                            className="ml-1 inline-flex min-h-6 items-center gap-1 rounded-xs border border-rule bg-surface px-2 py-0.5 text-ink hover:border-ink/40"
+                          >
+                            <RefreshCw aria-hidden="true" className="h-3 w-3" />
+                            <span>{labels.verificationRetry}</span>
+                          </button>
                         </>
                       ) : (
                         <>
                           <StatusBeacon variant="muted" pulse={false} />
-                          <span>Ready</span>
+                          <span>{labels.verificationReady}</span>
                         </>
                       )}
                     </span>
@@ -486,7 +550,10 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
                     </Button>
                     <p className="text-xs leading-relaxed text-ink-muted">
                       {labels.privacyPrefix}{" "}
-                      <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">
+                      <Link
+                        href="/privacy"
+                        className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-ink"
+                      >
                         {labels.privacyLink}
                       </Link>
                     </p>

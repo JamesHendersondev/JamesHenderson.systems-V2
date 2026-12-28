@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ShieldAlert } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
@@ -16,6 +16,7 @@ export interface NotesTableRow {
 
 interface NotesTableProps {
   readonly rows: readonly NotesTableRow[];
+  readonly dbErrorMessage?: string;
   readonly cols: {
     readonly date: string;
     readonly id: string;
@@ -31,9 +32,19 @@ interface NotesTableProps {
   };
 }
 
-const NotesTable = ({ rows, cols, empty }: NotesTableProps) => (
+const NotesTable = ({ rows, dbErrorMessage, cols, empty }: NotesTableProps) => (
   <section className="pb-20 md:pb-28">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
+      {dbErrorMessage !== undefined ? (
+        <div
+          role="alert"
+          className="mb-6 flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-4 text-sm text-error"
+        >
+          <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{dbErrorMessage}</span>
+        </div>
+      ) : null}
+
       <DraftReveal>
         {rows.length === 0 ? (
           <div className="flex flex-col items-center rounded-sm border border-rule bg-surface px-6 py-12 text-center">
@@ -69,7 +80,7 @@ const NotesTable = ({ rows, cols, empty }: NotesTableProps) => (
 
             <ul className="border-y border-rule md:border-t-0">
               {rows.map((row) => (
-                <li key={row.slug} className="border-rule last:border-b-0">
+                <li key={row.slug} className="border-b border-rule last:border-b-0">
                   <Link
                     href={`/notes/${row.slug}`}
                     className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[104px_44px_minmax(0,1fr)_150px_72px_28px] md:items-center md:gap-4 md:px-4"

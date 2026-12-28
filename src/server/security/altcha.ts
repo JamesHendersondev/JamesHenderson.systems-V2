@@ -1,7 +1,8 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { getServerEnv } from "@/server/env";
 import { AppError } from "@/server/errors";
+import { resolveUpstashCredentials } from "@/server/security/rate-limiter";
 
 export const ALTCHA_CHALLENGE_TTL_MS = 15 * 60 * 1000;
 export const ALTCHA_MAX_NUMBER = 25_000;
@@ -41,7 +42,7 @@ export const createAltchaChallenge = (
     });
   }
 
-  const secretRandomNumber = Math.floor(Math.random() * maxNumber) + 1;
+  const secretRandomNumber = randomInt(1, maxNumber + 1);
   const randomSaltToken = randomBytes(16).toString("hex");
   const expiresAtMs = Date.now() + ALTCHA_CHALLENGE_TTL_MS;
   const salt = `${randomSaltToken}?expires=${expiresAtMs}`;
@@ -58,12 +59,12 @@ export const createAltchaChallenge = (
   };
 };
 
-export const verifyAltchaSolution = (
+const parseAndVerifyAltcha = (
   rawPayload: string | null | undefined,
   explicitHmacKey?: string,
-): boolean => {
+): string | null => {
   if (!rawPayload) {
-    return false;
+    return null;
   }
 
   let parsedJson: unknown;
@@ -71,24 +72,24 @@ export const verifyAltchaSolution = (
     const jsonStr = Buffer.from(rawPayload, "base64").toString("utf8");
     parsedJson = JSON.parse(jsonStr) as unknown;
   } catch {
-    return false;
+    return null;
   }
 
   const parsed = AltchaPayloadSchema.safeParse(parsedJson);
   if (!parsed.success) {
-    return false;
+    return null;
   }
 
   const { challenge, number, salt, signature } = parsed.data;
 
   const expiresMatch = /\?expires=(\d+)$/.exec(salt);
   if (!expiresMatch?.[1]) {
-    return false;
+    return null;
   }
 
   const expiresAtMs = Number(expiresMatch[1]);
   if (!Number.isFinite(expiresAtMs) || Date.now() > expiresAtMs) {
-    return false;
+    return null;
   }
 
   const key = (explicitHmacKey ?? getServerEnv().ALTCHA_HMAC_KEY)?.trim();
@@ -105,9 +106,90 @@ export const verifyAltchaSolution = (
   const expectedSigBuf = Buffer.from(expectedSignature, "hex");
 
   if (sigBuf.length !== expectedSigBuf.length || !timingSafeEqual(sigBuf, expectedSigBuf)) {
-    return false;
+    return null;
   }
 
   const computedChallenge = computeSha256Hex(`${salt}${number}`);
-  return computedChallenge === challenge;
+  return computedChallenge === challenge ? challenge : null;
+};
+
+export const verifyAltchaSolution = (
+  rawPayload: string | null | undefined,
+  explicitHmacKey?: string,
+): boolean => parseAndVerifyAltcha(rawPayload, explicitHmacKey) !== null;
+
+export interface ConsumeAltchaOptions {
+  readonly ttlSeconds?: number;
+  readonly redisUrl?: string;
+  readonly redisToken?: string;
+  readonly fetchImpl?: typeof fetch;
+}
+
+export const consumeAltchaChallenge = async (
+  challenge: string,
+  options: ConsumeAltchaOptions = {},
+): Promise<boolean> => {
+  const { url: baseUrl, token } = resolveUpstashCredentials(options.redisUrl, options.redisToken);
+  const fetchFn = options.fetchImpl ?? fetch;
+  const ttlSeconds = options.ttlSeconds ?? Math.ceil(ALTCHA_CHALLENGE_TTL_MS / 1000);
+  const key = `altcha:used:${challenge}`;
+
+  let response: Response;
+  try {
+    response = await fetchFn(`${baseUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify([["SET", key, "1", "EX", String(ttlSeconds), "NX"]]),
+      signal: AbortSignal.timeout(5_000),
+    });
+  } catch (error) {
+    throw new AppError("Failed to contact Upstash Redis for ALTCHA replay protection", {
+      status: 503,
+      code: "VERIFICATION_UNAVAILABLE",
+      publicDetail: "Verification service temporarily unavailable.",
+      cause: error,
+    });
+  }
+
+  if (!response.ok) {
+    throw new AppError(`Upstash Redis returned HTTP ${response.status}`, {
+      status: 503,
+      code: "VERIFICATION_UNAVAILABLE",
+      publicDetail: "Verification service temporarily unavailable.",
+    });
+  }
+
+  const parsed: unknown = await response.json();
+  if (!Array.isArray(parsed) || parsed.length < 1) {
+    throw new AppError("Unexpected Upstash Redis pipeline response", {
+      status: 503,
+      code: "VERIFICATION_UNAVAILABLE",
+      publicDetail: "Verification service temporarily unavailable.",
+    });
+  }
+
+  const entry = parsed[0] as { readonly result?: unknown; readonly error?: unknown } | undefined;
+  if (entry?.error !== undefined) {
+    throw new AppError("Upstash Redis SET NX command failed", {
+      status: 503,
+      code: "VERIFICATION_UNAVAILABLE",
+      publicDetail: "Verification service temporarily unavailable.",
+    });
+  }
+
+  return entry?.result === "OK";
+};
+
+export const verifyAndConsumeAltchaSolution = async (
+  rawPayload: string | null | undefined,
+  options: ConsumeAltchaOptions & { readonly explicitHmacKey?: string } = {},
+): Promise<boolean> => {
+  const challenge = parseAndVerifyAltcha(rawPayload, options.explicitHmacKey);
+  if (challenge === null) {
+    return false;
+  }
+  return consumeAltchaChallenge(challenge, options);
 };

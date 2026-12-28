@@ -3,6 +3,7 @@ import { AppError, createProblemResponse } from "@/server/errors";
 import { logger } from "@/server/logger";
 import { readJsonWithLimit } from "@/server/security/body-limit";
 import { extractClientIp, hashClientSubnet } from "@/server/security/ip-hash";
+import { verifySameOrigin } from "@/server/security/origin-guard";
 import { checkRateLimit } from "@/server/security/rate-limiter";
 
 const MAX_VITALS_BODY_BYTES = 16 * 1024;
@@ -11,6 +12,8 @@ const VITALS_WINDOW_SECONDS = 60;
 
 export const POST = async (request: Request): Promise<Response> => {
   try {
+    verifySameOrigin(request);
+
     const ipHash = hashClientSubnet(extractClientIp(request));
     const rateResult = await checkRateLimit({
       key: `rl:vitals:${ipHash}`,

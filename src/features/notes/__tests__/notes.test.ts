@@ -53,6 +53,21 @@ describe("notes assets & AdminNoteSchema", () => {
       publishedAt: "2026-12-27",
     });
     expect(badSlug.success).toBe(false);
+
+    const badDate = AdminNoteSchema.safeParse({
+      slug: "valid-slug",
+      topic: "security",
+      titleEn: "Title",
+      titleDe: "Titel",
+      summaryEn: "Summary",
+      summaryDe: "Zusammenfassung",
+      p1En: "Paragraph one",
+      p1De: "Absatz eins",
+      p2En: "Paragraph two",
+      p2De: "Absatz zwei",
+      publishedAt: "2026-99-99",
+    });
+    expect(badDate.success).toBe(false);
   });
 });
 

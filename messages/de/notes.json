@@ -31,7 +31,8 @@
     "emptyBody": "Leeren Sie das Suchfeld oder wählen Sie wieder „Alle“ aus.",
     "emptyDbTitle": "Noch keine Notizen veröffentlicht",
     "emptyDbBody": "Hier erscheinen die Notizen, die in der Admin-Konsole veröffentlicht werden.",
-    "resetFilter": "Filter zurücksetzen"
+    "resetFilter": "Filter zurücksetzen",
+    "dbError": "Die Notizdatenbank ist momentan nicht erreichbar. Bitte versuchen Sie es gleich erneut."
   },
   "essay": {
     "backToNotes": "Alle Notizen",
