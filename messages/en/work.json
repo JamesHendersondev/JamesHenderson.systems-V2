@@ -354,7 +354,7 @@
         "e2e": "Built-in ai-commit doctor diagnostic command validating Git state and local Ollama reachability.",
         "ci": "ESM bundling with tsdown plus TypeScript strict compilation across source and test suites."
       },
-      "retro": "Both enhancements listed above (dry-run JSON telemetry and portable hook resolution) are planned for the next release of ai-commit-generator."
+      "retro": "Next planned pass on ai-commit-generator: remove the unused ai dependency, wire loadProjectRules() and prompts.ts into commit.ts, run redactSecrets() over commit history, output plain text for prepare-commit-msg hooks, and switch CI to read-only biome check ."
     },
     "jamesSystems": {
       "title": "JamesHenderson.systems V1",

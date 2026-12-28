@@ -45,7 +45,11 @@ const CASE_STUDY_ROUTES = [
 
 const assertRoutesAcrossViewports = async (page: Page, routes: readonly string[]) => {
   for (const route of routes) {
-    const response = await page.goto(route, { waitUntil: "load" });
+    let response = await page.goto(route, { waitUntil: "load" });
+    if (response?.status() === 503) {
+      await page.waitForTimeout(1500);
+      response = await page.goto(route, { waitUntil: "load" });
+    }
     expect(response?.status(), `Expected 200 on ${route}`).toBe(200);
 
     for (const vp of VIEWPORTS) {

@@ -137,10 +137,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-verified">
             {t("dossier.impactHeading")}
           </p>
-          <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">
-            {t(`studies.${key}.whyHeading`)}
-          </h3>
-          <p className="mt-2.5 text-sm leading-[1.68] text-pretty text-ink-body">
+          <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
             {t(`studies.${key}.impactBody`)}
           </p>
         </article>

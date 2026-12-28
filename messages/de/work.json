@@ -354,7 +354,7 @@
         "e2e": "Integrierter Befehl ai-commit doctor prüft Git-Zustand und lokale Ollama-Erreichbarkeit.",
         "ci": "ESM-Bundling mit tsdown sowie strikte TypeScript-Prüfung für Code und Tests."
       },
-      "retro": "Beide oben aufgeführten Erweiterungen (JSON-Dry-Run-Telemetrie und portabler Hook-Pfad) sind für die nächste Version von ai-commit-generator eingeplant."
+      "retro": "Nächster geplanter Schritt für ai-commit-generator: ungenutzte ai-Abhängigkeit entfernen, loadProjectRules() und prompts.ts in commit.ts einbinden, Commit-Historie maskieren, Reintext für prepare-commit-msg ausgeben und CI auf lesendes biome check . umstellen."
     },
     "jamesSystems": {
       "title": "JamesHenderson.systems V1",
