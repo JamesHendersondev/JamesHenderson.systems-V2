@@ -51,7 +51,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     slug: "james-systems",
     name: "JamesHenderson.systems",
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems-V2",
-    liveUrl: "https://web-2.jameshenderson.workers.dev",
+    liveUrl: "https://web.jameshenderson.workers.dev",
     platePath: "/images/plates/james-systems-v2-model.webp",
     domain: "web",
     stackSummary: "Next.js 16 · OpenNext · Drizzle · Neon · Upstash · Tailwind v4",

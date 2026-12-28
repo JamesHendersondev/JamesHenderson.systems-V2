@@ -24,7 +24,7 @@ export const generateStaticParams = () => routing.locales.map((locale) => ({ loc
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const siteUrl = getSiteUrl();
-  const fallbackUrl = new URL("https://web-2.jameshenderson.workers.dev");
+  const fallbackUrl = new URL("https://web.jameshenderson.workers.dev");
   const baseUrl = siteUrl ?? fallbackUrl;
 
   return {

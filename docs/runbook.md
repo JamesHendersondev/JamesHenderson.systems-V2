@@ -1,7 +1,7 @@
 # James.systems-V2 Operational Runbook
 
 **Environment:** Production
-**Primary URL:** `https://web-2.jameshenderson.workers.dev`
+**Primary URL:** `https://web.jameshenderson.workers.dev`
 **Runtime:** Cloudflare Workers V8 Isolate (`nodejs_compat`, `global_fetch_strictly_public`)
 **Database:** Neon Serverless PostgreSQL (London/AWS `eu-west-2`)
 **Cache/Rate Limiting:** Upstash Redis REST
@@ -15,10 +15,10 @@ If an error spike or regression occurs after deployment, rollback takes under 60
 
 ```bash
 # List recent versions to identify the previous stable deployment
-pnpm exec wrangler versions list --name web-2
+pnpm exec wrangler versions list --name web
 
 # Roll back immediately to the previous version
-pnpm exec wrangler rollback --name web-2
+pnpm exec wrangler rollback --name web
 ```
 
 ### Rollback Thresholds & Trigger Criteria
@@ -43,14 +43,14 @@ pnpm verify
 pnpm db:migrate
 
 # 3. Compile Next.js, generate build provenance, and package Worker
-export PROD_URL="https://web-2.jameshenderson.workers.dev"
+export PROD_URL="https://web.jameshenderson.workers.dev"
 NODE_OPTIONS="--max-old-space-size=2048" NEXT_PUBLIC_SITE_URL="$PROD_URL" pnpm build && \
 pnpm provenance && \
 NODE_OPTIONS="--max-old-space-size=2048" NEXT_PUBLIC_SITE_URL="$PROD_URL" pnpm exec opennextjs-cloudflare build && \
 pnpm exec opennextjs-cloudflare deploy
 
 # 4. Verify live deployment with staging smoke suite
-pnpm smoke:staging https://web-2.jameshenderson.workers.dev
+pnpm smoke:staging https://web.jameshenderson.workers.dev
 ```
 
 ---
@@ -87,7 +87,7 @@ When mapping a custom domain (e.g. `jameshenderson.systems`):
 3. Allow Cloudflare Edge SSL certificate issuance to complete (5–10 minutes).
 4. Update `NEXT_PUBLIC_SITE_URL` secret:
    ```bash
-   pnpm exec wrangler secret put NEXT_PUBLIC_SITE_URL --name web-2
+   pnpm exec wrangler secret put NEXT_PUBLIC_SITE_URL --name web
    ```
 5. Confirm live domain headers using `curl -I https://<custom-domain>/`.
 
@@ -98,6 +98,6 @@ When mapping a custom domain (e.g. `jameshenderson.systems`):
 After initial release, maintain a 48-hour observation freeze window:
 
 - [ ] Inspect Telegram alert notifications for live contact transmissions.
-- [ ] Monitor real-time logs via `pnpm exec wrangler tail web-2` during peak hours.
+- [ ] Monitor real-time logs via `pnpm exec wrangler tail web` during peak hours.
 - [ ] Verify Upstash Redis rate-limit key counts remain within memory bounds.
 - [ ] Check Core Web Vitals telemetry received in `/api/vitals` logs.

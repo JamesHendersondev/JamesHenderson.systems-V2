@@ -2,7 +2,7 @@
 
 Production-grade personal portfolio and technical dossier for James Henderson, engineered as a single unified Next.js 16 application deployed to Cloudflare Workers via OpenNext.
 
-**Live URL:** [https://web-2.jameshenderson.workers.dev](https://web-2.jameshenderson.workers.dev)
+**Live URL:** [https://web.jameshenderson.workers.dev](https://web.jameshenderson.workers.dev)
 
 ---
 

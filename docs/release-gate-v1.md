@@ -1,7 +1,7 @@
 # Quality Assurance & Release Gate Scorecard
 
 **Release Version:** `v1.0.0`
-**Deployment Target:** `https://web-2.jameshenderson.workers.dev`
+**Deployment Target:** `https://web.jameshenderson.workers.dev`
 **Architecture:** Single Next.js 16 (App Router) Worker via OpenNext Cloudflare Adapter
 
 ---
