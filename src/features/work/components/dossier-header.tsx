@@ -119,7 +119,7 @@ const DossierHeader = (props: DossierHeaderProps) => {
                   href={safeRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-6 items-center gap-1 font-medium text-signal-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  className="inline-flex min-h-7 items-center gap-1 font-medium text-signal-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   <span>GitHub</span>
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -132,7 +132,7 @@ const DossierHeader = (props: DossierHeaderProps) => {
                   href={safeLiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-6 items-center gap-1 font-medium text-ink-body hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                  className="inline-flex min-h-7 items-center gap-1 font-medium text-ink-body hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 >
                   <span>{props.liveLabel}</span>
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />

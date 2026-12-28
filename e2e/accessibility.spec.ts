@@ -29,6 +29,8 @@ test.describe("WCAG 2.2 AA Automated Accessibility Gate", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route, { waitUntil: "load" });
       await page.waitForTimeout(700);
+      const stylesheetCount = await page.evaluate(() => document.styleSheets.length);
+      expect(stylesheetCount, `Expected loaded stylesheets on "${route}"`).toBeGreaterThan(0);
 
       const axeResults = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

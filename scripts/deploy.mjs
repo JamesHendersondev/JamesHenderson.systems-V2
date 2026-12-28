@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 
 const DEFAULT_PROD_URL = "https://web-2.jameshenderson.workers.dev";
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
-const PROPAGATION_WAIT_MS = 8_000;
+const PROPAGATION_WAIT_MS = 15_000;
 
 const resolveProdUrl = (rawUrl) => {
   const candidate = (rawUrl || DEFAULT_PROD_URL).trim().replace(/\/+$/, "");

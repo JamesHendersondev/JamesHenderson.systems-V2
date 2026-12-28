@@ -17,6 +17,10 @@ const playwrightConfig = defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: defaultBaseUrl,
+    extraHTTPHeaders: {
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     video: "off",

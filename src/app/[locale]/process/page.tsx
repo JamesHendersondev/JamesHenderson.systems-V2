@@ -68,7 +68,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
     <>
       <section className="pt-14 pb-12 sm:pt-16 md:pt-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
-          <DraftReveal immediate distance={8}>
+          <DraftReveal immediate distance={8} className="min-w-0">
             <SectionIndex
               index={t("process.indexNum")}
               label={t("process.eyebrow")}

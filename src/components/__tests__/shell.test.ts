@@ -13,7 +13,7 @@ afterEach(() => {
 describe("lib/theme", () => {
   it("defaults strictly to light without checking OS prefers-color-scheme", () => {
     expect(THEME_INIT_SCRIPT).not.toContain("prefers-color-scheme");
-    expect(THEME_INIT_SCRIPT).toContain("?'dark':'light'");
+    expect(THEME_INIT_SCRIPT).toContain("s==='dark'||s==='light'?s:'light'");
   });
 });
 
