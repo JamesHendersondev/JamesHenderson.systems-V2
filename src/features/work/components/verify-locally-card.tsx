@@ -7,6 +7,7 @@ interface VerifyLocallyCardProps {
   readonly heading: string;
   readonly subtitle: string;
   readonly commands: string;
+  readonly commandsHtml?: string;
   readonly filesHeading: string;
   readonly files: readonly VerifiedFileLink[];
   readonly ciNote?: string;
@@ -21,6 +22,7 @@ const VerifyLocallyCard = ({
   heading,
   subtitle,
   commands,
+  commandsHtml,
   filesHeading,
   files,
   ciNote,
@@ -32,7 +34,13 @@ const VerifyLocallyCard = ({
       <p className="mt-1 max-w-[68ch] text-sm text-ink-body">{subtitle}</p>
     </div>
 
-    <CodeBlock code={commands} lang="bash" filename="verify.sh" copyLabels={copyLabels} />
+    <CodeBlock
+      code={commands}
+      lang="bash"
+      filename="verify.sh"
+      copyLabels={copyLabels}
+      {...(commandsHtml !== undefined ? { prehighlightedHtml: commandsHtml } : {})}
+    />
 
     {ciNote !== undefined ? (
       <p className="rounded-xs border border-rule-subtle bg-canvas/70 px-3.5 py-2.5 font-mono text-xs text-ink-muted">

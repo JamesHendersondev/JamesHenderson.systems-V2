@@ -162,6 +162,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         filename={study.codeSnippet.filename}
         lang={study.codeSnippet.lang}
         code={study.codeSnippet.code}
+        prehighlightedHtml={study.codeSnippet.prehighlightedHtml}
         copyLabels={{
           copy: tCommon("codeBlock.copy"),
           copied: tCommon("codeBlock.copied"),
@@ -302,6 +303,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         heading={t("dossier.verifyHeading")}
         subtitle={t("dossier.verifySubtitle")}
         commands={study.verifyCommands}
+        commandsHtml={study.verifyCommandsHtml}
         filesHeading={t("dossier.keyFilesHeading")}
         files={study.keyFiles}
         {...(study.ciMissingNote ? { ciNote: t("dossier.ciMissingNote") } : {})}

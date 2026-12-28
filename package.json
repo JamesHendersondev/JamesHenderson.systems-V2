@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prehighlight-code.mjs && next build",
     "start": "next start",
     "postinstall": "next telemetry disable",
     "prepare": "lefthook install",

@@ -54,6 +54,7 @@ interface CodeBlockProps {
   readonly code: string;
   readonly lang: SupportedCodeLang;
   readonly filename?: string;
+  readonly prehighlightedHtml?: string;
   readonly copyLabels?: {
     readonly copy: string;
     readonly copied: string;
@@ -66,10 +67,11 @@ const CodeBlock = async ({
   code,
   lang,
   filename,
+  prehighlightedHtml,
   copyLabels = { copy: "Copy code", copied: "Copied", failed: "Failed" },
   className,
 }: CodeBlockProps) => {
-  const html = await renderHighlightedCode(code, lang);
+  const html = prehighlightedHtml ?? (await renderHighlightedCode(code, lang));
 
   return (
     <figure className={cn("overflow-hidden rounded-sm border border-rule bg-surface", className)}>

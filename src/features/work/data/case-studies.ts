@@ -1,5 +1,7 @@
 import type { SupportedCodeLang } from "@/components/ui/code-block";
 import { type FeaturedProject, featuredProjects } from "@/config/projects";
+import rawSnippets from "@/features/work/data/case-study-snippets.json";
+import rawHighlights from "@/generated/case-study-highlights.json";
 import type { CaseStudySlug } from "@/server/contracts";
 
 export type StudyI18nKey =
@@ -28,14 +30,21 @@ export interface CaseStudyEntry {
   readonly year: string;
   readonly schematic: SchematicKind;
   readonly verifyCommands: string;
+  readonly verifyCommandsHtml: string;
   readonly ciMissingNote: boolean;
   readonly keyFiles: readonly VerifiedFileLink[];
   readonly codeSnippet: {
     readonly filename: string;
     readonly lang: SupportedCodeLang;
     readonly code: string;
+    readonly prehighlightedHtml: string;
   };
 }
+
+const SUPPORTED_LANG_SET = new Set<string>(["typescript", "tsx", "bash", "json", "sql", "yaml"]);
+
+const toSupportedLang = (raw: string): SupportedCodeLang =>
+  SUPPORTED_LANG_SET.has(raw) ? (raw as SupportedCodeLang) : "typescript";
 
 const requireProject = (slug: CaseStudySlug): FeaturedProject => {
   const found = featuredProjects.find((project) => project.slug === slug);
@@ -45,6 +54,21 @@ const requireProject = (slug: CaseStudySlug): FeaturedProject => {
   return found;
 };
 
+const getSnippetBundle = (slug: CaseStudySlug) => {
+  const snippet = rawSnippets[slug];
+  const highlighted = rawHighlights[slug];
+  return {
+    verifyCommands: snippet.verify.code,
+    verifyCommandsHtml: highlighted.verify,
+    codeSnippet: {
+      filename: snippet.failure.filename,
+      lang: toSupportedLang(snippet.failure.lang),
+      code: snippet.failure.code,
+      prehighlightedHtml: highlighted.failure,
+    },
+  };
+};
+
 export const CASE_STUDIES: readonly CaseStudyEntry[] = [
   {
     project: requireProject("axiom-auth"),
@@ -52,12 +76,7 @@ export const CASE_STUDIES: readonly CaseStudyEntry[] = [
     year: "2026",
     schematic: "auth-gate",
     ciMissingNote: true,
-    verifyCommands: `git clone https://github.com/JamesHendersondev/axiom-auth.git && cd axiom-auth
-pnpm install
-# Note: requires Postgres + Redis (tests/global-setup.ts truncates & flushes)
-pnpm exec vitest run                           # 52 files / 145 specs
-pnpm --filter @axiom/console exec vitest run   # 1 UI file / 2 specs
-pnpm dep:check && pnpm typecheck && pnpm lint && pnpm knip`,
+    ...getSnippetBundle("axiom-auth"),
     keyFiles: [
       {
         label: "Redis Lua scripts",
@@ -80,23 +99,6 @@ pnpm dep:check && pnpm typecheck && pnpm lint && pnpm knip`,
         href: "https://github.com/JamesHendersondev/axiom-auth/blob/main/.dependency-cruiser.js",
       },
     ],
-    codeSnippet: {
-      filename: "refresh-rotate.ts",
-      lang: "typescript",
-      code: `const GET_AND_DEL_LUA = \`
-  local val = redis.call("GET", KEYS[1])
-  if val then
-    redis.call("DEL", KEYS[1])
-  end
-  return val
-\`;
-
-const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
-  const record = await redis.eval(GET_AND_DEL_LUA, [tokenKey]);
-  if (!record) return null; // Replay or expired token fails closed
-  return record;
-};`,
-    },
   },
   {
     project: requireProject("sonderix-core"),
@@ -104,11 +106,7 @@ const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
     year: "2026",
     schematic: "outbox-relay",
     ciMissingNote: false,
-    verifyCommands: `git clone https://github.com/JamesHendersondev/Sonderix-backend.git && cd Sonderix-backend
-pnpm install
-pnpm db:generate && pnpm db:migrate:deploy
-pnpm test          # 32 files / 187 specs (requires Postgres 16 + Redis 7)
-pnpm verify        # lint + knip + format + typecheck + coverage + build`,
+    ...getSnippetBundle("sonderix-core"),
     keyFiles: [
       {
         label: "CI workflow",
@@ -131,24 +129,6 @@ pnpm verify        # lint + knip + format + typecheck + coverage + build`,
         href: "https://github.com/JamesHendersondev/Sonderix-backend/blob/main/prisma/schema.prisma",
       },
     ],
-    codeSnippet: {
-      filename: "update-with-outbox.ts",
-      lang: "typescript",
-      code: `await prisma.$transaction(async (tx) => {
-  const updated = await tx.user.update({
-    where: { id: userId },
-    data: patch,
-  });
-
-  await tx.cacheInvalidationEvent.create({
-    data: {
-      key: \`user:\${updated.id}\`,
-      status: "PENDING",
-    },
-  });
-});
-// Relay executes Redis DEL strictly after commit (at-least-once; DEL is idempotent on retry).`,
-    },
   },
   {
     project: requireProject("ai-commit"),
@@ -156,10 +136,7 @@ pnpm verify        # lint + knip + format + typecheck + coverage + build`,
     year: "2026",
     schematic: "commit-pipeline",
     ciMissingNote: false,
-    verifyCommands: `git clone https://github.com/JamesHendersondev/ai-commit-generator.git && cd ai-commit-generator
-pnpm install
-pnpm test                              # 9 files / 29 specs (temp git repos)
-pnpm typecheck && pnpm exec biome check . && pnpm build`,
+    ...getSnippetBundle("ai-commit"),
     keyFiles: [
       {
         label: "CI workflow (Node 22 & 24)",
@@ -182,19 +159,6 @@ pnpm typecheck && pnpm exec biome check . && pnpm build`,
         href: "https://github.com/JamesHendersondev/ai-commit-generator/blob/main/src/infrastructure/git.ts",
       },
     ],
-    codeSnippet: {
-      filename: "safe-commit.ts",
-      lang: "typescript",
-      code: `const beforeTree = await runGit(["write-tree"]);
-const message = await generateCommitMessage(redactSecrets(stagedDiff));
-const afterTree = await runGit(["write-tree"]);
-
-if (beforeTree !== afterTree) {
-  throw new Error("Staged index changed during inference; aborting commit.");
-}
-
-await runGit(["commit", "-F", "-"], { stdin: message });`,
-    },
   },
   {
     project: requireProject("james-systems"),
@@ -202,10 +166,7 @@ await runGit(["commit", "-F", "-"], { stdin: message });`,
     year: "2026",
     schematic: "monorepo-topology",
     ciMissingNote: false,
-    verifyCommands: `git clone https://github.com/JamesHendersondev/JamesHenderson.systems.git && cd JamesHenderson.systems
-pnpm install
-pnpm verify:ci                                  # 7 Vitest files / 28 specs + static gates
-pnpm exec playwright test --project=chromium    # 5 E2E checks`,
+    ...getSnippetBundle("james-systems"),
     keyFiles: [
       {
         label: "CI workflow (7-layer gate)",
@@ -228,30 +189,6 @@ pnpm exec playwright test --project=chromium    # 5 E2E checks`,
         href: "https://github.com/JamesHendersondev/JamesHenderson.systems/blob/main/e2e/portfolio.spec.ts",
       },
     ],
-    codeSnippet: {
-      filename: "paseto.ts",
-      lang: "typescript",
-      code: `const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
-
-if (!publicKeyHex) {
-  return c.json(
-    toProblemDetails(
-      new AppError(500, "INTERNAL_SERVER_ERROR", "Authentication service key is not configured."),
-      c.req.path,
-    ),
-    500,
-  );
-}
-
-const rawToken = authHeader.slice(7);
-const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
-await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
-
-const payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as PasetoPayload;
-validateExpiration(payload.exp);
-c.set("auth", payload);
-await next();`,
-    },
   },
   {
     project: requireProject("james-systems-v2"),
@@ -259,11 +196,7 @@ await next();`,
     year: "2026",
     schematic: "unified-worker",
     ciMissingNote: false,
-    verifyCommands: `git clone https://github.com/JamesHendersondev/JamesHenderson.systems-V2.git && cd JamesHenderson.systems-V2
-pnpm install
-pnpm verify && pnpm exec secretlint "**/*"      # 12 unit files / 54 specs + static gates
-pnpm test:e2e                                   # 30 Playwright + axe-core checks (light & dark)
-pnpm smoke:staging https://web.jameshenderson.workers.dev`,
+    ...getSnippetBundle("james-systems-v2"),
     keyFiles: [
       {
         label: "CI workflow",
@@ -286,33 +219,6 @@ pnpm smoke:staging https://web.jameshenderson.workers.dev`,
         href: "https://github.com/JamesHendersondev/JamesHenderson.systems-V2/blob/main/src/server/security/rate-limiter.ts",
       },
     ],
-    codeSnippet: {
-      filename: "session.ts",
-      lang: "typescript",
-      code: `export const resolveAuthSecrets = (overrides?: Partial<AuthSecrets>): AuthSecrets => {
-  const env = getServerEnv();
-  const passkey = (overrides?.passkey ?? env?.ADMIN_PASSKEY)?.trim();
-  const sessionSecret = (overrides?.sessionSecret ?? env?.ADMIN_SESSION_SECRET)?.trim();
-
-  if (!passkey || !sessionSecret) {
-    throw new AppError("ADMIN_PASSKEY or ADMIN_SESSION_SECRET is missing", {
-      status: 500,
-      code: "AUTH_CONFIG_ERROR",
-      publicDetail: "Authentication configuration is incomplete.",
-    });
-  }
-
-  if (passkey === sessionSecret) {
-    throw new AppError("ADMIN_SESSION_SECRET must differ from ADMIN_PASSKEY", {
-      status: 500,
-      code: "AUTH_CONFIG_ERROR",
-      publicDetail: "Authentication configuration is invalid.",
-    });
-  }
-
-  return { passkey, sessionSecret };
-};`,
-    },
   },
 ] as const;
 
