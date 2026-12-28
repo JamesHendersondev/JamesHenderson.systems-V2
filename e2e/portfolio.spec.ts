@@ -154,7 +154,8 @@ test.describe("Interactive Primitives & Navigation", () => {
     page,
   }) => {
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "load" });
+    await page.waitForLoadState("networkidle");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
     const toggle = page.getByRole("button", {
