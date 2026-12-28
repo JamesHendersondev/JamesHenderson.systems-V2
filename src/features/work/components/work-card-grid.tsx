@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
-import type { FeaturedProject } from "@/config/projects";
+import type { FeaturedProject, ProjectStatusKey } from "@/config/projects";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { toSafeHref } from "@/lib/safe-href";
@@ -18,6 +18,7 @@ export interface WorkCardGridLabels {
   readonly resetFilter: string;
   readonly descriptions: Readonly<Record<CaseStudySlug, string>>;
   readonly keyFixes: Readonly<Record<CaseStudySlug, string>>;
+  readonly statuses: Readonly<Record<ProjectStatusKey, string>>;
   readonly domains: {
     readonly "auth-edge": string;
     readonly backend: string;
@@ -102,7 +103,15 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                     <p className="mt-2.5 border-l-2 border-signal pl-2.5 text-xs font-medium leading-snug text-ink-body">
                       {labels.keyFixes[project.slug]}
                     </p>
-                    <p className="mt-3 pb-5 font-mono text-xs leading-relaxed text-ink-muted">
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-xs border border-rule bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                        {labels.statuses[project.statusKey]}
+                      </span>
+                      <span className="rounded-xs border border-rule bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                        {project.licenseLabel}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 pb-5 font-mono text-xs leading-relaxed text-ink-muted">
                       {project.stackSummary}
                     </p>
 

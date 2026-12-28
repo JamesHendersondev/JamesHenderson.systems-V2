@@ -19,7 +19,7 @@ Production-grade personal portfolio and technical dossier for James Henderson, e
 
 ## Verification & Test Suites
 
-- **Unit & Contract:** 12 Vitest suites covering 52 specs (`pnpm test`).
+- **Unit & Contract:** 12 Vitest suites covering 54 specs (`pnpm test`).
 - **Real-DB Integration:** Drizzle migrations and PostgreSQL constraints on disposable DB (`pnpm test:integration`).
 - **End-to-End:** Playwright multi-viewport responsive sweep (`360px`, `390px`, `768px`, `1024px`, `1440px`) asserting zero horizontal overflow (`pnpm test:e2e`).
 - **Accessibility:** `@axe-core/playwright` automated WCAG 2.2 AA audit across all public routes.

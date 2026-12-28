@@ -35,7 +35,7 @@
     "emptyBody": "Setzen Sie die Filter zurück, um alle fünf Projekte anzuzeigen.",
     "resetFilter": "Alle Projekte anzeigen",
     "ctaTitle": "Über eine Stelle sprechen oder den Quellcode durchgehen?",
-    "ctaBody": "Sehen Sie sich den Ablauf an oder senden Sie eine kurze Nachricht.",
+    "ctaBody": "Sehen Sie sich den Ablauf an, fragen Sie nach einer Live-Code-Durchsicht oder senden Sie eine kurze Nachricht.",
     "ctaProcess": "Ablauf lesen",
     "ctaContact": "Kontakt aufnehmen",
     "keyFixes": {
@@ -44,6 +44,13 @@
       "aiCommit": "Gelöst: Secret-Leaks & Index-Drift via 6-Muster-Maskierung + git write-tree",
       "jamesSystems": "Gelöst: Vertrags-Drift via gemeinsames Zod-Paket & Fail-Closed-PASETO",
       "jamesSystemsV2": "Gelöst: V1-CORS & Fallback-Lücken via 1 Worker, ALTCHA-Burn & timingSafeEqual"
+    },
+    "statuses": {
+      "activeDev": "In Entwicklung",
+      "referenceBuild": "Referenzprojekt",
+      "releasedCli": "Release v4.0.0",
+      "archivedLive": "Archivierte Live-Ref",
+      "liveSite": "Live-Website"
     }
   },
   "dossier": {
@@ -105,7 +112,11 @@
     "prevLabel": "Vorheriger Projektbericht",
     "nextLabel": "Nächster Projektbericht",
     "ctaPrompt": "Suchen Sie einen Full-Stack- oder Backend-Entwickler?",
-    "ctaLink": "Kontakt aufnehmen"
+    "ctaLink": "Kontakt aufnehmen",
+    "verifyHeading": "In 2 Minuten lokal prüfen",
+    "verifySubtitle": "Führen Sie die geprüften Befehle unten aus oder öffnen Sie die zentralen Implementierungsdateien direkt auf GitHub.",
+    "keyFilesHeading": "ZENTRALE DATEIEN",
+    "ciMissingNote": "Hinweis: In axiom-auth liegt noch keine .github/workflows/ci.yml vor; Prüfungen laufen lokal über lefthook.yml und .dependency-cruiser.js."
   },
   "studies": {
     "axiomAuth": {
@@ -115,8 +126,8 @@
       "role": "Alleiniger Architekt und Entwickler",
       "projectType": "Quelltext einsehbar · in Entwicklung",
       "overviewBody": "Axiom verlagert zeitkritische Token-Prüfungen auf Cloudflare Workers (Hono-V8-Isolates, 128-MB-Limit), während Mandantenverwaltung, Schlüsselrotation und JSONL-Exporte über eine Fastify- und gRPC-CQRS-Steuerungsebene laufen. Enthalten sind verschachtelte Organisationskontexte, OIDC Discovery, HIBP-K-Anonymität (5-Zeichen-SHA-1-Präfix), Haversine-Erkennung unmöglicher Reisen (>1.000 km/h), Geräte-Fingerprinting und M2M-Tokens.",
-      "problemBody": "Klassische monolithische Auth-Server tun sich schwer damit, weltweit schnelle Token-Prüfung, 128-MB-Isolatgrenzen, unterbrechungsfreie Schlüsselrotation und hochkardinales Audit-Logging ohne Blockierung des Login-Pfads zu verbinden.",
-      "contributionBody": "Ich habe die Monorepo-Topologie entworfen, die Hono-Edge-Verifizierung, atomare Redis-Lua-Skripte, dreistufige Ed25519-Schlüsselrotation, Fastify-CQRS-Handler, Keyset-JSONL-Streaming und den ClickHouse-Batch-Prozessor umgesetzt sowie die 54 Vitest-Suiten geschrieben.",
+      "problemBody": "Klassische monolithische Auth-Server tun sich schwer damit, regionale Token-Prüfung, 128-MB-Isolatgrenzen, schonende Schlüsselrotation und hochkardinales Audit-Logging ohne Blockierung des Login-Pfads zu verbinden.",
+      "contributionBody": "Ich habe die 13-Workspace-Monorepo-Topologie entworfen, die Hono-Edge-Verifizierung, atomare Redis-Lua-Skripte, dreistufige Ed25519-Schlüsselrotation, Fastify-CQRS-Handler, Keyset-JSONL-Streaming und den ClickHouse-Batch-Prozessor umgesetzt sowie die 53 Vitest-Dateien (147 Testfälle) geschrieben.",
       "thirdPartyNote": "Eingesetzte Drittanbieter-Bibliotheken und Dienste: Hono, Fastify, Drizzle ORM, gRPC, hash-wasm, Cloudflare Workers, Neon PostgreSQL, Upstash Redis, ClickHouse und Resend.",
       "impactBody": "Verhindert Token-Replay-Rennen atomar über Redis-Lua, hält JSONL-Streaming-Exporte für 1.500 Nutzer unter 30 MB Heap-Zuwachs und erzwingt Isolatgrenzen automatisch über dependency-cruiser.",
       "whyHeading": "Technischer Anspruch statt praktischer Notwendigkeit",
@@ -160,30 +171,30 @@
       },
       "improvements": {
         "i1": {
-          "problem": "gRPC-Transportverschlüsselung & Stream-Fehler-ACK",
-          "rootCause": "Der Entwicklungsserver nutzte unverschlüsseltes gRPC und stream.consumer.ts quittierte fehlerhafte JSON-Nachrichten im catch-Block.",
-          "solution": "TLS/mTLS für Produktiv-gRPC aktivieren und fehlgeschlagene Events in eine Dead-Letter-Queue leiten statt pauschal zu quittieren.",
-          "verification": "Regressionstest im externen Repo axiom-auth für DLQ-Weiterleitung und TLS-Prüfung erforderlich.",
+          "problem": "gRPC-TLS, Stream-Fehler-ACK & Stripe-Rückgabewert",
+          "rootCause": "gRPC nutzte createInsecure(), stream.consumer.ts quittierte fehlerhafte JSON-Nachrichten im catch-Block und Stripe ignorierte den Boolean-Rückgabewert.",
+          "solution": "TLS/mTLS für Produktiv-gRPC aktivieren, fehlgeschlagene Events in eine DLQ leiten und ungültige Stripe-Signaturen mit HTTP 400 abweisen.",
+          "verification": "Regressionstests im externen Repo axiom-auth für DLQ, TLS und HTTP 400 bei falscher Signatur.",
           "evidence": "Externes Repo: axiom-auth (Prüfung/Commit offen)",
           "status": "Offen — externes Repo"
         },
         "i2": {
-          "problem": "Einheitliche Schema-Validierung & any-Casts in Tests",
-          "rootCause": "Gemischte Zod/Valibot-Grenzen und einzelne any-Casts in Test-Fixtures.",
-          "solution": "Laufzeitvalidierung auf eine Bibliothek vereinheitlichen und any-Casts in Tests durch typisierte Factories ersetzen.",
-          "verification": "Strikter Typecheck und vollständiger Vitest-Lauf im externen Repo axiom-auth erforderlich.",
+          "problem": "ClickHouse-ID-Typ, OpenAPI-Drift & fehlende CI/LICENSE",
+          "rootCause": "Redis-Stream-IDs (keine UUID) liefen in eine UUID-Spalte, einzelne OpenAPI-Routen liegen außerhalb von paths, CI und LICENSE fehlen noch.",
+          "solution": "UUIDv4/String-IDs in audit_logs nutzen, alle Routen unter paths führen, CI-Workflow und LICENSE ergänzen.",
+          "verification": "Grüner CI-Lauf, ClickHouse-Insert-Test und OpenAPI-Prüfung in axiom-auth.",
           "evidence": "Externes Repo: axiom-auth (Prüfung/Commit offen)",
           "status": "Offen — externes Repo"
         }
       },
       "failureTitle": "Token-Replay-Rennen & Wiederherstellung bei Diebstahl",
       "failureBody": "Getrennte Lese- und Löschbefehle erlauben doppelte Nutzung bei parallelen Anfragen. Ein Redis-Lua-Skript (GET_AND_DEL_LUA) garantiert atomare Einmalverwendung. Wird bei Refresh-Rotation ein bereits verbrauchtes Token erneut gesendet, deutet dies auf Diebstahl hin — die zugehörige Sitzungs-/Token-Familie wird in Redis und PostgreSQL widerrufen, sodass eine erneute Anmeldung erzwungen wird.",
-      "verificationSummary": "53 Vitest-Suiten auf Root-Ebene (147 Testfälle) sowie 1 separate UI-Testsuite für axiom-console (2 Testfälle, insgesamt 54 Dateien und 149 Testfälle).",
+      "verificationSummary": "52 Vitest-Dateien ohne Console (145 Testfälle) sowie 1 separate UI-Testsuite für axiom-console (2 Testfälle, insgesamt 53 Dateien und 147 Testfälle).",
       "quality": {
-        "unit": "54 Vitest-Dateien mit 149 Testfällen für Krypto-Rotation, Lua-Skripte, SDK-Middleware und UI.",
+        "unit": "53 Vitest-Dateien (147 Tests) für Krypto-Rotation, Lua-Skripte, SDK-Middleware und Console-UI (4 überlappende Rotationstests).",
         "integration": "Stream-Resilienz, KMS-Rückfall auf PostgreSQL, TenantScope-Isolation und Export-Heap-Grenze.",
-        "e2e": "Auth-Abläufe, Magic Links, MFA, M2M-Tokens und Avatar-SSRF-Abweisung.",
-        "ci": "dependency-cruiser-Regel blockiert Node-Core-Module innerhalb von apps/auth-edge."
+        "e2e": "Auth-Abläufe, Magic Links, MFA, M2M-Tokens und Avatar-Validierung.",
+        "ci": "Nur lokale Prüfungen (lefthook.yml, Biome, Knip, dependency-cruiser); noch keine .github/workflows-CI."
       },
       "retro": "Die im Verbesserungsprotokoll dokumentierten Punkte bleiben im externen Repository axiom-auth explizit offen, bis sie durch Regressionstests und Commits verifiziert sind."
     },
@@ -221,7 +232,7 @@
         "a1": {
           "decision": "Modularer Monolith (Ports & Adapters)",
           "chosenOver": "Frühe Microservice-Aufteilung",
-          "reason": "Hält ACID-Transaktionen über Billing, Auth und Audit ohne Netzwerklatenz lokal.",
+          "reason": "Hält ACID-Transaktionen über Billing, Auth und Audit lokal innerhalb einer PostgreSQL-Verbindung.",
           "tradeOff": "Erfordert disziplinierte Importgrenzen zwischen den Domänenmodulen."
         },
         "a2": {
@@ -247,10 +258,10 @@
           "status": "Offen — externes Repo"
         },
         "i2": {
-          "problem": "Transaktions-Client in updateSession",
-          "rootCause": "updateSession nutzte this.prisma statt des aktiven tx-Clients innerhalb einer $transaction.",
-          "solution": "tx explizit durch alle innerhalb von Transaktionen genutzten Repository-Methoden reichen.",
-          "verification": "Rollback-Integrationstest bestätigt Zurücksetzen bei Folgefehlern.",
+          "problem": "Refresh-Rotationsreihenfolge & tx-Client-Scoping",
+          "rootCause": "sessionRefresh erstellte die neue Session vor dem Hash-Vergleich, und updateSession nutzte this.prisma in $transaction.",
+          "solution": "Hash vor Neuausstellung prüfen und tx explizit durch Repository-Methoden reichen.",
+          "verification": "Rollback- und Replay-Tests bestätigen den Widerruf der alten Session.",
           "evidence": "Externes Repo: Sonderix-backend (Prüfung/Commit offen)",
           "status": "Offen — externes Repo"
         }
@@ -318,18 +329,18 @@
       },
       "improvements": {
         "i1": {
-          "problem": "Strukturierte Dry-Run-Ausgabe",
-          "rootCause": "Der Dry-Run-Modus gibt Text ohne maschinenlesbare Zähler für maskierte Zeilen aus.",
-          "solution": "Optionale JSON-Dry-Run-Ausgabe mit Token-Anzahlen und konkreten Redaktions-Treffern ergänzen.",
-          "verification": "Unit-Test prüft das Dry-Run-JSON-Schema anhand eines Fixtures mit Testschlüsseln.",
+          "problem": "Ungenutzte Abhängigkeit & nicht verdrahtete prompts/rules-Helfer",
+          "rootCause": "ai@7 blieb nach dem Wechsel zu @google/genai in package.json; commit.ts umging prompts.ts/rules.ts.",
+          "solution": "Ungenutztes ai-Paket entfernen und loadProjectRules() + prompts.ts (samt Redaktion auf Commit-Historie) einbinden.",
+          "verification": "Knip-Prüfung sowie Unit-Tests für Hook-Ausgabe und maskierte Commit-Historie.",
           "evidence": "Externes Repo: ai-commit-generator (geplant)",
           "status": "Geplante Verbesserung"
         },
         "i2": {
-          "problem": "Fester Binärpfad im prepare-commit-msg-Hook",
-          "rootCause": "Das generierte Hook-Skript referenziert einen absoluten Repository-Pfad.",
-          "solution": "CLI-Binary dynamisch über PATH oder relativen Shim auflösen.",
-          "verification": "Integrationstest nach Verschieben des Repository-Verzeichnisses.",
+          "problem": "ANSI-Vorschau im Hook & mutierendes biome --write in CI",
+          "rootCause": "prepare-commit-msg leitete formatierte --dry-run-Ausgabe um; CI lief mit biome check --write.",
+          "solution": "Reintext-Ausgabe für Hooks erzeugen und CI auf lesendes biome check . umstellen.",
+          "verification": "Hook-Integrationstest prüft reine Conventional-Commit-Nachricht ohne ANSI-Codes.",
           "evidence": "Externes Repo: ai-commit-generator (geplant)",
           "status": "Geplante Verbesserung"
         }

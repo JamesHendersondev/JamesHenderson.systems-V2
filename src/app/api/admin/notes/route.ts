@@ -170,7 +170,10 @@ export const POST = async (request: Request): Promise<Response> => {
       })
       .returning({ id: notes.id, slug: notes.slug });
 
-    return Response.json({ created: true, note: inserted[0] }, { status: 201 });
+    return Response.json(
+      { created: true, note: inserted[0] },
+      { status: 201, headers: { "cache-control": "no-store" } },
+    );
   } catch (error) {
     if (isUniqueViolation(error)) {
       return createProblemResponse(
@@ -246,7 +249,10 @@ export const PUT = async (request: Request): Promise<Response> => {
       });
     }
 
-    return Response.json({ updated: true, id }, { status: 200 });
+    return Response.json(
+      { updated: true, id },
+      { status: 200, headers: { "cache-control": "no-store" } },
+    );
   } catch (error) {
     if (isUniqueViolation(error)) {
       return createProblemResponse(
@@ -282,7 +288,10 @@ export const DELETE = async (request: Request): Promise<Response> => {
       });
     }
 
-    return Response.json({ deleted: true, id }, { status: 200 });
+    return Response.json(
+      { deleted: true, id },
+      { status: 200, headers: { "cache-control": "no-store" } },
+    );
   } catch (error) {
     if (!(error instanceof AppError) || error.status >= 500) {
       logger.error({ err: error }, "Failed to delete admin note");

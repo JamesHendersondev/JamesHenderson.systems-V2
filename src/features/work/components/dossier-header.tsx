@@ -28,6 +28,8 @@ export interface DossierHeaderProps {
   readonly repoUrl: string;
   readonly liveLabel: string;
   readonly liveUrl: string | null;
+  readonly statusLabel: string;
+  readonly licenseLabel: string;
 }
 
 const DossierHeader = (props: DossierHeaderProps) => {
@@ -53,9 +55,17 @@ const DossierHeader = (props: DossierHeaderProps) => {
 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
           <DraftReveal immediate distance={8} className="min-w-0 space-y-5">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-              {props.index} · {props.title}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
+                {props.index} · {props.title}
+              </p>
+              <span className="rounded-xs border border-rule bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                {props.statusLabel}
+              </span>
+              <span className="rounded-xs border border-rule bg-surface px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                {props.licenseLabel}
+              </span>
+            </div>
             <h1 className="wrap-break-word text-[clamp(2rem,4.1vw,3.15rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-balance text-ink">
               {props.headline}
             </h1>

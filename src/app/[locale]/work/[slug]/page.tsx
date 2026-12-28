@@ -18,6 +18,7 @@ import { ImprovementTable } from "@/features/work/components/improvement-table";
 import { InteractiveSchematic } from "@/features/work/components/interactive-schematic";
 import { NextStudyNav } from "@/features/work/components/next-study-nav";
 import { VerificationAndRetro } from "@/features/work/components/verification-and-retro";
+import { VerifyLocallyCard } from "@/features/work/components/verify-locally-card";
 import {
   getAdjacentCaseStudies,
   getCaseStudyBySlug,
@@ -273,32 +274,47 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   );
 
   const testsPanel = (
-    <VerificationAndRetro
-      testsHeading={t("dossier.testsHeading")}
-      testBadge={study.project.testSummary}
-      verificationSummary={t(`studies.${key}.verificationSummary`)}
-      qualityLayersHeading={t("dossier.qualityLayersHeading")}
-      qualityLayers={[
-        {
-          label: t("dossier.qualityLabels.unit"),
-          detail: t(`studies.${key}.quality.unit`),
-        },
-        {
-          label: t("dossier.qualityLabels.integration"),
-          detail: t(`studies.${key}.quality.integration`),
-        },
-        {
-          label: t("dossier.qualityLabels.e2e"),
-          detail: t(`studies.${key}.quality.e2e`),
-        },
-        {
-          label: t("dossier.qualityLabels.ci"),
-          detail: t(`studies.${key}.quality.ci`),
-        },
-      ]}
-      retroHeading={t("dossier.retroHeading")}
-      retroBody={t(`studies.${key}.retro`)}
-    />
+    <div className="space-y-8">
+      <VerificationAndRetro
+        testsHeading={t("dossier.testsHeading")}
+        testBadge={study.project.testSummary}
+        verificationSummary={t(`studies.${key}.verificationSummary`)}
+        qualityLayersHeading={t("dossier.qualityLayersHeading")}
+        qualityLayers={[
+          {
+            label: t("dossier.qualityLabels.unit"),
+            detail: t(`studies.${key}.quality.unit`),
+          },
+          {
+            label: t("dossier.qualityLabels.integration"),
+            detail: t(`studies.${key}.quality.integration`),
+          },
+          {
+            label: t("dossier.qualityLabels.e2e"),
+            detail: t(`studies.${key}.quality.e2e`),
+          },
+          {
+            label: t("dossier.qualityLabels.ci"),
+            detail: t(`studies.${key}.quality.ci`),
+          },
+        ]}
+        retroHeading={t("dossier.retroHeading")}
+        retroBody={t(`studies.${key}.retro`)}
+      />
+      <VerifyLocallyCard
+        heading={t("dossier.verifyHeading")}
+        subtitle={t("dossier.verifySubtitle")}
+        commands={study.verifyCommands}
+        filesHeading={t("dossier.keyFilesHeading")}
+        files={study.keyFiles}
+        {...(study.ciMissingNote ? { ciNote: t("dossier.ciMissingNote") } : {})}
+        copyLabels={{
+          copy: tCommon("codeBlock.copy"),
+          copied: tCommon("codeBlock.copied"),
+          failed: tCommon("codeBlock.copyFailed"),
+        }}
+      />
+    </div>
   );
 
   return (
@@ -339,6 +355,8 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         repoUrl={study.project.repoUrl}
         liveLabel={t("dossier.liveLabel")}
         liveUrl={study.project.liveUrl}
+        statusLabel={t(`directory.statuses.${study.project.statusKey}`)}
+        licenseLabel={study.project.licenseLabel}
       />
       <DossierTabs
         tablistLabel={t("dossier.tabsLabel")}

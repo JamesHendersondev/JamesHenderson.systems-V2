@@ -35,7 +35,7 @@
     "emptyBody": "Reset the domain filter to view all five builds.",
     "resetFilter": "Show all builds",
     "ctaTitle": "Want to discuss a role or walk through the code?",
-    "ctaBody": "View the engineering workflow or send a quick note.",
+    "ctaBody": "View the engineering workflow, request a live code walkthrough, or send a quick note.",
     "ctaProcess": "Read process",
     "ctaContact": "Get in touch",
     "keyFixes": {
@@ -44,6 +44,13 @@
       "aiCommit": "Solved: secret leaks & index drift via 6-pattern redaction + git write-tree check",
       "jamesSystems": "Solved: cross-Worker schema drift via shared Zod package & fail-closed PASETO",
       "jamesSystemsV2": "Solved: V1 CORS & fallback gaps via 1 Worker, ALTCHA Redis burn & timingSafeEqual"
+    },
+    "statuses": {
+      "activeDev": "Active dev",
+      "referenceBuild": "Reference build",
+      "releasedCli": "Released v4.0.0",
+      "archivedLive": "Archived live ref",
+      "liveSite": "Live site"
     }
   },
   "dossier": {
@@ -105,7 +112,11 @@
     "prevLabel": "Previous study",
     "nextLabel": "Next study",
     "ctaPrompt": "Hiring for a Full-Stack or Backend Engineer?",
-    "ctaLink": "Get in touch"
+    "ctaLink": "Get in touch",
+    "verifyHeading": "Verify locally in 2 minutes",
+    "verifySubtitle": "Run the audited commands below or jump directly into the core implementation files on GitHub.",
+    "keyFilesHeading": "KEY IMPLEMENTATION FILES",
+    "ciMissingNote": "Note: No .github/workflows/ci.yml exists yet in axiom-auth; checks currently run locally via lefthook.yml and .dependency-cruiser.js."
   },
   "studies": {
     "axiomAuth": {
@@ -115,8 +126,8 @@
       "role": "Solo Architect & Engineer",
       "projectType": "Source-available · Active dev",
       "overviewBody": "Axiom splits latency-sensitive authentication onto Cloudflare Workers (Hono V8 isolates, 128 MB limit) while keeping tenant administration, key lifecycle, and bulk JSONL exports inside a Fastify + gRPC CQRS control plane. Capabilities include nested organization context switching, OIDC discovery, HIBP k-anonymity password checks (5-char SHA-1 prefix), Haversine impossible-travel detection (>1,000 km/h), device-fingerprint binding, and M2M client_credentials tokens.",
-      "problemBody": "Traditional monolithic auth servers struggle to balance global low-latency token verification, 128 MB serverless isolate caps, zero-downtime asymmetric key rotation, and high-cardinality audit logging without blocking login paths.",
-      "contributionBody": "I designed the monorepo topology, implemented the Hono edge verification flow, Redis Lua atomic token scripts, 3-state Ed25519 key rotation, Fastify CQRS handlers, keyset JSONL export streaming, and ClickHouse batch processor, and authored the 54 Vitest suites.",
+      "problemBody": "Traditional monolithic auth servers struggle to balance low-latency regional token verification, 128 MB serverless isolate caps, graceful asymmetric key rotation, and high-cardinality audit logging without blocking login paths.",
+      "contributionBody": "I designed the 13-workspace monorepo topology, implemented the Hono edge verification flow, Redis Lua atomic token scripts, 3-state Ed25519 key rotation, Fastify CQRS handlers, keyset JSONL export streaming, and ClickHouse batch processor, and authored the 53 Vitest files (147 specs).",
       "thirdPartyNote": "Third-party libraries and infrastructure used: Hono, Fastify, Drizzle ORM, gRPC, hash-wasm, Cloudflare Workers, Neon PostgreSQL, Upstash Redis, ClickHouse, and Resend.",
       "impactBody": "Eliminated single-use token replay races via atomic Redis Lua consumption, kept 1,500-user JSONL streaming exports under a 30 MB heap delta in tests, and enforced isolate boundary rules automatically with dependency-cruiser.",
       "whyHeading": "Capability over necessity",
@@ -160,30 +171,30 @@
       },
       "improvements": {
         "i1": {
-          "problem": "gRPC transport credentials & stream error ACK handling",
-          "rootCause": "Development server used insecure gRPC credentials and stream.consumer.ts ACKed failed JSON messages in catch blocks.",
-          "solution": "Enable TLS/mTLS credentials for production gRPC and route failed stream events to a dead-letter queue instead of unconditionally ACKing.",
-          "verification": "Requires regression test in external axiom-auth repo asserting DLQ routing and TLS enforcement.",
+          "problem": "gRPC transport credentials, stream error ACK & Stripe return check",
+          "rootCause": "gRPC dev server used createInsecure(), stream.consumer.ts ACKed failed JSON messages in catch blocks, and Stripe webhook ignored verifyWebhookSignature() boolean return.",
+          "solution": "Enable TLS/mTLS for production gRPC, route failed stream events to a DLQ, and reject invalid Stripe signatures with HTTP 400.",
+          "verification": "Requires regression tests in external axiom-auth repo asserting DLQ routing, TLS, and 400 on bad HMAC.",
           "evidence": "External repo: axiom-auth (pending verification commit)",
           "status": "Open — external repo"
         },
         "i2": {
-          "problem": "Schema validator parity & test-only any casts",
-          "rootCause": "Mixed Zod/Valibot boundaries and a handful of any casts inside test fixtures.",
-          "solution": "Standardize runtime schema validation on one library and replace test-only any casts with typed factories.",
-          "verification": "Requires strict typecheck + full Vitest run in external axiom-auth repo.",
+          "problem": "ClickHouse audit ID type, OpenAPI drift & missing CI/LICENSE",
+          "rootCause": "Redis Stream messageId (non-UUID) passed to ClickHouse UUID column, some OpenAPI routes sit outside paths, and no CI workflow or LICENSE file exists yet.",
+          "solution": "Use UUIDv4/String IDs in audit_logs, nest all OpenAPI routes under paths, add .github/workflows/ci.yml, and pick an explicit LICENSE.",
+          "verification": "Requires CI green run, ClickHouse insert test, and OpenAPI schema lint in axiom-auth.",
           "evidence": "External repo: axiom-auth (pending verification commit)",
           "status": "Open — external repo"
         }
       },
       "failureTitle": "Token replay races & stolen refresh-token recovery",
       "failureBody": "Separate read and delete commands allow concurrent requests presenting the same single-use token to succeed twice. Moving both commands into one Redis Lua script (GET_AND_DEL_LUA) enforces atomic single-use burn. On refresh-token rotation, presenting an already-rotated token signals potential theft — triggering revocation of the session/token family in Redis/PostgreSQL so both attacker and legitimate sessions must re-authenticate cleanly.",
-      "verificationSummary": "53 root Vitest suites with 147 specs across auth-edge, control-plane, audit/email/webhook workers, core crypto, database isolation, protos, and axiom-node SDK, plus 1 standalone axiom-console UI suite with 2 specs (54 files / 149 specs total).",
+      "verificationSummary": "52 non-console Vitest files with 145 specs across auth-edge, control-plane, audit/email/webhook workers, core crypto, database isolation, protos, and axiom-node SDK, plus 1 standalone axiom-console UI suite with 2 specs (53 files / 147 specs total).",
       "quality": {
-        "unit": "54 Vitest files covering 149 specs across crypto rotation, Lua scripts, SDK middleware, and UI.",
+        "unit": "53 Vitest files (147 specs) across crypto rotation, Lua scripts, SDK middleware, and console UI (note: 4 rotation tests overlap).",
         "integration": "Stream resilience, KMS fallback to PostgreSQL, TenantScope isolation, and 1,500-user export heap bounds.",
-        "e2e": "End-to-end auth flows, magic links, MFA enforcement, M2M tokens, and avatar SSRF rejection tests.",
-        "ci": "dependency-cruiser edge-isolation rule blocking Node core modules inside apps/auth-edge."
+        "e2e": "Auth flows, magic links, MFA enforcement, M2M tokens, and avatar validation tests.",
+        "ci": "Local checks only (lefthook.yml, Biome, Knip, dependency-cruiser); no .github/workflows CI file committed yet."
       },
       "retro": "Items disclosed in the improvement log above remain tracked in the external axiom-auth repository and will only be marked resolved once verified by regression tests and committed."
     },
@@ -221,7 +232,7 @@
         "a1": {
           "decision": "Modular monolith (Ports & Adapters)",
           "chosenOver": "Early microservices split",
-          "reason": "Keeps ACID transactions local across billing, auth, and audit without distributed network choreography.",
+          "reason": "Keeps ACID transactions local within one PostgreSQL connection across billing, auth, and audit.",
           "tradeOff": "Requires disciplined import boundaries so modules do not reach across private tables."
         },
         "a2": {
@@ -247,10 +258,10 @@
           "status": "Open — external repo"
         },
         "i2": {
-          "problem": "Transaction client scoping in updateSession",
-          "rootCause": "updateSession referenced this.prisma instead of the active tx client inside a $transaction callback.",
-          "solution": "Thread the transaction client tx explicitly through repository methods invoked inside transactions.",
-          "verification": "Rollback integration test confirming session updates revert on downstream failure.",
+          "problem": "Refresh rotation ordering & tx client scoping",
+          "rootCause": "sessionRefresh created the new session before checking hashedRefreshToken, and updateSession referenced this.prisma inside $transaction.",
+          "solution": "Verify token hash before issuing the replacement session and pass tx explicitly through repository calls.",
+          "verification": "Rollback and replay-revocation integration tests confirming old session revocation.",
           "evidence": "External repo: Sonderix-backend (pending verification commit)",
           "status": "Open — external repo"
         }
@@ -277,7 +288,7 @@
       "contributionBody": "I designed and implemented the entire CLI architecture in TypeScript: 6-pattern secret redaction, token-budgeted diff assembly, Ollama and optional Gemini key-rotation adapters, write-tree drift checks, NUL-delimited Git wrappers, Conventional Commit autofix linting, prepare-commit-msg hook installer, and 9 Vitest suites.",
       "thirdPartyNote": "Third-party libraries and runtimes used: Node.js 22 ESM, tsdown/esbuild, Commander, Zod, execa, Ollama (local default), and Google GenAI SDK (opt-in only).",
       "impactBody": "Keeps proprietary diffs on local RAM by default, prevents accidental secret prompts across 6 token formats (excluding ${...} templates), removes shell-interpolation vulnerabilities entirely, and guarantees commit messages match the exact staged Git tree.",
-      "whyHeading": "Why local-first and zero-shell",
+      "whyHeading": "Why local-first with no shell interpolation",
       "whyBody": "Developer tools run inside private repositories on flaky connections. Defaulting to local Ollama keeps source diffs offline, removes API lock-in, and eliminates command-injection hazards by using git diff -z and git commit -F -.",
       "nodes": {
         "n1": {
@@ -318,18 +329,18 @@
       },
       "improvements": {
         "i1": {
-          "problem": "Structured dry-run reporting",
-          "rootCause": "Dry-run mode prints commit text without machine-readable redacted-line counters.",
-          "solution": "Add an optional JSON dry-run output showing token counts and exact redaction matches.",
-          "verification": "Unit test asserting dry-run JSON schema against a fixture containing synthetic keys.",
+          "problem": "Unused dep & unwired prompts/rules helpers",
+          "rootCause": "ai@7 remained in package.json after migrating to @google/genai, and commit.ts bypassed prompts.ts/rules.ts.",
+          "solution": "Remove unused ai package and wire loadProjectRules() + prompts.ts (plus redactSecrets on commit history).",
+          "verification": "Knip check + unit tests verifying hook output and redacted commit history.",
           "evidence": "External repo: ai-commit-generator (planned)",
           "status": "Planned enhancement"
         },
         "i2": {
-          "problem": "Absolute binary path inside prepare-commit-msg hook",
-          "rootCause": "Generated hook script referenced a fixed repository root path.",
-          "solution": "Resolve the CLI binary dynamically via PATH lookup or package-relative shim.",
-          "verification": "Integration test verifying hook execution after moving the repo directory.",
+          "problem": "Hook preview ANSI capture & CI biome --write",
+          "rootCause": "prepare-commit-msg captured ANSI preview banners from --dry-run, and CI ran mutating biome check --write.",
+          "solution": "Emit plain commit text for hooks and switch CI to read-only biome check .",
+          "verification": "Hook integration test asserting plain Conventional Commit output without ANSI codes.",
           "evidence": "External repo: ai-commit-generator (planned)",
           "status": "Planned enhancement"
         }
@@ -430,7 +441,7 @@
       "summary": "This live website: single-Worker Next.js 16 App Router deployment on Cloudflare Workers via OpenNext, featuring dynamic bilingual PostgreSQL notes CMS, self-hosted single-use ALTCHA proof-of-work, and automated light + dark WCAG 2.2 AA testing.",
       "role": "Solo Full-Stack Engineer",
       "projectType": "Live website (V2 · MIT)",
-      "overviewBody": "Version 2 collapses V1's dual-Worker monorepo into a single cohesive Next.js 16 application running on Cloudflare Workers under src/app/ and src/server/. It introduces a Swiss drafting design system (light drafting paper default #F5F7FA with dark cyanotype toggle #0B1220), lazy self-hosted ALTCHA proof-of-work burned atomically in Redis, /24 and /48 IP subnet hashing, 90-day inquiry retention cleanup, a bilingual PostgreSQL notes CMS (/admin/notes), and automated accessibility gates.",
+      "overviewBody": "Version 2 collapses V1's dual-Worker monorepo into a single Next.js 16 application running on Cloudflare Workers under src/app/ and src/server/. It introduces a Swiss drafting design system (light drafting paper default #F5F7FA with dark cyanotype toggle #0B1220), lazy self-hosted ALTCHA proof-of-work burned atomically in Redis, /24 and /48 IP subnet hashing, 90-day inquiry retention cleanup, a bilingual PostgreSQL notes CMS (/admin/notes), and automated accessibility gates.",
       "problemBody": "V1's two-Worker monorepo introduced unnecessary CORS preflights, URL rewrite hops, and dual deployment overhead, while relying on static TypeScript notes, lacking PoW spam defense, and falling back to ephemeral in-memory rate limits.",
       "contributionBody": "I architected, coded, hardened, and deployed the complete V2 platform end-to-end: Drizzle migrations and SQL CHECK constraints, security modules (session HMAC timingSafeEqual, ALTCHA PoW + Redis SET NX burn, IP hashing, streaming byte limits, non-cacheable nonce CSP in proxy.ts), bilingual EN/DE dictionaries, inline SVG schematics, operator CLI, backup drill, runbook, and 30 E2E/axe-core checks.",
       "thirdPartyNote": "Third-party libraries and infrastructure used: Next.js 16, React 19, Tailwind CSS v4, Drizzle ORM, Zod, next-intl, Shiki, Radix UI, Motion, Pino, Cloudflare Workers (OpenNext), Neon PostgreSQL, Upstash Redis, and Telegram Bot API.",

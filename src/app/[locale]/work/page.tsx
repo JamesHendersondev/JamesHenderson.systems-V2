@@ -87,6 +87,13 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
             "james-systems": t("directory.keyFixes.jamesSystems"),
             "james-systems-v2": t("directory.keyFixes.jamesSystemsV2"),
           },
+          statuses: {
+            activeDev: t("directory.statuses.activeDev"),
+            referenceBuild: t("directory.statuses.referenceBuild"),
+            releasedCli: t("directory.statuses.releasedCli"),
+            archivedLive: t("directory.statuses.archivedLive"),
+            liveSite: t("directory.statuses.liveSite"),
+          },
           domains: {
             "auth-edge": t("directory.domains.authEdge"),
             backend: t("directory.domains.backend"),

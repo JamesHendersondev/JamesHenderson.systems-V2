@@ -21,6 +21,7 @@ import {
 import { NOTE_TOPICS, type NoteTopic } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { notes } from "@/server/db/schema/note";
+import { logger } from "@/server/logger";
 
 const TOPIC_SET = new Set<string>(NOTE_TOPICS);
 const LANG_SET = new Set<string>(["typescript", "tsx", "bash", "json", "sql", "yaml"]);
@@ -36,9 +37,14 @@ interface NoteEssayPageProps {
 }
 
 const fetchNoteBySlug = async (slug: string) => {
-  const db = createDbClient();
-  const rows = await db.select().from(notes).where(eq(notes.slug, slug)).limit(1);
-  return rows[0] ?? null;
+  try {
+    const db = createDbClient();
+    const rows = await db.select().from(notes).where(eq(notes.slug, slug)).limit(1);
+    return rows[0] ?? null;
+  } catch (error) {
+    logger.error({ err: error, slug }, "Failed to fetch note essay from PostgreSQL");
+    return null;
+  }
 };
 
 export const generateMetadata = async ({ params }: NoteEssayPageProps): Promise<Metadata> => {
