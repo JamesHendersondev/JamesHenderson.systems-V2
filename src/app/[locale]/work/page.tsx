@@ -80,6 +80,13 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
             "james-systems": t("directory.descriptions.jamesSystems"),
             "james-systems-v2": t("directory.descriptions.jamesSystemsV2"),
           },
+          keyFixes: {
+            "axiom-auth": t("directory.keyFixes.axiomAuth"),
+            "sonderix-core": t("directory.keyFixes.sonderixCore"),
+            "ai-commit": t("directory.keyFixes.aiCommit"),
+            "james-systems": t("directory.keyFixes.jamesSystems"),
+            "james-systems-v2": t("directory.keyFixes.jamesSystemsV2"),
+          },
           domains: {
             "auth-edge": t("directory.domains.authEdge"),
             backend: t("directory.domains.backend"),

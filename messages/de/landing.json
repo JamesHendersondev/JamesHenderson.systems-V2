@@ -1,8 +1,8 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK-TYPESCRIPT-ENTWICKLER · COLOMBO",
+    "eyebrow": "FULL-STACK-WEBENTWICKLER · COLOMBO",
     "headline": "Durchdachte Software – von der Benutzeroberfläche bis zur Datenbank.",
-    "summary": "Full-Stack-TypeScript-Entwickler mit Fokus auf zuverlässige Webanwendungen, Backend-Dienste und datenintensive Systeme.",
+    "summary": "Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
     "primaryCta": "Lebenslauf ansehen",
     "secondaryCta": "Projekte ansehen",
     "contactCta": "Über eine Stelle sprechen",
@@ -19,11 +19,11 @@
     "timezoneLabel": "ZEITZONE",
     "timezoneValue": "UTC+05:30 · EU/UK-Überschneidung",
     "rolesLabel": "ZIELPOSITIONEN",
-    "rolesValue": "Full-Stack · Backend · Platform",
+    "rolesValue": "Full-Stack · Backend",
     "availabilityLabel": "VERFÜGBARKEIT",
     "availabilityValue": "Remote-Vollzeitstellen",
     "stackLabel": "HAUPT-STACK",
-    "stackValue": "TypeScript · Next.js · Node · PostgreSQL"
+    "stackValue": "TypeScript · React · Next.js · Node · PostgreSQL"
   },
   "work": {
     "index": "01",
@@ -44,6 +44,13 @@
       "aiCommit": "Lokales Entwickler-CLI für KI-gestützte Git-Commit-Workflows mit Secret-Maskierung und Tree-Drift-Schutz.",
       "jamesSystems": "Zweisprachiges Portfolio V1 als Dual-Worker-Turborepo-Monorepo mit Next.js 16 und Hono v4.",
       "jamesSystemsV2": "Einheitlicher Next.js-16-Cloudflare-Worker (V2) mit Fail-Closed-Sicherheit, ALTCHA-PoW und PostgreSQL-CMS."
+    },
+    "keyFixes": {
+      "axiomAuth": "Gelöst: Replay-Rennen per atomarem Redis-Lua-GET-AND-DEL + Familien-Widerruf",
+      "sonderixCore": "Gelöst: Cache-Drift nach Commit via Transactional Outbox + idempotentes DEL",
+      "aiCommit": "Gelöst: Secret-Leaks & Index-Drift via 6-Muster-Maskierung + git write-tree",
+      "jamesSystems": "Gelöst: Vertrags-Drift via gemeinsames Zod-Paket & Fail-Closed-PASETO",
+      "jamesSystemsV2": "Gelöst: V1-CORS & Fallback-Lücken via 1 Worker, ALTCHA-Burn & timingSafeEqual"
     }
   },
   "architecture": {
@@ -75,11 +82,17 @@
     "experience": {
       "e1": {
         "period": "2025–2026",
-        "title": "Selbstständiger Full-Stack- & Systementwickler",
-        "kind": "ÖFFENTLICHE REPOSITORIES & PLATTFORMEN",
-        "summary": "Entwurf, Umsetzung und Tests öffentlicher TypeScript-Systeme mit Cloudflare Workers, Node.js, PostgreSQL, Redis und mehrsprachigen Next.js-Plattformen samt strengen CI-Gates."
+        "title": "Selbstständiger Full-Stack- & Backend-Entwickler",
+        "kind": "ÖFFENTLICHE REPOSITORIES & EIGENPROJEKTE",
+        "summary": "Aufbau und Tests öffentlicher TypeScript-Systeme: Sonderix Core (Jul 2025–Jan 2026), Axiom Auth (Jan–Apr 2026), ai-commit v4 & JamesHenderson.systems V1/V2 (Nov–Dez 2026)."
       },
       "e2": {
+        "period": "2023–2024",
+        "title": "Vertiefung Full-Stack & Öffentliches Debugging",
+        "kind": "EIGENSTUDIUM & FEHLERANALYSE",
+        "summary": "Übergang von Grundlagenkursen zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL — inklusive öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen auf GitHub."
+      },
+      "e3": {
         "period": "Vor 2023",
         "title": "Freiberufliche Medienproduktion",
         "kind": "KOMMERZIELLE UMSETZUNG",
@@ -161,7 +174,7 @@
     "index": "06",
     "eyebrow": "ARBEITSSTIL",
     "title": "Sorgfältige Problemlösung, klar dokumentiert.",
-    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf verlässliche TypeScript-Architekturen und relationale Datenintegrität. Ich kommuniziere asynchron mit klaren schriftlichen Updates und dokumentiere Abwägungen transparent.",
+    "copy": "Ich bin Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
     "baseLabel": "STANDORT",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "ZEITZONE",

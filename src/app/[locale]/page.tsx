@@ -106,6 +106,13 @@ const HomePage = async ({ params }: HomePageProps) => {
             "james-systems": t("work.descriptions.jamesSystems"),
             "james-systems-v2": t("work.descriptions.jamesSystemsV2"),
           },
+          keyFixes: {
+            "axiom-auth": t("work.keyFixes.axiomAuth"),
+            "sonderix-core": t("work.keyFixes.sonderixCore"),
+            "ai-commit": t("work.keyFixes.aiCommit"),
+            "james-systems": t("work.keyFixes.jamesSystems"),
+            "james-systems-v2": t("work.keyFixes.jamesSystemsV2"),
+          },
         }}
       />
 
@@ -151,6 +158,12 @@ const HomePage = async ({ params }: HomePageProps) => {
               title: t("background.experience.e2.title"),
               kind: t("background.experience.e2.kind"),
               summary: t("background.experience.e2.summary"),
+            },
+            {
+              period: t("background.experience.e3.period"),
+              title: t("background.experience.e3.title"),
+              kind: t("background.experience.e3.kind"),
+              summary: t("background.experience.e3.summary"),
             },
           ],
           education: [

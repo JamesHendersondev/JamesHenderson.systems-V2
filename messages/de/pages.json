@@ -58,7 +58,7 @@
       "m3": {
         "num": "03",
         "title": "Vollzeitstelle im Remote-Modell",
-        "body": "Mitarbeit in einem Entwicklungsteam, das TypeScript-Webanwendungen, Node.js- und Edge-APIs sowie zuverlässige PostgreSQL-Systeme entwickelt."
+        "body": "Mitarbeit in einem Entwicklungsteam für TypeScript-, React-, Next.js-, Node.js- und PostgreSQL-Anwendungen — mit Fokus auf API-, Auth- und Zuverlässigkeitsfehler."
       }
     },
     "faqHeading": "Häufige Fragen & Zusagen",
@@ -94,7 +94,7 @@
     "indexNum": "04",
     "eyebrow": "ÜBER MICH",
     "title": "Durchdachte Softwareentwicklung – von der Benutzeroberfläche bis zur Datenbank.",
-    "thesis": "Ich bin James Henderson, autodidaktischer Full-Stack-Softwareentwickler mit Fokus auf verlässliche TypeScript-Architekturen, relationale Datenintegrität und Sicherheitsmechanismen nach dem Fail-Closed-Prinzip. Ich schätze schriftliche Klarheit, kleine geprüfte Schritte und wartbaren Code.",
+    "thesis": "Ich bin Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitCaption": "James Henderson · Colombo, Sri Lanka",
     "resumeCta": "Lebenslauf laden (PDF)",
@@ -108,23 +108,28 @@
     "timeline": {
       "t1": {
         "period": "2026",
-        "title": "Edge-basierte Identitätsplattform, hexagonale Backends & Portfolio v2",
-        "body": "Entwicklung von Axiom Auth (6 Apps / 7 gemeinsam genutzte Pakete, PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), Sonderix Core (9 hexagonale Module + Transactional Outbox + Stripe), ai-commit v4 CLI (lokales Ollama + Maskierung von Zugangsdaten) und dieser einheitlichen Next.js-16-Plattform."
+        "title": "Axiom Auth, ai-commit v4 & Portfolio V2",
+        "body": "Entwicklung von Axiom Auth (Jan–Apr 2026: PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), ai-commit v4 CLI (Nov–Dez 2026: lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform (V2)."
       },
       "t2": {
-        "period": "2025–2026",
-        "title": "Portfolio-Monorepo v1 & mehrsprachige CMS-Plattformen",
-        "body": "Entwicklung von JamesHenderson.systems v1 als Turborepo-Monorepo mit zwei Workern sowie mehrsprachigen Plattformen auf Basis von Next.js und Sanity CMS mit Nonce-CSP, geschütztem Datei-Proxy und strenger Zod-Validierung."
+        "period": "2025–Jan 2026",
+        "title": "Sonderix Core, Portfolio V1 & Sanity-CMS-Projekte",
+        "body": "Entwicklung von Sonderix Core (Jul 2025–Jan 2026: 9 hexagonale Module + Transactional Outbox + Stripe), JamesHenderson.systems V1 (Turborepo-Dual-Worker-Monorepo) sowie privater mehrsprachiger Next.js- + Sanity-CMS-Builds (Durchsicht auf Anfrage)."
       },
       "t3": {
-        "period": "Mai–Jul 2023",
-        "title": "Zertifikate der Open-Learning-Plattform der University of Moratuwa",
-        "body": "Abschluss strukturierter Kurse zu Python, Webdesign, Front-End-Entwicklung, serverseitiger Programmierung und professioneller Softwareentwicklung."
+        "period": "2023–2024",
+        "title": "Vertiefung Full-Stack & öffentliches Debugging",
+        "body": "Übergang von Grundlagenkursen zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL samt öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen."
       },
       "t4": {
-        "period": "Bis 2012",
+        "period": "Mai–Jul 2023",
+        "title": "Zertifikate der University of Moratuwa",
+        "body": "Abschluss von 6 strukturierten Kurszertifikaten zu Python, Webdesign, Front-End-Entwicklung, serverseitiger Programmierung und professioneller Softwareentwicklung."
+      },
+      "t5": {
+        "period": "Vor 2023",
         "title": "Erste Hardware-Projekte & Kundenaufträge",
-        "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Auseinanderbauen von Hardware in der 8. Klasse, erste Spiele in FPS Creator und selbst erlerntes Adobe After Effects für Video-Intros – so sammelte ich erste praktische Erfahrungen mit digitalen Aufträgen für Kunden."
+        "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Hardware-Umbauten in der 8. Klasse, erste Spiele in FPS Creator und selbst erlerntes Adobe After Effects für Video-Intros für Online-Kunden."
       }
     },
     "principlesHeading": "Entwicklungsprinzipien",

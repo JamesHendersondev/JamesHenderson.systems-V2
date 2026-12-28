@@ -20,6 +20,7 @@ export interface WorkLedgerLabels {
   readonly footerNote: string;
   readonly githubLabel: string;
   readonly descriptions: Readonly<Record<CaseStudySlug, string>>;
+  readonly keyFixes: Readonly<Record<CaseStudySlug, string>>;
 }
 
 interface WorkLedgerSectionProps {
@@ -94,6 +95,9 @@ const WorkLedgerSection = ({ labels, githubUrl }: WorkLedgerSectionProps) => {
                     </span>
                     <p className="text-sm leading-snug text-ink-body">
                       {labels.descriptions[project.slug]}
+                    </p>
+                    <p className="border-l-2 border-signal pl-2.5 text-xs font-medium text-ink-muted">
+                      {labels.keyFixes[project.slug]}
                     </p>
                   </div>
 

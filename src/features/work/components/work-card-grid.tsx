@@ -17,6 +17,7 @@ export interface WorkCardGridLabels {
   readonly emptyBody: string;
   readonly resetFilter: string;
   readonly descriptions: Readonly<Record<CaseStudySlug, string>>;
+  readonly keyFixes: Readonly<Record<CaseStudySlug, string>>;
   readonly domains: {
     readonly "auth-edge": string;
     readonly backend: string;
@@ -97,6 +98,9 @@ const WorkCardGrid = ({ projects, labels }: WorkCardGridProps) => (
                     </h2>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink">
                       {labels.descriptions[project.slug]}
+                    </p>
+                    <p className="mt-2.5 border-l-2 border-signal pl-2.5 text-xs font-medium leading-snug text-ink-body">
+                      {labels.keyFixes[project.slug]}
                     </p>
                     <p className="mt-3 pb-5 font-mono text-xs leading-relaxed text-ink-muted">
                       {project.stackSummary}

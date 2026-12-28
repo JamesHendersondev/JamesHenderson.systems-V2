@@ -1,8 +1,8 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK TYPESCRIPT ENGINEER · COLOMBO",
+    "eyebrow": "FULL-STACK WEB DEVELOPER · COLOMBO",
     "headline": "Clear software from interface to database.",
-    "summary": "Full-Stack TypeScript Engineer focused on reliable web applications, backend services, and data-intensive systems.",
+    "summary": "Full-stack web developer focused on TypeScript, React, Next.js, Node.js, and PostgreSQL. I build clean web applications, fix tricky API and authentication bugs, and deliver well-tested code with straightforward communication.",
     "primaryCta": "View résumé",
     "secondaryCta": "Explore projects",
     "contactCta": "Discuss a role",
@@ -19,11 +19,11 @@
     "timezoneLabel": "TIMEZONE",
     "timezoneValue": "UTC+05:30 · EU/UK overlap",
     "rolesLabel": "TARGET ROLES",
-    "rolesValue": "Full-Stack · Backend · Platform",
+    "rolesValue": "Full-Stack · Backend Engineer",
     "availabilityLabel": "AVAILABILITY",
     "availabilityValue": "Full-time remote roles",
     "stackLabel": "PRIMARY STACK",
-    "stackValue": "TypeScript · Next.js · Node · PostgreSQL"
+    "stackValue": "TypeScript · React · Next.js · Node · PostgreSQL"
   },
   "work": {
     "index": "01",
@@ -44,6 +44,13 @@
       "aiCommit": "Local-first developer CLI tool for AI-assisted Git commit workflows with secret redaction and tree-drift guards.",
       "jamesSystems": "Bilingual portfolio V1 built as a dual-Worker Turborepo monorepo with Next.js 16 and Hono v4.",
       "jamesSystemsV2": "Unified Next.js 16 Cloudflare Worker rebuild with fail-closed security, ALTCHA PoW, and PostgreSQL notes CMS."
+    },
+    "keyFixes": {
+      "axiomAuth": "Solved: single-use token replays via atomic Redis Lua GET-AND-DEL + rotation revocation",
+      "sonderixCore": "Solved: post-commit cache drift via Transactional Outbox + idempotent Redis DEL",
+      "aiCommit": "Solved: secret leaks & index drift via 6-pattern redaction + git write-tree check",
+      "jamesSystems": "Solved: cross-Worker schema drift via shared Zod package & fail-closed PASETO",
+      "jamesSystemsV2": "Solved: V1 CORS & fallback gaps via 1 Worker, ALTCHA Redis burn & timingSafeEqual"
     }
   },
   "architecture": {
@@ -75,11 +82,17 @@
     "experience": {
       "e1": {
         "period": "2025–2026",
-        "title": "Independent Full-Stack & Systems Engineer",
-        "kind": "PUBLIC REPOSITORIES & CLIENT PLATFORMS",
-        "summary": "Designed, implemented, and tested public TypeScript systems spanning Cloudflare Workers, Node.js, PostgreSQL, Redis, and multilingual Next.js platforms with strict CI gates."
+        "title": "Independent Full-Stack & Backend Developer",
+        "kind": "PUBLIC REPOSITORIES & INDEPENDENT BUILDS",
+        "summary": "Built and tested public TypeScript systems: Sonderix Core (Jul 2025–Jan 2026), Axiom Auth (Jan–Apr 2026), ai-commit v4 & JamesHenderson.systems V1/V2 (Nov–Dec 2026)."
       },
       "e2": {
+        "period": "2023–2024",
+        "title": "Full-Stack Transition & Public Debugging",
+        "kind": "SELF-DIRECTED BUILDS & TROUBLESHOOTING",
+        "summary": "Moved from foundational coursework into daily TypeScript, React, Next.js, Docker, and PostgreSQL development — including isolating networking and SSR/CSR bugs publicly on GitHub."
+      },
+      "e3": {
         "period": "Pre-2023",
         "title": "Freelance Media Production",
         "kind": "COMMERCIAL DELIVERY",
@@ -161,7 +174,7 @@
     "index": "06",
     "eyebrow": "WORKING STYLE",
     "title": "Calm problem‑solving, written clearly.",
-    "copy": "I am a self-directed full-stack engineer focused on predictable TypeScript architectures and relational data integrity. I communicate async in clear written updates, document trade-offs openly, and ship maintainable code.",
+    "copy": "I am a full-stack web developer focused on TypeScript, React, Next.js, Node.js, and PostgreSQL. I build clean web applications, fix tricky API and authentication bugs, and deliver well-tested code with straightforward communication.",
     "baseLabel": "BASE",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "TIMEZONE",

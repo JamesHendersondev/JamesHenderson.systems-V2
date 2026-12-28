@@ -52,7 +52,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
   const linkedinHref = toSafeHref(siteConfig.links.linkedin);
   const siteUrl = getSiteUrl();
 
-  const timeline = (["t1", "t2", "t3", "t4"] as const).map((key) => ({
+  const timeline = (["t1", "t2", "t3", "t4", "t5"] as const).map((key) => ({
     key,
     period: t(`about.timeline.${key}.period`),
     title: t(`about.timeline.${key}.title`),

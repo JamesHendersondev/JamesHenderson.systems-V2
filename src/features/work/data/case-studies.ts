@@ -80,7 +80,8 @@ const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
       status: "PENDING",
     },
   });
-});`,
+});
+// Relay executes Redis DEL strictly after commit (at-least-once; DEL is idempotent on retry).`,
     },
   },
   {

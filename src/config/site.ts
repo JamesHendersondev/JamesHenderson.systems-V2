@@ -1,16 +1,16 @@
 export const siteConfig = {
   name: "James Henderson",
-  title: "James Henderson — Full-Stack Software Engineer",
+  title: "James Henderson — Full-Stack Web Developer",
   description:
-    "TypeScript backends, clean APIs, and fast web apps — built to stay calm and maintainable.",
-  role: "Full-Stack Software Engineer",
+    "Full-stack web developer focused on TypeScript, React, Next.js, Node.js, and PostgreSQL. I build clean web applications, fix tricky API and authentication bugs, and deliver well-tested code with straightforward communication.",
+  role: "Full-Stack Web Developer",
   location: "Colombo, Sri Lanka",
   timezoneIana: "Asia/Colombo",
   timezoneDisplay: "UTC+05:30",
   email: "jameshendersondev@gmail.com",
   links: {
-    github: "https://github.com/JamesHendersondev",
-    linkedin: "https://www.linkedin.com/in/jameshendersondev",
+    github: "https://github.com/JamesHendersondev/",
+    linkedin: "https://www.linkedin.com/in/jameshendersondev/",
     email: "mailto:jameshendersondev@gmail.com",
     resumePdf: "/James_Henderson_Resume.pdf",
   },

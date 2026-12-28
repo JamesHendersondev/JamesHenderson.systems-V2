@@ -37,7 +37,14 @@
     "ctaTitle": "Über eine Stelle sprechen oder den Quellcode durchgehen?",
     "ctaBody": "Sehen Sie sich den Ablauf an oder senden Sie eine kurze Nachricht.",
     "ctaProcess": "Ablauf lesen",
-    "ctaContact": "Kontakt aufnehmen"
+    "ctaContact": "Kontakt aufnehmen",
+    "keyFixes": {
+      "axiomAuth": "Gelöst: Replay-Rennen per atomarem Redis-Lua-GET-AND-DEL + Familien-Widerruf",
+      "sonderixCore": "Gelöst: Cache-Drift nach Commit via Transactional Outbox + idempotentes DEL",
+      "aiCommit": "Gelöst: Secret-Leaks & Index-Drift via 6-Muster-Maskierung + git write-tree",
+      "jamesSystems": "Gelöst: Vertrags-Drift via gemeinsames Zod-Paket & Fail-Closed-PASETO",
+      "jamesSystemsV2": "Gelöst: V1-CORS & Fallback-Lücken via 1 Worker, ALTCHA-Burn & timingSafeEqual"
+    }
   },
   "dossier": {
     "backToWork": "Alle Projektberichte",
@@ -97,7 +104,7 @@
     "retroHeading": "Was ich heute anders machen würde",
     "prevLabel": "Vorheriger Projektbericht",
     "nextLabel": "Nächster Projektbericht",
-    "ctaPrompt": "Suchen Sie einen Full-Stack-, Backend- oder Platform-Engineer?",
+    "ctaPrompt": "Suchen Sie einen Full-Stack- oder Backend-Entwickler?",
     "ctaLink": "Kontakt aufnehmen"
   },
   "studies": {
@@ -106,7 +113,7 @@
       "headline": "Edge-native Plattform für verteilte Identitäten mit PASETO-v4-Tokens und einer CQRS-Steuerungsebene.",
       "summary": "Turborepo-Monorepo mit 6 Apps (auth-edge, control-plane, audit-worker, email-worker, webhook-worker, axiom-console) und 7 gemeinsam genutzten Paketen für Ed25519-KMS-Rotation, WASM-Argon2id, M2M-OAuth-2.1 und ClickHouse-Audit-Streaming.",
       "role": "Alleiniger Architekt und Entwickler",
-      "projectType": "Open-Source-Plattform",
+      "projectType": "Quelltext einsehbar · in Entwicklung",
       "overviewBody": "Axiom verlagert zeitkritische Token-Prüfungen auf Cloudflare Workers (Hono-V8-Isolates, 128-MB-Limit), während Mandantenverwaltung, Schlüsselrotation und JSONL-Exporte über eine Fastify- und gRPC-CQRS-Steuerungsebene laufen. Enthalten sind verschachtelte Organisationskontexte, OIDC Discovery, HIBP-K-Anonymität (5-Zeichen-SHA-1-Präfix), Haversine-Erkennung unmöglicher Reisen (>1.000 km/h), Geräte-Fingerprinting und M2M-Tokens.",
       "problemBody": "Klassische monolithische Auth-Server tun sich schwer damit, weltweit schnelle Token-Prüfung, 128-MB-Isolatgrenzen, unterbrechungsfreie Schlüsselrotation und hochkardinales Audit-Logging ohne Blockierung des Login-Pfads zu verbinden.",
       "contributionBody": "Ich habe die Monorepo-Topologie entworfen, die Hono-Edge-Verifizierung, atomare Redis-Lua-Skripte, dreistufige Ed25519-Schlüsselrotation, Fastify-CQRS-Handler, Keyset-JSONL-Streaming und den ClickHouse-Batch-Prozessor umgesetzt sowie die 54 Vitest-Suiten geschrieben.",
@@ -122,7 +129,7 @@
         },
         "n2": {
           "label": "Redis-Lua-Rotation",
-          "contract": "Nutzt GET_AND_DEL_LUA für Einmal-Links und Tokens sowie INCR_ATTEMPTS_LUA (5 Fehlversuche / 10 Min. bis 30 Min. Sperre).",
+          "contract": "Nutzt GET_AND_DEL_LUA für Einmal-Links und Refresh-Rotation (Widerruf der gesamten Token-Familie bei Replay) sowie INCR_ATTEMPTS_LUA (5 Fehlversuche / 10 Min. bis 30 Min. Sperre).",
           "failure": "Wiederverwendete Tokens und Brute-Force-Versuche werden bereits auf Redis-Ebene atomar abgewiesen."
         },
         "n3": {
@@ -169,8 +176,8 @@
           "status": "Offen — externes Repo"
         }
       },
-      "failureTitle": "Race Condition beim Verbrauch einmalig verwendbarer Tokens",
-      "failureBody": "Getrennte Lese- und Löschoperationen ermöglichen doppelte Nutzung bei parallelen Anfragen. Die Zusammenführung in ein Redis-Lua-Skript (GET_AND_DEL_LUA) garantiert atomare Einmalverwendung.",
+      "failureTitle": "Token-Replay-Rennen & Wiederherstellung bei Diebstahl",
+      "failureBody": "Getrennte Lese- und Löschbefehle erlauben doppelte Nutzung bei parallelen Anfragen. Ein Redis-Lua-Skript (GET_AND_DEL_LUA) garantiert atomare Einmalverwendung. Wird bei Refresh-Rotation ein bereits verbrauchtes Token erneut gesendet, deutet dies auf Diebstahl hin — die zugehörige Sitzungs-/Token-Familie wird in Redis und PostgreSQL widerrufen, sodass eine erneute Anmeldung erzwungen wird.",
       "verificationSummary": "53 Vitest-Suiten auf Root-Ebene (147 Testfälle) sowie 1 separate UI-Testsuite für axiom-console (2 Testfälle, insgesamt 54 Dateien und 149 Testfälle).",
       "quality": {
         "unit": "54 Vitest-Dateien mit 149 Testfällen für Krypto-Rotation, Lua-Skripte, SDK-Middleware und UI.",
@@ -185,14 +192,14 @@
       "headline": "Modulares hexagonales Backend für atomare Zustandsänderungen, sichere Abrechnungsprozesse und Ausfallsicherheit.",
       "summary": "Nach Domänen modularisierter Node.js- und Express-v5-Monolith (9 Module) mit Prisma v7, tsyringe-DI, Transactional Outbox, Singleflight und dreistufigem Redis-Circuit-Breaker.",
       "role": "Alleiniger Backend-Entwickler",
-      "projectType": "Open-Source-Backend",
+      "projectType": "Backend-Referenz · proprietär",
       "overviewBody": "Sonderix legt zustandsbehaftete SaaS-Grundlagen mit hexagonaler Architektur (Ports & Adapters) und drei ADRs (001-hexagonal, 002-transactional-outbox, 003-hybrid-auth). Enthalten sind bcrypt (12 Runden), kurzlebige RS256-JWTs mit Datenbanksitzungen, Double-Submit-CSRF, verschlüsseltes TOTP-2FA, GeoIP-Anomalieprüfung, zweistufige Kontosperren, Stripe-Webhooks, 24h-Idempotency-Keys, vierstufiges Rate-Limiting und BullMQ-Worker.",
       "problemBody": "SaaS-Backends leiden häufig unter Dual-Write-Drift zwischen PostgreSQL und Redis, doppelten Abrechnungen bei wiederholten Webhooks, Cache-Stampedes unter Last und unbemerktem Drift von Antwort-Schemas.",
       "contributionBody": "Ich habe die 9 Module und ADRs entworfen, den Transactional-Outbox-Worker, Singleflight-Koaleszenz, den dreistufigen Redis-Circuit-Breaker, Idempotenz-Middleware, Stripe-Abgleich, geschwärzte Pino-/OpenTelemetry-Logs sowie 32 Vitest-Suiten samt 16-Schema-Zod-Orakel umgesetzt.",
       "thirdPartyNote": "Eingesetzte Drittanbieter-Bibliotheken und Dienste: Express v5, Prisma v7, tsyringe, BullMQ, Stripe SDK, ioredis, OpenTelemetry, Prometheus client, Pino und Zod.",
       "impactBody": "Hält Cache-Invalidierungen bei Prozessabstürzen dauerhaft, schützt PostgreSQL bei Redis-Ausfällen vor Ketten-Timeouts, blockiert doppelte Mutationen im 24h-Fenster und erkennt DTO-Drift in E2E-Tests automatisch.",
       "whyHeading": "Warum zuerst ein modularer Monolith",
-      "whyBody": "Eine zu frühe Aufteilung in Microservices vervielfacht Fehlerfälle, bevor Transaktionsgrenzen stabil sind. Neun Module in einem Prozess mit tsyringe-DI hielten ACID-Transaktionen lokal über Billing, Auth und Audit hinweg.",
+      "whyBody": "Eine zu frühe Aufteilung in Microservices vervielfacht Fehlerfälle, bevor Transaktionsgrenzen stabil sind. Neun Module in einem Prozess mit tsyringe-DI hielten ACID-Transaktionen lokal über Billing, Auth und Audit hinweg. Erst konkrete Anforderungen rechtfertigen einen Schnitt: unabhängige Team-Deployments, stark abweichende Last-/SLA-Profile oder Laufzeit-Isolation im Hot Path (genau deshalb lagerte Axiom Auth später die Token-Prüfung auf Cloudflare Workers aus).",
       "nodes": {
         "n1": {
           "label": "DB-Transaktion",
@@ -201,7 +208,7 @@
         },
         "n2": {
           "label": "Outbox-Relay",
-          "contract": "Verarbeitet offene Ereignisse alle 2 Sekunden in Batches zu je 50, löscht Redis-Schlüssel und markiert PROCESSED.",
+          "contract": "Läuft erst nach dem DB-Commit: liest offene Outbox-Einträge alle 2s in 50er-Batches, führt idempotentes Redis-DEL aus und markiert PROCESSED.",
           "failure": "Fehlerhafte Batches bleiben für den nächsten Zyklus im Status PENDING."
         },
         "n3": {
@@ -248,8 +255,8 @@
           "status": "Offen — externes Repo"
         }
       },
-      "failureTitle": "Verlorene Cache-Invalidierung nach dem Commit",
-      "failureBody": "Ein Absturz zwischen Prisma-Commit und Redis-Löschung hinterlässt veraltete Daten. Die Speicherung von CacheInvalidationEvent in derselben Transaktion stellt die nachträgliche Bereinigung sicher.",
+      "failureTitle": "Dual-Write-Drift & Absturz zwischen DEL und PROCESSED",
+      "failureBody": "Redis innerhalb einer offenen DB-Transaktion zu ändern riskiert falsche Cache-Zustände bei Rollback; Löschen nach Commit riskiert verlorene Invalidierungen bei Absturz. CacheInvalidationEvent in derselben Transaktion sichert die Absicht atomar. Da das Relay erst nach dem Commit läuft und Redis-DEL idempotent ist, führt ein Absturz vor dem Status-Update beim nächsten Durchlauf lediglich zu einem gefahrlosen zweiten DEL (At-least-once-Zustellung).",
       "verificationSummary": "32 Vitest-Suiten (187 Testfälle): 14 Unit (64), 5 Integration (9) und 13 E2E (114) gegen echtes PostgreSQL 16 und Redis 7.",
       "quality": {
         "unit": "14 Dateien (64 Tests): Rate-Limits, Timeouts, Auth, Circuit-Breaker, JWT, Tracing und Log-Schwärzung.",
@@ -264,7 +271,7 @@
       "headline": "Lokale Git-CLI v4 zum Schutz vor Secret-Leaks und Shell-Injection.",
       "summary": "Eigenständige TypeScript-ESM-CLI (tsdown), die Conventional Commits lokal mit Ollama entwirft, optional Gemini-Ersatzschlüssel rotiert, sechs Secret-Muster maskiert und git write-tree vor dem Commit prüft.",
       "role": "Autor & Maintainer",
-      "projectType": "Entwickler-CLI",
+      "projectType": "Veröffentlichte CLI v4.0.0 · MIT",
       "overviewBody": "ai-commit v4 nutzt standardmäßig lokales Ollama (localhost:11434), liest nur gestagte Änderungen (außer bei --all), reduziert Binärdateien auf einzeilige Hinweise, begrenzt Lockfiles auf 100 Zeilen und Diffs auf 60.000 Zeichen, prüft Ausgaben per Zod sowie 50/72-Regeln und committet ohne Shell-Interpolation über stdin.",
       "problemBody": "Cloud-basierte KI-Commit-Helfer riskieren das Senden von Zugangsdaten aus Diffs, unpassende Commits bei Indexänderungen während der Generierung oder Shell-Quotierungsfehler durch Sonderzeichen.",
       "contributionBody": "Ich habe die gesamte CLI entworfen und umgesetzt: 6-Muster-Secret-Maskierung, Budgetierung des Diff-Kontexts, Ollama- und optionale Gemini-Adapter, write-tree-Hash-Prüfung, NUL-getrennte Git-Aufrufe, 50/72-Autofix, Hook-Installer und 9 Vitest-Suiten.",
@@ -343,7 +350,7 @@
       "headline": "Dual-Worker-Turborepo-Plattform mit Next.js 16, Hono v4 und gemeinsamen Zod-Verträgen.",
       "summary": "Portfolio-Monorepo Version 1 zur Trennung einer zweisprachigen Next.js-16-Webanwendung (Englisch und Deutsch, je 13 routenspezifische JSON-Namespaces) von einer Hono-v4-Cloudflare-Worker-API mit Drizzle Neon PostgreSQL und siebenstufiger Qualitätssicherung.",
       "role": "Alleiniger Full-Stack-Entwickler",
-      "projectType": "Monorepo-Webplattform (V1)",
+      "projectType": "Archivierte Live-Referenz (V1)",
       "overviewBody": "Version 1 strukturierte die Plattform als pnpm/Turborepo-Workspace mit sauberen Paketgrenzen: apps/web (Next.js 16 App Router auf OpenNext, Tailwind v4, React 19, Lenis Smooth Scrolling, lokale Variable-Fonts und 13 isolierte next-intl-Namespaces je Sprache) kombiniert mit apps/api (Hono-v4-Cloudflare-Worker für Kontaktanfragen, Kürzung auf /24-IPv4- und /48-IPv6-Subnetze, Upstash-Redis-Rate-Limiting und Telegram-Hinweise per ctx.waitUntil).",
       "problemBody": "Entwickelt, um Multi-Runtime-Workspace-Disziplin in der Praxis umzusetzen: Paketgrenzen mit Sherif und Knip absichern, Datenbank- und Vertrags-Pakete isolieren und asymmetrische PASETO-v4-Tokens in 128-MB-V8-Isolates prüfen.",
       "contributionBody": "Ich habe das gesamte Turborepo-Monorepo entworfen und umgesetzt: alle Workspace-Pakete (contracts, db, utils, tsconfig), apps/web samt zweisprachigen Routen, die Hono-Endpunkte und PASETO-v4-Middleware in apps/api, die Playwright-E2E-Suite sowie 7 Vitest-Suiten.",
@@ -422,7 +429,7 @@
       "headline": "Einheitlicher Next.js-16-Cloudflare-Worker mit Fail-Closed-Sicherheit, ALTCHA-PoW und technischer Ästhetik.",
       "summary": "Diese Live-Website: Bereitstellung als einzelner Next.js-16-Worker auf Cloudflare Workers via OpenNext mit dynamischem zweisprachigem PostgreSQL-Notiz-CMS, selbst gehostetem Einmal-ALTCHA-PoW und automatisierten Hell-/Dunkel-WCAG-2.2-AA-Tests.",
       "role": "Alleiniger Full-Stack-Entwickler",
-      "projectType": "Live-Produktionsplattform (V2)",
+      "projectType": "Live-Website (V2 · MIT)",
       "overviewBody": "Version 2 führt das Dual-Worker-Monorepo aus V1 in eine einzige Next.js-16-Anwendung auf Cloudflare Workers unter src/app/ und src/server/ zusammen. Sie bietet ein technisches Zeichenpapier-Designsystem (heller Standard #F5F7FA mit dunklem Blueprint-Modus #0B1220), verzögertes selbst gehostetes ALTCHA-PoW mit atomarem Redis-Verbrauch, /24- und /48-Subnetz-Hashing, automatische 90-Tage-Löschung, ein zweisprachiges PostgreSQL-Notiz-CMS (/admin/notes) und automatisierte Barrierefreiheitsprüfungen.",
       "problemBody": "Das Zwei-Worker-Monorepo aus V1 verursachte unnötige CORS-Preflights, Rewrite-Hops und doppelten Deployment-Aufwand, während Notizen statisch in TypeScript lagen, PoW-Spamschutz fehlte und Redis-Fehler auf flüchtige In-Memory-Maps zurückfielen.",
       "contributionBody": "Ich habe die gesamte V2-Plattform entworfen, programmiert, gehärtet und bereitgestellt: Drizzle-Migrationen samt CHECK-Constraints, Sicherheitsmodule (HMAC timingSafeEqual, ALTCHA PoW + Redis SET NX, IP-Hashing, Stream-Byte-Limits, Nonce-CSP mit no-store in proxy.ts), zweisprachige EN/DE-Wörterbücher, Inline-SVG-Schemata, Operator-CLI, Backup-Drill, Runbook sowie 30 E2E-/axe-core-Prüfungen.",

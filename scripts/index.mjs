@@ -117,8 +117,8 @@ const SEED_NOTES = [
       "Warum Dual-Writes bei Abstürzen auseinanderlaufen und wie eine lokale Transaktion Cache-Invalidierungen sichert.",
     p1En: "Updating PostgreSQL and deleting a Redis key in two sequential awaits works during happy-path tests and breaks under real restarts. If the process terminates after commit but before Redis receives DEL, clients keep reading stale state until TTL expiration.",
     p1De: "PostgreSQL zu aktualisieren und direkt danach einen Redis-Schlüssel zu löschen funktioniert im Normalfall und scheitert bei Neustarts. Endet der Prozess nach dem Commit vor dem DEL-Aufruf, lesen Clients bis zum TTL-Ablauf veraltete Zustände.",
-    p2En: "A transactional outbox stores the invalidation intent in the same ACID commit as the domain row. A lightweight relay then reads pending events with retry backoff and marks them processed only after Redis acknowledges the delete.",
-    p2De: "Eine Transactional Outbox legt die Invalidierungsabsicht in derselben ACID-Transaktion ab. Ein Relay liest offene Einträge mit Retry-Backoff aus und markiert sie erst nach bestätigtem Redis-DEL als erledigt.",
+    p2En: "A transactional outbox stores the invalidation intent in the same ACID commit as the domain row — never publishing to Redis while the DB transaction is open. After commit, a relay deletes the Redis key and marks the row processed. If the relay crashes between DEL and the status update, retrying DEL is safely idempotent (at-least-once delivery).",
+    p2De: "Eine Transactional Outbox legt die Invalidierungsabsicht in derselben ACID-Transaktion ab — niemals wird Redis während der offenen DB-Transaktion aufgerufen. Erst nach dem Commit löscht ein Relay den Schlüssel und markiert den Eintrag als erledigt. Ein Absturz zwischen DEL und Status-Update ist unkritisch, da Redis-DEL beim erneuten Versuch idempotent ist.",
     sidenoteEn:
       "Never delete cache keys inside the database transaction itself — if the transaction rolls back afterward, a concurrent reader repopulates the cache with pre-rollback state.",
     sidenoteDe:

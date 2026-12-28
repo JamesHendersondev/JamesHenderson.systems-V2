@@ -91,8 +91,7 @@ export const buildPersonWebsiteJsonLd = (origin: string) => ({
       "@id": `${origin}/#person`,
       name: siteConfig.name,
       jobTitle: siteConfig.role,
-      description:
-        "Full-Stack TypeScript Engineer focused on reliable web applications, backend services, and data-intensive systems.",
+      description: siteConfig.description,
       url: origin,
       sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
       homeLocation: {
@@ -107,6 +106,8 @@ export const buildPersonWebsiteJsonLd = (origin: string) => ({
         "PostgreSQL",
         "Drizzle ORM",
         "Redis",
+        "API Design",
+        "Authentication",
         "Cloudflare Workers",
         "Web Security",
       ],
