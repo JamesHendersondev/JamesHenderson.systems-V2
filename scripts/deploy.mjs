@@ -51,7 +51,7 @@ const run = async () => {
   process.stdout.write("\n[3/7] Bundling OpenNext Cloudflare Worker...\n");
   runPnpm(["exec", "opennextjs-cloudflare", "build"], buildEnv);
 
-  process.stdout.write("\n[4/7] Deploying Worker web-2 to Cloudflare...\n");
+  process.stdout.write("\n[4/7] Deploying Worker web to Cloudflare...\n");
   runPnpm(["exec", "opennextjs-cloudflare", "deploy"]);
 
   process.stdout.write(`\n[5/7] Waiting ${PROPAGATION_WAIT_MS / 1000}s for edge propagation...\n`);

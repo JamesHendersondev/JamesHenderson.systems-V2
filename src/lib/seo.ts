@@ -43,7 +43,8 @@ export const buildPageOpenGraph = (
   const siteUrl = getSiteUrl();
   const localizedPath = buildLocalizedPath(locale, routePath);
   const url = siteUrl !== null ? `${siteUrl.origin}${localizedPath}` : localizedPath;
-  const imageUrl = siteUrl !== null ? `${siteUrl.origin}/opengraph-image` : "/opengraph-image";
+  const imageUrl =
+    siteUrl !== null ? `${siteUrl.origin}/opengraph-image.png` : "/opengraph-image.png";
 
   return {
     title,
@@ -62,7 +63,8 @@ export const buildPageTwitter = (
   description: string,
 ): Metadata["twitter"] => {
   const siteUrl = getSiteUrl();
-  const imageUrl = siteUrl !== null ? `${siteUrl.origin}/opengraph-image` : "/opengraph-image";
+  const imageUrl =
+    siteUrl !== null ? `${siteUrl.origin}/opengraph-image.png` : "/opengraph-image.png";
 
   return {
     card: "summary_large_image",

@@ -39,13 +39,13 @@ const run = async () => {
   });
   assertOk(health.status === 200, "GET /api/health returns 200 READY");
 
-  const og = await fetch(`${targetOrigin}/opengraph-image`, {
+  const og = await fetch(`${targetOrigin}/opengraph-image.png`, {
     signal: AbortSignal.timeout(10_000),
   });
   const ogContentType = og.headers.get("content-type") ?? "";
   assertOk(
     og.status === 200 && ogContentType.includes("image/png"),
-    `GET /opengraph-image returns 200 image/png (got HTTP ${og.status}, content-type: "${ogContentType}")`,
+    `GET /opengraph-image.png returns 200 image/png (got HTTP ${og.status}, content-type: "${ogContentType}")`,
   );
 
   const sitemap = await fetch(`${targetOrigin}/sitemap.xml`, {

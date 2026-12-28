@@ -133,7 +133,7 @@ test.describe("Production Layout & Responsive Integrity", () => {
 
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      /\/opengraph-image/,
+      /\/opengraph-image\.png/,
     );
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
       "content",
@@ -244,6 +244,8 @@ test.describe("Interactive Primitives & Navigation", () => {
     expect(response?.status()).toBe(200);
 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/i);
-    await expect(page.locator('input[type="password"]')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('input[type="password"]')).toBeVisible({
+      timeout: 15_000,
+    });
   });
 });

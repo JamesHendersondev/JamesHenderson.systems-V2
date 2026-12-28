@@ -35,7 +35,7 @@ export const generateMetadata = async (): Promise<Metadata> => {
       card: "summary_large_image",
       title: siteConfig.title,
       description: siteConfig.description,
-      images: [`${baseUrl.origin}/opengraph-image`],
+      images: [`${baseUrl.origin}/opengraph-image.png`],
     },
   };
 };
