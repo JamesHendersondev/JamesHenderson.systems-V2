@@ -42,7 +42,8 @@
       "axiomAuth": "Multi-tenant authentication and identity platform exploring edge verification, key rotation, and audit streaming.",
       "sonderixCore": "Modular backend platform demonstrating transactional consistency, Stripe billing workflows, and background processing.",
       "aiCommit": "Local-first developer CLI tool for AI-assisted Git commit workflows with secret redaction and tree-drift guards.",
-      "jamesSystems": "Personal engineering platform evolving from a dual-Worker Turborepo monorepo (V1) into a unified Next.js 16 Worker (V2)."
+      "jamesSystems": "Bilingual portfolio V1 built as a dual-Worker Turborepo monorepo with Next.js 16 and Hono v4.",
+      "jamesSystemsV2": "Unified Next.js 16 Cloudflare Worker rebuild with fail-closed security, ALTCHA PoW, and PostgreSQL notes CMS."
     }
   },
   "architecture": {

@@ -42,7 +42,8 @@
       "axiomAuth": "Mandantenfähige Authentifizierungs- und Identitätsplattform mit Edge-Verifizierung, Schlüsselrotation und Audit-Streaming.",
       "sonderixCore": "Modulare Backend-Plattform für transaktionale Konsistenz, Stripe-Abrechnungsabläufe und Hintergrundverarbeitung.",
       "aiCommit": "Lokales Entwickler-CLI für KI-gestützte Git-Commit-Workflows mit Secret-Maskierung und Tree-Drift-Schutz.",
-      "jamesSystems": "Persönliche Engineering-Plattform – weiterentwickelt vom Dual-Worker-Turborepo (V1) zu einem einzelnen Next.js-16-Worker (V2)."
+      "jamesSystems": "Zweisprachiges Portfolio V1 als Dual-Worker-Turborepo-Monorepo mit Next.js 16 und Hono v4.",
+      "jamesSystemsV2": "Einheitlicher Next.js-16-Cloudflare-Worker (V2) mit Fail-Closed-Sicherheit, ALTCHA-PoW und PostgreSQL-CMS."
     }
   },
   "architecture": {

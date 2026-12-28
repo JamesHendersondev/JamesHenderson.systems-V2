@@ -39,6 +39,8 @@ const CASE_STUDY_ROUTES = [
   "/de/work/ai-commit",
   "/work/james-systems",
   "/de/work/james-systems",
+  "/work/james-systems-v2",
+  "/de/work/james-systems-v2",
 ] as const;
 
 const assertRoutesAcrossViewports = async (page: Page, routes: readonly string[]) => {
@@ -127,7 +129,7 @@ test.describe("Production Layout & Responsive Integrity", () => {
     expect(seo.robotsStatus).toBe(200);
     expect(seo.sitemapStatus).toBe(200);
     expect(seo.sitemapXml).toContain("/work/james-systems");
-    expect(seo.sitemapXml).not.toContain("james-systems-v2");
+    expect(seo.sitemapXml).toContain("/work/james-systems-v2");
     expect(seo.faviconStatus).toBe(200);
     expect(seo.notFoundStatus).toBe(404);
 
@@ -139,13 +141,6 @@ test.describe("Production Layout & Responsive Integrity", () => {
       "content",
       "summary_large_image",
     );
-  });
-
-  test("Legacy /work/james-systems-v2 redirects permanently to unified /work/james-systems", async ({
-    page,
-  }) => {
-    await page.goto("/work/james-systems-v2");
-    await expect(page).toHaveURL(/\/work\/james-systems$/);
   });
 });
 

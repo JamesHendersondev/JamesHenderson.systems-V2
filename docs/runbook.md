@@ -83,7 +83,7 @@ If data must be recovered to a fresh database branch:
 When mapping a custom domain (e.g. `jameshenderson.systems`):
 
 1. **24–48 hours before launch:** Lower DNS TTL to **300 seconds (5 minutes)** at the registrar/DNS provider.
-2. In Cloudflare Workers Dashboard under `web-2`, add Custom Domain.
+2. In Cloudflare Workers Dashboard under `web`, add Custom Domain.
 3. Allow Cloudflare Edge SSL certificate issuance to complete (5–10 minutes).
 4. Update `NEXT_PUBLIC_SITE_URL` secret:
    ```bash

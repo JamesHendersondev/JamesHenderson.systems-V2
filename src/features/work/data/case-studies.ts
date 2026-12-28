@@ -2,7 +2,12 @@ import type { SupportedCodeLang } from "@/components/ui/code-block";
 import { type FeaturedProject, featuredProjects } from "@/config/projects";
 import type { CaseStudySlug } from "@/server/contracts";
 
-export type StudyI18nKey = "axiomAuth" | "sonderixCore" | "aiCommit" | "jamesSystems";
+export type StudyI18nKey =
+  | "axiomAuth"
+  | "sonderixCore"
+  | "aiCommit"
+  | "jamesSystems"
+  | "jamesSystemsV2";
 
 export type SchematicKind =
   | "auth-gate"
@@ -16,8 +21,6 @@ export interface CaseStudyEntry {
   readonly i18nKey: StudyI18nKey;
   readonly year: string;
   readonly schematic: SchematicKind;
-  readonly secondarySchematic: SchematicKind | null;
-  readonly evolutionPlatePath: string | null;
   readonly codeSnippet: {
     readonly filename: string;
     readonly lang: SupportedCodeLang;
@@ -39,8 +42,6 @@ export const CASE_STUDIES: readonly CaseStudyEntry[] = [
     i18nKey: "axiomAuth",
     year: "2026",
     schematic: "auth-gate",
-    secondarySchematic: null,
-    evolutionPlatePath: null,
     codeSnippet: {
       filename: "refresh-rotate.ts",
       lang: "typescript",
@@ -64,8 +65,6 @@ const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
     i18nKey: "sonderixCore",
     year: "2026",
     schematic: "outbox-relay",
-    secondarySchematic: null,
-    evolutionPlatePath: null,
     codeSnippet: {
       filename: "update-with-outbox.ts",
       lang: "typescript",
@@ -89,8 +88,6 @@ const consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {
     i18nKey: "aiCommit",
     year: "2026",
     schematic: "commit-pipeline",
-    secondarySchematic: null,
-    evolutionPlatePath: null,
     codeSnippet: {
       filename: "safe-commit.ts",
       lang: "typescript",
@@ -109,9 +106,37 @@ await runGit(["commit", "-F", "-"], { stdin: message });`,
     project: requireProject("james-systems"),
     i18nKey: "jamesSystems",
     year: "2026",
+    schematic: "monorepo-topology",
+    codeSnippet: {
+      filename: "paseto.ts",
+      lang: "typescript",
+      code: `const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
+
+if (!publicKeyHex) {
+  return c.json(
+    toProblemDetails(
+      new AppError(500, "INTERNAL_SERVER_ERROR", "Authentication service key is not configured."),
+      c.req.path,
+    ),
+    500,
+  );
+}
+
+const rawToken = authHeader.slice(7);
+const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
+await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
+
+const payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as PasetoPayload;
+validateExpiration(payload.exp);
+c.set("auth", payload);
+await next();`,
+    },
+  },
+  {
+    project: requireProject("james-systems-v2"),
+    i18nKey: "jamesSystemsV2",
+    year: "2026",
     schematic: "unified-worker",
-    secondarySchematic: "monorepo-topology",
-    evolutionPlatePath: "/images/plates/james-systems-monorepo-model.webp",
     codeSnippet: {
       filename: "session.ts",
       lang: "typescript",

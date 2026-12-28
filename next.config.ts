@@ -59,18 +59,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "motion"],
   },
   allowedDevOrigins: process.env.NODE_ENV !== "production" ? lanIPv4s() : [],
-  redirects: async () => [
-    {
-      source: "/work/james-systems-v2",
-      destination: "/work/james-systems",
-      permanent: true,
-    },
-    {
-      source: "/de/work/james-systems-v2",
-      destination: "/de/work/james-systems",
-      permanent: true,
-    },
-  ],
   headers: async () => [
     {
       source: "/(.*)",

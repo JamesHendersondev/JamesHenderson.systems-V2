@@ -9,8 +9,8 @@
 ## 1. Executive Release Verdict
 
 - **Automated Verification:** PASS (Biome: 0 errors, Oxlint: 0 errors, Knip: 0 unused, Typecheck: 0 errors, i18n: 6 namespaces verified, Vitest: 12 unit suites passed, 1 real-DB integration test ready)
-- **Staging Smoke Suite:** PASS (10/10 automated checks green on live Worker `web-2`)
-- **Accessibility:** PASS (0 critical / 0 serious `@axe-core/playwright` violations across 12 EN & DE routes)
+- **Staging Smoke Suite:** PASS (10/10 automated checks green on live Worker `web`)
+- **Accessibility:** PASS (0 critical / 0 serious `@axe-core/playwright` violations across 18 EN & DE light + dark routes)
 - **Responsive Layout:** PASS (Zero horizontal overflow across 360, 390, 768, 1024, 1440 px viewports)
 - **Verdict:** **GO FOR PRODUCTION RELEASE**
 

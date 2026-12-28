@@ -78,6 +78,7 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
             "sonderix-core": t("directory.descriptions.sonderixCore"),
             "ai-commit": t("directory.descriptions.aiCommit"),
             "james-systems": t("directory.descriptions.jamesSystems"),
+            "james-systems-v2": t("directory.descriptions.jamesSystemsV2"),
           },
           domains: {
             "auth-edge": t("directory.domains.authEdge"),

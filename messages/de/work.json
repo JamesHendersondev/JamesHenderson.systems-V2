@@ -1,11 +1,11 @@
 {
   "directory": {
     "metaTitle": "Ausgewählte Projekte & Projektberichte — James Henderson",
-    "metaDescription": "Vier öffentlich zugängliche Softwareprojekte aus den Bereichen Edge-Identität, hexagonale Backends, lokale CLI-Werkzeuge und eine weiterentwickelte Next.js-Cloudflare-Plattform.",
+    "metaDescription": "Fünf öffentlich zugängliche Softwareprojekte aus den Bereichen Edge-Identität, hexagonale Backends, lokale CLI-Werkzeuge sowie zwei Next.js-Cloudflare-Architekturen (V1 & V2).",
     "index": "01",
     "eyebrow": "AUSGEWÄHLTE PROJEKTE",
     "title": "Öffentliche Projekte, klar dokumentiert.",
-    "subtitle": "Gelöste Probleme, eigener Beitrag, Architekturentscheidungen, ehrliche Verbesserungsprotokolle und nachvollziehbare Prüfungen aus vier öffentlichen Repositories.",
+    "subtitle": "Gelöste Probleme, eigener Beitrag, Architekturentscheidungen, ehrliche Verbesserungsprotokolle und nachvollziehbare Prüfungen aus fünf öffentlichen Repositories.",
     "filterLabel": "Projektberichte nach Bereich filtern",
     "filters": {
       "all": "Alle",
@@ -24,14 +24,15 @@
       "axiomAuth": "Mandantenfähige Authentifizierungs- und Identitätsplattform mit Edge-Verifizierung, Schlüsselrotation und Audit-Streaming.",
       "sonderixCore": "Modulare Backend-Plattform für transaktionale Konsistenz, Stripe-Abrechnungsabläufe und Hintergrundverarbeitung.",
       "aiCommit": "Lokales Entwickler-CLI für KI-gestützte Git-Commit-Workflows mit Secret-Maskierung und Tree-Drift-Schutz.",
-      "jamesSystems": "Persönliche Engineering-Plattform – weiterentwickelt vom Dual-Worker-Turborepo (V1) zu einem einzelnen Next.js-16-Worker (V2)."
+      "jamesSystems": "Zweisprachiges Portfolio V1 als Dual-Worker-Turborepo-Monorepo zur Trennung von Next.js-16-Web-App und Hono-v4-Edge-API.",
+      "jamesSystemsV2": "Diese Live-Plattform: einheitlicher Next.js-16-Cloudflare-Worker mit Fail-Closed-Sicherheit, ALTCHA-PoW und PostgreSQL-Notiz-CMS."
     },
     "readCaseStudy": "Projektbericht lesen",
     "sourceRepo": "Repository",
     "liveDemo": "Live-Demo",
     "plateAltSuffix": "isometrisches Architekturmodell",
     "emptyTitle": "Keine passenden Projektberichte gefunden",
-    "emptyBody": "Setzen Sie die Filter zurück, um alle vier Projekte anzuzeigen.",
+    "emptyBody": "Setzen Sie die Filter zurück, um alle fünf Projekte anzuzeigen.",
     "resetFilter": "Alle Projekte anzeigen",
     "ctaTitle": "Über eine Stelle sprechen oder den Quellcode durchgehen?",
     "ctaBody": "Sehen Sie sich den Ablauf an oder senden Sie eine kurze Nachricht.",
@@ -338,32 +339,111 @@
       "retro": "Beide oben aufgeführten Erweiterungen (JSON-Dry-Run-Telemetrie und portabler Hook-Pfad) sind für die nächste Version von ai-commit-generator eingeplant."
     },
     "jamesSystems": {
-      "title": "JamesHenderson.systems",
-      "headline": "Persönliche Engineering-Plattform: Entwicklung vom Dual-Worker-Monorepo (V1) zum einheitlichen Next.js-16-Worker (V2).",
-      "summary": "Zweisprachiges Portfolio und technisches Dossier (Englisch und Deutsch), weiterentwickelt von einem Dual-Worker-Turborepo (V1: Next.js 16 + Hono v4) zu einem einzelnen Fail-Closed-Next.js-16-Cloudflare-Worker (V2) mit PostgreSQL-Notiz-CMS, ALTCHA-Proof-of-Work und WCAG-2.2-AA-Tests.",
+      "title": "JamesHenderson.systems V1",
+      "headline": "Dual-Worker-Turborepo-Plattform mit Next.js 16, Hono v4 und gemeinsamen Zod-Verträgen.",
+      "summary": "Portfolio-Monorepo Version 1 zur Trennung einer zweisprachigen Next.js-16-Webanwendung (Englisch und Deutsch, je 13 routenspezifische JSON-Namespaces) von einer Hono-v4-Cloudflare-Worker-API mit Drizzle Neon PostgreSQL und siebenstufiger Qualitätssicherung.",
       "role": "Alleiniger Full-Stack-Entwickler",
-      "projectType": "Live-Webplattform (V1 → V2)",
-      "overviewBody": "Version 1 startete als pnpm/Turborepo-Monorepo zur Trennung von apps/web (Next.js 16 / OpenNext, 13 routenspezifische next-intl-Namespaces je Sprache) und apps/api (Hono-v4-Worker für /v1/contact, /24-IPv4- und /48-IPv6-Hashing, PASETO-v4-Middleware, Redis-Rate-Limiting und Telegram-Hinweise) mit packages/contracts, packages/db und packages/utils. Version 2 führt beide Laufzeiten in einem einzelnen Next.js-16-Cloudflare-Worker unter src/app/ und src/server/ zusammen und ergänzt ein Hell-/Dunkel-Zeichenpapier-Designsystem, selbst gehostetes ALTCHA-Proof-of-Work, ein zweisprachiges PostgreSQL-Notiz-CMS (/admin/notes) sowie automatisierte Barrierefreiheitsprüfungen.",
-      "problemBody": "Der Betrieb zweier getrennter Cloudflare Worker, Turborepo, Sherif und Cross-Origin-CORS-Rewrites verursachte unnötigen Aufwand für eine Einzelplattform. Zudem lagen Forschungsnotizen in V1 statisch in TypeScript-Dateien, das Kontaktformular besaß keinen Proof-of-Work-Spamschutz und Redis-Ausfälle fielen auf eine lokale In-Memory-Map zurück.",
-      "contributionBody": "Ich habe V1 und V2 vollständig entworfen und umgesetzt: alle Routen, Datenbankschemata und Drizzle-Migrationen, Sicherheitsmodule (ALTCHA PoW, HMAC timingSafeEqual, /24- und /48-IP-Hashing, Stream-Byte-Limits, Nonce-CSP in proxy.ts), zweisprachige EN/DE-Texte, Inline-SVG-Diagramme, Operator-Skripte, Backup-Drill, Runbook sowie Vitest-, Playwright- und axe-core-Suiten.",
+      "projectType": "Monorepo-Webplattform (V1)",
+      "overviewBody": "Version 1 strukturierte die Plattform als pnpm/Turborepo-Workspace mit sauberen Paketgrenzen: apps/web (Next.js 16 App Router auf OpenNext, Tailwind v4, React 19, Lenis Smooth Scrolling, lokale Variable-Fonts und 13 isolierte next-intl-Namespaces je Sprache) kombiniert mit apps/api (Hono-v4-Cloudflare-Worker für Kontaktanfragen, Kürzung auf /24-IPv4- und /48-IPv6-Subnetze, Upstash-Redis-Rate-Limiting und Telegram-Hinweise per ctx.waitUntil).",
+      "problemBody": "Entwickelt, um Multi-Runtime-Workspace-Disziplin in der Praxis umzusetzen: Paketgrenzen mit Sherif und Knip absichern, Datenbank- und Vertrags-Pakete isolieren und asymmetrische PASETO-v4-Tokens in 128-MB-V8-Isolates prüfen.",
+      "contributionBody": "Ich habe das gesamte Turborepo-Monorepo entworfen und umgesetzt: alle Workspace-Pakete (contracts, db, utils, tsconfig), apps/web samt zweisprachigen Routen, die Hono-Endpunkte und PASETO-v4-Middleware in apps/api, die Playwright-E2E-Suite sowie 7 Vitest-Suiten.",
+      "thirdPartyNote": "Eingesetzte Drittanbieter-Bibliotheken und Dienste: Next.js 16, Hono v4, Turborepo, pnpm-Kataloge, Drizzle ORM, Zod, next-intl, Lenis, Pino, Cloudflare Workers, Neon PostgreSQL und Upstash Redis.",
+      "impactBody": "Bewies durchgängig typisierte Monorepo-Verträge über 7 Vitest-Suiten (28 Testfälle) und 5 Playwright-E2E-Prüfungen und zeigte zugleich den Koordinationsaufwand zweier getrennter Worker für eine Einzelplattform.",
+      "whyHeading": "Praxiserfahrung mit getrennten Laufzeitgrenzen vor der Vereinfachung in V2",
+      "whyBody": "Der Aufbau von V1 als zwei getrennte Worker schärfte den Umgang mit CORS-Allowlists, Turborepo-Caching und Sherif-Paketabgleich. Im Betrieb wurde klar, dass ein einzelner einheitlicher Worker schnellere Routen und strengere Sicherheit mit weniger Konfiguration bietet.",
+      "nodes": {
+        "n1": {
+          "label": "Webanwendung (Next.js 16)",
+          "contract": "Liefert zweisprachige Server-Komponenten über 13 isolierte JSON-Namespaces, dynamische CSP-Nonces über proxy.ts, HMAC-geschützte Admin-Ansichten und leitet /v1/*-Anfragen an den API-Worker weiter.",
+          "failure": "Zeigt bei Verbindungsfehlern oder Timeouts eine klare Fehlermeldung mit direktem E-Mail- und LinkedIn-Hinweis als Alternative."
+        },
+        "n2": {
+          "label": "API-Worker (Hono v4)",
+          "contract": "Validiert /v1/contact mit gemeinsamen Zod-Schemas, kürzt Client-IPs auf /24 oder /48 mit IP_HASH_PEPPER, begrenzt Anfragen über Upstash Redis, prüft PASETO-v4-Ed25519-Signaturen unter /v1/admin/* und plant Telegram-Hinweise per waitUntil.",
+          "failure": "Gibt RFC-9457-Problem-Details bei fehlerhaftem JSON (400), Validierungsfehlern (422), Rate-Limits (429), fehlenden Schlüsseln (500) und DB-Ausfällen (503) zurück."
+        },
+        "n3": {
+          "label": "Neon Postgres & Redis",
+          "contract": "Speichert contact_submissions über Drizzle-neon-http-Pooling samt SQL-Migrationen und verwaltet Sliding-Window-Zähler über die Upstash-Redis-REST-Pipeline.",
+          "failure": "Bietet /health/live für die Isolat-Erreichbarkeit und /health/ready mit HTTP 503 bei gestörter PostgreSQL-Verbindung."
+        }
+      },
+      "adrs": {
+        "a1": {
+          "decision": "Dual-Worker-Turborepo-Monorepo",
+          "chosenOver": "Einzelne Next.js-Anwendung",
+          "reason": "Entkoppelte das Edge-API-Routing von der Benutzeroberfläche und erprobte Cross-Worker-CORS, gemeinsame Workspace-Pakete und Turborepo-Caching vollständig.",
+          "tradeOff": "Erhöhte den Koordinations-, Katalog- und Rewrite-Aufwand — in V2 bewusst zu einem einzelnen Worker vereinfacht."
+        },
+        "a2": {
+          "decision": "Gemeinsames @acme/contracts-Zod-Paket",
+          "chosenOver": "Doppelte Client- und Server-Typen",
+          "reason": "Stellte identische Validierungsregeln und typisierte DTOs für Formulare, /v1/contact und /api/vitals aus einer einzigen Quelle sicher.",
+          "tradeOff": "Zusätzliche Paket- und Export-Pflege, die in V2 unter src/server/contracts/ vereinfacht wurde."
+        },
+        "a3": {
+          "decision": "Siebenstufiges Qualitäts-Gate",
+          "chosenOver": "Manuelles Linting im PR-Review",
+          "reason": "Automatisierte striktes TypeScript 7, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint bei jedem lokalen Commit und in CI.",
+          "tradeOff": "Etwas längere Pre-Commit-Hooks über Lefthook, abgefedert durch schnelle Rust-native Werkzeuge."
+        }
+      },
+      "improvements": {
+        "i1": {
+          "problem": "Flüchtiger In-Memory-Rate-Limit-Fallback in Isolates",
+          "rootCause": "V1 fiel bei fehlendem oder fehlerhaftem Redis auf eine lokale Map zurück, die bei Isolat-Neustarts zurückgesetzt wurde.",
+          "solution": "In V2 durch eine strenge Fail-Closed-Redis-Pipeline mit HTTP 503 RATE_LIMIT_UNAVAILABLE ersetzt.",
+          "verification": "Unit-Test in V2 simuliert Netzwerkausfall und prüft HTTP 503.",
+          "evidence": "Umgesetzt in V2: src/server/security/rate-limiter.ts",
+          "status": "In V2 abgelöst"
+        },
+        "i2": {
+          "problem": "Dual-Worker-CORS-Aufwand & statisches TS-Notizarchiv",
+          "rootCause": "Die Trennung erforderte zwei Worker-Deployments, während Forschungsnotizen statisch in TypeScript lagen.",
+          "solution": "In V2 zu einem einzelnen Next.js-16-Worker zusammengeführt und Notizen in ein zweisprachiges PostgreSQL-CMS überführt.",
+          "verification": "Über V2-Unit-, DB-Integrations- und E2E-Suiten verifiziert.",
+          "evidence": "Umgesetzt in V2: src/app/ & src/server/",
+          "status": "In V2 abgelöst"
+        }
+      },
+      "failureTitle": "Fail-Closed-Edge-Authentifizierung und nicht-blockierender Webhook-Versand",
+      "failureBody": "Die Edge-API kapselt externe Fehler sauber: Fehlende öffentliche Ed25519-Schlüssel brechen geschlossen mit HTTP 500 ab, fehlerhaftes JSON und Schemafehler werden als RFC-9457-Problem-Details (400 und 422) serialisiert und Telegram-Benachrichtigungen laufen asynchron in Cloudflares executionCtx.waitUntil.",
+      "verificationSummary": "Direkt im V1-Repository geprüft: 7 Vitest-Dateien mit 28 Testfällen für Zod-Verträge (6), HMAC-Session-TTL (4), IP-Subnetz-Hashing (2), Hono-Endpunkte & CORS (9), Rate-Limiter-Bereinigung (2), Fail-Closed-PASETO-v4-Middleware (3) und Origin-Allowlists (2) sowie 5 Playwright-E2E-Prüfungen.",
+      "quality": {
+        "unit": "7 Vitest-Dateien (28 Tests) für gemeinsame Zod-Schemas, PASETO-Auth, IP-Hashing und CORS.",
+        "integration": "Hono-Request-Pipeline-Tests für Rate-Limit-Bereinigung und RFC-9457-Fehler.",
+        "e2e": "5 Playwright-E2E-Tests für Landing-UI, /v1/admin 401, Lebenslauf-PDF, Kontaktvalidierung und Projektberichte.",
+        "ci": "Siebenstufige CI-Prüfung: TypeScript 7, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint."
+      },
+      "retro": "V1 bleibt als Architekturreferenz unter web-v1.jameshenderson.workers.dev erreichbar. Jede Betriebserfahrung aus V1 floss direkt in das einheitliche Fail-Closed-Design von V2 ein."
+    },
+    "jamesSystemsV2": {
+      "title": "JamesHenderson.systems V2",
+      "headline": "Einheitlicher Next.js-16-Cloudflare-Worker mit Fail-Closed-Sicherheit, ALTCHA-PoW und technischer Ästhetik.",
+      "summary": "Diese Live-Website: Bereitstellung als einzelner Next.js-16-Worker auf Cloudflare Workers via OpenNext mit dynamischem zweisprachigem PostgreSQL-Notiz-CMS, selbst gehostetem Einmal-ALTCHA-PoW und automatisierten Hell-/Dunkel-WCAG-2.2-AA-Tests.",
+      "role": "Alleiniger Full-Stack-Entwickler",
+      "projectType": "Live-Produktionsplattform (V2)",
+      "overviewBody": "Version 2 führt das Dual-Worker-Monorepo aus V1 in eine einzige Next.js-16-Anwendung auf Cloudflare Workers unter src/app/ und src/server/ zusammen. Sie bietet ein technisches Zeichenpapier-Designsystem (heller Standard #F5F7FA mit dunklem Blueprint-Modus #0B1220), verzögertes selbst gehostetes ALTCHA-PoW mit atomarem Redis-Verbrauch, /24- und /48-Subnetz-Hashing, automatische 90-Tage-Löschung, ein zweisprachiges PostgreSQL-Notiz-CMS (/admin/notes) und automatisierte Barrierefreiheitsprüfungen.",
+      "problemBody": "Das Zwei-Worker-Monorepo aus V1 verursachte unnötige CORS-Preflights, Rewrite-Hops und doppelten Deployment-Aufwand, während Notizen statisch in TypeScript lagen, PoW-Spamschutz fehlte und Redis-Fehler auf flüchtige In-Memory-Maps zurückfielen.",
+      "contributionBody": "Ich habe die gesamte V2-Plattform entworfen, programmiert, gehärtet und bereitgestellt: Drizzle-Migrationen samt CHECK-Constraints, Sicherheitsmodule (HMAC timingSafeEqual, ALTCHA PoW + Redis SET NX, IP-Hashing, Stream-Byte-Limits, Nonce-CSP mit no-store in proxy.ts), zweisprachige EN/DE-Wörterbücher, Inline-SVG-Schemata, Operator-CLI, Backup-Drill, Runbook sowie 30 E2E-/axe-core-Prüfungen.",
       "thirdPartyNote": "Eingesetzte Drittanbieter-Bibliotheken und Dienste: Next.js 16, React 19, Tailwind CSS v4, Drizzle ORM, Zod, next-intl, Shiki, Radix UI, Motion, Pino, Cloudflare Workers (OpenNext), Neon PostgreSQL, Upstash Redis und Telegram Bot API.",
-      "impactBody": "Reduzierte den Betrieb von 2 Workern auf 1 einheitlichen Worker (keine Cross-Origin-Preflights oder Rewrite-Hops), erhöhte die Unit-Tests von 28 (V1) auf 52 Testfälle (V2) plus echten DB-Integrationstest und 24 Playwright-/axe-core-Prüfungen, überführte statische Notizen in ein Live-PostgreSQL-CMS und erreichte starke Staging-Web-Vitals (LCP 752 ms, INP 96 ms, CLS 0,000).",
-      "whyHeading": "Warum V1 zu V2 weiterentwickelt wurde",
-      "whyBody": "V1 bewies disziplinierte Workspace-Grenzen (7 Vitest-Dateien / 28 Tests, 5 E2E-Checks, 7-Schichten-CI-Gate, RFC-9457-Fehler, Fail-Closed-PASETO-Middleware). Im Betrieb zeigte sich der unnötige Koordinationsaufwand zweier Worker. V2 bewahrt strikte Grenzen in einer Codebasis und schließt konkrete V1-Lücken: Fail-Closed-Redis, getrennte HMAC-Secrets mit __Host-Cookies, ALTCHA-Spamschutz, dynamisches Notiz-CMS und WCAG-2.2-AA-Automatisierung.",
+      "impactBody": "Reduzierte die Bereitstellung von 2 Workern auf 1 einheitlichen Worker, steigerte die Tests von 28 (V1) auf 54 Unit-Tests plus DB-Integrationstest und 30 Playwright-/axe-core-Prüfungen in Hell & Dunkel, ersetzte statische Dateien durch ein Live-PostgreSQL-CMS und erreichte starke Staging-Werte (LCP 752 ms, INP 96 ms, CLS 0,000).",
+      "whyHeading": "Warum die Bündelung in einem einheitlichen Next.js-16-Worker",
+      "whyBody": "UI und API in einer Next.js-16-Laufzeit zu bündeln bewahrt strikte Modulgrenzen unter src/server/ und beseitigt Cross-Worker-Latenzen, Sherif-Abgleich sowie Rewrite-Komplexität — für schnellere Deployments, einfache Rollbacks und durchgängige Qualitätsprüfung.",
       "nodes": {
         "n1": {
           "label": "App Shell (Next.js 16)",
-          "contract": "Liefert zweisprachige EN/DE-RSC-Routen mit isolierten Sprachpaketen, einschichtiger Nonce-CSP in src/proxy.ts und schlanken Design-Tokens.",
+          "contract": "Liefert zweisprachige EN/DE-RSC-Routen mit isolierten Sprachpaketen, einschichtiger Nonce-CSP + Cache-Control: no-store in src/proxy.ts und schlanken Design-Tokens.",
           "failure": "Unbehandelte Fehler bleiben in lokalen Error-Boundaries isoliert; unbekannte Pfade rendern eigene 404-Seiten."
         },
         "n2": {
           "label": "Sicherheits-Gate & ALTCHA",
-          "contract": "Prüft Same-Origin-CSRF-Header, begrenzt gestreamte JSON-Bodies, verifiziert selbst gehostetes SHA-256-ALTCHA-PoW, hasht /24- oder /48-Subnetze mit IP_HASH_PEPPER und prüft __Host-operator_session via HMAC timingSafeEqual.",
-          "failure": "Fremde Origins (403), übergroße Payloads (413), ungültiges PoW (422), fehlende Secrets (500) und Redis-Ausfälle (503) scheitern geschlossen."
+          "contract": "Prüft Same-Origin-CSRF-Header, begrenzt gestreamte JSON-Bodies, verifiziert crypto.randomInt-SHA-256-ALTCHA-PoW mit atomarem Redis SET NX, hasht /24- oder /48-Subnetze mit IP_HASH_PEPPER und prüft __Host-operator_session via HMAC timingSafeEqual.",
+          "failure": "Fremde Origins (403), übergroße Payloads (413), wiederverwendetes/ungültiges PoW (422), fehlende Secrets (500) und Redis-Ausfälle (503) scheitern geschlossen."
         },
         "n3": {
           "label": "Neon & Upstash",
-          "contract": "Speichert contact_inquiries (CHECK-Constraints, 90-Tage-Ablauf) und zweisprachige Notizen über Drizzle neon-http; führt Ratenbegrenzungen via Upstash Redis REST.",
+          "contract": "Speichert contact_inquiries (CHECK-Constraints + automatische 90-Tage-Löschung) und zweisprachige Notizen über Drizzle neon-http; führt Ratenbegrenzungen via Upstash Redis REST.",
           "failure": "Unauthentifizierte /api/admin/*-Aufrufe werden mit 401 abgewiesen, bevor ein DB-Client erstellt wird; /api/health liefert 503 bei DB-Ausfall."
         }
       },
@@ -375,10 +455,10 @@
           "tradeOff": "UI und API teilen ein Bundle und erfordern disziplinierte Importgrenzen via Oxlint."
         },
         "a2": {
-          "decision": "Selbst gehostetes ALTCHA-Proof-of-Work",
-          "chosenOver": "Drittanbieter wie reCAPTCHA oder Turnstile",
-          "reason": "Schützt das Kontaktformular vor Bots ohne externe Cookies, Fingerprinting oder Fremdskripte.",
-          "tradeOff": "Erfordert eine kurze clientseitige SHA-256-Berechnung vor dem Absenden."
+          "decision": "Selbst gehostetes ALTCHA-PoW + Redis-Einmalverbrauch",
+          "chosenOver": "reCAPTCHA oder zustandsloses PoW",
+          "reason": "Blockiert automatisierten Formular-Spam und 15-Minuten-Token-Replays ohne externe Cookies, Fingerprinting oder Fremdskripte.",
+          "tradeOff": "Erfordert eine kurze clientseitige SHA-256-Berechnung bei Scroll/Fokus sowie Redis-Verfügbarkeit beim Absenden."
         },
         "a3": {
           "decision": "Strenges Fail-Closed-Redis-Rate-Limiting",
@@ -389,29 +469,29 @@
       },
       "improvements": {
         "i1": {
-          "problem": "Flüchtiger In-Memory-Rate-Limit-Fallback (V1)",
-          "rootCause": "V1 fiel bei fehlendem oder fehlerhaftem Upstash Redis auf eine lokale Map zurück, die bei Isolat-Neustarts zurückgesetzt wurde.",
-          "solution": "Ersetzt durch strenge Fail-Closed-Upstash-Redis-REST-Pipeline mit HTTP 503 RATE_LIMIT_UNAVAILABLE bei Ausfall.",
-          "verification": "Unit-Test simuliert Netzwerkausfall und erwartet Ablehnung mit HTTP 503.",
-          "evidence": "src/server/security/rate-limiter.ts · security.test.ts (in V2 verifiziert)",
+          "problem": "Wiederverwendbares ALTCHA-Token & flüchtiger V1-Fallback",
+          "rootCause": "Zustandsloses PoW erlaubte Mehrfachnutzung bis zum Ablauf, und V1 fiel bei Redis-Fehlern auf eine lokale Map zurück.",
+          "solution": "Erweitert um crypto.randomInt, atomaren Redis-Verbrauch (SET altcha:used:<challenge> 1 EX 900 NX), verzögertes Lösen per IntersectionObserver und striktes 503 Fail-Closed-Limiting.",
+          "verification": "Unit-Tests prüfen Einmalverbrauch (OK -> true, Replay null -> false) und HTTP 503 bei Redis-Ausfall.",
+          "evidence": "src/server/security/altcha.ts & rate-limiter.ts · altcha.test.ts & security.test.ts",
           "status": "In V2 verifiziert"
         },
         "i2": {
-          "problem": "Manuelle Passkey-Schleife & geteiltes Session-Secret (V1)",
-          "rootCause": "V1 verglich Passkeys per eigener Schleife und signierte Admin-Cookies direkt mit ADMIN_PASSKEY.",
-          "solution": "Getrennte ADMIN_PASSKEY und ADMIN_SESSION_SECRET (mind. 32 Zeichen in Produktion), HMAC-SHA-256 mit crypto.timingSafeEqual und __Host- HttpOnly SameSite=Strict Cookies.",
+          "problem": "Operator-Auth-Härtung & automatische 90-Tage-Löschung",
+          "rootCause": "Erforderte strikte Trennung von ADMIN_PASSKEY und ADMIN_SESSION_SECRET sowie reale Löschung abgelaufener Anfragen.",
+          "solution": "Getrennte Secrets (>=32 Zeichen), HMAC timingSafeEqual, __Host-Cookies, gt(expires_at, now())-Filter und automatisches DELETE bei Kontakt-, Health- und Admin-Aufrufen.",
           "verification": "Unit-Tests prüfen Ablehnung gleicher Secrets (500), falscher Passkey (401), CSRF (403), Lockout (429) und Cookie-Flags.",
-          "evidence": "src/server/security/session.ts · security.test.ts & admin-and-vitals.test.ts",
+          "evidence": "src/server/security/session.ts & app/api/* · admin-and-vitals.test.ts",
           "status": "In V2 verifiziert"
         }
       },
-      "failureTitle": "Fail-Closed-Sitzungen, getrennte Secrets und begrenzte Request-Bodies",
-      "failureBody": "Jede Betriebserfahrung aus V1 ist in V2 direkt zur Laufzeit abgesichert: fehlende oder identische Admin-Secrets lehnen mit HTTP 500 ab, HMAC-Digests werden mit crypto.timingSafeEqual verglichen, JSON-Streams werden vor dem Parsen begrenzt und IP-Hashes aus Operator-DTOs entfernt.",
-      "verificationSummary": "V1-Basis: 7 Vitest-Dateien (28 Testfälle) + 5 E2E-Checks. V2 aktuell: 12 Vitest-Suiten (52 Testfälle), 1 echter PostgreSQL-Integrationstest (db.integration.test.ts), 12 Playwright-Layout-, Redirect- und Interaktionstests sowie 12 axe-core-WCAG-2.2-AA-Audits (24 E2E-Prüfungen insgesamt).",
+      "failureTitle": "Fail-Closed-Sitzungen, Replay-sicheres PoW und begrenzte Request-Bodies",
+      "failureBody": "Start- und Routenprüfungen lehnen fehlende oder identische Admin-Secrets mit HTTP 500 ab, vergleichen HMAC-Digests mit crypto.timingSafeEqual, verbrauchen gelöste ALTCHA-Aufgaben atomar in Redis, begrenzen gestreamte JSON-Bodies vor dem Parsen und entfernen rohe IP-Hashes aus Operator-DTOs.",
+      "verificationSummary": "12 Vitest-Unit-Suiten (54 Testfälle), 1 echter Neon-PostgreSQL-Integrationstest (db.integration.test.ts), 12 Playwright-Layout-, Redirect- und Interaktionstests (360–1440px, Ctrl+K/⌘K, Light-Default + Dark-Toggle, SEO-Endpunkte) sowie 18 axe-core-WCAG-2.2-AA-Audits in Hell & Dunkel (30 E2E-Prüfungen insgesamt).",
       "quality": {
-        "unit": "12 Vitest-Suiten (52 Testfälle): Env, RFC-9457-Fehler, Pino-Schwärzung, Sessions, ALTCHA, IP-Hashing, CSRF, Body-Limits, Contracts, SEO und Filter.",
+        "unit": "12 Vitest-Suiten (54 Tests): Env, RFC-9457-Fehler, Pino-Schwärzung, Sessions, ALTCHA + Redis-Burn, IP-Hashing, CSRF, Body-Limits, Contracts, SEO und Filter.",
         "integration": "Echte Neon-PostgreSQL-Migration samt SQL-CHECK-Constraints (locale, ip_hash-Regex, Nachrichtenlänge).",
-        "e2e": "24 Playwright-Prüfungen: 0 Überlauf auf 360–1440 px, Ctrl+K/⌘K-Palette, V2→V1-Redirect, SEO-Endpunkte und 12 WCAG-2.2-AA-Audits.",
+        "e2e": "30 Playwright-Prüfungen: 0 Überlauf auf 360–1440 px, Light-Default + Dark-Toggle, Ctrl+K/⌘K-Palette, SEO-Endpunkte und 18 Hell-/Dunkel-WCAG-2.2-AA-Audits.",
         "ci": "GitHub Actions CI mit secretlint, knip, biome, oxlint, i18n-Paritätsprüfung, tsc --noEmit, vitest, next build, provenance und pnpm audit."
       },
       "retro": "V2 liefert ruhige architektonische Klarheit mit verifizierter Sicherheitshärtung und gemessenen Staging-Web-Vitals (LCP 752 ms, INP 96 ms, CLS 0,000). Nächste sinnvolle Schritte sind optimistische Updates im /admin/notes-Editor und automatisierte axe-core-Prüfungen für angemeldete Admin-Ansichten."

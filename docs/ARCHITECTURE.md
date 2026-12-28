@@ -6,8 +6,7 @@ Single unified Next.js 16 App Router application (`src/app/`) backed by framewor
 
 ## 2. Routes & API Endpoints
 
-- **Public pages (EN `/` and DE `/de`):** `/`, `/work`, `/work/[slug]` (`axiom-auth`, `sonderix-core`, `ai-commit`, `james-systems`), `/process`, `/notes`, `/notes/[slug]`, `/about`, `/contact`, `/privacy`, `/imprint`
-- **Legacy redirect:** `/work/james-systems-v2` → `/work/james-systems` (308 permanent)
+- **Public pages (EN `/` and DE `/de`):** `/`, `/work`, `/work/[slug]` (`axiom-auth`, `sonderix-core`, `ai-commit`, `james-systems`, `james-systems-v2`), `/process`, `/notes`, `/notes/[slug]`, `/about`, `/contact`, `/privacy`, `/imprint`
 - **Admin pages (`noindex, nofollow`):** `/admin`, `/admin/leads`, `/admin/notes`
 - **Same-origin API (`src/app/api/`):** `GET /api/health`, `GET /api/altcha`, `POST /api/contact`, `GET|POST|DELETE /api/admin/auth`, `GET|PATCH|DELETE /api/admin/leads`, `GET|POST|PUT|DELETE /api/admin/notes`, `POST /api/vitals`
 
@@ -31,7 +30,7 @@ Single unified Next.js 16 App Router application (`src/app/`) backed by framewor
 
 ## 5. Featured Projects & Assets
 
-- **Featured repos:** `axiom-auth` (54 suites / 149 specs), `Sonderix-backend` (32 suites / 187 specs), `ai-commit-generator` (9 suites / 29 specs), `JamesHenderson.systems` V1 (7 suites / 28 specs + 5 E2E) & V2 (12 unit suites / 52 specs + 1 DB integration + 24 E2E)
+- **Featured repos:** `axiom-auth` (54 suites / 149 specs), `Sonderix-backend` (32 suites / 187 specs), `ai-commit-generator` (9 suites / 29 specs), `JamesHenderson.systems` V1 (7 suites / 28 specs + 5 E2E) & V2 (12 unit suites / 54 specs + 1 DB integration + 30 E2E)
 - **Core stack:** Next.js `16.5.3`, React `19.3.1`, Tailwind CSS `4.3.3`, Drizzle ORM `0.45.4`, Zod `4.6.7`, `@opennextjs/cloudflare` `1.21.2`
 - **Portrait:** `public/images/james.webp` (Hero 4:5 mat frame and `/about`)
 - **Plates (`public/images/plates/`, WebP):** `axiom-auth-model`, `sonderix-core-model`, `ai-commit-cli-model`, `james-systems-monorepo-model`, `james-systems-v2-model`, `process-drafting-compass`, `notes-archival-binder`, `contact-correspondence-seal`, `security-shield-prism`, `empty-state-blueprint`

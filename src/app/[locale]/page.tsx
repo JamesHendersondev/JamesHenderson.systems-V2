@@ -104,6 +104,7 @@ const HomePage = async ({ params }: HomePageProps) => {
             "sonderix-core": t("work.descriptions.sonderixCore"),
             "ai-commit": t("work.descriptions.aiCommit"),
             "james-systems": t("work.descriptions.jamesSystems"),
+            "james-systems-v2": t("work.descriptions.jamesSystemsV2"),
           },
         }}
       />
