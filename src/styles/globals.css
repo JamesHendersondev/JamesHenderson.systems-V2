@@ -72,6 +72,25 @@ body {
   overflow-x: clip;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html.lenis.lenis-smooth [data-lenis-prevent],
+html.lenis.lenis-smooth [role="dialog"] {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 input::placeholder,
 textarea::placeholder {
   color: var(--color-ink-muted);

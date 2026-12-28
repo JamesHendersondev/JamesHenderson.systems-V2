@@ -27,7 +27,7 @@ const ImprovementTable = ({ heading, subtitle, cols, rows }: ImprovementTablePro
       <h2 className="text-xl font-semibold tracking-tight text-ink">{heading}</h2>
       <p className="mt-1 max-w-[68ch] text-sm text-ink-body">{subtitle}</p>
     </div>
-    <div className="overflow-x-auto rounded-sm border border-rule bg-surface">
+    <div data-lenis-prevent className="overflow-x-auto rounded-sm border border-rule bg-surface">
       <table className="w-full min-w-180 border-collapse text-left text-sm">
         <caption className="sr-only">{heading}</caption>
         <thead className="border-b border-rule bg-canvas-subtle/60 font-mono text-xs uppercase tracking-[0.06em] text-ink-muted">

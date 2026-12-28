@@ -1,3 +1,4 @@
+import "lenis/dist/lenis.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "@/styles/globals.css";
@@ -13,6 +14,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { ShellOverlaysProvider } from "@/components/providers/shell-overlays-provider";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { WebVitalsBeacon } from "@/components/providers/web-vitals-beacon";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
@@ -86,16 +88,18 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
-            <ShellOverlaysProvider>
-              <SiteHeader />
-              <main id="main-content" className="flex-1">
-                {children}
-              </main>
-              <SiteFooter currentYear={currentYear} />
-              <CommandPalette />
-              <ColophonDrawer meta={buildMeta} />
-              <WebVitalsBeacon />
-            </ShellOverlaysProvider>
+            <SmoothScrollProvider>
+              <ShellOverlaysProvider>
+                <SiteHeader />
+                <main id="main-content" className="flex-1">
+                  {children}
+                </main>
+                <SiteFooter currentYear={currentYear} />
+                <CommandPalette />
+                <ColophonDrawer meta={buildMeta} />
+                <WebVitalsBeacon />
+              </ShellOverlaysProvider>
+            </SmoothScrollProvider>
           </MotionProvider>
         </NextIntlClientProvider>
       </body>

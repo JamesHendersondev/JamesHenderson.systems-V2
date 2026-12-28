@@ -110,7 +110,10 @@ const SiteHeader = () => {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
-              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col border-l border-rule bg-surface p-6">
+              <Dialog.Content
+                data-lenis-prevent
+                className="fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-surface p-6"
+              >
                 <div className="flex items-center justify-between border-b border-rule pb-4">
                   <Dialog.Title className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
                     {t("nav.mobileTitle")}

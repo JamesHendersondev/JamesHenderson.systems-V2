@@ -73,6 +73,7 @@ const CodeBlock = async ({
         />
       </figcaption>
       <div
+        data-lenis-prevent
         className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki renders exclusively from static author-supplied code literals at build/RSC time.
         dangerouslySetInnerHTML={{ __html: html }}

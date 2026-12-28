@@ -70,7 +70,10 @@ const CommandPalette = () => {
               placeholder={t("command.placeholder")}
               className="w-full border-b border-rule bg-surface px-4 py-3.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
             />
-            <Command.List className="max-h-90 overflow-y-auto p-2">
+            <Command.List
+              data-lenis-prevent
+              className="max-h-90 overflow-y-auto overscroll-y-contain p-2"
+            >
               <Command.Empty className="px-3 py-6 text-center text-sm text-ink-muted">
                 {t("command.empty")}
               </Command.Empty>
