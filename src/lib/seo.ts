@@ -73,8 +73,7 @@ export const buildPageTwitter = (
     images: [
       {
         url: imageUrl,
-        alt:
-          locale === "de" ? `${siteConfig.name} — Full-Stack-Softwareentwickler` : siteConfig.title,
+        alt: locale === "de" ? `${siteConfig.name} — Full-Stack-Webentwickler` : siteConfig.title,
       },
     ],
   };

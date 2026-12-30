@@ -117,9 +117,9 @@
         "body": "Built Sonderix Core (Jul 2025–Jan 2026: 9 hexagonal modules + Transactional Outbox + Stripe), JamesHenderson.systems V1 (Turborepo dual-Worker monorepo), and private multilingual Next.js + Sanity CMS builds (walkthrough available on request)."
       },
       "t3": {
-        "period": "2023–2024",
-        "title": "Full-stack transition & public debugging",
-        "body": "Transitioned from foundational coursework into daily TypeScript, React, Next.js, Docker, and PostgreSQL builds, isolating networking and SSR/CSR issues publicly with minimal reproductions."
+        "period": "Mid-2022–2024",
+        "title": "Full-stack foundation & public debugging",
+        "body": "Started learning full-stack web development in mid-2022 and moved into daily TypeScript, React, Next.js, Docker, and PostgreSQL builds, isolating networking and SSR/CSR issues publicly with minimal reproductions."
       },
       "t4": {
         "period": "May–Jul 2023",
@@ -127,7 +127,7 @@
         "body": "Completed 6 structured open-learning certificates spanning Python, web design, front-end development, server-side web programming, and professional practice in software development."
       },
       "t5": {
-        "period": "Pre-2023",
+        "period": "Pre-2022",
         "title": "Hardware curiosity & first freelance work",
         "body": "Started on a mini-laptop in Grade 6, moved to opening hardware by Grade 8, built early games in FPS Creator, and taught myself Adobe After Effects to deliver custom video intros to online clients."
       }
@@ -241,7 +241,7 @@
     "eyebrow": "LEGAL NOTICE",
     "title": "Imprint & operator notice.",
     "operatorLabel": "OPERATOR",
-    "operatorValue": "James Henderson — Full-Stack Software Engineer",
+    "operatorValue": "James Henderson — Full-Stack Web Developer",
     "emailLabel": "CONTACT EMAIL",
     "addressLabel": "CORRESPONDENCE",
     "locationLabel": "BASE / JURISDICTION",

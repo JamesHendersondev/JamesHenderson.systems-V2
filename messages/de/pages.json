@@ -117,9 +117,9 @@
         "body": "Entwicklung von Sonderix Core (Jul 2025–Jan 2026: 9 hexagonale Module + Transactional Outbox + Stripe), JamesHenderson.systems V1 (Turborepo-Dual-Worker-Monorepo) sowie privater mehrsprachiger Next.js- + Sanity-CMS-Builds (Durchsicht auf Anfrage)."
       },
       "t3": {
-        "period": "2023–2024",
-        "title": "Vertiefung Full-Stack & öffentliches Debugging",
-        "body": "Übergang von Grundlagenkursen zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL samt öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen."
+        "period": "Mitte 2022–2024",
+        "title": "Full-Stack-Basis & öffentliches Debugging",
+        "body": "Einstieg in die Full-Stack-Webentwicklung Mitte 2022 und Übergang zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL samt öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen."
       },
       "t4": {
         "period": "Mai–Jul 2023",
@@ -127,7 +127,7 @@
         "body": "Abschluss von 6 strukturierten Kurszertifikaten zu Python, Webdesign, Front-End-Entwicklung, serverseitiger Programmierung und professioneller Softwareentwicklung."
       },
       "t5": {
-        "period": "Vor 2023",
+        "period": "Vor 2022",
         "title": "Erste Hardware-Projekte & Kundenaufträge",
         "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Hardware-Umbauten in der 8. Klasse, erste Spiele in FPS Creator und selbst erlerntes Adobe After Effects für Video-Intros für Online-Kunden."
       }
@@ -241,7 +241,7 @@
     "eyebrow": "RECHTLICHES",
     "title": "Impressum & Betreiberangaben.",
     "operatorLabel": "BETREIBER",
-    "operatorValue": "James Henderson — Full-Stack-Softwareentwickler",
+    "operatorValue": "James Henderson — Full-Stack-Webentwickler",
     "emailLabel": "E-MAIL",
     "addressLabel": "ERREICHBARKEIT & ANSCHRIFT",
     "locationLabel": "STANDORT / RECHTLICHE ZUSTÄNDIGKEIT",
