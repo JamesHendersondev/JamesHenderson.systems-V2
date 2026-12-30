@@ -56,7 +56,7 @@
     "verify": {
       "filename": "verify.sh",
       "lang": "bash",
-      "code": "git clone https://github.com/JamesHendersondev/JamesHenderson.systems-V2.git && cd JamesHenderson.systems-V2\npnpm install\npnpm verify && pnpm exec secretlint \"**/*\"      # 12 unit files / 54 specs + static gates\npnpm test:e2e                                   # 30 Playwright + axe-core checks (light & dark)\npnpm smoke:staging https://web.jameshenderson.workers.dev"
+      "code": "git clone https://github.com/JamesHendersondev/JamesHenderson.systems-V2.git && cd JamesHenderson.systems-V2\npnpm install\npnpm verify && pnpm exec secretlint \"**/*\"      # 12 unit files / 54 specs + static gates\npnpm test:e2e                                   # 30 Playwright + axe-core checks (light & dark)\npnpm smoke:staging https://jameshendersondev.com"
     }
   }
 }

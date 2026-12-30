@@ -1,7 +1,7 @@
 # James.systems-V2 Operational Runbook
 
 **Environment:** Production
-**Primary URL:** `https://web.jameshenderson.workers.dev`
+**Primary URL:** `https://jameshendersondev.com`
 **Runtime:** Cloudflare Workers V8 Isolate (`nodejs_compat`, `global_fetch_strictly_public`)
 **Database:** Neon Serverless PostgreSQL (London/AWS `eu-west-2`)
 **Cache/Rate Limiting:** Upstash Redis REST
@@ -43,14 +43,14 @@ pnpm verify
 pnpm db:migrate
 
 # 3. Compile Next.js, generate build provenance, and package Worker
-export PROD_URL="https://web.jameshenderson.workers.dev"
+export PROD_URL="https://jameshendersondev.com"
 NODE_OPTIONS="--max-old-space-size=2048" NEXT_PUBLIC_SITE_URL="$PROD_URL" pnpm build && \
 pnpm provenance && \
 NODE_OPTIONS="--max-old-space-size=2048" NEXT_PUBLIC_SITE_URL="$PROD_URL" pnpm exec opennextjs-cloudflare build && \
 pnpm exec opennextjs-cloudflare deploy
 
 # 4. Verify live deployment with staging smoke suite
-pnpm smoke:staging https://web.jameshenderson.workers.dev
+pnpm smoke:staging https://jameshendersondev.com
 ```
 
 ---

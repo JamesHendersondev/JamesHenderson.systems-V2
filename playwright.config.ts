@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const defaultBaseUrl =
   process.env.PLAYWRIGHT_TEST_BASE_URL?.trim() ||
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  "https://web.jameshenderson.workers.dev";
+  "https://jameshendersondev.com";
 
 const isLiveTarget = defaultBaseUrl.startsWith("https://") && !defaultBaseUrl.includes("localhost");
 

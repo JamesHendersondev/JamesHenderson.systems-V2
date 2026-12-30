@@ -79,7 +79,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     slug: "james-systems-v2",
     name: "JamesHenderson.systems V2",
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems-V2",
-    liveUrl: "https://web.jameshenderson.workers.dev/",
+    liveUrl: "https://jameshendersondev.com/",
     platePath: "/images/plates/james-systems-v2-model.webp",
     domain: "web",
     statusKey: "liveSite",
