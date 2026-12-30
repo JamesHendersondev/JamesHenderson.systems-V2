@@ -433,7 +433,7 @@
         "e2e": "5 Playwright-E2E-Tests für Landing-UI, /v1/admin 401, Lebenslauf-PDF, Kontaktvalidierung und Projektberichte.",
         "ci": "Siebenstufige CI-Prüfung: TypeScript 7, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint."
       },
-      "retro": "V1 bleibt als Architekturreferenz unter web-v1.jameshenderson.workers.dev erreichbar. Jede Betriebserfahrung aus V1 floss direkt in das einheitliche Fail-Closed-Design von V2 ein."
+      "retro": "V1 bleibt als Architekturreferenz unter v1.jameshendersondev.com erreichbar. Jede Betriebserfahrung aus V1 floss direkt in das einheitliche Fail-Closed-Design von V2 ein."
     },
     "jamesSystemsV2": {
       "title": "JamesHenderson.systems V2",

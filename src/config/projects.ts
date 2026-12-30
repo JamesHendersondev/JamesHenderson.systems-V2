@@ -66,7 +66,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
     slug: "james-systems",
     name: "JamesHenderson.systems V1",
     repoUrl: "https://github.com/JamesHendersondev/JamesHenderson.systems",
-    liveUrl: "https://web-v1.jameshenderson.workers.dev/",
+    liveUrl: "https://v1.jameshendersondev.com/",
     platePath: "/images/plates/james-systems-monorepo-model.webp",
     domain: "web",
     statusKey: "archivedLive",

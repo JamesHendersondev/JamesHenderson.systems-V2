@@ -206,7 +206,7 @@
     "honeypotLabel": "Website",
     "verificationLabel": "Human verification",
     "verificationPending": "Protected by self-hosted Proof-of-Work verification.",
-    "verificationRequired": "Verification is temporarily unavailable. Please email jameshendersondev@gmail.com directly.",
+    "verificationRequired": "Verification is temporarily unavailable. Please email contact@jameshendersondev.com directly.",
     "submit": "Send message",
     "submitting": "Sending…",
     "successTitle": "Message received",

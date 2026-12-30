@@ -433,7 +433,7 @@
         "e2e": "5 Playwright E2E specs verifying landing UI, /v1/admin fail-closed 401, resume PDF, contact validation, and case studies.",
         "ci": "7-layer CI check: TypeScript 7, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51, and Secretlint."
       },
-      "retro": "V1 remains live as an architectural reference at web-v1.jameshenderson.workers.dev. Every lesson learned from running two Workers directly shaped V2's unified, fail-closed design."
+      "retro": "V1 remains live as an architectural reference at v1.jameshendersondev.com. Every lesson learned from running two Workers directly shaped V2's unified, fail-closed design."
     },
     "jamesSystemsV2": {
       "title": "JamesHenderson.systems V2",

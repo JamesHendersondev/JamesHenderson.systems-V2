@@ -80,7 +80,7 @@ If data must be recovered to a fresh database branch:
 
 ## 4. DNS Cutover & TTL Lowering SOP
 
-When mapping a custom domain (e.g. `jameshenderson.systems`):
+When mapping a custom domain (e.g. `jameshendersondev.com`):
 
 1. **24–48 hours before launch:** Lower DNS TTL to **300 seconds (5 minutes)** at the registrar/DNS provider.
 2. In Cloudflare Workers Dashboard under `web`, add Custom Domain.

@@ -7,11 +7,11 @@ export const siteConfig = {
   location: "Colombo, Sri Lanka",
   timezoneIana: "Asia/Colombo",
   timezoneDisplay: "UTC+05:30",
-  email: "jameshendersondev@gmail.com",
+  email: "contact@jameshendersondev.com",
   links: {
     github: "https://github.com/JamesHendersondev/",
     linkedin: "https://www.linkedin.com/in/jameshendersondev/",
-    email: "mailto:jameshendersondev@gmail.com",
+    email: "mailto:contact@jameshendersondev.com",
     resumePdf: "/James_Henderson_Resume.pdf",
   },
 } as const;
