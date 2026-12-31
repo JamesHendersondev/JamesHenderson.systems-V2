@@ -56,20 +56,20 @@
   "architecture": {
     "index": "02",
     "eyebrow": "ENGINEERING APPROACH",
-    "title": "How hard problems stay boring.",
+    "title": "Built to stay reliable when things go wrong.",
     "subtitle": "Two core patterns applied whenever data integrity or security matters.",
-    "fig02Label": "FIG. 02 — ATOMIC EVENT RELAY",
-    "fig02SvgTitle": "Atomic Event Relay diagram",
-    "fig02SvgDesc": "A database commit writes state and an outbox row inside one transaction, then an idempotent relay worker delivers side effects.",
-    "fig02Title": "No lost side effects",
-    "fig02Body": "Write state and event intent inside one database transaction, then deliver asynchronously with idempotent workers.",
-    "fig02Link": "See in Sonderix Core",
-    "fig03Label": "FIG. 03 — FAIL-CLOSED BOUNDARY",
-    "fig03SvgTitle": "Fail-Closed Boundary diagram",
-    "fig03SvgDesc": "Every incoming request passes through Zod and HMAC verification; missing keys or invalid signatures drop immediately with 401 or 500.",
-    "fig03Title": "Reject loudly by default",
-    "fig03Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
-    "fig03Link": "See in Axiom Auth"
+    "fig01Label": "FIG. 01 — ATOMIC EVENT RELAY",
+    "fig01SvgTitle": "Atomic Event Relay diagram",
+    "fig01SvgDesc": "A database commit writes state and an outbox row inside one transaction, then an idempotent relay worker delivers side effects.",
+    "fig01Title": "No lost side effects",
+    "fig01Body": "Write state and event intent inside one database transaction, then deliver asynchronously with idempotent workers.",
+    "fig01Link": "See in Sonderix Core",
+    "fig02Label": "FIG. 02 — FAIL-CLOSED BOUNDARY",
+    "fig02SvgTitle": "Fail-Closed Boundary diagram",
+    "fig02SvgDesc": "Every incoming request passes through Zod and HMAC verification; missing keys or invalid signatures drop immediately with 401 or 500.",
+    "fig02Title": "Reject loudly by default",
+    "fig02Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
+    "fig02Link": "See in Axiom Auth"
   },
   "background": {
     "index": "03",
@@ -103,8 +103,8 @@
       "ed1": {
         "period": "May–Jul 2023",
         "title": "University of Moratuwa (Open Learning)",
-        "kind": "6 VERIFIED CERTIFICATES",
-        "summary": "Completed structured modules in Full-Stack Web Programming (Server-Side & Front-End), Python, Web Design, and Professional Practice & Capstone."
+        "kind": "4 VERIFIED CERTIFICATES",
+        "summary": "Completed structured modules in Professional Practice & Capstone, Server-Side Web Programming, Front-End Web Development, and Python Programming."
       },
       "ed2": {
         "period": "Ongoing",

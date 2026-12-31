@@ -56,20 +56,20 @@
   "architecture": {
     "index": "02",
     "eyebrow": "TECHNISCHER ANSATZ",
-    "title": "Wie komplexe Probleme beherrschbar bleiben.",
+    "title": "Entwickelt für Zuverlässigkeit – auch wenn Fehler auftreten.",
     "subtitle": "Zwei praxiserprobte Ansätze für Situationen, in denen Datenintegrität oder Sicherheit entscheidend sind.",
-    "fig02Label": "ABB. 02 — ATOMARES EVENT-RELAY",
-    "fig02SvgTitle": "Diagramm zum atomaren Event-Relay",
-    "fig02SvgDesc": "Ein Datenbank-Commit speichert die Zustandsänderung und den zugehörigen Outbox-Eintrag gemeinsam in einer Transaktion. Anschließend verarbeitet ein idempotenter Worker die Folgeaktionen.",
-    "fig02Title": "Keine verlorenen Folgeaktionen",
-    "fig02Body": "Zustandsänderung und zugehöriges Ereignis werden gemeinsam in einer Datenbanktransaktion gespeichert. Anschließend verarbeitet ein idempotenter Worker das Ereignis asynchron.",
-    "fig02Link": "In Sonderix Core ansehen",
-    "fig03Label": "ABB. 03 — FAIL-CLOSED-GRENZE",
-    "fig03SvgTitle": "Diagramm zur Fail-Closed-Grenze",
-    "fig03SvgDesc": "Jede eingehende Anfrage wird mit Zod validiert und per HMAC geprüft. Fehlende Schlüssel oder ungültige Signaturen führen dazu, dass die Anfrage sofort mit HTTP 401 oder 500 abgewiesen wird.",
-    "fig03Title": "Im Zweifel konsequent ablehnen",
-    "fig03Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
-    "fig03Link": "In Axiom Auth ansehen"
+    "fig01Label": "ABB. 01 — ATOMARES EVENT-RELAY",
+    "fig01SvgTitle": "Diagramm zum atomaren Event-Relay",
+    "fig01SvgDesc": "Ein Datenbank-Commit speichert die Zustandsänderung und den zugehörigen Outbox-Eintrag gemeinsam in einer Transaktion. Anschließend verarbeitet ein idempotenter Worker die Folgeaktionen.",
+    "fig01Title": "Keine verlorenen Folgeaktionen",
+    "fig01Body": "Zustandsänderung und zugehöriges Ereignis werden gemeinsam in einer Datenbanktransaktion gespeichert. Anschließend verarbeitet ein idempotenter Worker das Ereignis asynchron.",
+    "fig01Link": "In Sonderix Core ansehen",
+    "fig02Label": "ABB. 02 — FAIL-CLOSED-GRENZE",
+    "fig02SvgTitle": "Diagramm zur Fail-Closed-Grenze",
+    "fig02SvgDesc": "Jede eingehende Anfrage wird mit Zod validiert und per HMAC geprüft. Fehlende Schlüssel oder ungültige Signaturen führen dazu, dass die Anfrage sofort mit HTTP 401 oder 500 abgewiesen wird.",
+    "fig02Title": "Im Zweifel konsequent ablehnen",
+    "fig02Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
+    "fig02Link": "In Axiom Auth ansehen"
   },
   "background": {
     "index": "03",
@@ -103,8 +103,8 @@
       "ed1": {
         "period": "Mai–Jul 2023",
         "title": "University of Moratuwa (Open Learning)",
-        "kind": "6 VERIFIZIERTE ZERTIFIKATE",
-        "summary": "Strukturierte Kurse zu Full-Stack-Webprogrammierung (Server-Side & Front-End), Python, Webdesign sowie Professional Practice & Capstone."
+        "kind": "4 VERIFIZIERTE ZERTIFIKATE",
+        "summary": "Strukturierte Module zu Professional Practice & Capstone, Server-Side Web Programming, Front-End Web Development und Python Programming."
       },
       "ed2": {
         "period": "Laufend",
