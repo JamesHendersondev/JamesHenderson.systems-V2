@@ -45,6 +45,7 @@ const buildCspHeader = (nonce: string): string => {
 
 const applySecurityHeaders = (headers: Headers, csp: string): void => {
   headers.set("Content-Security-Policy", csp);
+  headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
 
   if (process.env.NODE_ENV === "production") {
     headers.set("X-Frame-Options", "DENY");

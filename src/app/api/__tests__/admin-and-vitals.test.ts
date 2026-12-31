@@ -19,10 +19,15 @@ const mockRows = [
 const createDbClientMock = vi.fn(() => ({
   select: () => ({
     from: () => ({
-      orderBy: () => ({
-        limit: async () => mockRows,
+      where: () => ({
+        orderBy: () => ({
+          limit: async () => mockRows,
+        }),
       }),
     }),
+  }),
+  delete: () => ({
+    where: async () => [],
   }),
 }));
 
@@ -176,13 +181,23 @@ describe("/api/admin/leads", () => {
 });
 
 describe("/api/vitals", () => {
-  it("rejects malformed JSON (400), invalid payload (422), rate limits (429), and accepts valid metric (204)", async () => {
+  it("enforces same-origin (403), malformed JSON (400), invalid payload (422), rate limits (429), and accepts valid metric (204)", async () => {
+    const crossOrigin = await vitalsPost(
+      new Request("https://example.invalid/api/vitals", {
+        method: "POST",
+        headers: { origin: "https://evil.example" },
+        body: JSON.stringify({ id: "v1", name: "LCP", value: 900, rating: "good", path: "/" }),
+      }),
+    );
+    expect(crossOrigin.status).toBe(403);
+
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       Response.json([{ result: 1 }, { result: 1 }, { result: 60 }]),
     );
     const badJson = await vitalsPost(
       new Request("https://example.invalid/api/vitals", {
         method: "POST",
+        headers: { origin: "https://example.invalid" },
         body: "{oops",
       }),
     );
@@ -194,6 +209,7 @@ describe("/api/vitals", () => {
     const invalidMetric = await vitalsPost(
       new Request("https://example.invalid/api/vitals", {
         method: "POST",
+        headers: { origin: "https://example.invalid" },
         body: JSON.stringify({
           id: "v1",
           name: "CLS",
@@ -211,6 +227,7 @@ describe("/api/vitals", () => {
     const rateLimited = await vitalsPost(
       new Request("https://example.invalid/api/vitals", {
         method: "POST",
+        headers: { origin: "https://example.invalid" },
         body: JSON.stringify({
           id: "v1",
           name: "LCP",
@@ -228,6 +245,7 @@ describe("/api/vitals", () => {
     const ok = await vitalsPost(
       new Request("https://example.invalid/api/vitals", {
         method: "POST",
+        headers: { origin: "https://example.invalid" },
         body: JSON.stringify({
           id: "v4-1",
           name: "LCP",

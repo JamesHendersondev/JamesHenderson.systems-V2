@@ -10,7 +10,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { ProcessFaq } from "@/features/process/components/process-faq";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface ProcessPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -30,6 +30,7 @@ export const generateMetadata = async ({ params }: ProcessPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/process"),
     openGraph: buildPageOpenGraph(locale, "/process", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -67,7 +68,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
     <>
       <section className="pt-14 pb-12 sm:pt-16 md:pt-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
-          <DraftReveal immediate distance={8}>
+          <DraftReveal immediate distance={8} className="min-w-0">
             <SectionIndex
               index={t("process.indexNum")}
               label={t("process.eyebrow")}
@@ -113,7 +114,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
               {stages.map((stage) => (
                 <li
                   key={stage.key}
-                  className="grid grid-cols-1 gap-4 border-rule p-5 text-sm last:border-b-0 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
+                  className="grid grid-cols-1 gap-4 border-b border-rule p-5 text-sm last:border-b-0 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
                 >
                   <div>
                     <p className="font-mono text-xs text-ink-muted tabular-nums">{stage.num}</p>
@@ -156,7 +157,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
             {models.map((model) => (
               <div
                 key={model.key}
-                className="border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-8"
+                className="border-b border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-8"
               >
                 <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                   {model.num}

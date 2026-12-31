@@ -20,16 +20,20 @@ describe("work/lib/work-filter", () => {
   });
 
   it("filters featuredProjects immutably by domain", () => {
-    expect(filterProjectsByDomain(featuredProjects, "all")).toHaveLength(4);
+    expect(filterProjectsByDomain(featuredProjects, "all")).toHaveLength(5);
     expect(filterProjectsByDomain(featuredProjects, "cli").map((p) => p.slug)).toEqual([
       "ai-commit",
+    ]);
+    expect(filterProjectsByDomain(featuredProjects, "web").map((p) => p.slug)).toEqual([
+      "james-systems",
+      "james-systems-v2",
     ]);
   });
 });
 
 describe("work/data/case-studies", () => {
-  it("maps all four slugs, verifies plate assets exist, and loops prev/next", () => {
-    expect(CASE_STUDIES).toHaveLength(4);
+  it("maps all five slugs, verifies plate assets exist, and loops prev/next", () => {
+    expect(CASE_STUDIES).toHaveLength(5);
 
     for (const entry of CASE_STUDIES) {
       const relative = entry.project.platePath.replace(/^\//, "");
@@ -40,14 +44,16 @@ describe("work/data/case-studies", () => {
     }
 
     expect(getCaseStudyBySlug("axiom-auth")?.i18nKey).toBe("axiomAuth");
+    expect(getCaseStudyBySlug("james-systems")?.i18nKey).toBe("jamesSystems");
+    expect(getCaseStudyBySlug("james-systems-v2")?.i18nKey).toBe("jamesSystemsV2");
     expect(getCaseStudyBySlug("does-not-exist")).toBeNull();
 
     const firstAdj = getAdjacentCaseStudies("axiom-auth");
-    expect(firstAdj.prev.project.slug).toBe("james-systems");
+    expect(firstAdj.prev.project.slug).toBe("james-systems-v2");
     expect(firstAdj.next.project.slug).toBe("sonderix-core");
 
-    const lastAdj = getAdjacentCaseStudies("james-systems");
-    expect(lastAdj.prev.project.slug).toBe("ai-commit");
+    const lastAdj = getAdjacentCaseStudies("james-systems-v2");
+    expect(lastAdj.prev.project.slug).toBe("james-systems");
     expect(lastAdj.next.project.slug).toBe("axiom-auth");
   });
 });

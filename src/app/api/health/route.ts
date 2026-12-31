@@ -1,5 +1,6 @@
-import { sql } from "drizzle-orm";
+import { lte, sql } from "drizzle-orm";
 import { createDbClient } from "@/server/db/client";
+import { contactInquiries } from "@/server/db/schema/contact";
 import { logger } from "@/server/logger";
 
 export const GET = async (request: Request): Promise<Response> => {
@@ -21,6 +22,7 @@ export const GET = async (request: Request): Promise<Response> => {
   try {
     const db = createDbClient();
     await db.execute(sql`SELECT 1`);
+    await db.delete(contactInquiries).where(lte(contactInquiries.expiresAt, new Date()));
     const dbLatencyMs = Number((performance.now() - startMs).toFixed(2));
 
     return Response.json(

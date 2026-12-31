@@ -5,9 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
-
-const PENDING_MAILING_ADDRESS = "[CONFIRM BEFORE LAUNCH]";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface ImprintPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -27,6 +25,7 @@ export const generateMetadata = async ({ params }: ImprintPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/imprint"),
     openGraph: buildPageOpenGraph(locale, "/imprint", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -66,7 +65,7 @@ const ImprintPage = async ({ params }: ImprintPageProps) => {
           </div>
           <div className="border-b border-rule p-5">
             <dt className="font-mono text-xs text-ink-muted">{t("imprint.addressLabel")}</dt>
-            <dd className="mt-1.5 font-mono text-xs text-error">{PENDING_MAILING_ADDRESS}</dd>
+            <dd className="mt-1.5 text-ink-body">{t("imprint.addressValue")}</dd>
           </div>
           <div className="p-5">
             <dt className="font-mono text-xs text-ink-muted">{t("imprint.locationLabel")}</dt>

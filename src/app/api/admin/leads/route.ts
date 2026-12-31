@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, gt, lte } from "drizzle-orm";
 import { z } from "zod";
 import {
   AdminLeadsResponseSchema,
@@ -50,7 +50,11 @@ export const GET = async (request: Request): Promise<Response> => {
   try {
     assertAuthenticatedOperator(request);
     const db = createDbClient();
+    const now = new Date();
     const startMs = performance.now();
+
+    await db.delete(contactInquiries).where(lte(contactInquiries.expiresAt, now));
+
     const rows = await db
       .select({
         id: contactInquiries.id,
@@ -63,6 +67,7 @@ export const GET = async (request: Request): Promise<Response> => {
         expiresAt: contactInquiries.expiresAt,
       })
       .from(contactInquiries)
+      .where(gt(contactInquiries.expiresAt, now))
       .orderBy(desc(contactInquiries.createdAt))
       .limit(MAX_LEADS_RETURNED);
     const queryLatencyMs = Number((performance.now() - startMs).toFixed(2));
@@ -79,7 +84,9 @@ export const GET = async (request: Request): Promise<Response> => {
       headers: { "cache-control": "no-store" },
     });
   } catch (error) {
-    logger.error({ err: error }, "Failed to fetch admin leads from database");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to fetch admin leads from database");
+    }
     return createProblemResponse(error, { instance: "/api/admin/leads" });
   }
 };
@@ -126,6 +133,9 @@ export const PATCH = async (request: Request): Promise<Response> => {
       { status: 200, headers: { "cache-control": "no-store" } },
     );
   } catch (error) {
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to update admin lead");
+    }
     return createProblemResponse(error, { instance: "/api/admin/leads" });
   }
 };
@@ -155,6 +165,9 @@ export const DELETE = async (request: Request): Promise<Response> => {
       { status: 200, headers: { "cache-control": "no-store" } },
     );
   } catch (error) {
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Failed to delete admin lead");
+    }
     return createProblemResponse(error, { instance: "/api/admin/leads" });
   }
 };

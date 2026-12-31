@@ -27,7 +27,10 @@
     "statsNotes": "PUBLISHED NOTES",
     "leadsLink": "Manage inquiries",
     "notesLink": "Manage notes",
-    "sessionExpires": "Session expires"
+    "sessionExpires": "Session expires",
+    "statsLoadError": "Could not load summary statistics from database.",
+    "leadsDesc": "Inspect, reply to, mark read/unread, and delete incoming contact submissions.",
+    "notesDesc": "Create, edit, and publish engineering notes directly to the PostgreSQL database."
   },
   "leads": {
     "metaTitle": "Inquiries — Operator Console",
@@ -105,6 +108,16 @@
     "formSidenoteDe": "Sidenote (DE, optional)",
     "formCodeFilename": "Code filename (optional)",
     "formCodeLang": "Code language",
-    "formCodeSnippet": "Code snippet (optional)"
+    "formCodeSnippet": "Code snippet (optional)",
+    "loading": "Loading notes…",
+    "unauthenticated": "Sign in on /admin to manage notes.",
+    "loadError": "Could not load notes. Run `pnpm check:services` to ensure the database schema is synced.",
+    "connectError": "Failed to connect to /api/admin/notes.",
+    "deleteError": "Failed to delete note.",
+    "saveError": "Save failed.",
+    "networkError": "Network error saving note.",
+    "editActionLabel": "Edit note",
+    "deleteActionLabel": "Delete note",
+    "refreshLabel": "Refresh notes"
   }
 }

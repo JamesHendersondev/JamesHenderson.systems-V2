@@ -33,7 +33,12 @@ const AboutSummaryStrip = ({ labels, resumePdfPath }: AboutSummaryStripProps) =>
         <DraftReveal className="border-t border-rule pt-12 md:pt-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.95fr)] lg:items-start lg:gap-16">
             <div className="space-y-6">
-              <SectionIndex index={labels.index} label={labels.eyebrow} heading={labels.title} />
+              <SectionIndex
+                index={labels.index}
+                label={labels.eyebrow}
+                heading={labels.title}
+                headingId="about-strip-heading"
+              />
               <p className="max-w-[62ch] text-base leading-[1.68] text-pretty text-ink-body">
                 {labels.copy}
               </p>

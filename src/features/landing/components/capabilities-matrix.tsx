@@ -24,7 +24,12 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
   <section aria-labelledby="capabilities-heading" className="py-20 md:py-28">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
       <DraftReveal>
-        <SectionIndex index={labels.index} label={labels.eyebrow} heading={labels.title} />
+        <SectionIndex
+          index={labels.index}
+          label={labels.eyebrow}
+          heading={labels.title}
+          headingId="capabilities-heading"
+        />
       </DraftReveal>
 
       <DraftReveal delay={0.06} className="mt-10 md:mt-12">
@@ -32,7 +37,7 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
           {labels.columns.map((column) => (
             <div
               key={column.num}
-              className="flex flex-col border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-10"
+              className="flex flex-col border-b border-rule p-6 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:p-10"
             >
               <span className="font-mono text-xs font-medium text-ink-muted tabular-nums">
                 {column.num}

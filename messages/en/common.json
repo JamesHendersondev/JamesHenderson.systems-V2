@@ -17,7 +17,7 @@
     "mobileTitle": "Navigation",
     "mobileDescription": "Jump to portfolio routes, resume, or command index.",
     "switchLocale": "Switch language",
-    "openCommandPalette": "Open command index"
+    "openCommandPalette": "Open command index (Ctrl+K or ⌘K)"
   },
   "footer": {
     "label": "Footer navigation",
@@ -27,7 +27,7 @@
     "linkedin": "LinkedIn",
     "privacy": "Privacy",
     "imprint": "Imprint",
-    "commandIndex": "⌘K Index",
+    "commandIndex": "⌘K / Ctrl+K Index",
     "colophon": "Colophon"
   },
   "command": {
@@ -60,8 +60,8 @@
     "close": "Close colophon",
     "commit": "Git commit",
     "builtAt": "Built at (UTC)",
-    "landingBytes": "Landing JS bytes",
-    "stubNote": "Dev stub active — real byte counts are measured during CI in Phase 9.",
+    "landingBytes": "Total app JS chunks (uncompressed)",
+    "stubNote": "Dev stub active — real chunk sizes are measured during the production build.",
     "stackHeading": "Core stack",
     "fontsHeading": "Self-hosted fonts",
     "honestyHeading": "Privacy & accuracy note",

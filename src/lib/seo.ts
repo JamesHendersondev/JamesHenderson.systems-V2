@@ -43,7 +43,8 @@ export const buildPageOpenGraph = (
   const siteUrl = getSiteUrl();
   const localizedPath = buildLocalizedPath(locale, routePath);
   const url = siteUrl !== null ? `${siteUrl.origin}${localizedPath}` : localizedPath;
-  const imageUrl = siteUrl !== null ? `${siteUrl.origin}/opengraph-image` : "/opengraph-image";
+  const imageUrl =
+    siteUrl !== null ? `${siteUrl.origin}/opengraph-image.png` : "/opengraph-image.png";
 
   return {
     title,
@@ -53,6 +54,28 @@ export const buildPageOpenGraph = (
     locale: locale === "de" ? "de_DE" : "en_US",
     type,
     images: [{ url: imageUrl, width: 1200, height: 630, alt: siteConfig.title }],
+  };
+};
+
+export const buildPageTwitter = (
+  locale: AppLocale,
+  title: string,
+  description: string,
+): Metadata["twitter"] => {
+  const siteUrl = getSiteUrl();
+  const imageUrl =
+    siteUrl !== null ? `${siteUrl.origin}/opengraph-image.png` : "/opengraph-image.png";
+
+  return {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [
+      {
+        url: imageUrl,
+        alt: locale === "de" ? `${siteConfig.name} — Full-Stack-Webentwickler` : siteConfig.title,
+      },
+    ],
   };
 };
 
@@ -67,14 +90,33 @@ export const buildPersonWebsiteJsonLd = (origin: string) => ({
       "@id": `${origin}/#person`,
       name: siteConfig.name,
       jobTitle: siteConfig.role,
+      description: siteConfig.description,
       url: origin,
       sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+      homeLocation: {
+        "@type": "Place",
+        name: siteConfig.location,
+      },
+      knowsAbout: [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "Redis",
+        "API Design",
+        "Authentication",
+        "Cloudflare Workers",
+        "Web Security",
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${origin}/#website`,
       url: origin,
       name: siteConfig.title,
+      description: siteConfig.description,
       inLanguage: ["en", "de"],
       publisher: { "@id": `${origin}/#person` },
     },

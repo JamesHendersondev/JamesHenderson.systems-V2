@@ -66,6 +66,16 @@ const AdminNotesPage = async ({ params }: AdminNotesPageProps) => {
         formCodeFilename: t("notesManager.formCodeFilename"),
         formCodeLang: t("notesManager.formCodeLang"),
         formCodeSnippet: t("notesManager.formCodeSnippet"),
+        loading: t("notesManager.loading"),
+        unauthenticated: t("notesManager.unauthenticated"),
+        loadError: t("notesManager.loadError"),
+        connectError: t("notesManager.connectError"),
+        deleteError: t("notesManager.deleteError"),
+        saveError: t("notesManager.saveError"),
+        networkError: t("notesManager.networkError"),
+        editActionLabel: t("notesManager.editActionLabel"),
+        deleteActionLabel: t("notesManager.deleteActionLabel"),
+        refreshLabel: t("notesManager.refreshLabel"),
       }}
     />
   );

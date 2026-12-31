@@ -8,7 +8,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { siteConfig } from "@/config/site";
 import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface ContactPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -28,6 +28,7 @@ export const generateMetadata = async ({ params }: ContactPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/contact"),
     openGraph: buildPageOpenGraph(locale, "/contact", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -44,7 +45,7 @@ const ContactPage = async ({ params }: ContactPageProps) => {
     <>
       <section className="pt-14 pb-2 sm:pt-16 md:pt-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
-          <DraftReveal immediate distance={8}>
+          <DraftReveal immediate distance={8} className="min-w-0">
             <SectionIndex
               index={tPages("contact.indexNum")}
               label={tPages("contact.eyebrow")}
@@ -54,17 +55,17 @@ const ContactPage = async ({ params }: ContactPageProps) => {
             />
           </DraftReveal>
 
-          <figure className="mx-auto w-full max-w-55 rounded-xs border border-rule bg-surface p-2.5 md:mx-0 md:ml-auto md:max-w-65">
-            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-3">
+          <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
+            <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
               <Image
                 src="/images/plates/contact-correspondence-seal.webp"
                 alt={tPages("contact.plateAlt")}
-                width={440}
-                height={330}
+                width={1152}
+                height={864}
                 preload
                 fetchPriority="high"
-                sizes="(max-width: 767px) 220px, 260px"
-                className="h-full w-full object-contain"
+                sizes="(max-width: 767px) 240px, 288px"
+                className="h-full w-full object-cover"
               />
             </div>
           </figure>
@@ -97,6 +98,11 @@ const ContactPage = async ({ params }: ContactPageProps) => {
           verificationLabel: tLanding("inquiry.verificationLabel"),
           verificationPending: tLanding("inquiry.verificationPending"),
           verificationRequired: tLanding("inquiry.verificationRequired"),
+          verificationVerified: tLanding("inquiry.verificationVerified"),
+          verificationSolving: tLanding("inquiry.verificationSolving"),
+          verificationFailed: tLanding("inquiry.verificationFailed"),
+          verificationReady: tLanding("inquiry.verificationReady"),
+          verificationRetry: tLanding("inquiry.verificationRetry"),
           submit: tLanding("inquiry.submit"),
           submitting: tLanding("inquiry.submitting"),
           successTitle: tLanding("inquiry.successTitle"),

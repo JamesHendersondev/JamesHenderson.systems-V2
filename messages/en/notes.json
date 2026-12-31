@@ -31,7 +31,8 @@
     "emptyBody": "Clear the search box or switch back to all topics.",
     "emptyDbTitle": "No engineering notes published yet",
     "emptyDbBody": "Notes created in the operator console will appear here.",
-    "resetFilter": "Reset filters"
+    "resetFilter": "Reset filters",
+    "dbError": "Could not reach the notes database right now. Please refresh shortly."
   },
   "essay": {
     "backToNotes": "All notes",

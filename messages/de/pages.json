@@ -1,130 +1,135 @@
 {
   "process": {
-    "metaTitle": "Arbeitsweise — Ablauf & Zusammenarbeit",
-    "metaDescription": "Klare schriftliche Meilensteine, asynchrone Zusammenarbeit, 100% Kunden-Rechteübertragung und verlässliche Übergabe.",
+    "metaTitle": "Arbeitsweise — Zusammenarbeit und Projektablauf",
+    "metaDescription": "Klare schriftliche Meilensteine, asynchrone Zusammenarbeit, vollständige Übertragung der vertraglich vereinbarten Nutzungsrechte und eine verlässliche Übergabe.",
     "indexNum": "02",
     "eyebrow": "ABLAUF",
-    "title": "Planbare Arbeit, vorab dokumentiert.",
-    "subtitle": "Schriftliche Prüfpunkte vor jedem Merge, Deployment oder Rechnungsschritt — Antwort meist innerhalb eines Werktags (unter 24 Stunden).",
+    "title": "Planbare Zusammenarbeit – von Anfang an dokumentiert.",
+    "subtitle": "Schriftliche Freigabepunkte, bevor Code zusammengeführt, bereitgestellt oder abgerechnet wird – an Werktagen erhalten Sie in der Regel innerhalb von 24 Stunden eine Antwort.",
     "plateAlt": "Zirkel-Illustration für strukturiertes Vorgehen",
     "stagesHeading": "Vier Umsetzungsphasen",
     "colStage": "PHASE",
     "colDeliverables": "ERGEBNISSE",
-    "colClient": "BEITRAG KUNDENSEITE",
-    "colEvidence": "ABNAHMEBELEG",
+    "colClient": "MITWIRKUNG DES KUNDEN",
+    "colEvidence": "ABNAHMENACHWEIS",
     "stages": {
       "s1": {
         "num": "01",
-        "title": "Umfang & Risiken",
-        "deliverables": "Schriftliche Spezifikation, Randfälle, Nicht-Ziele und Abnahmekriterien.",
-        "client": "30-Minuten-Prüfung asynchron oder im Erstgespräch.",
-        "evidence": "Freigegebener Leistungsumfang vor dem ersten Commit."
+        "title": "Projektumfang & Risiken",
+        "deliverables": "Schriftliche Spezifikation mit Zielen, Sonderfällen, Nicht-Zielen und konkreten Abnahmekriterien.",
+        "client": "30-minütige Durchsicht der Spezifikation oder ein kurzes Erstgespräch zur Klärung von Zielen und Rahmenbedingungen.",
+        "evidence": "Vor Beginn der Umsetzung schriftlich freigegebener Leistungsumfang."
       },
       "s2": {
         "num": "02",
         "title": "Architektur",
-        "deliverables": "Datenbankschemas, API-Verträge, Sicherheitsheader und Staging-Vorschau.",
-        "client": "Prüfung des Datenmodells und Freigabe der Vorschau.",
-        "evidence": "ADRs gespeichert, CI grün und private Staging-URL aktiv."
+        "deliverables": "Datenbankschemata, API-Verträge, Sicherheits-Header und eine geschützte Staging-Umgebung.",
+        "client": "Prüfung des Datenmodells und Freigabe der Staging-Umgebung.",
+        "evidence": "ADRs dokumentiert, CI erfolgreich durchlaufen und private Staging-Umgebung erreichbar."
       },
       "s3": {
         "num": "03",
-        "title": "Umsetzung & QA",
-        "deliverables": "Kleine geprüfte Schritte mit Unit-, Integrations- und Browsertests.",
-        "client": "Regelmäßiges asynchrones Feedback in der Vorschau vor dem Merge.",
-        "evidence": "Typecheck, Lint, Secret-Scans und Playwright-Prüfungen grün."
+        "title": "Umsetzung & Qualitätssicherung",
+        "deliverables": "Kleine, geprüfte Entwicklungsschritte, abgesichert durch Unit-, Integrations- und Browsertests.",
+        "client": "Regelmäßige Rückmeldungen zu den Staging-Versionen, bevor Änderungen zusammengeführt werden.",
+        "evidence": "TypeScript-Prüfungen, Linting, Sicherheits-Scans und Playwright-Tests erfolgreich abgeschlossen."
       },
       "s4": {
         "num": "04",
-        "title": "Start & Übergabe",
-        "deliverables": "Backup-Test, Runbook, klare Dokumentation und Kontenübergabe.",
-        "client": "Abnahme und Zieladresse für die Rechteübertragung.",
-        "evidence": "Live-Prüfungen bestanden und Eigentum zu 100% übertragen."
+        "title": "Produktivsetzung & Übergabe",
+        "deliverables": "Geprüfte Datensicherungen, ein Betriebshandbuch, verständliche Dokumentation und die Übergabe aller relevanten Zugänge.",
+        "client": "Abnahme der finalen Version und Angabe der E-Mail-Adresse für die Übertragung der Zugriffsrechte.",
+        "evidence": "Erfolgreiche Live-Prüfungen und vollständige Übertragung der vereinbarten Rechte und Zugänge."
       }
     },
     "modelsHeading": "Zusammenarbeitsmodelle",
-    "modelsSubtitle": "Umfang und Vergütung werden nach Ihrem Briefing schriftlich vereinbart — ohne versteckte Pauschalen.",
+    "modelsSubtitle": "Leistungsumfang und Vergütung werden nach Prüfung Ihrer Projektbeschreibung schriftlich vereinbart – ohne versteckte Zusatzkosten.",
     "models": {
       "m1": {
         "num": "01",
-        "title": "Festpreis-Projekt",
-        "body": "Geeignet für Websites, SaaS-MVPs oder Backend-Dienste mit klar abgegrenztem Ziel und festem Übergabemeilenstein."
+        "title": "Projekt mit festem Leistungsumfang",
+        "body": "Geeignet für Websites, SaaS-MVPs oder Backend-Dienste mit klar definierten Ergebnissen und einem festgelegten Übergabepunkt."
       },
       "m2": {
         "num": "02",
-        "title": "Bezahlter 2-Wochen-Pilot",
-        "body": "Starten Sie schlank mit einem Architektur-Audit, Sicherheits-Check oder einem abgegrenzten Feature vor einer längeren Bindung."
+        "title": "Bezahlte zweiwöchige Pilotphase",
+        "body": "Beginnen Sie mit einem Architektur-Audit, einer Sicherheitsüberprüfung oder einem klar abgegrenzten Feature, bevor Sie eine längerfristige Zusammenarbeit vereinbaren."
       },
       "m3": {
         "num": "03",
-        "title": "Vollzeit-Remote-Rolle",
-        "body": "Mitarbeit in einem Engineering-Team für TypeScript-Web-Apps, Node/Edge-APIs und stabile PostgreSQL-Systeme."
+        "title": "Vollzeitstelle im Remote-Modell",
+        "body": "Mitarbeit in einem Entwicklungsteam für TypeScript-, React-, Next.js-, Node.js- und PostgreSQL-Anwendungen — mit Fokus auf API-, Auth- und Zuverlässigkeitsfehler."
       }
     },
-    "faqHeading": "Häufige Fragen & Garantien",
+    "faqHeading": "Häufige Fragen & Zusagen",
     "faq": {
       "q1": {
-        "question": "Wer besitzt Quellcode und Urheberrechte?",
-        "answer": "Bei Auftragsarbeiten erhalten Sie nach Abschluss zu 100% Eigentum und Rechte an Repository, Quellcode und Dokumentation."
+        "question": "Wer erhält die Rechte am Quellcode?",
+        "answer": "Nach vollständiger Bezahlung erhalten Sie das Repository und alle zugehörigen Zugänge. Darüber hinaus räume ich Ihnen die vertraglich vereinbarten, ausschließlichen Nutzungsrechte am Quellcode und an der Projektdokumentation ein."
       },
       "q2": {
-        "question": "Wie werden Qualitätsprüfungen durchgeführt?",
-        "answer": "Jeder Pull Request durchläuft Formatierung, striktes TypeScript, Dead-Code- und Secret-Scans, automatisierte Tests und Viewport-Prüfungen."
+        "question": "Wie stellen Sie die Qualität vor der Übergabe sicher?",
+        "answer": "Jeder Pull Request durchläuft Formatierungsprüfungen, strenge TypeScript-Prüfungen, Scans auf ungenutzten Code und offengelegte Zugangsdaten sowie automatisierte Tests und Prüfungen verschiedener Bildschirmgrößen."
       },
       "q3": {
-        "question": "Welche Zeitzonen-Überlappung bieten Sie?",
-        "answer": "Standort Colombo (UTC+05:30) mit zuverlässiger Nachmittags-Überlappung zu EU- und UK-Teams sowie klaren asynchronen Updates weltweit."
+        "question": "Wie überschneiden sich Ihre Arbeitszeiten mit denen unseres Teams?",
+        "answer": "Ich arbeite von Colombo (UTC+05:30) aus und kann mich am Nachmittag zuverlässig mit Teams in Europa und Großbritannien abstimmen. Darüber hinaus halte ich alle Beteiligten mit klaren schriftlichen Updates auf dem Laufenden."
       },
       "q4": {
-        "question": "Wie wird Datenschutz bei Anfragen umgesetzt?",
-        "answer": "Keine Werbe-Tracker oder Analyse-Cookies. Kontaktanfragen nutzen gekürzte IP-Subnetze, strikte Zugriffskontrollen und automatische Löschung nach 90 Tagen."
+        "question": "Wie schützen Sie die Daten aus Kontaktanfragen?",
+        "answer": "Wir verwenden keine Werbe-Tracker oder Analyse-Cookies. Bei Kontaktanfragen werden IP-Adressen auf die entsprechenden Subnetzpräfixe gekürzt und pseudonymisiert. Zusätzlich gelten strenge Zugriffskontrollen und eine automatische Löschung nach 90 Tagen."
       },
       "q5": {
         "question": "Was gehört zur Übergabe?",
-        "answer": "Vollständiger Repository-Transfer, Hosting-/DNS-Checkliste, Beschreibung aller Umgebungsvariablen, geprüfte Backup-Anleitung und lokale Startbefehle."
+        "answer": "Vollständige Übertragung des Repositorys, Checkliste für Hosting und DNS, Dokumentation aller Umgebungsvariablen, geprüfte Anweisungen zur Datensicherung und verständliche lokale Startanweisungen."
       }
     },
-    "ctaTitle": "Bereit für eine kurze Projektnotiz?",
-    "ctaBody": "Direkte technische Antwort werktags innerhalb von 24 Stunden.",
+    "ctaTitle": "Möchten Sie Ihr Projekt kurz vorstellen?",
+    "ctaBody": "An Werktagen erhalten Sie innerhalb von 24 Stunden eine persönliche technische Antwort.",
     "ctaButton": "Kontakt aufnehmen"
   },
   "about": {
     "metaTitle": "Über mich — James Henderson",
-    "metaDescription": "Autodidaktischer Hintergrund, nachgewiesene Kurse der University of Moratuwa, Prinzipien und Remote-Arbeitsweise von James Henderson.",
+    "metaDescription": "Autodidaktischer Werdegang, bestätigte Kursabschlüsse der University of Moratuwa, Entwicklungsprinzipien und Remote-Arbeitsweise von James Henderson.",
     "indexNum": "04",
     "eyebrow": "ÜBER MICH",
-    "title": "Ruhige Entwicklung von der Oberfläche bis zur Datenbank.",
-    "thesis": "Ich bin James Henderson, autodidaktischer Full-Stack-Softwareentwickler mit Fokus auf vorhersehbare TypeScript-Architekturen, relationale Datenintegrität und Fail-Closed-Sicherheitsgrenzen. Ich schätze schriftliche Klarheit, kleine geprüfte Schritte und wartbaren Code.",
+    "title": "Durchdachte Softwareentwicklung – von der Benutzeroberfläche bis zur Datenbank.",
+    "thesis": "Ich bin Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitCaption": "James Henderson · Colombo, Sri Lanka",
     "resumeCta": "Lebenslauf laden (PDF)",
     "story": {
       "heading": "Eigenständiger Werdegang",
-      "p1": "Mein Weg in die Softwareentwicklung war autodidaktisch statt akademisch. Frühe Rückschläge führten dazu, dass ich volle Verantwortung für meinen Lernweg übernahm — statt Hörsaal gab es Dokumentation, Prototypen und Tausende Stunden eigenständiger Entwicklungspraxis.",
+      "p1": "Ich habe mir die Softwareentwicklung überwiegend selbst beigebracht und keinen klassischen akademischen Ausbildungsweg eingeschlagen. Nach frühen Rückschlägen übernahm ich die volle Verantwortung für meine eigene Ausbildung. An die Stelle eines traditionellen Studiums traten technische Dokumentationen, gescheiterte Prototypen und Tausende Stunden praktischer Entwicklungsarbeit.",
       "disciplineLabel": "KOMMUNIKATION & DISZIPLIN",
-      "p2": "Zudem habe ich über Jahre hinweg durch gezieltes Training und tägliche internationale Gespräche ein starkes Stottern überwunden. Dieselbe Ausdauer prägt heute meine Fehlersuche in komplexen Systemen: Ursache isolieren, Abwägungen klar aufschreiben und ruhig dranbleiben."
+      "p2": "Darüber hinaus habe ich über mehrere Jahre hinweg durch tägliche Praxis und internationale Gespräche ein starkes Stottern überwunden. Dieselbe Beharrlichkeit prägt heute meine Fehlersuche in komplexen Systemen: die Ursache isolieren, Abwägungen klar festhalten und konsequent dranbleiben, bis das System zuverlässig läuft."
     },
     "timelineHeading": "Stationen & Meilensteine",
     "timeline": {
       "t1": {
         "period": "2026",
-        "title": "Edge-Identität, hexagonale Backends & Portfolio v2",
-        "body": "Aufbau von Axiom Auth (6 Apps / 7 Pakete, PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), Sonderix Core (9 hexagonale Module + Transactional Outbox + Stripe), ai-commit v4 CLI (lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform."
+        "title": "Axiom Auth, ai-commit v4 & Portfolio V2",
+        "body": "Entwicklung von Axiom Auth (Jan–Apr 2026: PASETO v4 auf Cloudflare Workers + Fastify-CQRS + ClickHouse), ai-commit v4 CLI (Nov–Dez 2026: lokales Ollama + Secret-Maskierung) und dieser einheitlichen Next.js-16-Plattform (V2)."
       },
       "t2": {
-        "period": "2025–2026",
-        "title": "Portfolio-v1-Monorepo & mehrsprachige CMS-Plattformen",
-        "body": "Umsetzung von JamesHenderson.systems v1 als Turborepo-Dual-Worker-Monorepo sowie mehrsprachiger Next.js- und Sanity-CMS-Plattformen mit Nonce-CSP, geschütztem Datei-Proxy und strikter Zod-Validierung."
+        "period": "2025–Jan 2026",
+        "title": "Sonderix Core, Portfolio V1 & Sanity-CMS-Projekte",
+        "body": "Entwicklung von Sonderix Core (Jul 2025–Jan 2026: 9 hexagonale Module + Transactional Outbox + Stripe), JamesHenderson.systems V1 (Turborepo-Dual-Worker-Monorepo) sowie privater mehrsprachiger Next.js- + Sanity-CMS-Builds (Durchsicht auf Anfrage)."
       },
       "t3": {
-        "period": "Mai–Jul 2023",
-        "title": "University of Moratuwa Open-Learning-Zertifikate",
-        "body": "Abschluss strukturierter Kurse zu Python, Webdesign, Front-End-Entwicklung, Server-Programmierung und professioneller Softwarepraxis."
+        "period": "Mitte 2022–2024",
+        "title": "Full-Stack-Basis & öffentliches Debugging",
+        "body": "Einstieg in die Full-Stack-Webentwicklung Mitte 2022 und Übergang zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL samt öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen."
       },
       "t4": {
-        "period": "2012 & Früher",
-        "title": "Hardware-Zerlegung & erste Kundenaufträge",
-        "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Zerlegen von Hardware in der 8. Klasse, erste Spiele in FPS Creator und eigenständig erlerntes Adobe After Effects für Video-Intros — erste Erfahrung mit digitalen Produkten für echte Kunden."
+        "period": "Mai–Jul 2023",
+        "title": "Zertifikate der University of Moratuwa",
+        "body": "Abschluss von 6 strukturierten Kurszertifikaten zu Python, Webdesign, Front-End-Entwicklung, serverseitiger Programmierung und professioneller Softwareentwicklung."
+      },
+      "t5": {
+        "period": "Vor 2022",
+        "title": "Erste Hardware-Projekte & Kundenaufträge",
+        "body": "Erste Schritte auf einem Mini-Laptop in der 6. Klasse, Hardware-Umbauten in der 8. Klasse, erste Spiele in FPS Creator und selbst erlerntes Adobe After Effects für Video-Intros für Online-Kunden."
       }
     },
     "principlesHeading": "Entwicklungsprinzipien",
@@ -132,26 +137,26 @@
       "p1": {
         "num": "01",
         "title": "Klare Grenzen",
-        "body": "Jeden HTTP-Body, Query-Parameter, Env-Wert und Datenbankübergang zur Laufzeit prüfen — keine stillen Fallbacks."
+        "body": "Ich prüfe jeden HTTP-Body, jeden Query-Parameter, jede Umgebungsvariable und jede Interaktion mit der Datenbank zur Laufzeit – ohne stille Fallbacks."
       },
       "p2": {
         "num": "02",
-        "title": "Belegte Funktion",
-        "body": "Kritische Pfade mit echten Unit-, Integrations- und Browsertests absichern statt nur durch Lesen zu vermuten."
+        "title": "Nachweisbare Funktionalität",
+        "body": "Kritische Abläufe werden durch echte Unit-, Integrations- und Browsertests abgesichert, statt ihre Funktionsfähigkeit allein anhand des Quellcodes vorauszusetzen."
       },
       "p3": {
         "num": "03",
         "title": "Ruhige Kommunikation",
-        "body": "Knappe Spezifikationen, offene Abwägungen und verständliche Übergabedokumente ohne Rätselraten."
+        "body": "Klare Spezifikationen, transparent dargestellte technische Abwägungen und verständliche Übergabedokumentation."
       },
       "p4": {
         "num": "04",
         "title": "Pragmatische Einfachheit",
-        "body": "Immer die einfachste Architektur wählen, die Sicherheit und Last sauber erfüllt, bevor zusätzliche Dienste dazukommen."
+        "body": "Ich wähle stets die einfachste Architektur, die den Sicherheitsanforderungen und der erwarteten Last zuverlässig gerecht wird, bevor zusätzliche Dienste eingeführt werden."
       }
     },
-    "certificationsHeading": "Nachgewiesene Kurse",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — Nachweislinks über LinkedIn und Lebenslauf-PDF verfügbar.",
+    "certificationsHeading": "Nachgewiesene Kursabschlüsse",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 6 verifizierte Zertifikats-IDs.",
     "certifications": {
       "c1": {
         "title": "Professional Practice & Capstone",
@@ -178,53 +183,54 @@
     "baseLabel": "STANDORT",
     "baseValue": "Colombo, Sri Lanka",
     "tzLabel": "ZEITZONE",
-    "tzValue": "UTC+05:30 (EU/UK-Nachmittagsüberlappung)",
+    "tzValue": "UTC+05:30 (Überschneidung mit den Arbeitszeiten europäischer und britischer Teams am Nachmittag)",
     "langLabel": "SPRACHEN",
-    "langValue": "Englisch (Arbeitssprache) · EN/DE-Website",
-    "linksLabel": "PROFILE"
+    "langValue": "Englisch als Arbeitssprache · Zweisprachige Website (Englisch/Deutsch)",
+    "linksLabel": "PROFILE",
+    "verifyPortalLink": "Auf open.uom.lk prüfen"
   },
   "contact": {
     "metaTitle": "Kontakt — James Henderson",
-    "metaDescription": "Projektnotiz, Remote-Rolle oder technische Frage direkt an James Henderson senden.",
+    "metaDescription": "Senden Sie James Henderson eine kurze Projektbeschreibung, eine Anfrage zu einer Remote-Stelle oder eine technische Frage.",
     "indexNum": "05",
     "eyebrow": "KONTAKT",
-    "title": "Direktes Gespräch starten.",
-    "subtitle": "Teilen Sie kurz Ziel, Zeitrahmen oder offene Rolle. Direkte Antwort innerhalb eines Werktags — kein Newsletter, kein Automatik-Vertrieb.",
-    "plateAlt": "Versiegelte Brief-Illustration für Kontaktanfragen"
+    "title": "Lassen Sie uns ins Gespräch kommen.",
+    "subtitle": "Beschreiben Sie kurz Ihr Vorhaben, den gewünschten Zeitrahmen oder die offene Stelle. Sie erhalten in der Regel innerhalb eines Werktags eine persönliche Antwort. Kein Newsletter, keine automatisierten Verkaufsmails.",
+    "plateAlt": "Illustration eines versiegelten Briefes für Kontaktanfragen"
   },
   "privacy": {
     "metaTitle": "Datenschutzhinweis — James Henderson",
-    "metaDescription": "Transparente Information zu IP-Pseudonymisierung, eingesetzten Diensten, Aufbewahrungsfristen und cookiefreien Kennzahlen.",
+    "metaDescription": "Transparente Information zu IP-Pseudonymisierung, eingesetzten Diensten, Aufbewahrungsfristen und cookie-freien Messwerten.",
     "indexNum": "06",
     "eyebrow": "DATENSCHUTZ",
-    "title": "Minimale Daten, offen benannt.",
+    "title": "Datensparsamkeit, transparent erklärt.",
     "updatedLabel": "STAND",
-    "plateAlt": "Schutzschild-Prisma-Illustration für den Datenschutzhinweis",
+    "plateAlt": "Illustration eines Schutzschilds für den Datenschutzhinweis",
     "clauses": {
       "c1": {
         "num": "01",
         "title": "Verantwortlicher & Kontakt",
-        "body": "Diese Website wird von James Henderson (Colombo, Sri Lanka) betrieben. Für Auskunfts- oder Löschanfragen schreiben Sie an jameshendersondev@gmail.com."
+        "body": "Diese Website wird von James Henderson (Colombo, Sri Lanka) betrieben. Für Auskunfts- oder Löschanfragen schreiben Sie an contact@jameshendersondev.com."
       },
       "c2": {
         "num": "02",
         "title": "IP-Pseudonymisierung",
-        "body": "Klartext-IP-Adressen werden niemals gespeichert. Eingehende IPs werden auf /24 (IPv4) bzw. /48 (IPv6) gekürzt und ausschließlich zur Ratenbegrenzung mit einem Server-Pepper per SHA-256 gehasht."
+        "body": "IP-Adressen werden niemals im Klartext gespeichert. Eingehende IPv4-Adressen werden auf ein /24-Subnetzpräfix und IPv6-Adressen auf ein /48-Subnetzpräfix gekürzt. Anschließend werden sie ausschließlich zur Ratenbegrenzung mit SHA-256 und einem serverseitig geheimen Zusatzwert (Pepper) gehasht."
       },
       "c3": {
         "num": "03",
         "title": "Eingesetzte Auftragsverarbeiter",
-        "body": "Anfragen und Betrieb laufen ausschließlich über Cloudflare Workers (Edge-Hosting & TLS), Neon PostgreSQL (Speicherung), Upstash Redis (Ratenbegrenzung) und die Telegram Bot API (Benachrichtigung)."
+        "body": "Für den Websitebetrieb kommen ausschließlich Cloudflare Workers (Edge-Hosting und TLS), Neon PostgreSQL (Speicherung von Kontaktanfragen), Upstash Redis (Ratenbegrenzung) und die Telegram Bot API (Benachrichtigungen) zum Einsatz."
       },
       "c4": {
         "num": "04",
-        "title": "Speicherdauer & Löschrechte",
-        "body": "Gespeicherte Kontaktanfragen laufen automatisch nach 90 Tagen ab. Auskunft, Berichtigung oder vorzeitige Löschung sind jederzeit per E-Mail an jameshendersondev@gmail.com möglich."
+        "title": "Aufbewahrungsdauer & Löschung",
+        "body": "Gespeicherte Kontaktanfragen werden nach Ablauf von 90 Tagen ausgefiltert und bei neuen Anfragen, Bereitschaftsprüfungen sowie Admin-Abfragen automatisch gelöscht. Sie können jederzeit per E-Mail an contact@jameshendersondev.com Auskunft, Berichtigung oder vorzeitige Löschung verlangen."
       },
       "c5": {
         "num": "05",
         "title": "Cookies & Telemetrie",
-        "body": "Auf öffentlichen Seiten laufen keine Werbe-Cookies, kein Fingerprinting und keine Drittanbieter-Tracker. Ein optionales __Host- HttpOnly-Cookie dient allein dem Admin-Login unter /admin; Web-Vitals-Signale enthalten keine Nutzerkennungen."
+        "body": "Auf den öffentlich zugänglichen Seiten werden keine Werbe-Cookies, kein Fingerprinting und kein Drittanbieter-Tracking eingesetzt. Ein optionales HttpOnly-Cookie mit dem Präfix __Host- dient ausschließlich der Anmeldung im Admin-Bereich unter /admin. Web-Vitals-Messwerte enthalten keine Nutzerkennungen."
       }
     }
   },
@@ -235,19 +241,20 @@
     "eyebrow": "RECHTLICHES",
     "title": "Impressum & Betreiberangaben.",
     "operatorLabel": "BETREIBER",
-    "operatorValue": "James Henderson — Full-Stack-Softwareentwickler",
+    "operatorValue": "James Henderson — Full-Stack-Webentwickler",
     "emailLabel": "E-MAIL",
-    "addressLabel": "POSTANSCHRIFT",
-    "locationLabel": "STANDORT / RECHTSRAUM",
+    "addressLabel": "ERREICHBARKEIT & ANSCHRIFT",
+    "locationLabel": "STANDORT / RECHTLICHE ZUSTÄNDIGKEIT",
     "locationValue": "Colombo, Sri Lanka (internationale Remote-Leistungen)",
-    "noteTitle": "Richtigkeit & externe Links",
-    "noteBody": "Fallstudien verlinken auf öffentliche Repositories auf GitHub. Für Inhalte externer Seiten sind ausschließlich deren Betreiber verantwortlich."
+    "noteTitle": "Angaben & externe Links",
+    "noteBody": "Projektberichte verlinken auf öffentliche Repositories auf GitHub. Für die Inhalte externer Seiten sind ausschließlich deren jeweilige Betreiber verantwortlich.",
+    "addressValue": "Direkte Korrespondenz über die obige E-Mail-Adresse; eine ladungsfähige Postanschrift für formelle rechtliche Hinweise wird auf begründete Anfrage mitgeteilt."
   },
   "notFound": {
     "code": "404",
-    "title": "Seite auf diesem Entwurfsblatt nicht gefunden.",
-    "body": "Der Link wurde möglicherweise verschoben oder enthält einen Tippfehler. Kehren Sie zur Startseite oder zu den Fallstudien zurück.",
-    "plateAlt": "Leere Blueprint-Ablage-Illustration für fehlende Seite",
+    "title": "Seite nicht gefunden.",
+    "body": "Die Seite wurde möglicherweise verschoben oder die URL enthält einen Tippfehler. Kehren Sie zur Startseite zurück oder sehen Sie sich die veröffentlichten Projektberichte an.",
+    "plateAlt": "Illustration eines leeren Ablagefachs im Blueprint-Stil",
     "homeCta": "Zur Startseite",
     "workCta": "Projekte ansehen"
   }

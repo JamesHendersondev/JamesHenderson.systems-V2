@@ -1,10 +1,11 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { lte } from "drizzle-orm";
 import { ContactRequestSchema, ContactSubmissionResponseSchema } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { contactInquiries } from "@/server/db/schema/contact";
 import { AppError, createProblemResponse } from "@/server/errors";
 import { logger } from "@/server/logger";
-import { verifyAltchaSolution } from "@/server/security/altcha";
+import { verifyAndConsumeAltchaSolution } from "@/server/security/altcha";
 import { readJsonWithLimit } from "@/server/security/body-limit";
 import { extractClientIp, hashClientSubnet } from "@/server/security/ip-hash";
 import { verifySameOrigin } from "@/server/security/origin-guard";
@@ -20,7 +21,6 @@ const scheduleBackgroundTask = async (task: Promise<unknown>): Promise<void> => 
     const { ctx } = await getCloudflareContext({ async: true });
     ctx.waitUntil(task);
   } catch {
-    // Local Node/Vitest has no Cloudflare Worker execution context; notifyNewLead logs its own errors.
     void task;
   }
 };
@@ -78,13 +78,13 @@ export const POST = async (request: Request): Promise<Response> => {
       });
     }
 
-    const isVerified = verifyAltchaSolution(parsed.data.altcha);
+    const isVerified = await verifyAndConsumeAltchaSolution(parsed.data.altcha);
     if (!isVerified) {
       throw new AppError("Human verification failed", {
         status: 422,
         code: "VERIFICATION_FAILED",
-        publicDetail: "Verification failed or challenge expired. Please try again.",
-        fields: { altcha: "Verification check failed. Please refresh." },
+        publicDetail: "Verification failed, expired, or already used. Please try again.",
+        fields: { altcha: "Verification check failed. Please retry." },
       });
     }
 
@@ -113,14 +113,17 @@ export const POST = async (request: Request): Promise<Response> => {
     }
 
     await scheduleBackgroundTask(
-      notifyNewLead({
-        id: leadRecord.id,
-        name: parsed.data.name,
-        email: parsed.data.email,
-        message: parsed.data.message,
-        locale: parsed.data.locale,
-        ipHash,
-      }),
+      Promise.allSettled([
+        notifyNewLead({
+          id: leadRecord.id,
+          name: parsed.data.name,
+          email: parsed.data.email,
+          message: parsed.data.message,
+          locale: parsed.data.locale,
+          ipHash,
+        }),
+        db.delete(contactInquiries).where(lte(contactInquiries.expiresAt, new Date())),
+      ]),
     );
 
     const responsePayload = ContactSubmissionResponseSchema.parse({
@@ -134,7 +137,9 @@ export const POST = async (request: Request): Promise<Response> => {
       headers: { "cache-control": "no-store" },
     });
   } catch (error) {
-    logger.error({ err: error }, "Contact submission error");
+    if (!(error instanceof AppError) || error.status >= 500) {
+      logger.error({ err: error }, "Contact submission error");
+    }
     return createProblemResponse(error, { instance: "/api/contact" });
   }
 };

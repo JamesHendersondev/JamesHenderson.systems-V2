@@ -1,12 +1,12 @@
 {
   "index": {
-    "metaTitle": "Forschungsnotizen & Technik-Log — James Henderson",
-    "metaDescription": "Kurze Fehleranalysen zu Transactional Outbox, PASETO-Rotation, V8-Isolate-Streaming, Argon2id-Grenzen und atomaren Nonces.",
+    "metaTitle": "Technische Notizen & Entwicklungsprotokoll — James Henderson",
+    "metaDescription": "Kurze technische Notizen zu simulierten Fehlerfällen rund um Transactional Outbox, PASETO-Schlüsselrotation, Streaming in V8-Isolates, Argon2id-Grenzwerte und atomare Nonces.",
     "indexNum": "03",
     "eyebrow": "TECHNISCHE NOTIZEN",
-    "title": "Kurze Notizen zu realen Fehlerbildern.",
-    "subtitle": "Knappe Umsetzungsnotizen für Entwickler, die konkrete Grenzen und klare Abwägungen statt Schlagwörtern schätzen.",
-    "plateAlt": "Archivordner-Illustration für technische Notizen",
+    "title": "Praxisnahe Notizen zu realen Fehlerszenarien.",
+    "subtitle": "Kompakte technische Notizen für Entwickler, die konkrete Randbedingungen und nachvollziehbare Abwägungen statt leerer Schlagwörter schätzen.",
+    "plateAlt": "Illustration eines Ringordners als Archiv für technische Notizen",
     "searchLabel": "Notizen durchsuchen",
     "searchPlaceholder": "Nach Titel, Thema oder Nummer filtern…",
     "filterLabel": "Notizen nach Thema filtern",
@@ -26,12 +26,13 @@
       "readTime": "LESEZEIT"
     },
     "minRead": "Min.",
-    "emptyAlt": "Leere Blueprint-Ablage-Illustration",
-    "emptyTitle": "Keine passenden Notizen",
-    "emptyBody": "Suchfeld leeren oder wieder alle Themen anzeigen.",
+    "emptyAlt": "Illustration eines leeren Ablagefachs im Blueprint-Stil",
+    "emptyTitle": "Keine passenden Notizen gefunden",
+    "emptyBody": "Leeren Sie das Suchfeld oder wählen Sie wieder „Alle“ aus.",
     "emptyDbTitle": "Noch keine Notizen veröffentlicht",
-    "emptyDbBody": "In der Betreiber-Konsole erstellte Notizen erscheinen hier.",
-    "resetFilter": "Filter zurücksetzen"
+    "emptyDbBody": "Hier erscheinen die Notizen, die in der Admin-Konsole veröffentlicht werden.",
+    "resetFilter": "Filter zurücksetzen",
+    "dbError": "Die Notizdatenbank ist momentan nicht erreichbar. Bitte versuchen Sie es gleich erneut."
   },
   "essay": {
     "backToNotes": "Alle Notizen",
@@ -39,8 +40,8 @@
     "printNote": "Notiz drucken",
     "minReadSuffix": "Min. Lesezeit",
     "sidenoteHeading": "RANDNOTIZ",
-    "relatedStudyLabel": "Zugehörige Fallstudie",
-    "ctaPrompt": "Vor einer ähnlichen Grenz- oder Zuverlässigkeitsfrage?",
+    "relatedStudyLabel": "Zugehöriger Projektbericht",
+    "ctaPrompt": "Arbeiten Sie gerade an einer ähnlichen Architektur- oder Zuverlässigkeitsfrage?",
     "ctaLink": "Gespräch starten"
   }
 }

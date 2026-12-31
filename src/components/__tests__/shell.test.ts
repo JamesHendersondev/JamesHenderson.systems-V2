@@ -4,9 +4,17 @@ import { getSiteUrl } from "@/config/site";
 import { getBuildMeta, parseBuildMeta } from "@/lib/build-meta";
 import { cn } from "@/lib/cn";
 import { isExternalHref, toSafeHref } from "@/lib/safe-href";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 afterEach(() => {
   vi.unstubAllEnvs();
+});
+
+describe("lib/theme", () => {
+  it("defaults strictly to light without checking OS prefers-color-scheme", () => {
+    expect(THEME_INIT_SCRIPT).not.toContain("prefers-color-scheme");
+    expect(THEME_INIT_SCRIPT).toContain("s==='dark'||s==='light'?s:'light'");
+  });
 });
 
 describe("lib/safe-href", () => {
@@ -14,8 +22,8 @@ describe("lib/safe-href", () => {
     expect(toSafeHref("https://github.com/JamesHendersondev")).toBe(
       "https://github.com/JamesHendersondev",
     );
-    expect(toSafeHref("mailto:jameshendersondev@gmail.com")).toBe(
-      "mailto:jameshendersondev@gmail.com",
+    expect(toSafeHref("mailto:contact@jameshendersondev.com")).toBe(
+      "mailto:contact@jameshendersondev.com",
     );
     expect(toSafeHref("tel:+94112345678")).toBe("tel:+94112345678");
     expect(toSafeHref("/work/axiom-auth")).toBe("/work/axiom-auth");

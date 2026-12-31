@@ -30,6 +30,7 @@ const DirectoryHeader = ({
           index={index}
           label={eyebrow}
           heading={title}
+          headingId="work-directory-heading"
           headingLevel="h1"
           subtitle={subtitle}
         />

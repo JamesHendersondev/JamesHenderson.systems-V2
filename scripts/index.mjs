@@ -117,8 +117,8 @@ const SEED_NOTES = [
       "Warum Dual-Writes bei Abstürzen auseinanderlaufen und wie eine lokale Transaktion Cache-Invalidierungen sichert.",
     p1En: "Updating PostgreSQL and deleting a Redis key in two sequential awaits works during happy-path tests and breaks under real restarts. If the process terminates after commit but before Redis receives DEL, clients keep reading stale state until TTL expiration.",
     p1De: "PostgreSQL zu aktualisieren und direkt danach einen Redis-Schlüssel zu löschen funktioniert im Normalfall und scheitert bei Neustarts. Endet der Prozess nach dem Commit vor dem DEL-Aufruf, lesen Clients bis zum TTL-Ablauf veraltete Zustände.",
-    p2En: "A transactional outbox stores the invalidation intent in the same ACID commit as the domain row. A lightweight relay then reads pending events with retry backoff and marks them processed only after Redis acknowledges the delete.",
-    p2De: "Eine Transactional Outbox legt die Invalidierungsabsicht in derselben ACID-Transaktion ab. Ein Relay liest offene Einträge mit Retry-Backoff aus und markiert sie erst nach bestätigtem Redis-DEL als erledigt.",
+    p2En: "A transactional outbox stores the invalidation intent in the same ACID commit as the domain row — never publishing to Redis while the DB transaction is open. After commit, a relay deletes the Redis key and marks the row processed. If the relay crashes between DEL and the status update, retrying DEL is safely idempotent (at-least-once delivery).",
+    p2De: "Eine Transactional Outbox legt die Invalidierungsabsicht in derselben ACID-Transaktion ab — niemals wird Redis während der offenen DB-Transaktion aufgerufen. Erst nach dem Commit löscht ein Relay den Schlüssel und markiert den Eintrag als erledigt. Ein Absturz zwischen DEL und Status-Update ist unkritisch, da Redis-DEL beim erneuten Versuch idempotent ist.",
     sidenoteEn:
       "Never delete cache keys inside the database transaction itself — if the transaction rolls back afterward, a concurrent reader repopulates the cache with pre-rollback state.",
     sidenoteDe:
@@ -167,6 +167,70 @@ export const isWithinValidityWindow = (
   expMs: number,
   nowMs: number,
 ): boolean => nowMs + MAX_NBF_SKEW_MS >= nbfMs && nowMs < expMs;`,
+  },
+  {
+    slug: "v8-isolate-memory-leak",
+    topic: "edge-runtime",
+    publishedAt: "2026-11-28",
+    readTimeMinutes: 5,
+    relatedCaseStudySlug: "axiom-auth",
+    titleEn: "V8 isolate stream buffering and heap pressure",
+    titleDe: "V8-Isolat Stream-Pufferung und Heap-Druck",
+    summaryEn:
+      "Analysis of 128MB isolate heap exhaustion caused by synchronous buffer accumulation versus TransformStream backpressure.",
+    summaryDe:
+      "Analyse der 128-MB-Heap-Auslastung durch synchrone Puffer-Akkumulation im Vergleich zu TransformStream-Backpressure.",
+    p1En: "Profiling V8 isolate memory limits (128MB cap) under concurrent large export payloads reveals that accumulating strings or buffers retains object references in heap memory until assembly completes. Under concurrent requests, this creates acute heap pressure toward the 128MB ceiling.",
+    p1De: "Die Analyse der 128-MB-Speichergrenze von V8-Isolaten bei großen Datenexporten zeigt: Werden Strings oder Puffer synchron zusammengefügt, bleiben Referenzen bis zum Abschluss im Heap. Bei parallelen Anfragen treibt dies den Speicherverbrauch an das 128-MB-Limit.",
+    p2En: "Web Standards TransformStream pipelines allow chunks to flow downstream as the client consumes them, enforcing natural backpressure and keeping peak working-set memory flat.",
+    p2De: "Web-Standard-TransformStream-Pipelines leiten Chunks schrittweise mit natürlichem Gegendruck an den Client weiter und halten den Spitzenverbrauch im Arbeitsspeicher konstant niedrig.",
+    sidenoteEn:
+      "In 128MB isolates, buffering entire exports in memory risks OOM termination; streaming transforms keep memory flat.",
+    sidenoteDe:
+      "In 128-MB-Isolaten riskiert die Pufferung kompletter Exporte im RAM OOM-Abbrüche; Streaming hält den Speicherverbrauch flach.",
+    codeFilename: "stream-pipeline.ts",
+    codeLang: "typescript",
+    codeSnippet: `const transformStream = new TransformStream({
+  transform(chunk, controller) {
+    controller.enqueue(processChunk(chunk));
+  },
+});
+return new Response(sourceStream.pipeThrough(transformStream));`,
+  },
+  {
+    slug: "argon2id-wasm-benchmarks",
+    topic: "cryptography",
+    publishedAt: "2026-12-01",
+    readTimeMinutes: 6,
+    relatedCaseStudySlug: "axiom-auth",
+    titleEn: "Argon2id memory hardness versus isolate concurrency",
+    titleDe: "Argon2id-Speicherhärte versus Isolat-Nebenläufigkeit",
+    summaryEn:
+      "Evaluating memory-hard Argon2id parameters inside 128MB edge isolates and avoiding concurrency OOM failures.",
+    summaryDe:
+      "Bewertung speicherintensiver Argon2id-Parameter in 128-MB-Edge-Isolaten zur Vermeidung von Speichererschöpfung bei parallelen Logins.",
+    p1En: "Password hashing is intentionally memory-hard to resist GPU cracking. However, allocating standard 64MiB per hash inside a 128MB Worker isolate means even two simultaneous logins exhaust available isolate RAM and cause termination.",
+    p1De: "Passwort-Hashing ist absichtlich speicherintensiv, um GPU-Angriffe abzuwehren. Werden in einem 128-MB-Worker-Isolat jedoch standardmäßig 64 MiB pro Hash reserviert, führen bereits zwei gleichzeitige Anmeldungen zum Speicherüberlauf.",
+    p2En: "Constrain in-isolate WASM hashing parameters strictly to the OWASP baseline (19MiB, t=2) with concurrency gates, or offload password verification to an isolated auth container with dedicated memory.",
+    p2De: "Begrenzen Sie WASM-Hashing-Parameter im Isolat strikt auf die OWASP-Untergrenze (19 MiB, t=2) mit Concurrency-Gates, oder lagern Sie die Passwortprüfung auf dedizierte Auth-Container aus.",
+    sidenoteEn:
+      "Blindly copying server-class Argon2id parameters into 128MB isolates causes concurrency OOM crashes.",
+    sidenoteDe:
+      "Klassische Server-Defaults für Argon2id sprengen in 128-MB-Isolaten bei gleichzeitigen Zugriffen den RAM.",
+    codeFilename: "argon2id-wasm.ts",
+    codeLang: "typescript",
+    codeSnippet: `import { argon2id } from "hash-wasm";
+
+export const hashPasswordEdge = (password: string, salt: Uint8Array) =>
+  argon2id({
+    password,
+    salt,
+    parallelism: 1,
+    iterations: 2,
+    memorySize: 19456, // 19 MiB (OWASP baseline for 128MB isolate cap)
+    hashLength: 32,
+    outputType: "hex",
+  });`,
   },
   {
     slug: "dpop-atomic-nonce",
@@ -533,7 +597,7 @@ const main = async () => {
       process.stdout.write("  2) Seed Dummy Inquiries (Direct PostgreSQL)\n");
       process.stdout.write("  3) Seed Dummy Inquiries (via POST /api/contact)\n");
       process.stdout.write("  4) Unseed Dummy Inquiries (@example.com)\n");
-      process.stdout.write("  5) Seed Sample Engineering Notes (3 bilingual notes)\n");
+      process.stdout.write("  5) Seed Sample Engineering Notes (5 bilingual notes)\n");
       process.stdout.write("  6) Unseed Sample Engineering Notes\n");
       process.stdout.write("  7) Clear Redis Rate Limits (rl:*)\n");
       process.stdout.write("  8) Clean All (Redis + PostgreSQL inquiries & notes)\n");

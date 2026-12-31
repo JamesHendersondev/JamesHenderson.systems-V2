@@ -1,0 +1,62 @@
+{
+  "axiom-auth": {
+    "failure": {
+      "filename": "refresh-rotate.ts",
+      "lang": "typescript",
+      "code": "const GET_AND_DEL_LUA = `\n  local val = redis.call(\"GET\", KEYS[1])\n  if val then\n    redis.call(\"DEL\", KEYS[1])\n  end\n  return val\n`;\n\nconst consumeRefreshToken = async (redis: RedisClient, tokenKey: string) => {\n  const record = await redis.eval(GET_AND_DEL_LUA, [tokenKey]);\n  if (!record) return null; // Replay or expired token fails closed\n  return record;\n};"
+    },
+    "verify": {
+      "filename": "verify.sh",
+      "lang": "bash",
+      "code": "git clone https://github.com/JamesHendersondev/axiom-auth.git && cd axiom-auth\npnpm install\n# Note: requires Postgres + Redis (tests/global-setup.ts truncates & flushes)\npnpm exec vitest run                           # 52 files / 145 specs\npnpm --filter @axiom/console exec vitest run   # 1 UI file / 2 specs\npnpm dep:check && pnpm typecheck && pnpm lint && pnpm knip"
+    }
+  },
+  "sonderix-core": {
+    "failure": {
+      "filename": "update-with-outbox.ts",
+      "lang": "typescript",
+      "code": "await prisma.$transaction(async (tx) => {\n  const updated = await tx.user.update({\n    where: { id: userId },\n    data: patch,\n  });\n\n  await tx.cacheInvalidationEvent.create({\n    data: {\n      key: `user:${updated.id}`,\n      status: \"PENDING\",\n    },\n  });\n});\n// Relay executes Redis DEL strictly after commit (at-least-once; DEL is idempotent on retry)."
+    },
+    "verify": {
+      "filename": "verify.sh",
+      "lang": "bash",
+      "code": "git clone https://github.com/JamesHendersondev/Sonderix-backend.git && cd Sonderix-backend\npnpm install\npnpm db:generate && pnpm db:migrate:deploy\npnpm test          # 32 files / 187 specs (requires Postgres 16 + Redis 7)\npnpm verify        # lint + knip + format + typecheck + coverage + build"
+    }
+  },
+  "ai-commit": {
+    "failure": {
+      "filename": "safe-commit.ts",
+      "lang": "typescript",
+      "code": "const beforeTree = await runGit([\"write-tree\"]);\nconst message = await generateCommitMessage(redactSecrets(stagedDiff));\nconst afterTree = await runGit([\"write-tree\"]);\n\nif (beforeTree !== afterTree) {\n  throw new Error(\"Staged index changed during inference; aborting commit.\");\n}\n\nawait runGit([\"commit\", \"-F\", \"-\"], { stdin: message });"
+    },
+    "verify": {
+      "filename": "verify.sh",
+      "lang": "bash",
+      "code": "git clone https://github.com/JamesHendersondev/ai-commit-generator.git && cd ai-commit-generator\npnpm install\npnpm test                              # 9 files / 29 specs (temp git repos)\npnpm typecheck && pnpm exec biome check . && pnpm build"
+    }
+  },
+  "james-systems": {
+    "failure": {
+      "filename": "paseto.ts",
+      "lang": "typescript",
+      "code": "const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;\n\nif (!publicKeyHex) {\n  return c.json(\n    toProblemDetails(\n      new AppError(500, \"INTERNAL_SERVER_ERROR\", \"Authentication service key is not configured.\"),\n      c.req.path,\n    ),\n    500,\n  );\n}\n\nconst rawToken = authHeader.slice(7);\nconst { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);\nawait verifyEd25519(publicKeyHex, signatureBytes, paeBytes);\n\nconst payload = JSON.parse(new TextDecoder().decode(payloadBytes)) as PasetoPayload;\nvalidateExpiration(payload.exp);\nc.set(\"auth\", payload);\nawait next();"
+    },
+    "verify": {
+      "filename": "verify.sh",
+      "lang": "bash",
+      "code": "git clone https://github.com/JamesHendersondev/JamesHenderson.systems.git && cd JamesHenderson.systems\npnpm install\npnpm verify:ci                                  # 7 Vitest files / 28 specs + static gates\npnpm exec playwright test --project=chromium    # 5 E2E checks"
+    }
+  },
+  "james-systems-v2": {
+    "failure": {
+      "filename": "session.ts",
+      "lang": "typescript",
+      "code": "export const resolveAuthSecrets = (overrides?: Partial<AuthSecrets>): AuthSecrets => {\n  const env = getServerEnv();\n  const passkey = (overrides?.passkey ?? env?.ADMIN_PASSKEY)?.trim();\n  const sessionSecret = (overrides?.sessionSecret ?? env?.ADMIN_SESSION_SECRET)?.trim();\n\n  if (!passkey || !sessionSecret) {\n    throw new AppError(\"ADMIN_PASSKEY or ADMIN_SESSION_SECRET is missing\", {\n      status: 500,\n      code: \"AUTH_CONFIG_ERROR\",\n      publicDetail: \"Authentication configuration is incomplete.\",\n    });\n  }\n\n  if (passkey === sessionSecret) {\n    throw new AppError(\"ADMIN_SESSION_SECRET must differ from ADMIN_PASSKEY\", {\n      status: 500,\n      code: \"AUTH_CONFIG_ERROR\",\n      publicDetail: \"Authentication configuration is invalid.\",\n    });\n  }\n\n  return { passkey, sessionSecret };\n};"
+    },
+    "verify": {
+      "filename": "verify.sh",
+      "lang": "bash",
+      "code": "git clone https://github.com/JamesHendersondev/JamesHenderson.systems-V2.git && cd JamesHenderson.systems-V2\npnpm install\npnpm verify && pnpm exec secretlint \"**/*\"      # 12 unit files / 54 specs + static gates\npnpm test:e2e                                   # 30 Playwright + axe-core checks (light & dark)\npnpm smoke:staging https://jameshendersondev.com"
+    }
+  }
+}

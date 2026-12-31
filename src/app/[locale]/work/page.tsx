@@ -8,7 +8,7 @@ import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
 import { WorkCardGrid } from "@/features/work/components/work-card-grid";
 import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 interface WorkPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -31,6 +31,7 @@ export const generateMetadata = async ({ params }: WorkPageProps): Promise<Metad
     description,
     alternates: buildAlternates(locale, "/work"),
     openGraph: buildPageOpenGraph(locale, "/work", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -67,10 +68,32 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
         labels={{
           readCaseStudy: t("directory.readCaseStudy"),
           sourceRepo: t("directory.sourceRepo"),
+          liveDemo: t("directory.liveDemo"),
           plateAltSuffix: t("directory.plateAltSuffix"),
           emptyTitle: t("directory.emptyTitle"),
           emptyBody: t("directory.emptyBody"),
           resetFilter: t("directory.resetFilter"),
+          descriptions: {
+            "axiom-auth": t("directory.descriptions.axiomAuth"),
+            "sonderix-core": t("directory.descriptions.sonderixCore"),
+            "ai-commit": t("directory.descriptions.aiCommit"),
+            "james-systems": t("directory.descriptions.jamesSystems"),
+            "james-systems-v2": t("directory.descriptions.jamesSystemsV2"),
+          },
+          keyFixes: {
+            "axiom-auth": t("directory.keyFixes.axiomAuth"),
+            "sonderix-core": t("directory.keyFixes.sonderixCore"),
+            "ai-commit": t("directory.keyFixes.aiCommit"),
+            "james-systems": t("directory.keyFixes.jamesSystems"),
+            "james-systems-v2": t("directory.keyFixes.jamesSystemsV2"),
+          },
+          statuses: {
+            activeDev: t("directory.statuses.activeDev"),
+            referenceBuild: t("directory.statuses.referenceBuild"),
+            releasedCli: t("directory.statuses.releasedCli"),
+            archivedLive: t("directory.statuses.archivedLive"),
+            liveSite: t("directory.statuses.liveSite"),
+          },
           domains: {
             "auth-edge": t("directory.domains.authEdge"),
             backend: t("directory.domains.backend"),

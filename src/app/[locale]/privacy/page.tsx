@@ -6,7 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { SectionIndex } from "@/components/ui/section-index";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph } from "@/lib/seo";
+import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
 const PRIVACY_UPDATED_ISO = "2026-12-27";
 
@@ -28,6 +28,7 @@ export const generateMetadata = async ({ params }: PrivacyPageProps): Promise<Me
     description,
     alternates: buildAlternates(locale, "/privacy"),
     openGraph: buildPageOpenGraph(locale, "/privacy", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -50,7 +51,7 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
     <>
       <section className="pt-14 pb-10 sm:pt-16 md:pt-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
-          <DraftReveal immediate distance={8} className="space-y-4">
+          <DraftReveal immediate distance={8} className="min-w-0 space-y-4">
             <SectionIndex
               index={t("privacy.indexNum")}
               label={t("privacy.eyebrow")}
@@ -63,17 +64,17 @@ const PrivacyPage = async ({ params }: PrivacyPageProps) => {
             </p>
           </DraftReveal>
 
-          <figure className="mx-auto w-full max-w-55 rounded-xs border border-rule bg-surface p-2.5 md:mx-0 md:ml-auto md:max-w-65">
-            <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-3">
+          <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
+            <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
               <Image
                 src="/images/plates/security-shield-prism.webp"
                 alt={t("privacy.plateAlt")}
-                width={440}
-                height={330}
+                width={1152}
+                height={864}
                 preload
                 fetchPriority="high"
-                sizes="(max-width: 767px) 220px, 260px"
-                className="h-full w-full object-contain"
+                sizes="(max-width: 767px) 240px, 288px"
+                className="h-full w-full object-cover"
               />
             </div>
           </figure>

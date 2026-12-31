@@ -31,7 +31,7 @@ const NotesHeader = ({
   <section className="pt-14 pb-10 sm:pt-16 md:pt-20">
     <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8 lg:px-16">
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14">
-        <DraftReveal immediate distance={8}>
+        <DraftReveal immediate distance={8} className="min-w-0">
           <SectionIndex
             index={indexNum}
             label={eyebrow}
@@ -41,17 +41,17 @@ const NotesHeader = ({
           />
         </DraftReveal>
 
-        <figure className="mx-auto w-full max-w-60 rounded-xs border border-rule bg-surface p-2.5 md:mx-0 md:ml-auto md:max-w-70">
-          <div className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle p-3">
+        <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
+          <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
             <Image
               src="/images/plates/notes-archival-binder.webp"
               alt={plateAlt}
-              width={480}
-              height={360}
+              width={1152}
+              height={864}
               preload
               fetchPriority="high"
-              sizes="(max-width: 767px) 240px, 280px"
-              className="h-full w-full object-contain"
+              sizes="(max-width: 767px) 240px, 288px"
+              className="h-full w-full object-cover"
             />
           </div>
         </figure>

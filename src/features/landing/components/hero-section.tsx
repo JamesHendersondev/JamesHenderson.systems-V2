@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { CaliperLine, DraftReveal } from "@/components/ui/draft-reveal";
+import { siteConfig } from "@/config/site";
 
 export interface HeroLabels {
   readonly eyebrow: string;
@@ -9,6 +10,7 @@ export interface HeroLabels {
   readonly summary: string;
   readonly primaryCta: string;
   readonly secondaryCta: string;
+  readonly contactCta: string;
   readonly portraitAlt: string;
   readonly portraitName: string;
   readonly portraitLocation: string;
@@ -30,8 +32,8 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
     className="relative flex min-h-[calc(100svh-76px)] flex-col justify-between overflow-x-clip py-10 sm:py-12 lg:py-14"
   >
     <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-5 sm:px-8 lg:px-16">
-      <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-10 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="space-y-6 lg:space-y-7">
+      <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="min-w-0 space-y-6 lg:space-y-7">
           <DraftReveal immediate distance={8}>
             <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
               {labels.eyebrow}
@@ -41,28 +43,39 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
           <DraftReveal immediate delay={0.05} distance={10}>
             <h1
               id="hero-heading"
-              className="text-[clamp(2.35rem,7vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.038em] text-balance text-ink md:text-[clamp(2.5rem,4.5vw,3.5rem)] lg:text-[clamp(3rem,4.7vw,4.35rem)]"
+              className="wrap-break-word text-[clamp(2rem,6.4vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.038em] text-balance text-ink md:text-[clamp(2.1rem,3.9vw,3.25rem)] lg:text-[clamp(2.85rem,4.5vw,4.25rem)]"
             >
               {labels.headline}
             </h1>
           </DraftReveal>
 
           <DraftReveal immediate delay={0.1} distance={10}>
-            <p className="max-w-[44ch] text-[clamp(1.05rem,1.35vw,1.1875rem)] leading-[1.55] text-pretty text-ink-body">
+            <p className="max-w-[46ch] text-[clamp(1.05rem,1.35vw,1.1875rem)] leading-[1.58] text-pretty text-ink-body">
               {labels.summary}
             </p>
           </DraftReveal>
 
           <DraftReveal immediate delay={0.15} distance={10}>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
               <Button asChild size="lg" variant="primary">
-                <a href="#inquiry">{labels.primaryCta}</a>
+                <a
+                  href={siteConfig.links.resumePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="James_Henderson_Resume.pdf"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4" />
+                  <span>{labels.primaryCta}</span>
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href="#work">{labels.secondaryCta}</a>
               </Button>
               <a
-                href="#work"
-                className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-signal-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                href="#inquiry"
+                className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-signal-text transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
               >
-                <span>{labels.secondaryCta}</span>
+                <span>{labels.contactCta}</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform duration-150 ease-draft group-hover:translate-x-0.5"
@@ -72,7 +85,7 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
           </DraftReveal>
         </div>
 
-        <div className="relative mx-auto w-full max-w-85 md:mx-0 md:ml-auto md:max-w-90 lg:max-w-115">
+        <div className="relative mx-auto w-full min-w-0 max-w-85 md:mx-0 md:ml-auto md:max-w-90 lg:max-w-115">
           <CaliperLine
             origin="right"
             className="pointer-events-none absolute -top-px right-full hidden h-px w-[18vw] bg-rule/75 lg:block"
@@ -141,7 +154,7 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
       <span>{labels.availability}</span>
       <a
         href="#work"
-        className="group inline-flex items-center gap-1.5 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        className="group inline-flex min-h-7 items-center gap-1.5 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
         <span>{labels.scrollHint}</span>
         <ArrowDown

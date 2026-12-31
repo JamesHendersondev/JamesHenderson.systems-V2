@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,7 +11,12 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
-import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
+import {
+  buildAlternates,
+  buildPageOpenGraph,
+  buildPageTwitter,
+  buildPersonWebsiteJsonLd,
+} from "@/lib/seo";
 
 interface AboutPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -31,6 +36,7 @@ export const generateMetadata = async ({ params }: AboutPageProps): Promise<Meta
     description,
     alternates: buildAlternates(locale, "/about"),
     openGraph: buildPageOpenGraph(locale, "/about", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -46,7 +52,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
   const linkedinHref = toSafeHref(siteConfig.links.linkedin);
   const siteUrl = getSiteUrl();
 
-  const timeline = (["t1", "t2", "t3", "t4"] as const).map((key) => ({
+  const timeline = (["t1", "t2", "t3", "t4", "t5"] as const).map((key) => ({
     key,
     period: t(`about.timeline.${key}.period`),
     title: t(`about.timeline.${key}.title`),
@@ -84,9 +90,14 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             </p>
             {resumeHref !== null ? (
               <Button asChild size="md" variant="primary">
-                <a href={resumeHref} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={resumeHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="James_Henderson_Resume.pdf"
+                >
+                  <Download aria-hidden="true" className="h-4 w-4" />
                   <span>{t("about.resumeCta")}</span>
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </a>
               </Button>
             ) : null}
@@ -186,13 +197,21 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               {t("about.certificationsHeading")}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              {t("about.certificationsNote")}
+              {t("about.certificationsNote")}{" "}
+              <a
+                href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-signal-text hover:underline"
+              >
+                {t("about.verifyPortalLink")} ↗
+              </a>
             </p>
             <ul className="mt-5 border-y border-rule text-sm">
               {certs.map((cert) => (
                 <li
                   key={cert.key}
-                  className="flex flex-col gap-1 border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-1 border-b border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="font-medium text-ink">{cert.title}</span>
                   <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">

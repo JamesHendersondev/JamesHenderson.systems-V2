@@ -19,7 +19,10 @@ const ColophonDrawer = ({ meta }: ColophonDrawerProps) => {
     <Dialog.Root open={colophonOpen} onOpenChange={setColophonOpen}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(92vw,420px)] flex-col overflow-y-auto border-l border-rule bg-surface p-6">
+        <Dialog.Content
+          data-lenis-prevent
+          className="fixed inset-y-0 right-0 z-50 flex w-[min(92vw,420px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-surface p-6"
+        >
           <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
             <div>
               <Dialog.Title className="text-base font-semibold text-ink">

@@ -6,13 +6,20 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { AboutSummaryStrip } from "@/features/landing/components/about-summary-strip";
 import { ArchitecturePair } from "@/features/landing/components/architecture-pair";
+import { BackgroundPreviewSection } from "@/features/landing/components/background-preview-section";
 import { CapabilitiesMatrix } from "@/features/landing/components/capabilities-matrix";
+import { CareerSnapshotSection } from "@/features/landing/components/career-snapshot-section";
 import { HeroSection } from "@/features/landing/components/hero-section";
 import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { ProcessTimeline } from "@/features/landing/components/process-timeline";
 import { WorkLedgerSection } from "@/features/landing/components/work-ledger-section";
 import { routing } from "@/i18n/routing";
-import { buildAlternates, buildPageOpenGraph, buildPersonWebsiteJsonLd } from "@/lib/seo";
+import {
+  buildAlternates,
+  buildPageOpenGraph,
+  buildPageTwitter,
+  buildPersonWebsiteJsonLd,
+} from "@/lib/seo";
 
 interface HomePageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -32,6 +39,7 @@ export const generateMetadata = async ({ params }: HomePageProps): Promise<Metad
     description,
     alternates: buildAlternates(locale, "/"),
     openGraph: buildPageOpenGraph(locale, "/", title, description),
+    twitter: buildPageTwitter(locale, title, description),
   };
 };
 
@@ -56,12 +64,24 @@ const HomePage = async ({ params }: HomePageProps) => {
           summary: t("hero.summary"),
           primaryCta: t("hero.primaryCta"),
           secondaryCta: t("hero.secondaryCta"),
+          contactCta: t("hero.contactCta"),
           portraitAlt: t("hero.portraitAlt"),
           portraitName: t("hero.portraitName"),
           portraitLocation: t("hero.portraitLocation"),
           availability: t("hero.availability"),
           scrollHint: t("hero.scrollHint"),
         }}
+      />
+
+      <CareerSnapshotSection
+        heading={t("snapshot.heading")}
+        items={[
+          { label: t("snapshot.locationLabel"), value: t("snapshot.locationValue") },
+          { label: t("snapshot.timezoneLabel"), value: t("snapshot.timezoneValue") },
+          { label: t("snapshot.rolesLabel"), value: t("snapshot.rolesValue") },
+          { label: t("snapshot.availabilityLabel"), value: t("snapshot.availabilityValue") },
+          { label: t("snapshot.stackLabel"), value: t("snapshot.stackValue") },
+        ]}
       />
 
       <WorkLedgerSection
@@ -79,6 +99,20 @@ const HomePage = async ({ params }: HomePageProps) => {
           openRowAriaPrefix: t("work.openRowAriaPrefix"),
           footerNote: t("work.footerNote"),
           githubLabel: t("work.githubLabel"),
+          descriptions: {
+            "axiom-auth": t("work.descriptions.axiomAuth"),
+            "sonderix-core": t("work.descriptions.sonderixCore"),
+            "ai-commit": t("work.descriptions.aiCommit"),
+            "james-systems": t("work.descriptions.jamesSystems"),
+            "james-systems-v2": t("work.descriptions.jamesSystemsV2"),
+          },
+          keyFixes: {
+            "axiom-auth": t("work.keyFixes.axiomAuth"),
+            "sonderix-core": t("work.keyFixes.sonderixCore"),
+            "ai-commit": t("work.keyFixes.aiCommit"),
+            "james-systems": t("work.keyFixes.jamesSystems"),
+            "james-systems-v2": t("work.keyFixes.jamesSystemsV2"),
+          },
         }}
       />
 
@@ -100,6 +134,52 @@ const HomePage = async ({ params }: HomePageProps) => {
           fig03Title: t("architecture.fig03Title"),
           fig03Body: t("architecture.fig03Body"),
           fig03Link: t("architecture.fig03Link"),
+        }}
+      />
+
+      <BackgroundPreviewSection
+        labels={{
+          index: t("background.index"),
+          eyebrow: t("background.eyebrow"),
+          title: t("background.title"),
+          subtitle: t("background.subtitle"),
+          experienceLabel: t("background.experienceLabel"),
+          educationLabel: t("background.educationLabel"),
+          readAbout: t("background.readAbout"),
+          experience: [
+            {
+              period: t("background.experience.e1.period"),
+              title: t("background.experience.e1.title"),
+              kind: t("background.experience.e1.kind"),
+              summary: t("background.experience.e1.summary"),
+            },
+            {
+              period: t("background.experience.e2.period"),
+              title: t("background.experience.e2.title"),
+              kind: t("background.experience.e2.kind"),
+              summary: t("background.experience.e2.summary"),
+            },
+            {
+              period: t("background.experience.e3.period"),
+              title: t("background.experience.e3.title"),
+              kind: t("background.experience.e3.kind"),
+              summary: t("background.experience.e3.summary"),
+            },
+          ],
+          education: [
+            {
+              period: t("background.education.ed1.period"),
+              title: t("background.education.ed1.title"),
+              kind: t("background.education.ed1.kind"),
+              summary: t("background.education.ed1.summary"),
+            },
+            {
+              period: t("background.education.ed2.period"),
+              title: t("background.education.ed2.title"),
+              kind: t("background.education.ed2.kind"),
+              summary: t("background.education.ed2.summary"),
+            },
+          ],
         }}
       />
 
@@ -213,6 +293,11 @@ const HomePage = async ({ params }: HomePageProps) => {
           verificationLabel: t("inquiry.verificationLabel"),
           verificationPending: t("inquiry.verificationPending"),
           verificationRequired: t("inquiry.verificationRequired"),
+          verificationVerified: t("inquiry.verificationVerified"),
+          verificationSolving: t("inquiry.verificationSolving"),
+          verificationFailed: t("inquiry.verificationFailed"),
+          verificationReady: t("inquiry.verificationReady"),
+          verificationRetry: t("inquiry.verificationRetry"),
           submit: t("inquiry.submit"),
           submitting: t("inquiry.submitting"),
           successTitle: t("inquiry.successTitle"),

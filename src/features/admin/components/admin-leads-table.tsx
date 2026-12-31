@@ -366,7 +366,10 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
         >
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
-            <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(92vw,600px)] -translate-x-1/2 -translate-y-1/2 rounded-md border border-rule bg-surface p-6 shadow-sm sm:p-7">
+            <Dialog.Content
+              data-lenis-prevent
+              className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(92vw,600px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-md border border-rule bg-surface p-6 shadow-sm sm:p-7"
+            >
               <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

@@ -46,6 +46,9 @@ export interface AdminConsoleLabels {
   readonly leadsLink: string;
   readonly notesLink: string;
   readonly sessionExpires: string;
+  readonly statsLoadError: string;
+  readonly leadsDesc: string;
+  readonly notesDesc: string;
 }
 
 interface AdminConsoleProps {
@@ -103,9 +106,9 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
       }
       setErrorMessage("");
     } catch {
-      setErrorMessage("Could not load summary statistics from database.");
+      setErrorMessage(labels.statsLoadError);
     }
-  }, []);
+  }, [labels.statsLoadError]);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -210,7 +213,7 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
           <div className="flex flex-col justify-between gap-8 border-b border-rule bg-canvas-subtle/60 p-7 sm:p-10 md:border-r md:border-b-0">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2.5 text-ink">
-                <BrandMark className="h-5 w-5" />
+                <BrandMark />
                 <span className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
                   {labels.eyebrow}
                 </span>
@@ -351,9 +354,7 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
           <div className="flex flex-col justify-between gap-4 rounded-sm border border-rule bg-surface p-6">
             <div>
               <h2 className="text-base font-semibold text-ink">{labels.leadsLink}</h2>
-              <p className="mt-1 text-xs text-ink-body">
-                Inspect, reply to, mark read/unread, and delete incoming contact submissions.
-              </p>
+              <p className="mt-1 text-xs text-ink-body">{labels.leadsDesc}</p>
             </div>
             <Button asChild size="md" variant="primary" className="self-start">
               <Link href="/admin/leads">
@@ -366,9 +367,7 @@ const AdminConsole = ({ labels }: AdminConsoleProps) => {
           <div className="flex flex-col justify-between gap-4 rounded-sm border border-rule bg-surface p-6">
             <div>
               <h2 className="text-base font-semibold text-ink">{labels.notesLink}</h2>
-              <p className="mt-1 text-xs text-ink-body">
-                Create, edit, and publish engineering notes directly to the PostgreSQL database.
-              </p>
+              <p className="mt-1 text-xs text-ink-body">{labels.notesDesc}</p>
             </div>
             <Button asChild size="md" variant="outline" className="self-start">
               <Link href="/admin/notes">

@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { BreakableHeading } from "@/components/ui/breakable-heading";
 import { cn } from "@/lib/cn";
 
 interface SectionIndexProps {
   readonly index?: string;
   readonly label: string;
   readonly heading?: string;
+  readonly headingId?: string;
   readonly headingLevel?: "h1" | "h2";
   readonly subtitle?: string;
   readonly aside?: ReactNode;
@@ -15,6 +17,7 @@ const SectionIndex = ({
   index,
   label,
   heading,
+  headingId,
   headingLevel = "h2",
   subtitle,
   aside,
@@ -34,7 +37,11 @@ const SectionIndex = ({
         <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
           {index !== undefined ? `${index} · ${label}` : label}
         </p>
-        {heading !== undefined ? <HeadingTag className={headingClass}>{heading}</HeadingTag> : null}
+        {heading !== undefined ? (
+          <HeadingTag id={headingId} className={headingClass}>
+            <BreakableHeading text={heading} />
+          </HeadingTag>
+        ) : null}
         {subtitle !== undefined ? (
           <p className="max-w-[62ch] text-base leading-[1.62] text-pretty text-ink-body">
             {subtitle}

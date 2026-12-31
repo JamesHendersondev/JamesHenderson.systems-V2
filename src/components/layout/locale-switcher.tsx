@@ -24,7 +24,6 @@ const LocaleSwitcher = ({ ariaLabel, className }: LocaleSwitcherProps) => {
     <button
       type="button"
       onClick={handleSwitch}
-      aria-label={`${ariaLabel} (${nextLocale.toUpperCase()})`}
       className={cn(
         "inline-flex min-h-9 items-center gap-1 rounded-sm border border-rule bg-surface px-2.5 py-1",
         "font-mono text-xs font-medium text-ink-body transition-colors hover:border-ink/40 hover:text-ink",
@@ -37,6 +36,7 @@ const LocaleSwitcher = ({ ariaLabel, className }: LocaleSwitcherProps) => {
         /
       </span>
       <span className={locale === "de" ? "text-ink font-semibold" : "text-ink-muted"}>DE</span>
+      <span className="sr-only">{`, ${ariaLabel} (${nextLocale.toUpperCase()})`}</span>
     </button>
   );
 };

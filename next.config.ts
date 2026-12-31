@@ -1,3 +1,4 @@
+import os from "node:os";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -7,6 +8,19 @@ if (process.env.NODE_ENV === "development") {
 }
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const lanIPv4s = (): string[] => {
+  const ips: string[] = [];
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] ?? []) {
+      if (net.family === "IPv4" && !net.internal && !net.address.startsWith("169.254.")) {
+        ips.push(net.address);
+      }
+    }
+  }
+  return ips;
+};
 
 const STATIC_SECURITY_HEADERS = [
   {
@@ -44,6 +58,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
     optimizePackageImports: ["lucide-react", "motion"],
   },
+  allowedDevOrigins: process.env.NODE_ENV !== "production" ? lanIPv4s() : [],
   headers: async () => [
     {
       source: "/(.*)",

@@ -1,148 +1,224 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK ENTWICKLER · COLOMBO",
-    "headline": "Klare Software von der Oberfläche bis zur Datenbank.",
-    "summary": "TypeScript-Backends, saubere APIs und schnelle Web-Apps — klar und wartbar gebaut.",
-    "primaryCta": "Projekt starten",
+    "eyebrow": "FULL-STACK-WEBENTWICKLER · COLOMBO",
+    "headline": "Durchdachte Software – von der Benutzeroberfläche bis zur Datenbank.",
+    "summary": "Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
+    "primaryCta": "Lebenslauf ansehen",
     "secondaryCta": "Projekte ansehen",
+    "contactCta": "Über eine Stelle sprechen",
     "portraitAlt": "Porträt von James Henderson mit Brille und weißem Hemd",
     "portraitName": "James Henderson",
     "portraitLocation": "Colombo · UTC+05:30",
-    "availability": "Verfügbar für Remote-Rollen & Kundenprojekte",
+    "availability": "Offen für Remote-Vollzeitstellen im Software Engineering (EU/UK-Überschneidung)",
     "scrollHint": "Zu den Projekten scrollen"
+  },
+  "snapshot": {
+    "heading": "Kurzprofil",
+    "locationLabel": "STANDORT",
+    "locationValue": "Colombo, Sri Lanka",
+    "timezoneLabel": "ZEITZONE",
+    "timezoneValue": "UTC+05:30 · EU/UK-Überschneidung",
+    "rolesLabel": "ZIELPOSITIONEN",
+    "rolesValue": "Full-Stack · Backend",
+    "availabilityLabel": "VERFÜGBARKEIT",
+    "availabilityValue": "Remote-Vollzeitstellen",
+    "stackLabel": "HAUPT-STACK",
+    "stackValue": "TypeScript · React · Next.js · Node · PostgreSQL"
   },
   "work": {
     "index": "01",
     "eyebrow": "AUSGEWÄHLTE PROJEKTE",
-    "title": "Offen entwickelt.",
-    "viewAll": "Alle Fallstudien ansehen",
+    "title": "Offen und nachvollziehbar entwickelt.",
+    "viewAll": "Alle Projektberichte ansehen",
     "colNumber": "NR.",
     "colProject": "PROJEKT",
-    "colStack": "FOKUS & STACK",
+    "colStack": "HAUPT-STACK",
     "colTests": "TESTS",
     "colOpen": "ÖFFNEN",
-    "openRowAriaPrefix": "Fallstudie öffnen für",
-    "footerNote": "Quellcode öffentlich auf GitHub | Automatisierte Testzahlen direkt aus den Repositories geprüft",
-    "githubLabel": "github.com/JamesHendersondev"
+    "openRowAriaPrefix": "Projektbericht öffnen für",
+    "footerNote": "Der Quellcode ist öffentlich auf GitHub verfügbar | Testanzahlen wurden direkt in den Testsuiten der Repositories geprüft",
+    "githubLabel": "github.com/JamesHendersondev",
+    "descriptions": {
+      "axiomAuth": "Mandantenfähige Authentifizierungs- und Identitätsplattform mit Edge-Verifizierung, Schlüsselrotation und Audit-Streaming.",
+      "sonderixCore": "Modulare Backend-Plattform für transaktionale Konsistenz, Stripe-Abrechnungsabläufe und Hintergrundverarbeitung.",
+      "aiCommit": "Lokales Entwickler-CLI für KI-gestützte Git-Commit-Workflows mit Secret-Maskierung und Tree-Drift-Schutz.",
+      "jamesSystems": "Zweisprachiges Portfolio V1 als Dual-Worker-Turborepo-Monorepo mit Next.js 16 und Hono v4.",
+      "jamesSystemsV2": "Einheitlicher Next.js-16-Cloudflare-Worker (V2) mit Fail-Closed-Sicherheit, ALTCHA-PoW und PostgreSQL-CMS."
+    },
+    "keyFixes": {
+      "axiomAuth": "Gelöst: Replay-Rennen per atomarem Redis-Lua-GET-AND-DEL + Familien-Widerruf",
+      "sonderixCore": "Gelöst: Cache-Drift nach Commit via Transactional Outbox + idempotentes DEL",
+      "aiCommit": "Gelöst: Secret-Leaks & Index-Drift via 6-Muster-Maskierung + git write-tree",
+      "jamesSystems": "Gelöst: Vertrags-Drift via gemeinsames Zod-Paket & Fail-Closed-PASETO",
+      "jamesSystemsV2": "Gelöst: V1-CORS & Fallback-Lücken via 1 Worker, ALTCHA-Burn & timingSafeEqual"
+    }
   },
   "architecture": {
     "index": "02",
     "eyebrow": "TECHNISCHER ANSATZ",
-    "title": "Wie komplexe Probleme ruhig bleiben.",
-    "subtitle": "Zwei praxiserprobte Muster, sobald Datenintegrität oder Sicherheit zählt.",
+    "title": "Wie komplexe Probleme beherrschbar bleiben.",
+    "subtitle": "Zwei praxiserprobte Ansätze für Situationen, in denen Datenintegrität oder Sicherheit entscheidend sind.",
     "fig02Label": "ABB. 02 — ATOMARES EVENT-RELAY",
-    "fig02SvgTitle": "Diagramm Atomares Event-Relay",
-    "fig02SvgDesc": "Ein Datenbank-Commit schreibt Zustand und Outbox-Eintrag in einer Transaktion; ein idempotenter Worker liefert Nebeneffekte aus.",
-    "fig02Title": "Keine verlorenen Nebeneffekte",
-    "fig02Body": "Zustand und Ereignisabsicht werden in einer Transaktion gespeichert und anschließend asynchron sowie idempotent ausgeliefert.",
+    "fig02SvgTitle": "Diagramm zum atomaren Event-Relay",
+    "fig02SvgDesc": "Ein Datenbank-Commit speichert die Zustandsänderung und den zugehörigen Outbox-Eintrag gemeinsam in einer Transaktion. Anschließend verarbeitet ein idempotenter Worker die Folgeaktionen.",
+    "fig02Title": "Keine verlorenen Folgeaktionen",
+    "fig02Body": "Zustandsänderung und zugehöriges Ereignis werden gemeinsam in einer Datenbanktransaktion gespeichert. Anschließend verarbeitet ein idempotenter Worker das Ereignis asynchron.",
     "fig02Link": "In Sonderix Core ansehen",
     "fig03Label": "ABB. 03 — FAIL-CLOSED-GRENZE",
-    "fig03SvgTitle": "Diagramm Fail-Closed-Grenze",
-    "fig03SvgDesc": "Jede Anfrage durchläuft Zod- und HMAC-Prüfung; fehlende Schlüssel oder ungültige Signaturen werden sofort mit 401 oder 500 abgewiesen.",
-    "fig03Title": "Im Zweifel laut ablehnen",
-    "fig03Body": "Signaturen, Mandantengrenzen und Eingabeschemata werden bei jeder Anfrage geprüft — fehlende Secrets scheitern sofort geschlossen.",
+    "fig03SvgTitle": "Diagramm zur Fail-Closed-Grenze",
+    "fig03SvgDesc": "Jede eingehende Anfrage wird mit Zod validiert und per HMAC geprüft. Fehlende Schlüssel oder ungültige Signaturen führen dazu, dass die Anfrage sofort mit HTTP 401 oder 500 abgewiesen wird.",
+    "fig03Title": "Im Zweifel konsequent ablehnen",
+    "fig03Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
     "fig03Link": "In Axiom Auth ansehen"
   },
-  "process": {
+  "background": {
     "index": "03",
-    "eyebrow": "ABLÄUFE",
-    "title": "Planbar vom Briefing bis zur Übergabe.",
-    "subtitle": "Klare schriftliche Prüfpunkte vor jedem Merge, Deployment oder Rechnungsschritt.",
-    "footerNote": "Start mit kurzer schriftlicher Beschreibung oder 20-Minuten-Gespräch — Antwort meist innerhalb eines Werktags.",
-    "cta": "Vollständigen Ablauf lesen",
+    "eyebrow": "ERFAHRUNG & QUALIFIKATION",
+    "title": "Eigenständiger Weg, belegt durch echte Systeme.",
+    "subtitle": "Praktische Systementwicklung kombiniert mit verifizierten Grundlagenzertifikaten.",
+    "experienceLabel": "ERFAHRUNG",
+    "educationLabel": "AUSBILDUNG & ZERTIFIKATE",
+    "readAbout": "Vollständiges Profil & Zertifikats-IDs",
+    "experience": {
+      "e1": {
+        "period": "2025–2026",
+        "title": "Selbstständiger Full-Stack- & Backend-Entwickler",
+        "kind": "ÖFFENTLICHE REPOSITORIES & EIGENPROJEKTE",
+        "summary": "Aufbau und Tests öffentlicher TypeScript-Systeme: Sonderix Core (Jul 2025–Jan 2026), Axiom Auth (Jan–Apr 2026), ai-commit v4 & JamesHenderson.systems V1/V2 (Nov–Dez 2026)."
+      },
+      "e2": {
+        "period": "Mitte 2022–2024",
+        "title": "Full-Stack-Basis & Öffentliches Debugging",
+        "kind": "EIGENSTUDIUM & FEHLERANALYSE",
+        "summary": "Einstieg in die Full-Stack-Webentwicklung Mitte 2022 und Übergang zu täglicher Entwicklung mit TypeScript, React, Next.js, Docker und PostgreSQL — inklusive öffentlicher Analyse von Netzwerk- und SSR/CSR-Problemen auf GitHub."
+      },
+      "e3": {
+        "period": "2021–Jan. 2022",
+        "title": "Freiberuflicher Motion-Graphics-Designer",
+        "kind": "KOMMERZIELLE UMSETZUNG",
+        "summary": "Selbst erlerntes Adobe After Effects für individuelle Video-Intros für Online-Kunden — frühe Praxiserfahrung mit Terminen, Abstimmungen und verlässlicher Lieferung."
+      }
+    },
+    "education": {
+      "ed1": {
+        "period": "Mai–Jul 2023",
+        "title": "University of Moratuwa (Open Learning)",
+        "kind": "6 VERIFIZIERTE ZERTIFIKATE",
+        "summary": "Strukturierte Kurse zu Full-Stack-Webprogrammierung (Server-Side & Front-End), Python, Webdesign sowie Professional Practice & Capstone."
+      },
+      "ed2": {
+        "period": "Laufend",
+        "title": "Eigenständiges Systemstudium",
+        "kind": "RFC-SPEZIFIKATIONEN & LAUFZEIT-INTERNA",
+        "summary": "Vertieftes Studium offizieller Laufzeitdokumentation, Sicherheitsstandards (PASETO, RFC 9449 DPoP, RFC 9457), PostgreSQL-Transaktionen und Teststrategien."
+      }
+    }
+  },
+  "process": {
+    "index": "04",
+    "eyebrow": "ARBEITSWEISE",
+    "title": "Strukturiert von der Spezifikation bis zum Betrieb.",
+    "subtitle": "Kleine, dokumentierte und geprüfte Entwicklungsschritte für ruhige Zusammenarbeit im Team.",
+    "footerNote": "Interesse an einem Pilotprojekt oder einer freiberuflichen Zusammenarbeit? Details dazu finden Sie auf der Ablauf-Seite.",
+    "cta": "Projektablauf ansehen",
     "steps": {
       "s01": {
         "num": "01",
-        "title": "Umfang & Risiken",
-        "desc": "Schriftliche Spezifikation mit Zielen, Randfällen und Ergebnissen vor der ersten Zeile Code."
+        "title": "Spezifikation & Risiken",
+        "desc": "Ziele, Fehlerfälle und Nicht-Ziele frühzeitig festhalten, damit Abwägungen vor dem ersten Commit klar sind."
       },
       "s02": {
         "num": "02",
         "title": "Architektur",
-        "desc": "Datenbankschemas, API-Verträge, Sicherheitsheader und eine private Staging-Vorschau."
+        "desc": "Relationale Schemata, typisierte API-Verträge und Fail-Closed-Sicherheitsgrenzen sauber entwerfen."
       },
       "s03": {
         "num": "03",
-        "title": "Umsetzung & Tests",
-        "desc": "Kleine geprüfte Schritte, abgesichert durch Unit-, Integrations- und Browsertests."
+        "title": "Umsetzung & Prüfung",
+        "desc": "Kleine PRs mit strikter Typprüfung, Linting, Secret-Scans sowie Unit-, Integrations- und E2E-Tests."
       },
       "s04": {
         "num": "04",
-        "title": "Start & Übergabe",
-        "desc": "Geprüfte Backups, klare Dokumentation und vollständige Rechteübergabe an Ihr Team."
+        "title": "Betrieb & Dokumentation",
+        "desc": "Deployments mit Health-Checks, strukturierten Logs ohne Secrets, Backup-Tests und klarer Dokumentation."
       }
     }
   },
   "capabilities": {
-    "index": "04",
-    "eyebrow": "LEISTUNGEN",
-    "title": "Was ich für Ihr Team umsetze.",
-    "caption": "Zudem erfahren mit Hono, Prisma, Stripe-Webhooks und Linux-CI-Automatisierung.",
+    "index": "05",
+    "eyebrow": "SCHWERPUNKTE",
+    "title": "Bereiche, in denen ich sofort beitragen kann.",
+    "caption": "Außerdem vertraut mit Hono, Prisma, Stripe-Webhooks, OpenTelemetry und Linux-CI-Automatisierung.",
     "columns": {
       "c01": {
         "num": "01",
-        "title": "Web-Oberflächen",
-        "body": "Marketing-Plattformen, SaaS-Dashboards, Admin-Portale und zweisprachige Oberflächen mit Fokus auf Barrierefreiheit und Tempo.",
+        "title": "Webanwendungen",
+        "body": "Barrierefreie React- und Next.js-Oberflächen, mehrsprachige Anwendungen, Dashboards und interne Werkzeuge mit verlässlicher Performance.",
         "stack": "Next.js · React · TypeScript · Tailwind"
       },
       "c02": {
         "num": "02",
-        "title": "APIs & Daten",
-        "body": "Typisierte Backend-Dienste, Authentifizierung, Zahlungs-Webhooks, Hintergrund-Queues und relationale Datenmodelle.",
+        "title": "Backend-APIs & Daten",
+        "body": "Typsichere Backend-Dienste, Authentifizierung, Zahlungs-Webhooks, Transactional Outbox, Queues und relationale Datenbankschemata.",
         "stack": "Node.js · PostgreSQL · Drizzle · Redis"
       },
       "c03": {
         "num": "03",
-        "title": "Zuverlässigkeit",
-        "body": "Automatisierte Testsuiten, strikte CSP- und Sicherheitsheader, Secret-Scans und wartbare Übergabedokumentation.",
+        "title": "Sicherheit & Zuverlässigkeit",
+        "body": "Fail-Closed-Authentifizierung, strenge Nonce-CSP, automatisierte Tests, Secret-Scans und klare Betriebshandbücher.",
         "stack": "Vitest · Playwright · Cloudflare · CI"
       }
     }
   },
   "aboutStrip": {
-    "index": "05",
-    "eyebrow": "ARBEITSWEISE",
-    "title": "Ruhige Problemlösung, klar dokumentiert.",
-    "copy": "Ich bin ein eigenständig arbeitender Full-Stack-Entwickler mit Fokus auf vorhersehbare TypeScript-Architekturen und relationale Datenintegrität. Ich arbeite asynchron mit Gründerteams und Produktabteilungen — Abwägungen erkläre ich sachlich und liefere Code, den Teams gern pflegen.",
+    "index": "06",
+    "eyebrow": "ARBEITSSTIL",
+    "title": "Sorgfältige Problemlösung, klar dokumentiert.",
+    "copy": "Ich bin Full-Stack-Webentwickler mit Fokus auf TypeScript, React, Next.js, Node.js und PostgreSQL. Ich entwickle saubere Webanwendungen, behebe knifflige API- und Authentifizierungsfehler und liefere gut getesteten Code mit direkter Kommunikation.",
     "baseLabel": "STANDORT",
     "baseValue": "Colombo, Sri Lanka",
     "timezoneLabel": "ZEITZONE",
-    "timezoneValue": "UTC+05:30 (EU/UK-Überlappung)",
-    "workLabel": "MODELL",
-    "workValue": "Remote weltweit",
+    "timezoneValue": "UTC+05:30 (EU/UK-Überschneidung)",
+    "workLabel": "ANSTELLUNGSART",
+    "workValue": "Remote-Vollzeit bevorzugt",
     "readBio": "Vollständiges Profil lesen",
     "resumeCta": "Lebenslauf laden (PDF)"
   },
   "inquiry": {
-    "index": "06",
+    "index": "07",
     "eyebrow": "KONTAKT",
-    "title": "Erzählen Sie mir, was Sie planen.",
-    "note": "Schicken Sie eine kurze Projektnotiz, Rollendetails oder eine technische Frage. Kein Newsletter, kein Verkaufsgespräch.",
+    "title": "Stelle zu besetzen oder eine Frage? Melden Sie sich.",
+    "note": "Teilen Sie kurz Details zu einer offenen Stelle, dem Teamkontext oder einer technischen Frage. Kein Newsletter, keine automatisierten Serienmails.",
     "emailLabel": "E-MAIL",
     "copyEmail": "Kopieren",
     "emailCopied": "Kopiert",
-    "copyFailed": "Fehler",
+    "copyFailed": "Kopieren fehlgeschlagen",
     "availabilityLabel": "VERFÜGBARKEIT",
-    "availabilityValue": "Offen für Freelance & Remote-Rollen",
+    "availabilityValue": "Offen für Remote-Vollzeitstellen",
     "responseLabel": "ANTWORTZEIT",
     "responseValue": "Innerhalb eines Werktags",
     "nameLabel": "Name oder Unternehmen",
     "namePlaceholder": "Anna Müller oder Nordfeld GmbH",
     "emailFieldLabel": "E-Mail-Adresse",
     "emailPlaceholder": "sie@unternehmen.de",
-    "messageLabel": "Projekt- oder Rollenübersicht",
-    "messagePlaceholder": "Beschreiben Sie kurz Ziel, Zeitrahmen oder offene technische Fragen.",
+    "messageLabel": "Stellendetails oder Nachricht",
+    "messagePlaceholder": "Beschreiben Sie kurz den Rollenkontext, das Team oder Ihre Frage.",
     "honeypotLabel": "Website",
     "verificationLabel": "Menschliche Prüfung",
-    "verificationPending": "Geschützt durch selbst gehostete Proof-of-Work-Prüfung.",
-    "verificationRequired": "Die Prüfung ist vorübergehend nicht verfügbar. Bitte schreiben Sie direkt an jameshendersondev@gmail.com.",
+    "verificationPending": "Geschützt durch eine selbst betriebene Proof-of-Work-Prüfung.",
+    "verificationRequired": "Die Prüfung ist vorübergehend nicht verfügbar. Bitte schreiben Sie direkt an contact@jameshendersondev.com.",
     "submit": "Nachricht senden",
     "submitting": "Wird gesendet…",
     "successTitle": "Nachricht eingegangen",
-    "successBody": "Vielen Dank — Ihre Anfrage wurde gespeichert; Sie erhalten innerhalb eines Werktags Antwort.",
-    "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie direkt per E-Mail oder versuchen Sie es später erneut.",
-    "errorNetwork": "Zeitüberschreitung beim Verbindungsaufbau. Bitte erneut versuchen oder direkt per E-Mail schreiben.",
-    "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort · Automatische Löschung nach 90 Tagen.",
-    "privacyLink": "Datenschutzhinweis lesen"
+    "successBody": "Vielen Dank! Ihre Nachricht ist eingegangen. Ich melde mich innerhalb eines Werktags bei Ihnen.",
+    "errorGeneric": "Ihre Nachricht konnte gerade nicht gesendet werden. Schreiben Sie mir direkt per E-Mail oder versuchen Sie es später erneut.",
+    "errorNetwork": "Die Verbindung zum Server hat zu lange gedauert. Bitte versuchen Sie es erneut oder schreiben Sie mir direkt eine E-Mail.",
+    "privacyPrefix": "Keine Tracking-Cookies · Direkte Antwort von mir · Automatische Löschung nach 90 Tagen.",
+    "privacyLink": "Datenschutzhinweis lesen",
+    "verificationVerified": "Verifiziert (Proof-of-Work)",
+    "verificationSolving": "Menschliche Sitzung wird geprüft…",
+    "verificationFailed": "Nicht verfügbar — bitte mailen",
+    "verificationReady": "Automatische Prüfung",
+    "verificationRetry": "Erneut"
   }
 }

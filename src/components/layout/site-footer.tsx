@@ -15,7 +15,11 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
   const { setCommandOpen, setColophonOpen } = useShellOverlays();
 
   const externalLinks = [
-    { href: toSafeHref(siteConfig.links.resumePdf), label: t("footer.resume") },
+    {
+      href: toSafeHref(siteConfig.links.resumePdf),
+      label: t("footer.resume"),
+      download: "James_Henderson_Resume.pdf",
+    },
     { href: toSafeHref(siteConfig.links.github), label: t("footer.github") },
     {
       href: toSafeHref(siteConfig.links.linkedin),
@@ -32,9 +36,12 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
 
         <nav
           aria-label={t("footer.label")}
-          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-body"
+          className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-ink-body"
         >
-          <Link href="/process" className="transition-colors hover:text-ink">
+          <Link
+            href="/process"
+            className="inline-flex min-h-7 items-center transition-colors hover:text-ink"
+          >
             {t("footer.process")}
           </Link>
           {externalLinks.map((item) =>
@@ -44,16 +51,23 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-ink"
+                {...("download" in item && item.download ? { download: item.download } : {})}
+                className="inline-flex min-h-7 items-center transition-colors hover:text-ink"
               >
                 {item.label} ↗
               </a>
             ) : null,
           )}
-          <Link href="/privacy" className="transition-colors hover:text-ink">
+          <Link
+            href="/privacy"
+            className="inline-flex min-h-7 items-center transition-colors hover:text-ink"
+          >
             {t("footer.privacy")}
           </Link>
-          <Link href="/imprint" className="transition-colors hover:text-ink">
+          <Link
+            href="/imprint"
+            className="inline-flex min-h-7 items-center transition-colors hover:text-ink"
+          >
             {t("footer.imprint")}
           </Link>
         </nav>
@@ -62,14 +76,14 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="rounded-xs transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="inline-flex min-h-7 items-center rounded-xs transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             {t("footer.commandIndex")}
           </button>
           <button
             type="button"
             onClick={() => setColophonOpen(true)}
-            className="rounded-xs transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="inline-flex min-h-7 items-center rounded-xs transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             {t("footer.colophon")}
           </button>
