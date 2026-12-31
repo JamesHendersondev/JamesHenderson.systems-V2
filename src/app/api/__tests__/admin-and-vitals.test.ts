@@ -68,7 +68,7 @@ describe("/api/admin/auth", () => {
     vi.stubEnv("ADMIN_SESSION_SECRET", "");
     resetServerEnvCache();
 
-    const res = authGet(new Request("https://example.invalid/api/admin/auth"));
+    const res = await authGet(new Request("https://example.invalid/api/admin/auth"));
     expect(res.status).toBe(500);
 
     const postRes = await authPost(
@@ -127,9 +127,10 @@ describe("/api/admin/auth", () => {
     );
     expect(lockRes.status).toBe(429);
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      Response.json([{ result: 1 }, { result: 1 }, { result: 900 }]),
-    );
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json([{ result: 1 }, { result: 1 }, { result: 900 }]))
+      .mockResolvedValueOnce(Response.json([{ result: "OK" }]));
+
     const okRes = await authPost(
       new Request("https://example.invalid/api/admin/auth", {
         method: "POST",
@@ -143,7 +144,7 @@ describe("/api/admin/auth", () => {
     expect(okRes.status).toBe(200);
     expect(okRes.headers.get("set-cookie")).toContain(`${SESSION_COOKIE_NAME}=`);
 
-    const logoutRes = authDelete(
+    const logoutRes = await authDelete(
       new Request("https://example.invalid/api/admin/auth", {
         method: "DELETE",
         headers: { origin: "https://example.invalid" },
@@ -186,7 +187,13 @@ describe("/api/vitals", () => {
       new Request("https://example.invalid/api/vitals", {
         method: "POST",
         headers: { origin: "https://evil.example" },
-        body: JSON.stringify({ id: "v1", name: "LCP", value: 900, rating: "good", path: "/" }),
+        body: JSON.stringify({
+          id: "v1",
+          name: "LCP",
+          value: 900,
+          rating: "good",
+          path: "/",
+        }),
       }),
     );
     expect(crossOrigin.status).toBe(403);

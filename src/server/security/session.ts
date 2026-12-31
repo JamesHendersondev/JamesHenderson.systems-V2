@@ -2,6 +2,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { getServerEnv } from "@/server/env";
 import { AppError } from "@/server/errors";
+import { resolveUpstashCredentials } from "@/server/security/rate-limiter";
 
 export const SESSION_COOKIE_NAME = "__Host-operator_session";
 export const SESSION_TTL_SECONDS = 24 * 60 * 60;
@@ -127,6 +128,61 @@ export const verifySessionToken = (
     return null;
   }
   return parsed.data;
+};
+
+export const activateSessionJti = async (
+  jti: string,
+  ttlSeconds = SESSION_TTL_SECONDS,
+): Promise<void> => {
+  const { url, token } = resolveUpstashCredentials();
+  await fetch(`${url}/pipeline`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify([["SET", `session:active:${jti}`, "1", "EX", String(ttlSeconds)]]),
+    signal: AbortSignal.timeout(3000),
+  });
+};
+
+export const isSessionJtiActive = async (jti: string): Promise<boolean> => {
+  try {
+    const { url, token } = resolveUpstashCredentials();
+    const res = await fetch(`${url}/pipeline`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify([["GET", `session:active:${jti}`]]),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) {
+      return false;
+    }
+    const data = (await res.json()) as readonly [{ readonly result?: unknown }];
+    return data[0]?.result === "1";
+  } catch {
+    return false;
+  }
+};
+
+export const revokeSessionJti = async (jti: string): Promise<void> => {
+  try {
+    const { url, token } = resolveUpstashCredentials();
+    await fetch(`${url}/pipeline`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify([["DEL", `session:active:${jti}`]]),
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch {
+    // Best-effort cleanup on logout; token exp expires in 24h regardless
+  }
 };
 
 export const readSessionCookie = (cookieHeader: string | null): string | null => {

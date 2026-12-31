@@ -20,8 +20,16 @@ const scheduleBackgroundTask = async (task: Promise<unknown>): Promise<void> => 
   try {
     const { ctx } = await getCloudflareContext({ async: true });
     ctx.waitUntil(task);
-  } catch {
-    void task;
+  } catch (error) {
+    logger.warn(
+      { err: error },
+      "Cloudflare execution context unavailable for waitUntil; awaiting background task inline",
+    );
+    try {
+      await task;
+    } catch (innerError) {
+      logger.error({ err: innerError }, "Inline background task execution failed");
+    }
   }
 };
 

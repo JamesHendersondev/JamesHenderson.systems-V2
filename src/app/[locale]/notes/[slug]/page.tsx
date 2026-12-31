@@ -14,7 +14,6 @@ import { TufteEssay } from "@/features/notes/components/tufte-essay";
 import { routing } from "@/i18n/routing";
 import {
   buildAlternates,
-  buildBreadcrumbJsonLd,
   buildLocalizedPath,
   buildPageOpenGraph,
   buildPageTwitter,
@@ -125,37 +124,22 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
   const sidenote = locale === "de" ? note.sidenoteDe : note.sidenoteEn;
   const codeLang = toCodeLang(note.codeLang);
   const siteUrl = getSiteUrl();
-  const origin = siteUrl?.origin ?? "https://jameshendersondev.com";
-
-  const breadcrumbs = buildBreadcrumbJsonLd([
-    {
-      name: locale === "de" ? "Startseite" : "Home",
-      item: `${origin}${buildLocalizedPath(locale, "/")}`,
-    },
-    {
-      name: locale === "de" ? "Notizen" : "Notes",
-      item: `${origin}${buildLocalizedPath(locale, "/notes")}`,
-    },
-    {
-      name: title,
-      item: `${origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
-    },
-  ]);
 
   return (
     <>
-      <JsonLd
-        data={buildTechArticleJsonLd({
-          origin,
-          url: `${origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
-          title,
-          summary,
-          publishedAt: note.publishedAt,
-          updatedAt: note.updatedAt.toISOString(),
-          locale,
-        })}
-      />
-      <JsonLd data={breadcrumbs} />
+      {siteUrl !== null ? (
+        <JsonLd
+          data={buildTechArticleJsonLd({
+            origin: siteUrl.origin,
+            url: `${siteUrl.origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
+            title,
+            summary,
+            publishedAt: note.publishedAt,
+            updatedAt: note.updatedAt.toISOString(),
+            locale,
+          })}
+        />
+      ) : null}
 
       <MonographHeader
         backLabel={t("essay.backToNotes")}

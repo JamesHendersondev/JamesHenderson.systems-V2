@@ -7,10 +7,6 @@ import {
   buildTechArticleJsonLd,
 } from "@/lib/seo";
 
-vi.mock("next/server", () => ({
-  connection: async () => Promise.resolve(),
-}));
-
 afterEach(() => {
   vi.unstubAllEnvs();
 });
@@ -41,20 +37,36 @@ describe("sitemap & JSON-LD graph integrity", () => {
     const personWebsite = buildPersonWebsiteJsonLd(origin);
     const [person, website] = personWebsite["@graph"];
 
+    expect(person).toBeDefined();
+    expect(website).toBeDefined();
+    if (person === undefined || website === undefined) {
+      return;
+    }
+
     expect(person["@id"]).toBe(`${origin}/#person`);
     expect(person.knowsLanguage).toEqual(["en", "de"]);
     expect(person.image).toContain("james.webp");
     expect(website.publisher["@id"]).toBe(`${origin}/#person`);
 
-    const creativeWork = buildCreativeWorkJsonLd({
+    const creativeWorkWithYear = buildCreativeWorkJsonLd({
+      origin,
+      url: `${origin}/work/axiom-auth`,
+      title: "Axiom Auth",
+      summary: "Edge identity platform",
+      repoUrl: "https://github.com/JamesHendersondev/axiom-auth",
+      year: "2026",
+    });
+    expect(creativeWorkWithYear.author["@id"]).toBe(`${origin}/#person`);
+    expect(creativeWorkWithYear.dateCreated).toBe("2026-01-01");
+
+    const creativeWorkWithoutYear = buildCreativeWorkJsonLd({
       origin,
       url: `${origin}/work/axiom-auth`,
       title: "Axiom Auth",
       summary: "Edge identity platform",
       repoUrl: "https://github.com/JamesHendersondev/axiom-auth",
     });
-    expect(creativeWork.author["@id"]).toBe(`${origin}/#person`);
-    expect("datePublished" in creativeWork).toBe(false);
+    expect("dateCreated" in creativeWorkWithoutYear).toBe(false);
 
     const article = buildTechArticleJsonLd({
       origin,

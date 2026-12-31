@@ -5,10 +5,13 @@ import { extractClientIp, hashClientSubnet } from "@/server/security/ip-hash";
 import { verifySameOrigin } from "@/server/security/origin-guard";
 import { checkRateLimit } from "@/server/security/rate-limiter";
 import {
+  activateSessionJti,
   buildSessionClearCookie,
   buildSessionSetCookie,
+  isSessionJtiActive,
   readSessionCookie,
   resolveAuthSecrets,
+  revokeSessionJti,
   signSessionToken,
   verifyPasskey,
   verifySessionToken,
@@ -22,7 +25,7 @@ const LoginPayloadSchema = z.object({
   passkey: z.string().min(1, "Passkey is required.").max(256, "Passkey is too long."),
 });
 
-export const GET = (request: Request): Response => {
+export const GET = async (request: Request): Promise<Response> => {
   try {
     const { sessionSecret } = resolveAuthSecrets();
     const token = readSessionCookie(request.headers.get("cookie"));
@@ -33,6 +36,15 @@ export const GET = (request: Request): Response => {
         status: 401,
         code: "UNAUTHORIZED",
         publicDetail: "Authentication required.",
+      });
+    }
+
+    const isActive = await isSessionJtiActive(session.jti);
+    if (!isActive) {
+      throw new AppError("Revoked operator session", {
+        status: 401,
+        code: "UNAUTHORIZED",
+        publicDetail: "Session has been revoked.",
       });
     }
 
@@ -108,6 +120,8 @@ export const POST = async (request: Request): Promise<Response> => {
     }
 
     const { token, session } = signSessionToken(sessionSecret);
+    await activateSessionJti(session.jti);
+
     return Response.json(
       {
         authenticated: true,
@@ -126,9 +140,16 @@ export const POST = async (request: Request): Promise<Response> => {
   }
 };
 
-export const DELETE = (request: Request): Response => {
+export const DELETE = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
+    const { sessionSecret } = resolveAuthSecrets();
+    const token = readSessionCookie(request.headers.get("cookie"));
+    const session = verifySessionToken(token, sessionSecret);
+    if (session !== null) {
+      await revokeSessionJti(session.jti);
+    }
+
     return Response.json(
       { authenticated: false },
       {
