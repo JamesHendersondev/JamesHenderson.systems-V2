@@ -30,6 +30,9 @@ export const buildAlternates = (locale: AppLocale, routePath: string): Metadata[
       de: deUrl,
       "x-default": enUrl,
     },
+    types: {
+      "application/rss+xml": `${origin}/feed.xml`,
+    },
   };
 };
 

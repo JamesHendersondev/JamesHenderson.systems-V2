@@ -14,6 +14,7 @@ import { TufteEssay } from "@/features/notes/components/tufte-essay";
 import { routing } from "@/i18n/routing";
 import {
   buildAlternates,
+  buildBreadcrumbJsonLd,
   buildLocalizedPath,
   buildPageOpenGraph,
   buildPageTwitter,
@@ -72,7 +73,10 @@ export const generateMetadata = async ({ params }: NoteEssayPageProps): Promise<
     title,
     description,
     alternates: buildAlternates(locale, route),
-    openGraph: buildPageOpenGraph(locale, route, title, description, "article"),
+    openGraph: buildPageOpenGraph(locale, route, title, description, "article", {
+      publishedTime: note.publishedAt,
+      modifiedTime: note.updatedAt.toISOString(),
+    }),
     twitter: buildPageTwitter(locale, title, description),
   };
 };
@@ -124,22 +128,37 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
   const sidenote = locale === "de" ? note.sidenoteDe : note.sidenoteEn;
   const codeLang = toCodeLang(note.codeLang);
   const siteUrl = getSiteUrl();
+  const origin = siteUrl?.origin ?? "https://jameshendersondev.com";
+
+  const breadcrumbs = buildBreadcrumbJsonLd([
+    {
+      name: locale === "de" ? "Startseite" : "Home",
+      item: `${origin}${buildLocalizedPath(locale, "/")}`,
+    },
+    {
+      name: locale === "de" ? "Notizen" : "Notes",
+      item: `${origin}${buildLocalizedPath(locale, "/notes")}`,
+    },
+    {
+      name: title,
+      item: `${origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
+    },
+  ]);
 
   return (
     <>
-      {siteUrl !== null ? (
-        <JsonLd
-          data={buildTechArticleJsonLd({
-            origin: siteUrl.origin,
-            url: `${siteUrl.origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
-            title,
-            summary,
-            publishedAt: note.publishedAt,
-            updatedAt: note.updatedAt.toISOString(),
-            locale,
-          })}
-        />
-      ) : null}
+      <JsonLd
+        data={buildTechArticleJsonLd({
+          origin,
+          url: `${origin}${buildLocalizedPath(locale, `/notes/${note.slug}`)}`,
+          title,
+          summary,
+          publishedAt: note.publishedAt,
+          updatedAt: note.updatedAt.toISOString(),
+          locale,
+        })}
+      />
+      <JsonLd data={breadcrumbs} />
 
       <MonographHeader
         backLabel={t("essay.backToNotes")}
