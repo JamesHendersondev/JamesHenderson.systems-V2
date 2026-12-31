@@ -35,8 +35,7 @@ export const GET = async (): Promise<Response> => {
   const notesLines =
     publishedNotes.length > 0
       ? publishedNotes.map((n) => `- [${n.titleEn}](${origin}/notes/${n.slug})`).join("\n")
-      : // biome-ignore lint/suspicious/noTemplateCurlyInString: it's okay for here bvz we replace it
-        "- [Research Notes Index](${origin}/notes): Technical implementation logs covering distributed systems and security";
+      : `- [Research Notes Index](${origin}/notes): Technical implementation logs covering distributed systems and security`;
 
   const content = [
     `# ${siteConfig.name}`,
@@ -46,7 +45,7 @@ export const GET = async (): Promise<Response> => {
     "## Profile",
     `- Role: ${siteConfig.role}`,
     `- Location: ${siteConfig.location} (${siteConfig.timezoneDisplay}, reliable EU/UK afternoon overlap)`,
-    `- Availability: Open to full-time remote engineering roles worldwide`,
+    "- Availability: Open to full-time remote engineering roles worldwide",
     `- Contact: ${siteConfig.email}`,
     `- Public Profiles: ${siteConfig.links.github} · ${siteConfig.links.linkedin}`,
     "",

@@ -144,6 +144,7 @@ describe("/api/admin/auth", () => {
     expect(okRes.status).toBe(200);
     expect(okRes.headers.get("set-cookie")).toContain(`${SESSION_COOKIE_NAME}=`);
 
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json([{ result: 1 }]));
     const logoutRes = await authDelete(
       new Request("https://example.invalid/api/admin/auth", {
         method: "DELETE",
@@ -156,12 +157,23 @@ describe("/api/admin/auth", () => {
 });
 
 describe("/api/admin/leads", () => {
-  it("returns 401 before touching DB and strips ipHash when authorized", async () => {
+  it("returns 401 for missing or revoked jti before touching DB, and strips ipHash when active", async () => {
     const unauthRes = await leadsGet(new Request("https://example.invalid/api/admin/leads"));
     expect(unauthRes.status).toBe(401);
     expect(createDbClientMock).not.toHaveBeenCalled();
 
     const { token } = signSessionToken(TEST_SECRET);
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json([{ result: null }]));
+    const revokedRes = await leadsGet(
+      new Request("https://example.invalid/api/admin/leads", {
+        headers: { cookie: `${SESSION_COOKIE_NAME}=${token}` },
+      }),
+    );
+    expect(revokedRes.status).toBe(401);
+    expect(createDbClientMock).not.toHaveBeenCalled();
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json([{ result: "1" }]));
     const okRes = await leadsGet(
       new Request("https://example.invalid/api/admin/leads", {
         headers: { cookie: `${SESSION_COOKIE_NAME}=${token}` },
