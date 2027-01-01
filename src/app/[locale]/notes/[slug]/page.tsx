@@ -100,7 +100,7 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
           <p className="font-mono text-xs text-ink-muted">503</p>
-          <h1 className="mt-2 text-2xl font-semibold text-ink">
+          <h1 className="mt-2 text-2xl font-medium text-ink">
             {locale === "de"
               ? "Notiz vorübergehend nicht verfügbar"
               : "Note temporarily unavailable"}
@@ -165,6 +165,7 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
         printLabel={t("essay.printNote")}
         seriesLabel={`${t("essay.seriesPrefix")} · ${topicLabel}`}
         title={title}
+        summary={summary}
         publishedAt={note.publishedAt}
         readTimeLabel={`${note.readTimeMinutes} ${t("essay.minReadSuffix")}`}
       />
