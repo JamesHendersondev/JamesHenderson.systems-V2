@@ -5,24 +5,23 @@ import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
-    "transition-colors duration-150 ease-draft",
+    "pressable inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
     "disabled:pointer-events-none disabled:opacity-50",
-    "rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
+    "rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
   ],
   {
     variants: {
       variant: {
-        primary: "bg-ink text-canvas hover:bg-ink/90 border border-ink",
+        primary: "border border-ink bg-ink text-canvas hover:bg-ink/90",
         outline:
-          "border border-rule bg-surface text-ink hover:bg-canvas-subtle hover:border-ink/40",
-        ghost: "text-ink-body hover:bg-canvas-subtle hover:text-ink border border-transparent",
-        link: "text-signal-text underline-offset-4 hover:underline p-0 h-auto border-0",
+          "border border-rule bg-surface text-ink hover:border-ink/40 hover:bg-canvas-subtle",
+        ghost: "border border-transparent text-ink-body hover:bg-canvas-subtle hover:text-ink",
+        link: "h-auto border-0 p-0 text-signal-text underline-offset-4 hover:underline",
       },
       size: {
-        sm: "px-3 py-1.5 text-sm min-h-9",
-        md: "px-4 py-2 text-sm min-h-10",
-        lg: "px-5 py-2.5 text-sm min-h-11",
+        sm: "min-h-8.5 px-3.5 py-1.5 text-sm",
+        md: "min-h-10 px-5 py-2 text-sm",
+        lg: "min-h-11 px-6 py-2.5 text-sm",
         icon: "h-9 w-9 p-0",
       },
     },

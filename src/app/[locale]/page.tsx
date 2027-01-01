@@ -4,11 +4,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getSiteUrl, siteConfig } from "@/config/site";
-import { AboutSummaryStrip } from "@/features/landing/components/about-summary-strip";
 import { ArchitecturePair } from "@/features/landing/components/architecture-pair";
 import { BackgroundPreviewSection } from "@/features/landing/components/background-preview-section";
 import { CapabilitiesMatrix } from "@/features/landing/components/capabilities-matrix";
-import { CareerSnapshotSection } from "@/features/landing/components/career-snapshot-section";
 import { HeroSection } from "@/features/landing/components/hero-section";
 import { InquirySheet } from "@/features/landing/components/inquiry-sheet";
 import { ProcessTimeline } from "@/features/landing/components/process-timeline";
@@ -71,26 +69,6 @@ const HomePage = async ({ params }: HomePageProps) => {
           availability: t("hero.availability"),
           scrollHint: t("hero.scrollHint"),
         }}
-      />
-
-      <CareerSnapshotSection
-        heading={t("snapshot.heading")}
-        items={[
-          {
-            label: t("snapshot.locationLabel"),
-            value: t("snapshot.locationValue"),
-          },
-          {
-            label: t("snapshot.timezoneLabel"),
-            value: t("snapshot.timezoneValue"),
-          },
-          { label: t("snapshot.rolesLabel"), value: t("snapshot.rolesValue") },
-          {
-            label: t("snapshot.availabilityLabel"),
-            value: t("snapshot.availabilityValue"),
-          },
-          { label: t("snapshot.stackLabel"), value: t("snapshot.stackValue") },
-        ]}
       />
 
       <WorkLedgerSection
@@ -255,24 +233,6 @@ const HomePage = async ({ params }: HomePageProps) => {
               stack: t("capabilities.columns.c03.stack"),
             },
           ],
-        }}
-      />
-
-      <AboutSummaryStrip
-        resumePdfPath={siteConfig.links.resumePdf}
-        labels={{
-          index: t("aboutStrip.index"),
-          eyebrow: t("aboutStrip.eyebrow"),
-          title: t("aboutStrip.title"),
-          copy: t("aboutStrip.copy"),
-          baseLabel: t("aboutStrip.baseLabel"),
-          baseValue: t("aboutStrip.baseValue"),
-          timezoneLabel: t("aboutStrip.timezoneLabel"),
-          timezoneValue: t("aboutStrip.timezoneValue"),
-          workLabel: t("aboutStrip.workLabel"),
-          workValue: t("aboutStrip.workValue"),
-          readBio: t("aboutStrip.readBio"),
-          resumeCta: t("aboutStrip.resumeCta"),
         }}
       />
 
