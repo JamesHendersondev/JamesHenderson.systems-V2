@@ -9,6 +9,7 @@ import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getSiteUrl, siteConfig } from "@/config/site";
+import { CertificatesShowcase } from "@/features/about/components/certificates-showcase";
 import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
 import {
@@ -17,6 +18,15 @@ import {
   buildPageTwitter,
   buildPersonWebsiteJsonLd,
 } from "@/lib/seo";
+
+const CERTIFICATE_FILES = {
+  c1: "/images/certificates/Professional_Practice_in_Software_Development_E-Certificate.webp",
+  c2: "/images/certificates/Server-side_Web_Programming_E-Certificate.webp",
+  c3: "/images/certificates/Front-End_Web_Development_E-Certificate.webp",
+  c4: "/images/certificates/Python_Programming_E-Certificate.webp",
+  c5: "/images/certificates/Python_for_Beginners_E-Certificate.webp",
+  c6: "/images/certificates/Web_Design_for_Beginners_E-Certificate.webp",
+} as const;
 
 interface AboutPageProps {
   readonly params: Promise<{ readonly locale: string }>;
@@ -66,10 +76,11 @@ const AboutPage = async ({ params }: AboutPageProps) => {
     body: t(`about.principles.${key}.body`),
   }));
 
-  const certs = (["c1", "c2", "c3", "c4"] as const).map((key) => ({
+  const certs = (["c1", "c2", "c3", "c4", "c5", "c6"] as const).map((key) => ({
     key,
     title: t(`about.certifications.${key}.title`),
     meta: t(`about.certifications.${key}.meta`),
+    imagePath: CERTIFICATE_FILES[key],
   }));
 
   return (
@@ -214,39 +225,16 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               </div>
             </div>
 
-            <div className="border-t border-rule pt-10">
-              <h2 className="text-2xl font-medium tracking-tight text-ink">
-                {t("about.certificationsHeading")}
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                {t("about.certificationsNote")}{" "}
-                <a
-                  href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-signal-text hover:underline"
-                >
-                  {t("about.verifyPortalLink")} ↗
-                </a>
-              </p>
-              <ul className="mt-6 border-y border-rule text-sm">
-                {certs.map((cert) => (
-                  <li
-                    key={cert.key}
-                    className="flex flex-col gap-1 border-b border-rule py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                  >
-                    <span className="font-medium text-ink">{cert.title}</span>
-                    <span
-                      translate="no"
-                      className="shrink-0 font-mono text-xs text-ink-muted tabular-nums"
-                    >
-                      {cert.meta}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-xs text-ink-muted">{t("about.langValue")}</p>
-            </div>
+            <CertificatesShowcase
+              heading={t("about.certificationsHeading")}
+              note={t("about.certificationsNote")}
+              verifyLabel={t("about.verifyPortalLink")}
+              viewLabel={t("about.viewCertificate")}
+              closeLabel={t("about.closeCertificate")}
+              issuerLabel={t("about.issuerLabel")}
+              certificates={certs}
+            />
+            <p className="text-xs text-ink-muted">{t("about.langValue")}</p>
           </div>
         </div>
       </section>
