@@ -1,9 +1,11 @@
 import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
+import { BlurText } from "@/components/ui/blur-text";
 import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { StatusBeacon } from "@/components/ui/status-beacon";
+import { TiltPortrait } from "@/components/ui/tilt-portrait";
 import { siteConfig } from "@/config/site";
 
 export interface HeroLabels {
@@ -39,26 +41,24 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
             </p>
           </DraftReveal>
 
-          <DraftReveal immediate delay={0.04} distance={8}>
-            <h1
-              id="hero-heading"
-              className="text-[clamp(2.5rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-balance text-ink"
-            >
-              <span>{labels.headlineLead} </span>
-              <span className="text-ink-soft">{labels.headlineAccent}</span>
-            </h1>
-          </DraftReveal>
+          <h1
+            id="hero-heading"
+            className="text-[clamp(2.5rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-balance text-ink"
+          >
+            <BlurText text={labels.headlineLead} />{" "}
+            <BlurText text={labels.headlineAccent} className="text-ink-soft" delayOffset={0.18} />
+          </h1>
 
-          <DraftReveal immediate delay={0.08} distance={8}>
+          <DraftReveal immediate delay={0.14} distance={8}>
             <p className="max-w-[52ch] text-base leading-[1.62] text-pretty text-ink-body sm:text-[1.0625rem]">
               {labels.summary}
             </p>
           </DraftReveal>
 
-          <DraftReveal immediate delay={0.12} distance={8}>
+          <DraftReveal immediate delay={0.2} distance={8}>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Button asChild size="lg" variant="primary">
-                <a href="#work">
+                <a href="#work" data-cursor="Scroll">
                   <span>{labels.primaryCta}</span>
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </a>
@@ -66,6 +66,7 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
               <Button asChild size="lg" variant="outline">
                 <a
                   href={siteConfig.links.resumePdf}
+                  data-cursor="PDF"
                   target="_blank"
                   rel="noopener noreferrer"
                   download="James_Henderson_Resume.pdf"
@@ -78,23 +79,31 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
           </DraftReveal>
         </div>
 
-        <DraftReveal immediate delay={0.08} distance={10}>
-          <figure className="surface-elevated relative mx-auto aspect-4/5 w-full max-w-88 overflow-hidden rounded-2xl bg-canvas-subtle md:mx-0 md:ml-auto lg:max-w-100">
-            <Image
-              src="/images/james.webp"
-              alt={labels.portraitAlt}
-              width={800}
-              height={1000}
-              preload
-              fetchPriority="high"
-              sizes="(max-width: 767px) 352px, (max-width: 1023px) 340px, 400px"
-              className="h-full w-full object-cover object-top"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-[#080c14]/82 via-[#080c14]/45 to-transparent px-4 pt-12 pb-3.5 font-mono text-[11px] text-white/90">
-              <span>{labels.portraitName}</span>
-              <ColomboClock className="text-white/80" />
-            </figcaption>
-          </figure>
+        <DraftReveal immediate delay={0.12} distance={10}>
+          <TiltPortrait className="mx-auto w-full max-w-88 md:mx-0 md:ml-auto lg:max-w-100">
+            <figure
+              data-cursor="About"
+              className="surface-elevated relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-canvas-subtle"
+            >
+              <Image
+                src="/images/james.webp"
+                alt={labels.portraitAlt}
+                width={800}
+                height={1000}
+                preload
+                fetchPriority="high"
+                sizes="(max-width: 767px) 352px, (max-width: 1023px) 340px, 400px"
+                className="h-full w-full scale-[1.04] object-cover object-top will-change-transform"
+                style={{
+                  transform: "translate3d(var(--tp-px, 0px), var(--tp-py, 0px), 0) scale(1.04)",
+                }}
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-band-dark/82 via-band-dark/45 to-transparent px-4 pt-12 pb-3.5 font-mono text-[11px] text-white/90">
+                <span>{labels.portraitName}</span>
+                <ColomboClock className="text-white/80" />
+              </figcaption>
+            </figure>
+          </TiltPortrait>
         </DraftReveal>
       </div>
     </div>

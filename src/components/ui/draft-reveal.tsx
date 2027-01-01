@@ -56,27 +56,4 @@ const DraftReveal = ({
   );
 };
 
-interface CaliperLineProps {
-  readonly className?: string;
-  readonly delay?: number;
-  readonly origin?: "left" | "right";
-}
-
-const CaliperLine = ({ className, delay = 0.08, origin = "left" }: CaliperLineProps) => {
-  const prefersReducedMotion = Boolean(useReducedMotion());
-
-  return (
-    <m.span
-      aria-hidden="true"
-      initial={prefersReducedMotion ? false : { scaleX: 0 }}
-      animate={{ scaleX: 1 }}
-      transition={
-        prefersReducedMotion ? { duration: 0 } : { duration: 0.65, delay, ease: DRAFT_EASE }
-      }
-      style={{ transformOrigin: origin }}
-      className={className}
-    />
-  );
-};
-
-export { CaliperLine, DraftReveal };
+export { DraftReveal };

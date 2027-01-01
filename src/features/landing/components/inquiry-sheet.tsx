@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
+import { CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
 import {
   type FormEvent,
   type KeyboardEvent,
@@ -9,9 +9,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { CopyButton } from "@/components/ui/copy-button";
+import { FoldSendButton } from "@/components/ui/fold-send-button";
 import { Input } from "@/components/ui/input";
 import { StatusBeacon } from "@/components/ui/status-beacon";
 import {
@@ -236,8 +236,7 @@ const InquirySheet = ({
   const focusFirstInvalid = (errors: InquiryFieldErrors) => {
     for (const key of ["name", "email", "message"] as const) {
       if (errors[key] !== undefined) {
-        const el = document.getElementById(FIELD_INPUT_IDS[key]);
-        el?.focus();
+        document.getElementById(FIELD_INPUT_IDS[key])?.focus();
         break;
       }
     }
@@ -355,8 +354,6 @@ const InquirySheet = ({
       formRef.current?.requestSubmit();
     }
   };
-
-  const isBusy = status === "submitting";
 
   return (
     <section
@@ -594,16 +591,14 @@ const InquirySheet = ({
                 )}
 
                 <div className="flex flex-col gap-3 pt-1">
-                  <Button
-                    type="submit"
-                    size="lg"
-                    variant="primary"
-                    disabled={isBusy || altchaStatus === "solving"}
-                    className="w-full"
-                  >
-                    <span>{isBusy ? labels.submitting : labels.submit}</span>
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </Button>
+                  <FoldSendButton
+                    status={status}
+                    label={labels.submit}
+                    pendingLabel={labels.submitting}
+                    successLabel={labels.successTitle}
+                    retryLabel={labels.submit}
+                    disabled={altchaStatus === "solving"}
+                  />
                   <p className="text-xs leading-relaxed text-ink-muted">
                     {labels.privacyPrefix}{" "}
                     <Link

@@ -139,8 +139,8 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
           </nav>
         </div>
 
-        <div className="mt-14 overflow-hidden select-none" aria-hidden="true">
-          <p className="whitespace-nowrap text-center font-sans text-[clamp(2.2rem,10.2vw,8.75rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-white/4">
+        <div className="@container mt-14 w-full overflow-hidden select-none" aria-hidden="true">
+          <p className="whitespace-nowrap text-center font-sans text-[clamp(1.35rem,8.6cqw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-white/4">
             JAMES HENDERSON
           </p>
         </div>

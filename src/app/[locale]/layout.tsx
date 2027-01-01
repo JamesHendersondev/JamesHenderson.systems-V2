@@ -16,6 +16,7 @@ import { MotionProvider } from "@/components/providers/motion-provider";
 import { ShellOverlaysProvider } from "@/components/providers/shell-overlays-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { WebVitalsBeacon } from "@/components/providers/web-vitals-beacon";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { getScopedMessages } from "@/i18n/scoped-messages";
@@ -97,6 +98,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
           <MotionProvider>
             <SmoothScrollProvider>
               <ShellOverlaysProvider>
+                <CustomCursor />
                 <SiteHeader />
                 <main id="main-content" className="flex-1">
                   {children}
