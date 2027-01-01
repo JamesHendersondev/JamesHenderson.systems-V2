@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { AuthGateSvg } from "@/components/schematics/auth-gate-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -57,85 +58,97 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
-          <article
-            onMouseEnter={() => setActiveCard("fig01")}
+          <SpotlightCard
             className={cn(
-              "glass-card flex flex-col rounded-2xl p-6 transition-colors duration-200 sm:p-8",
+              "glass-card flex rounded-2xl transition-colors duration-200",
               activeCard === "fig01" ? "border-signal/40!" : "",
             )}
           >
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-                {labels.fig01Label}
-              </p>
-              <button
-                type="button"
-                aria-pressed={activeCard === "fig01"}
-                onClick={() => setActiveCard("fig01")}
-                className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[11px] text-ink-body hover:text-ink"
-              >
-                {activeCard === "fig01" ? "Active" : "Inspect"}
-              </button>
-            </div>
-            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
-              <OutboxRelaySvg title={labels.fig01SvgTitle} description={labels.fig01SvgDesc} />
-            </div>
-            <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">{labels.fig01Title}</h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-body">{labels.fig01Body}</p>
-            <p className="mt-4 rounded-lg border border-rule bg-white/2 px-3 py-2 font-mono text-xs text-ink-muted">
-              {labels.fig01Rule}
-            </p>
-            <Link
-              href="/work/sonderix-core"
-              className="group mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-signal-text hover:underline"
+            <article
+              onMouseEnter={() => setActiveCard("fig01")}
+              className="relative z-10 flex w-full flex-col p-6 sm:p-8"
             >
-              <span>{labels.fig01Link}</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-150 ease-out-expo group-hover:translate-x-0.5"
-              />
-            </Link>
-          </article>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
+                  {labels.fig01Label}
+                </p>
+                <button
+                  type="button"
+                  aria-pressed={activeCard === "fig01"}
+                  onClick={() => setActiveCard("fig01")}
+                  className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[11px] text-ink-body hover:text-ink"
+                >
+                  {activeCard === "fig01" ? "Active" : "Inspect"}
+                </button>
+              </div>
+              <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
+                <OutboxRelaySvg title={labels.fig01SvgTitle} description={labels.fig01SvgDesc} />
+              </div>
+              <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">
+                {labels.fig01Title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-body">{labels.fig01Body}</p>
+              <p className="mt-4 rounded-lg border border-rule bg-white/2 px-3 py-2 font-mono text-xs text-ink-muted">
+                {labels.fig01Rule}
+              </p>
+              <Link
+                href="/work/sonderix-core"
+                className="group mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-signal-text hover:underline"
+              >
+                <span>{labels.fig01Link}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-150 ease-out-expo group-hover:translate-x-0.5"
+                />
+              </Link>
+            </article>
+          </SpotlightCard>
 
-          <article
-            onMouseEnter={() => setActiveCard("fig02")}
+          <SpotlightCard
             className={cn(
-              "glass-card flex flex-col rounded-2xl p-6 transition-colors duration-200 sm:p-8",
+              "glass-card flex rounded-2xl transition-colors duration-200",
               activeCard === "fig02" ? "border-signal/40!" : "",
             )}
           >
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-                {labels.fig02Label}
-              </p>
-              <button
-                type="button"
-                aria-pressed={activeCard === "fig02"}
-                onClick={() => setActiveCard("fig02")}
-                className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[11px] text-ink-body hover:text-ink"
-              >
-                {activeCard === "fig02" ? "Active" : "Inspect"}
-              </button>
-            </div>
-            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
-              <AuthGateSvg title={labels.fig02SvgTitle} description={labels.fig02SvgDesc} />
-            </div>
-            <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">{labels.fig02Title}</h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-ink-body">{labels.fig02Body}</p>
-            <p className="mt-4 rounded-lg border border-rule bg-white/2 px-3 py-2 font-mono text-xs text-ink-muted">
-              {labels.fig02Rule}
-            </p>
-            <Link
-              href="/work/axiom-auth"
-              className="group mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-signal-text hover:underline"
+            <article
+              onMouseEnter={() => setActiveCard("fig02")}
+              className="relative z-10 flex w-full flex-col p-6 sm:p-8"
             >
-              <span>{labels.fig02Link}</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-150 ease-out-expo group-hover:translate-x-0.5"
-              />
-            </Link>
-          </article>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
+                  {labels.fig02Label}
+                </p>
+                <button
+                  type="button"
+                  aria-pressed={activeCard === "fig02"}
+                  onClick={() => setActiveCard("fig02")}
+                  className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[11px] text-ink-body hover:text-ink"
+                >
+                  {activeCard === "fig02" ? "Active" : "Inspect"}
+                </button>
+              </div>
+              <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
+                <AuthGateSvg title={labels.fig02SvgTitle} description={labels.fig02SvgDesc} />
+              </div>
+              <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">
+                {labels.fig02Title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-body">{labels.fig02Body}</p>
+              <p className="mt-4 rounded-lg border border-rule bg-white/2 px-3 py-2 font-mono text-xs text-ink-muted">
+                {labels.fig02Rule}
+              </p>
+              <Link
+                href="/work/axiom-auth"
+                className="group mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-signal-text hover:underline"
+              >
+                <span>{labels.fig02Link}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-150 ease-out-expo group-hover:translate-x-0.5"
+                />
+              </Link>
+            </article>
+          </SpotlightCard>
         </div>
       </div>
     </section>
