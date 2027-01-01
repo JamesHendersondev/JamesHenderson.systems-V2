@@ -53,6 +53,7 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
         eyebrow={t("directory.eyebrow")}
         title={t("directory.title")}
         subtitle={t("directory.subtitle")}
+        repoCount={t("directory.repoCount")}
         activeDomain={activeDomain}
         filterLabels={{
           filterLabel: t("directory.filterLabel"),
@@ -73,6 +74,10 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           emptyTitle: t("directory.emptyTitle"),
           emptyBody: t("directory.emptyBody"),
           resetFilter: t("directory.resetFilter"),
+          flagshipLabel: t("directory.flagshipLabel"),
+          galleryLabel: t("directory.galleryLabel"),
+          evolutionLabel: t("directory.evolutionLabel"),
+          evolutionSubtitle: t("directory.evolutionSubtitle"),
           descriptions: {
             "axiom-auth": t("directory.descriptions.axiomAuth"),
             "sonderix-core": t("directory.descriptions.sonderixCore"),

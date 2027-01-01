@@ -30,7 +30,7 @@ const DomainFilterBar = ({ activeDomain, labels }: DomainFilterBarProps) => {
   return (
     <fieldset
       aria-label={labels.filterLabel}
-      className="flex flex-wrap items-center gap-1.5 border-0 p-0 sm:gap-2"
+      className="flex flex-wrap items-center gap-2 border-0 p-0"
     >
       {WORK_FILTER_DOMAINS.map((domain) => {
         const isActive = activeDomain === domain;
@@ -41,12 +41,11 @@ const DomainFilterBar = ({ activeDomain, labels }: DomainFilterBarProps) => {
             aria-pressed={isActive}
             onClick={() => handleSelect(domain)}
             className={cn(
-              "inline-flex min-h-9 items-center rounded-sm border px-2.5 py-1.5 font-mono text-xs font-medium sm:px-3.5",
-              "transition-colors duration-150 ease-draft",
+              "pressable inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 font-mono text-xs font-medium",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
               isActive
                 ? "border-ink bg-ink text-canvas"
-                : "border-rule bg-surface text-ink-body hover:border-ink/40 hover:text-ink",
+                : "border-rule bg-surface text-ink-body hover:border-ink/35 hover:text-ink",
             )}
           >
             {labels[domain]}
