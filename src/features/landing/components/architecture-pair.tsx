@@ -27,40 +27,11 @@ export interface ArchitecturePairLabels {
   readonly fig02Body: string;
   readonly fig02Rule: string;
   readonly fig02Link: string;
-  readonly metricsNote: string;
 }
 
 interface ArchitecturePairProps {
   readonly labels: ArchitecturePairLabels;
 }
-
-const LcpGauge = () => {
-  const circumference = 2 * Math.PI * 22;
-  const offset = circumference * 0.24;
-  return (
-    <svg
-      width="56"
-      height="56"
-      viewBox="0 0 56 56"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <circle cx="28" cy="28" r="22" stroke="rgba(255,255,255,0.1)" strokeWidth="4" />
-      <circle
-        cx="28"
-        cy="28"
-        r="22"
-        stroke="var(--color-verified)"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeDasharray={circumference}
-        strokeDashoffset={offset}
-        transform="rotate(-90 28 28)"
-      />
-    </svg>
-  );
-};
 
 const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
   const [activeCard, setActiveCard] = useState<"fig01" | "fig02">("fig01");
@@ -166,29 +137,6 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
             </Link>
           </article>
         </div>
-
-        <div className="glass-card mt-6 grid grid-cols-1 gap-4 rounded-2xl p-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/10">
-          <div className="flex items-center gap-4 lg:pr-6">
-            <LcpGauge />
-            <div>
-              <p className="font-mono text-2xl font-medium text-ink tabular-nums">752 ms</p>
-              <p className="font-mono text-[11px] text-ink-muted">LCP · Staging V2</p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-center lg:px-6">
-            <p className="font-mono text-2xl font-medium text-ink tabular-nums">96 ms</p>
-            <p className="font-mono text-[11px] text-ink-muted">INP · 0.000 CLS</p>
-          </div>
-          <div className="flex flex-col justify-center lg:px-6">
-            <p className="font-mono text-2xl font-medium text-verified tabular-nums">0</p>
-            <p className="font-mono text-[11px] text-ink-muted">Severe axe issues · 18 routes</p>
-          </div>
-          <div className="flex flex-col justify-center lg:pl-6">
-            <p className="font-mono text-2xl font-medium text-ink tabular-nums">56 · 30</p>
-            <p className="font-mono text-[11px] text-ink-muted">Unit specs · E2E · 1 Worker</p>
-          </div>
-        </div>
-        <p className="mt-3 font-mono text-[11px] text-ink-muted">{labels.metricsNote}</p>
       </div>
     </section>
   );

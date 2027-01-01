@@ -67,7 +67,6 @@
     "builtAt": "Built at (UTC)",
     "landingBytes": "App JS chunks (uncompressed)",
     "stubNote": "Dev stub active — real chunk sizes are measured during the production build.",
-    "metricsHeading": "Audited staging vitals",
     "stackHeading": "Core stack",
     "fontsHeading": "Self-hosted fonts",
     "honestyHeading": "Privacy & accuracy note",

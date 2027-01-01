@@ -135,7 +135,6 @@ const HomePage = async ({ params }: HomePageProps) => {
           fig02Body: t("architecture.fig02Body"),
           fig02Rule: t("architecture.fig02Rule"),
           fig02Link: t("architecture.fig02Link"),
-          metricsNote: t("architecture.metricsNote"),
         }}
       />
 

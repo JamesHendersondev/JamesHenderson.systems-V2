@@ -60,8 +60,7 @@
     "fig02Title": "Im Zweifel konsequent ablehnen",
     "fig02Body": "Bei jeder Anfrage werden Signaturen, Mandantenzuordnung und Eingabedaten geprüft. Fehlen erforderliche Secrets, wird die Anfrage nach dem Fail-Closed-Prinzip abgewiesen.",
     "fig02Rule": "Fehlerregel: Fehlende Schlüssel liefern HTTP 500; ungültige Signaturen HTTP 401.",
-    "fig02Link": "In Axiom Auth ansehen",
-    "metricsNote": "Geprüfte Staging-Basiswerte dokumentiert in docs/release-gate-v1.md."
+    "fig02Link": "In Axiom Auth ansehen"
   },
   "process": {
     "index": "03",

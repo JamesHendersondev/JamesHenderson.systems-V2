@@ -67,7 +67,6 @@
     "builtAt": "Erstellt am (UTC)",
     "landingBytes": "App-JS-Chunks (unkomprimiert)",
     "stubNote": "Entwicklungsplatzhalter aktiv – echte Chunk-Größen werden beim Produktions-Build ermittelt.",
-    "metricsHeading": "Gemessene Staging-Werte",
     "stackHeading": "Technologie-Stack",
     "fontsHeading": "Selbst gehostete Schriftarten",
     "honestyHeading": "Hinweis zu Datenschutz & Genauigkeit",

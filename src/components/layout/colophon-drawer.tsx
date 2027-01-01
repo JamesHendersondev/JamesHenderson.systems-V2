@@ -80,15 +80,6 @@ const ColophonDrawer = ({ meta }: ColophonDrawerProps) => {
 
           <section className="mt-6">
             <h3 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
-              {t("colophon.metricsHeading")}
-            </h3>
-            <p className="mt-2 font-mono text-xs text-ink tabular-nums">
-              752 ms LCP · 96 ms INP · 0.000 CLS
-            </p>
-          </section>
-
-          <section className="mt-6">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
               {t("colophon.stackHeading")}
             </h3>
             <ul className="mt-3 divide-y divide-rule-subtle border-y text-xs">

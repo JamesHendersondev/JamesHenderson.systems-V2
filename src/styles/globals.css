@@ -102,6 +102,11 @@ select option {
   color: #f4f6fa;
 }
 
+[data-theme="dark"] .brand-logo-adaptive,
+.surface-dark .brand-logo-adaptive {
+  filter: brightness(0) invert(1);
+}
+
 html.lenis,
 html.lenis body {
   height: auto;

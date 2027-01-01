@@ -85,6 +85,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
     statusKey: "liveSite",
     licenseLabel: "MIT",
     stackSummary: "Next.js 16 · OpenNext · Drizzle · Neon · Upstash · Tailwind v4",
-    testSummary: "54 specs · 30 E2E",
+    testSummary: "56 specs · 30 E2E",
   },
 ] as const;

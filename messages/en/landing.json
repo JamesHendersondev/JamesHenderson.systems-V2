@@ -60,8 +60,7 @@
     "fig02Title": "Reject loudly by default",
     "fig02Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
     "fig02Rule": "Failure rule: missing keys throw HTTP 500; invalid signatures drop with 401.",
-    "fig02Link": "See in Axiom Auth",
-    "metricsNote": "Audited staging baseline documented in docs/release-gate-v1.md."
+    "fig02Link": "See in Axiom Auth"
   },
   "process": {
     "index": "03",

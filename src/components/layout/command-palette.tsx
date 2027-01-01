@@ -68,7 +68,7 @@ const CommandPalette = () => {
           <Command label={t("command.title")} className="flex flex-col">
             <Command.Input
               placeholder={t("command.placeholder")}
-              className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base text-ink focus:outline-none sm:text-sm"
+              className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base placeholder:text-ink-muted focus:outline-none sm:text-sm"
             />
             <Command.List
               data-lenis-prevent
