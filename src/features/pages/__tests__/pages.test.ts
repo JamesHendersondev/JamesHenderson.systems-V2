@@ -6,13 +6,19 @@ const REPO_ROOT = path.resolve(import.meta.dirname, "../../../..");
 const PUBLIC_ROOT = path.join(REPO_ROOT, "public");
 
 describe("phase 7 assets & legal copy", () => {
-  it("resolves process, contact, privacy, empty-state, and portrait assets", () => {
+  it("resolves process, contact, privacy, empty-state, portrait, and 6 certificate assets", () => {
     const requiredAssets = [
       "images/james.webp",
       "images/plates/process-drafting-compass.webp",
       "images/plates/contact-correspondence-seal.webp",
       "images/plates/security-shield-prism.webp",
       "images/plates/empty-state-blueprint.webp",
+      "images/certificates/Professional_Practice_in_Software_Development_E-Certificate.webp",
+      "images/certificates/Server-side_Web_Programming_E-Certificate.webp",
+      "images/certificates/Front-End_Web_Development_E-Certificate.webp",
+      "images/certificates/Python_Programming_E-Certificate.webp",
+      "images/certificates/Python_for_Beginners_E-Certificate.webp",
+      "images/certificates/Web_Design_for_Beginners_E-Certificate.webp",
     ];
 
     for (const relPath of requiredAssets) {
