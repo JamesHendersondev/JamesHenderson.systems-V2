@@ -44,7 +44,7 @@ const ContactPage = async ({ params }: ContactPageProps) => {
   return (
     <>
       <section className="pt-14 pb-2 sm:pt-16 md:pt-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] lg:gap-14 lg:px-12">
           <DraftReveal immediate distance={8} className="min-w-0">
             <SectionIndex
               index={tPages("contact.indexNum")}
@@ -55,8 +55,8 @@ const ContactPage = async ({ params }: ContactPageProps) => {
             />
           </DraftReveal>
 
-          <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
-            <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
+          <figure className="surface-elevated mx-auto w-full max-w-60 overflow-hidden rounded-2xl border border-rule bg-surface p-2 md:mx-0 md:ml-auto md:max-w-72">
+            <div className="aspect-4/3 overflow-hidden rounded-lg bg-canvas-subtle">
               <Image
                 src="/images/plates/contact-correspondence-seal.webp"
                 alt={tPages("contact.plateAlt")}
@@ -65,7 +65,7 @@ const ContactPage = async ({ params }: ContactPageProps) => {
                 preload
                 fetchPriority="high"
                 sizes="(max-width: 767px) 240px, 288px"
-                className="h-full w-full object-cover"
+                className="plate-frame h-full w-full object-cover"
               />
             </div>
           </figure>
@@ -73,6 +73,7 @@ const ContactPage = async ({ params }: ContactPageProps) => {
       </section>
 
       <InquirySheet
+        hideHeader
         locale={locale}
         email={siteConfig.email}
         labels={{
