@@ -3,7 +3,7 @@
 import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-const DRAFT_EASE = [0.22, 1, 0.36, 1] as const;
+const DRAFT_EASE = [0.23, 1, 0.32, 1] as const;
 
 interface DraftRevealProps {
   readonly children: ReactNode;
@@ -17,7 +17,7 @@ const DraftReveal = ({
   children,
   className,
   delay = 0,
-  distance = 12,
+  distance = 10,
   immediate = false,
 }: DraftRevealProps) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -33,9 +33,9 @@ const DraftReveal = ({
   if (immediate) {
     return (
       <m.div
-        initial={{ opacity: 0, y: distance }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay, ease: DRAFT_EASE }}
+        initial={{ opacity: 0, y: distance, filter: "blur(4px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 0.42, delay, ease: DRAFT_EASE }}
         className={className}
       >
         {children}
@@ -48,7 +48,7 @@ const DraftReveal = ({
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.48, delay, ease: DRAFT_EASE }}
+      transition={{ duration: 0.44, delay, ease: DRAFT_EASE }}
       className={className}
     >
       {children}
