@@ -124,7 +124,7 @@
       "t4": {
         "period": "Mai–Jul 2023",
         "title": "Zertifikate der University of Moratuwa",
-        "body": "Abschluss von 4 strukturierten Kurszertifikaten zu Professional Practice in Software Development, serverseitiger Programmierung, Front-End-Entwicklung und Python-Programmierung."
+        "body": "Abschluss von 6 strukturierten Kurszertifikaten zu Webdesign, Front-End-Entwicklung, serverseitiger Programmierung, Python und Professional Practice in Software Development."
       },
       "t5": {
         "period": "Vor 2022",
@@ -156,10 +156,13 @@
       }
     },
     "certificationsHeading": "Nachgewiesene Kursabschlüsse",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 4 verifizierte Zertifikats-IDs.",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — klicken Sie auf ein Zertifikat, um den vollständigen Nachweis anzusehen.",
+    "viewCertificate": "Ansehen",
+    "closeCertificate": "Zertifikatsvorschau schließen",
+    "issuerLabel": "University of Moratuwa · Faculty of IT",
     "certifications": {
       "c1": {
-        "title": "Professional Practice & Capstone",
+        "title": "Professional Practice in Software Development",
         "meta": "Jul 2023 · ID: JIHC8TEJBV"
       },
       "c2": {
@@ -173,6 +176,14 @@
       "c4": {
         "title": "Python Programming",
         "meta": "Mai 2023 · ID: ltEgU7eqYG"
+      },
+      "c5": {
+        "title": "Python for Beginners",
+        "meta": "Mai 2023 · Open Learning"
+      },
+      "c6": {
+        "title": "Web Design for Beginners",
+        "meta": "Mai 2023 · Open Learning"
       }
     },
     "remoteHeading": "Zusammenarbeit",

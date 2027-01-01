@@ -124,7 +124,7 @@
       "t4": {
         "period": "May–Jul 2023",
         "title": "University of Moratuwa open-learning credentials",
-        "body": "Completed 4 structured open-learning certificates spanning Python programming, front-end development, server-side web programming, and professional practice in software development."
+        "body": "Completed 6 structured open-learning certificates spanning web design, front-end development, server-side web programming, Python, and professional practice in software development."
       },
       "t5": {
         "period": "Pre-2022",
@@ -156,10 +156,13 @@
       }
     },
     "certificationsHeading": "Verified coursework",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 4 verified certificate IDs below.",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — click any certificate to inspect the full record.",
+    "viewCertificate": "View",
+    "closeCertificate": "Close certificate preview",
+    "issuerLabel": "University of Moratuwa · Faculty of IT",
     "certifications": {
       "c1": {
-        "title": "Professional Practice & Capstone",
+        "title": "Professional Practice in Software Development",
         "meta": "Jul 2023 · ID: JIHC8TEJBV"
       },
       "c2": {
@@ -173,6 +176,14 @@
       "c4": {
         "title": "Python Programming",
         "meta": "May 2023 · ID: ltEgU7eqYG"
+      },
+      "c5": {
+        "title": "Python for Beginners",
+        "meta": "May 2023 · Open Learning"
+      },
+      "c6": {
+        "title": "Web Design for Beginners",
+        "meta": "May 2023 · Open Learning"
       }
     },
     "remoteHeading": "Working together",

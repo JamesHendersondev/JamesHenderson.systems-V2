@@ -119,7 +119,7 @@
     "eyebrow": "PATH & CREDENTIALS",
     "title": "Self-directed path, backed by shipped systems.",
     "subtitle": "Independent engineering practice paired with verified University of Moratuwa coursework.",
-    "readAbout": "Full timeline & certificate IDs",
+    "readAbout": "Full timeline & 6 certificates",
     "entries": {
       "e1": {
         "period": "2025–2026",
@@ -136,8 +136,8 @@
       "e3": {
         "period": "May–Jul 2023",
         "tag": "CERT",
-        "title": "University of Moratuwa (4 Certificates)",
-        "summary": "Professional Practice & Capstone, Server-Side Web, Front-End Web, and Python Programming."
+        "title": "University of Moratuwa (6 Certificates)",
+        "summary": "Capstone, Server-Side Web, Front-End Web, Python Programming, Python for Beginners, and Web Design."
       },
       "e4": {
         "period": "2021–Jan 2022",
