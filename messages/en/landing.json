@@ -1,194 +1,158 @@
 {
   "hero": {
-    "eyebrow": "FULL-STACK WEB DEVELOPER · COLOMBO",
-    "headline": "Clear software from interface to database.",
-    "summary": "Full-stack web developer focused on TypeScript, React, Next.js, Node.js, and PostgreSQL. I build clean web applications, fix tricky API and authentication bugs, and deliver well-tested code with straightforward communication.",
-    "primaryCta": "View résumé",
-    "secondaryCta": "Explore projects",
-    "contactCta": "Discuss a role",
+    "availability": "Open to remote roles · EU/UK overlap",
+    "headlineLead": "Full-stack systems",
+    "headlineAccent": "built to hold up.",
+    "summary": "I build typed APIs, reliable PostgreSQL workflows, and fast Next.js interfaces — backed by public repositories and audited tests.",
+    "primaryCta": "Explore work",
+    "secondaryCta": "Resume PDF",
     "portraitAlt": "Portrait of James Henderson wearing glasses and a crisp white collared shirt",
     "portraitName": "James Henderson",
-    "portraitLocation": "Colombo · UTC+05:30",
-    "availability": "Open to full-time remote engineering roles (EU/UK afternoon overlap)",
-    "scrollHint": "Explore selected projects"
-  },
-  "snapshot": {
-    "heading": "Professional snapshot",
-    "locationLabel": "LOCATION",
-    "locationValue": "Colombo, Sri Lanka",
-    "timezoneLabel": "TIMEZONE",
-    "timezoneValue": "UTC+05:30 · EU/UK overlap",
-    "rolesLabel": "TARGET ROLES",
-    "rolesValue": "Full-Stack · Backend Engineer",
-    "availabilityLabel": "AVAILABILITY",
-    "availabilityValue": "Full-time remote roles",
-    "stackLabel": "PRIMARY STACK",
-    "stackValue": "TypeScript · React · Next.js · Node · PostgreSQL"
+    "meta": {
+      "locationLabel": "LOCATION",
+      "locationValue": "Colombo, Sri Lanka",
+      "timezoneLabel": "TIMEZONE",
+      "timezoneValue": "UTC+05:30 · EU/UK overlap",
+      "rolesLabel": "TARGET ROLES",
+      "rolesValue": "Full-Stack · Backend Engineer",
+      "stackLabel": "PRIMARY STACK",
+      "stackValue": "TypeScript · Next.js · Node · Postgres"
+    }
   },
   "work": {
     "index": "01",
     "eyebrow": "SELECTED PROJECTS",
     "title": "Built in the open.",
-    "viewAll": "View all case studies",
-    "colNumber": "NO.",
-    "colProject": "PROJECT",
-    "colStack": "PRIMARY STACK",
-    "colTests": "TESTS",
-    "colOpen": "OPEN",
+    "viewAll": "View all 5 case studies",
+    "flagshipBadge": "Flagship",
     "openRowAriaPrefix": "Open case study for",
-    "footerNote": "All source code public on GitHub | Test counts audited directly from repository test suites",
-    "githubLabel": "github.com/JamesHendersondev",
     "descriptions": {
-      "axiomAuth": "Multi-tenant authentication and identity platform exploring edge verification, key rotation, and audit streaming.",
-      "sonderixCore": "Modular backend platform demonstrating transactional consistency, Stripe billing workflows, and background processing.",
-      "aiCommit": "Local-first developer CLI tool for AI-assisted Git commit workflows with secret redaction and tree-drift guards.",
-      "jamesSystems": "Bilingual portfolio V1 built as a dual-Worker Turborepo monorepo with Next.js 16 and Hono v4.",
-      "jamesSystemsV2": "Unified Next.js 16 Cloudflare Worker rebuild with fail-closed security, ALTCHA PoW, and PostgreSQL notes CMS."
+      "axiomAuth": "Multi-tenant authentication platform with edge verification, key rotation, and audit streaming.",
+      "sonderixCore": "Modular backend built for transactional consistency, Stripe billing safety, and background jobs.",
+      "aiCommit": "Local-first Git CLI for AI-assisted commits with 6-pattern secret redaction and tree-drift guards.",
+      "jamesSystems": "Portfolio V1 built as a dual-Worker Turborepo monorepo with Next.js 16 and Hono v4.",
+      "jamesSystemsV2": "This live platform: unified Next.js 16 Worker with fail-closed security, ALTCHA PoW, and notes CMS."
     },
     "keyFixes": {
-      "axiomAuth": "Solved: single-use token replays via atomic Redis Lua GET-AND-DEL + rotation revocation",
-      "sonderixCore": "Solved: post-commit cache drift via Transactional Outbox + idempotent Redis DEL",
-      "aiCommit": "Solved: secret leaks & index drift via 6-pattern redaction + git write-tree check",
-      "jamesSystems": "Solved: cross-Worker schema drift via shared Zod package & fail-closed PASETO",
-      "jamesSystemsV2": "Solved: V1 CORS & fallback gaps via 1 Worker, ALTCHA Redis burn & timingSafeEqual"
+      "axiomAuth": "Atomic Redis Lua GET-AND-DEL stops single-use token replays.",
+      "sonderixCore": "Transactional outbox eliminates post-commit cache drift.",
+      "aiCommit": "6-pattern redaction + git write-tree check block leaks and drift.",
+      "jamesSystems": "Shared Zod contracts and fail-closed PASETO edge checks.",
+      "jamesSystemsV2": "1 unified Worker with Redis-burned ALTCHA and timingSafeEqual."
     }
   },
   "architecture": {
     "index": "02",
     "eyebrow": "ENGINEERING APPROACH",
-    "title": "Built to stay reliable when things go wrong.",
+    "titleLead": "Built to stay reliable",
+    "titleAccent": "when things go wrong.",
     "subtitle": "Two core patterns applied whenever data integrity or security matters.",
     "fig01Label": "FIG. 01 — ATOMIC EVENT RELAY",
     "fig01SvgTitle": "Atomic Event Relay diagram",
     "fig01SvgDesc": "A database commit writes state and an outbox row inside one transaction, then an idempotent relay worker delivers side effects.",
     "fig01Title": "No lost side effects",
     "fig01Body": "Write state and event intent inside one database transaction, then deliver asynchronously with idempotent workers.",
+    "fig01Rule": "Failure rule: if the relay crashes after DEL, retry runs safely (at-least-once).",
     "fig01Link": "See in Sonderix Core",
     "fig02Label": "FIG. 02 — FAIL-CLOSED BOUNDARY",
     "fig02SvgTitle": "Fail-Closed Boundary diagram",
     "fig02SvgDesc": "Every incoming request passes through Zod and HMAC verification; missing keys or invalid signatures drop immediately with 401 or 500.",
     "fig02Title": "Reject loudly by default",
     "fig02Body": "Verify signatures, tenant scope, and input schemas on every request — missing secrets fail closed immediately.",
-    "fig02Link": "See in Axiom Auth"
-  },
-  "background": {
-    "index": "03",
-    "eyebrow": "EXPERIENCE & EDUCATION",
-    "title": "Self-directed path, backed by shipped systems.",
-    "subtitle": "Independent engineering practice paired with verified foundational coursework.",
-    "experienceLabel": "EXPERIENCE",
-    "educationLabel": "EDUCATION & CREDENTIALS",
-    "readAbout": "Read full background & certificate IDs",
-    "experience": {
-      "e1": {
-        "period": "2025–2026",
-        "title": "Independent Full-Stack & Backend Developer",
-        "kind": "PUBLIC REPOSITORIES & INDEPENDENT BUILDS",
-        "summary": "Built and tested public TypeScript systems: Sonderix Core (Jul 2025–Jan 2026), Axiom Auth (Jan–Apr 2026), ai-commit v4 & JamesHenderson.systems V1/V2 (Nov–Dec 2026)."
-      },
-      "e2": {
-        "period": "Mid-2022–2024",
-        "title": "Full-Stack Foundation & Public Debugging",
-        "kind": "SELF-DIRECTED BUILDS & TROUBLESHOOTING",
-        "summary": "Started full-stack web development in mid-2022 and progressed into daily TypeScript, React, Next.js, Docker, and PostgreSQL builds — including isolating networking and SSR/CSR bugs publicly on GitHub."
-      },
-      "e3": {
-        "period": "2021–Jan 2022",
-        "title": "Freelance Motion Graphics Designer",
-        "kind": "COMMERCIAL DELIVERY",
-        "summary": "Taught myself Adobe After Effects to deliver custom video intros to online clients — early hands-on experience managing expectations, deadlines, and reliable delivery."
-      }
-    },
-    "education": {
-      "ed1": {
-        "period": "May–Jul 2023",
-        "title": "University of Moratuwa (Open Learning)",
-        "kind": "4 VERIFIED CERTIFICATES",
-        "summary": "Completed structured modules in Professional Practice & Capstone, Server-Side Web Programming, Front-End Web Development, and Python Programming."
-      },
-      "ed2": {
-        "period": "Ongoing",
-        "title": "Self-Directed Systems Study",
-        "kind": "RFC SPECS & RUNTIME INTERNALS",
-        "summary": "Deep study of official runtime documentation, security specifications (PASETO, RFC 9449 DPoP, RFC 9457), PostgreSQL transactions, and automated testing strategies."
-      }
-    }
+    "fig02Rule": "Failure rule: missing keys throw HTTP 500; invalid signatures drop with 401.",
+    "fig02Link": "See in Axiom Auth",
+    "metricsNote": "Audited staging baseline documented in docs/release-gate-v1.md."
   },
   "process": {
-    "index": "04",
+    "index": "03",
     "eyebrow": "HOW I WORK",
-    "title": "Disciplined from spec to production.",
-    "subtitle": "Small, documented, verifiable increments that keep engineering teams moving calmly.",
-    "footerNote": "Interested in freelance collaboration or technical pilots? Detailed engagement options live on the Process page.",
+    "title": "Predictable from spec to production.",
+    "subtitle": "Small, documented increments that keep engineering teams moving calmly.",
     "cta": "View delivery process",
     "steps": {
       "s01": {
         "num": "01",
         "title": "Spec & constraints",
-        "desc": "Write down goals, failure modes, and non-goals early so trade-offs are explicit before coding starts."
+        "desc": "Write goals, edge cases, and non-goals upfront so trade-offs stay explicit."
       },
       "s02": {
         "num": "02",
         "title": "Architecture",
-        "desc": "Design relational schemas, typed API contracts, and fail-closed security boundaries first."
+        "desc": "Design relational schemas, typed API contracts, and fail-closed boundaries first."
       },
       "s03": {
         "num": "03",
         "title": "Build & verify",
-        "desc": "Ship small PRs backed by strict typecheck, linting, secret scans, unit, integration, and E2E tests."
+        "desc": "Ship small PRs backed by strict typecheck, secret scans, unit, and E2E tests."
       },
       "s04": {
         "num": "04",
         "title": "Operate & document",
-        "desc": "Pair deployments with health checks, structured redacted logs, backup drills, and clear docs."
+        "desc": "Pair deploys with health checks, redacted logs, backup drills, and runbooks."
       }
     }
   },
   "capabilities": {
-    "index": "05",
-    "eyebrow": "CORE STRENGTHS",
-    "title": "Areas where I contribute immediately.",
     "caption": "Also experienced with Hono, Prisma, Stripe webhooks, OpenTelemetry, and Linux CI automation.",
     "columns": {
       "c01": {
         "num": "01",
         "title": "Web applications",
-        "body": "Accessible React and Next.js interfaces, bilingual apps, dashboards, and internal tools tuned for predictable performance.",
+        "body": "Accessible React and Next.js interfaces, bilingual apps, dashboards, and fast internal tools.",
         "stack": "Next.js · React · TypeScript · Tailwind"
       },
       "c02": {
         "num": "02",
         "title": "Backend APIs & data",
-        "body": "Typed backend services, authentication flows, payment webhooks, transactional outboxes, queues, and relational schema design.",
+        "body": "Typed services, auth flows, payment webhooks, transactional outboxes, and relational schemas.",
         "stack": "Node.js · PostgreSQL · Drizzle · Redis"
       },
       "c03": {
         "num": "03",
         "title": "Security & reliability",
-        "body": "Fail-closed auth checks, strict nonce CSP, automated test suites, secret scanning, and clear operational runbooks.",
+        "body": "Fail-closed auth checks, nonce CSP, automated test suites, secret scanning, and clear runbooks.",
         "stack": "Vitest · Playwright · Cloudflare · CI"
       }
     }
   },
-  "aboutStrip": {
-    "index": "06",
-    "eyebrow": "WORKING STYLE",
-    "title": "Calm problem‑solving, written clearly.",
-    "copy": "I am a full-stack web developer focused on TypeScript, React, Next.js, Node.js, and PostgreSQL. I build clean web applications, fix tricky API and authentication bugs, and deliver well-tested code with straightforward communication.",
-    "baseLabel": "BASE",
-    "baseValue": "Colombo, Sri Lanka",
-    "timezoneLabel": "TIMEZONE",
-    "timezoneValue": "UTC+05:30 (EU/UK overlap)",
-    "workLabel": "ROLE TYPE",
-    "workValue": "Full-time remote preferred",
-    "readBio": "Read full bio & background",
-    "resumeCta": "Download résumé (PDF)"
+  "background": {
+    "index": "04",
+    "eyebrow": "PATH & CREDENTIALS",
+    "title": "Self-directed path, backed by shipped systems.",
+    "subtitle": "Independent engineering practice paired with verified University of Moratuwa coursework.",
+    "readAbout": "Full timeline & certificate IDs",
+    "entries": {
+      "e1": {
+        "period": "2025–2026",
+        "tag": "BUILD",
+        "title": "Independent Full-Stack & Backend Builds",
+        "summary": "Shipped and tested Sonderix Core, Axiom Auth, ai-commit v4, and JamesHenderson.systems V1/V2."
+      },
+      "e2": {
+        "period": "Mid-2022–2024",
+        "tag": "FOUNDATION",
+        "title": "Full-Stack Practice & Public Debugging",
+        "summary": "Moved into daily TypeScript, React, Next.js, Docker, and PostgreSQL builds with public reproductions."
+      },
+      "e3": {
+        "period": "May–Jul 2023",
+        "tag": "CERT",
+        "title": "University of Moratuwa (4 Certificates)",
+        "summary": "Professional Practice & Capstone, Server-Side Web, Front-End Web, and Python Programming."
+      },
+      "e4": {
+        "period": "2021–Jan 2022",
+        "tag": "CLIENT",
+        "title": "Freelance Motion Graphics Designer",
+        "summary": "Delivered custom video intros for online clients — early discipline with scopes and deadlines."
+      }
+    }
   },
   "inquiry": {
-    "index": "07",
+    "index": "05",
     "eyebrow": "GET IN TOUCH",
-    "title": "Hiring or have a question? Get in touch.",
-    "note": "Share details about an open engineering role, team context, or technical question. No mailing lists, no automated drip messages.",
+    "title": "Hiring or want to walk through the code?",
+    "note": "Share details about an open engineering role, team context, or technical question. No mailing lists or automated scripts.",
     "emailLabel": "EMAIL",
     "copyEmail": "Copy",
     "emailCopied": "Copied",

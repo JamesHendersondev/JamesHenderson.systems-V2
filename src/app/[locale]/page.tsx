@@ -29,7 +29,10 @@ export const generateMetadata = async ({ params }: HomePageProps): Promise<Metad
     return {};
   }
   const t = await getTranslations({ locale, namespace: "landing" });
-  const title = locale === "de" ? `James Henderson — ${t("hero.headline")}` : siteConfig.title;
+  const title =
+    locale === "de"
+      ? `James Henderson — ${t("hero.headlineLead")} ${t("hero.headlineAccent")}`
+      : siteConfig.title;
   const description = locale === "de" ? t("hero.summary") : siteConfig.description;
 
   return {
@@ -57,35 +60,43 @@ const HomePage = async ({ params }: HomePageProps) => {
 
       <HeroSection
         labels={{
-          eyebrow: t("hero.eyebrow"),
-          headline: t("hero.headline"),
+          availability: t("hero.availability"),
+          headlineLead: t("hero.headlineLead"),
+          headlineAccent: t("hero.headlineAccent"),
           summary: t("hero.summary"),
           primaryCta: t("hero.primaryCta"),
           secondaryCta: t("hero.secondaryCta"),
-          contactCta: t("hero.contactCta"),
           portraitAlt: t("hero.portraitAlt"),
           portraitName: t("hero.portraitName"),
-          portraitLocation: t("hero.portraitLocation"),
-          availability: t("hero.availability"),
-          scrollHint: t("hero.scrollHint"),
+          meta: [
+            {
+              label: t("hero.meta.locationLabel"),
+              value: t("hero.meta.locationValue"),
+            },
+            {
+              label: t("hero.meta.timezoneLabel"),
+              value: t("hero.meta.timezoneValue"),
+            },
+            {
+              label: t("hero.meta.rolesLabel"),
+              value: t("hero.meta.rolesValue"),
+            },
+            {
+              label: t("hero.meta.stackLabel"),
+              value: t("hero.meta.stackValue"),
+            },
+          ],
         }}
       />
 
       <WorkLedgerSection
-        githubUrl={siteConfig.links.github}
         labels={{
           index: t("work.index"),
           eyebrow: t("work.eyebrow"),
           title: t("work.title"),
           viewAll: t("work.viewAll"),
-          colNumber: t("work.colNumber"),
-          colProject: t("work.colProject"),
-          colStack: t("work.colStack"),
-          colTests: t("work.colTests"),
-          colOpen: t("work.colOpen"),
+          flagshipBadge: t("work.flagshipBadge"),
           openRowAriaPrefix: t("work.openRowAriaPrefix"),
-          footerNote: t("work.footerNote"),
-          githubLabel: t("work.githubLabel"),
           descriptions: {
             "axiom-auth": t("work.descriptions.axiomAuth"),
             "sonderix-core": t("work.descriptions.sonderixCore"),
@@ -107,66 +118,24 @@ const HomePage = async ({ params }: HomePageProps) => {
         labels={{
           index: t("architecture.index"),
           eyebrow: t("architecture.eyebrow"),
-          title: t("architecture.title"),
+          titleLead: t("architecture.titleLead"),
+          titleAccent: t("architecture.titleAccent"),
           subtitle: t("architecture.subtitle"),
           fig01Label: t("architecture.fig01Label"),
           fig01SvgTitle: t("architecture.fig01SvgTitle"),
           fig01SvgDesc: t("architecture.fig01SvgDesc"),
           fig01Title: t("architecture.fig01Title"),
           fig01Body: t("architecture.fig01Body"),
+          fig01Rule: t("architecture.fig01Rule"),
           fig01Link: t("architecture.fig01Link"),
           fig02Label: t("architecture.fig02Label"),
           fig02SvgTitle: t("architecture.fig02SvgTitle"),
           fig02SvgDesc: t("architecture.fig02SvgDesc"),
           fig02Title: t("architecture.fig02Title"),
           fig02Body: t("architecture.fig02Body"),
+          fig02Rule: t("architecture.fig02Rule"),
           fig02Link: t("architecture.fig02Link"),
-        }}
-      />
-
-      <BackgroundPreviewSection
-        labels={{
-          index: t("background.index"),
-          eyebrow: t("background.eyebrow"),
-          title: t("background.title"),
-          subtitle: t("background.subtitle"),
-          experienceLabel: t("background.experienceLabel"),
-          educationLabel: t("background.educationLabel"),
-          readAbout: t("background.readAbout"),
-          experience: [
-            {
-              period: t("background.experience.e1.period"),
-              title: t("background.experience.e1.title"),
-              kind: t("background.experience.e1.kind"),
-              summary: t("background.experience.e1.summary"),
-            },
-            {
-              period: t("background.experience.e2.period"),
-              title: t("background.experience.e2.title"),
-              kind: t("background.experience.e2.kind"),
-              summary: t("background.experience.e2.summary"),
-            },
-            {
-              period: t("background.experience.e3.period"),
-              title: t("background.experience.e3.title"),
-              kind: t("background.experience.e3.kind"),
-              summary: t("background.experience.e3.summary"),
-            },
-          ],
-          education: [
-            {
-              period: t("background.education.ed1.period"),
-              title: t("background.education.ed1.title"),
-              kind: t("background.education.ed1.kind"),
-              summary: t("background.education.ed1.summary"),
-            },
-            {
-              period: t("background.education.ed2.period"),
-              title: t("background.education.ed2.title"),
-              kind: t("background.education.ed2.kind"),
-              summary: t("background.education.ed2.summary"),
-            },
-          ],
+          metricsNote: t("architecture.metricsNote"),
         }}
       />
 
@@ -176,7 +145,6 @@ const HomePage = async ({ params }: HomePageProps) => {
           eyebrow: t("process.eyebrow"),
           title: t("process.title"),
           subtitle: t("process.subtitle"),
-          footerNote: t("process.footerNote"),
           cta: t("process.cta"),
           steps: [
             {
@@ -209,9 +177,6 @@ const HomePage = async ({ params }: HomePageProps) => {
 
       <CapabilitiesMatrix
         labels={{
-          index: t("capabilities.index"),
-          eyebrow: t("capabilities.eyebrow"),
-          title: t("capabilities.title"),
           caption: t("capabilities.caption"),
           columns: [
             {
@@ -236,7 +201,44 @@ const HomePage = async ({ params }: HomePageProps) => {
         }}
       />
 
+      <BackgroundPreviewSection
+        labels={{
+          index: t("background.index"),
+          eyebrow: t("background.eyebrow"),
+          title: t("background.title"),
+          subtitle: t("background.subtitle"),
+          readAbout: t("background.readAbout"),
+          entries: [
+            {
+              period: t("background.entries.e1.period"),
+              tag: t("background.entries.e1.tag"),
+              title: t("background.entries.e1.title"),
+              summary: t("background.entries.e1.summary"),
+            },
+            {
+              period: t("background.entries.e2.period"),
+              tag: t("background.entries.e2.tag"),
+              title: t("background.entries.e2.title"),
+              summary: t("background.entries.e2.summary"),
+            },
+            {
+              period: t("background.entries.e3.period"),
+              tag: t("background.entries.e3.tag"),
+              title: t("background.entries.e3.title"),
+              summary: t("background.entries.e3.summary"),
+            },
+            {
+              period: t("background.entries.e4.period"),
+              tag: t("background.entries.e4.tag"),
+              title: t("background.entries.e4.title"),
+              summary: t("background.entries.e4.summary"),
+            },
+          ],
+        }}
+      />
+
       <InquirySheet
+        darkBand
         locale={locale}
         email={siteConfig.email}
         labels={{

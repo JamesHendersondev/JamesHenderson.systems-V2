@@ -56,23 +56,23 @@ const CommandPalette = () => {
   };
 
   const itemClass =
-    "flex cursor-pointer items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-sm text-ink data-[selected=true]:bg-canvas-subtle data-[selected=true]:text-signal-text";
+    "flex cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2 text-sm text-ink transition-colors data-[selected=true]:bg-canvas-subtle data-[selected=true]:text-signal-text";
 
   return (
     <Dialog.Root open={commandOpen} onOpenChange={setCommandOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
-        <Dialog.Content className="fixed left-1/2 top-[14vh] z-50 w-[min(92vw,560px)] -translate-x-1/2 overflow-hidden rounded-md border border-rule bg-surface shadow-sm">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px]" />
+        <Dialog.Content className="palette-content fixed top-[14vh] left-1/2 z-50 w-[min(92vw,580px)] -translate-x-1/2 overflow-hidden rounded-xl border border-rule bg-surface shadow-2xl">
           <Dialog.Title className="sr-only">{t("command.title")}</Dialog.Title>
           <Dialog.Description className="sr-only">{t("command.description")}</Dialog.Description>
           <Command label={t("command.title")} className="flex flex-col">
             <Command.Input
               placeholder={t("command.placeholder")}
-              className="w-full border-b border-rule bg-surface px-4 py-3.5 text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+              className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base text-ink focus:outline-none sm:text-sm"
             />
             <Command.List
               data-lenis-prevent
-              className="max-h-90 overflow-y-auto overscroll-y-contain p-2"
+              className="max-h-88 overflow-y-auto overscroll-y-contain p-2"
             >
               <Command.Empty className="px-3 py-6 text-center text-sm text-ink-muted">
                 {t("command.empty")}
@@ -83,22 +83,57 @@ const CommandPalette = () => {
                 className="px-2 py-1 font-mono text-xs text-ink-muted"
               >
                 {[
-                  { href: "/", label: t("command.home") },
-                  { href: "/work", label: t("command.work") },
-                  { href: "/process", label: t("command.process") },
-                  { href: "/notes", label: t("command.notes") },
-                  { href: "/about", label: t("command.about") },
-                  { href: "/contact", label: t("command.contact") },
-                  { href: "/privacy", label: t("command.privacy") },
-                  { href: "/imprint", label: t("command.imprint") },
+                  {
+                    href: "/",
+                    label: t("command.home"),
+                    keywords: "start index home",
+                  },
+                  {
+                    href: "/work",
+                    label: t("command.work"),
+                    keywords: "projects portfolio",
+                  },
+                  {
+                    href: "/process",
+                    label: t("command.process"),
+                    keywords: "workflow faq",
+                  },
+                  {
+                    href: "/notes",
+                    label: t("command.notes"),
+                    keywords: "blog essays redis",
+                  },
+                  {
+                    href: "/about",
+                    label: t("command.about"),
+                    keywords: "bio certs cv",
+                  },
+                  {
+                    href: "/contact",
+                    label: t("command.contact"),
+                    keywords: "email hire",
+                  },
+                  {
+                    href: "/privacy",
+                    label: t("command.privacy"),
+                    keywords: "gdpr",
+                  },
+                  {
+                    href: "/imprint",
+                    label: t("command.imprint"),
+                    keywords: "legal",
+                  },
                 ].map((page) => (
                   <Command.Item
                     key={page.href}
+                    value={`${page.label} ${page.href} ${page.keywords}`}
                     onSelect={() => navigate(page.href)}
                     className={itemClass}
                   >
                     <span>{page.label}</span>
-                    <span className="font-mono text-xs text-ink-muted">{page.href}</span>
+                    <span translate="no" className="font-mono text-xs text-ink-muted">
+                      {page.href}
+                    </span>
                   </Command.Item>
                 ))}
               </Command.Group>
@@ -110,12 +145,14 @@ const CommandPalette = () => {
                 {featuredProjects.map((project) => (
                   <Command.Item
                     key={project.slug}
-                    value={`${project.name} ${project.stackSummary}`}
+                    value={`${project.name} ${project.stackSummary} redis postgres next`}
                     onSelect={() => navigate(`/work/${project.slug}`)}
                     className={itemClass}
                   >
-                    <span>{project.name}</span>
-                    <span className="font-mono text-xs text-ink-muted">/work/{project.slug}</span>
+                    <span translate="no">{project.name}</span>
+                    <span translate="no" className="font-mono text-xs text-ink-muted">
+                      /work/{project.slug}
+                    </span>
                   </Command.Item>
                 ))}
               </Command.Group>
@@ -124,7 +161,11 @@ const CommandPalette = () => {
                 heading={t("command.groupActions")}
                 className="mt-2 px-2 py-1 font-mono text-xs text-ink-muted"
               >
-                <Command.Item onSelect={handleCopyEmail} className={itemClass}>
+                <Command.Item
+                  value={`${t("command.copyEmail")} mail email`}
+                  onSelect={handleCopyEmail}
+                  className={itemClass}
+                >
                   <span className="inline-flex items-center gap-2">
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     {copyStatus === "copied"
@@ -133,9 +174,12 @@ const CommandPalette = () => {
                         ? t("command.copyFailed")
                         : t("command.copyEmail")}
                   </span>
-                  <span className="font-mono text-xs text-ink-muted">{siteConfig.email}</span>
+                  <span translate="no" className="font-mono text-xs text-ink-muted">
+                    {siteConfig.email}
+                  </span>
                 </Command.Item>
                 <Command.Item
+                  value={`${t("command.openResume")} cv lebenslauf pdf`}
                   onSelect={() => {
                     window.open(siteConfig.links.resumePdf, "_blank", "noopener,noreferrer");
                     setCommandOpen(false);
@@ -147,7 +191,11 @@ const CommandPalette = () => {
                     {t("command.openResume")}
                   </span>
                 </Command.Item>
-                <Command.Item onSelect={handleToggleTheme} className={itemClass}>
+                <Command.Item
+                  value="theme dark light blueprint"
+                  onSelect={handleToggleTheme}
+                  className={itemClass}
+                >
                   <span className="inline-flex items-center gap-2">
                     {theme === "dark" ? (
                       <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -159,7 +207,11 @@ const CommandPalette = () => {
                       : t("command.toggleThemeDark")}
                   </span>
                 </Command.Item>
-                <Command.Item onSelect={handleSwitchLocale} className={itemClass}>
+                <Command.Item
+                  value="language sprache deutsch english"
+                  onSelect={handleSwitchLocale}
+                  className={itemClass}
+                >
                   <span className="inline-flex items-center gap-2">
                     <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                     {t("command.switchLocale")}
@@ -167,6 +219,10 @@ const CommandPalette = () => {
                 </Command.Item>
               </Command.Group>
             </Command.List>
+            <div className="flex items-center justify-between border-t border-rule bg-canvas-subtle/60 px-4 py-2 font-mono text-[11px] text-ink-muted">
+              <span>{t("command.legend")}</span>
+              <span translate="no">Esc</span>
+            </div>
           </Command>
         </Dialog.Content>
       </Dialog.Portal>
