@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 interface BrandMarkProps {
@@ -6,16 +5,28 @@ interface BrandMarkProps {
   readonly priority?: boolean;
 }
 
-const BrandMark = ({ className, priority = true }: BrandMarkProps) => (
-  <span className={cn("inline-flex items-center", className)}>
-    <Image
-      src="/logo.png"
-      alt="James Henderson"
-      width={120}
-      height={30}
-      priority={priority}
-      className="h-5 w-auto max-w-28 object-contain sm:h-6 sm:max-w-36"
-    />
+const BrandMark = ({ className }: BrandMarkProps) => (
+  <span
+    translate="no"
+    className={cn(
+      "inline-flex items-center gap-2 font-sans text-[15px] font-semibold tracking-[-0.04em] text-ink",
+      className,
+    )}
+  >
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect x="3" y="3" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="2" />
+      <rect x="10" y="10" width="11" height="11" rx="2" fill="currentColor" />
+    </svg>
+    <span>
+      JAMES<span className="text-signal">.</span>
+    </span>
   </span>
 );
 

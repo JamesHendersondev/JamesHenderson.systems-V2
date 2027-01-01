@@ -41,19 +41,19 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-19 overflow-x-clip border-b border-rule bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-10 xl:px-16">
+    <header className="sticky top-0 z-40 h-14 overflow-x-clip border-b border-rule bg-canvas/80 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-12">
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex min-h-9 shrink-0 items-center gap-2 transition-opacity hover:opacity-85 sm:gap-2.5 md:justify-self-start"
+          className="inline-flex min-h-9 shrink-0 items-center transition-opacity hover:opacity-80 md:justify-self-start"
         >
           <BrandMark />
         </Link>
 
         <nav
           aria-label={t("nav.label")}
-          className="hidden items-center md:flex md:gap-4 md:justify-self-center lg:gap-7"
+          className="hidden items-center gap-6 md:flex md:justify-self-center"
         >
           {navItems.map((item) => (
             <Link
@@ -61,11 +61,17 @@ const SiteHeader = () => {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "inline-flex min-h-9 items-center text-sm font-medium whitespace-nowrap transition-colors",
+                "relative inline-flex min-h-9 items-center text-[13.5px] font-medium whitespace-nowrap transition-colors",
                 isActive(item.href) ? "text-ink" : "text-ink-body hover:text-ink",
               )}
             >
               {item.label}
+              {isActive(item.href) ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal"
+                />
+              ) : null}
             </Link>
           ))}
         </nav>
@@ -74,45 +80,40 @@ const SiteHeader = () => {
           <button
             type="button"
             onClick={handleOpenCommand}
+            aria-keyshortcuts="Control+K Meta+K"
             title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
-            className="hidden h-9 items-center gap-1.5 rounded-sm border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted transition-colors duration-150 ease-draft hover:border-ink/40 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal lg:inline-flex"
+            className="pressable inline-flex h-8.5 items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t("nav.openCommandPalette")} </span>
-            <kbd className="font-mono text-[11px]">{shortcutLabel}</kbd>
+            <kbd className="hidden font-mono text-[11px] lg:inline">{shortcutLabel}</kbd>
           </button>
-          <Button asChild size="sm" variant="outline" className="hidden px-2.5 xl:inline-flex">
-            <a
-              href={siteConfig.links.resumePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              download="James_Henderson_Resume.pdf"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t("nav.resume")}</span>
-            </a>
-          </Button>
-          <ThemeToggle />
-          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8.5 rounded-full px-3" />
+          <ThemeToggle className="h-8.5 w-8.5 rounded-full" />
           <Button asChild size="sm" variant="primary">
             <Link href="/contact">{t("nav.contact")}</Link>
           </Button>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden">
-          <ThemeToggle />
-          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} />
+        <div className="flex items-center gap-1.5 md:hidden">
+          <ThemeToggle className="h-8.5 w-8.5 rounded-full" />
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8.5 rounded-full px-2.5" />
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>
-              <Button size="icon" variant="outline" aria-label={t("nav.openMenu")}>
+              <Button
+                size="icon"
+                variant="outline"
+                aria-label={t("nav.openMenu")}
+                className="h-8.5 w-8.5"
+              >
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </Button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
               <Dialog.Content
                 data-lenis-prevent
-                className="fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-surface p-6"
+                className="drawer-content fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-canvas p-6"
               >
                 <div className="flex items-center justify-between border-b border-rule pb-4">
                   <Dialog.Title className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
@@ -149,9 +150,10 @@ const SiteHeader = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     download="James_Henderson_Resume.pdf"
-                    className="py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
+                    className="inline-flex items-center gap-2 py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
                   >
-                    {t("nav.resume")} ↗
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>{t("nav.resume")}</span>
                   </a>
                 </nav>
                 <div className="mt-auto flex flex-col gap-3 pt-6">
