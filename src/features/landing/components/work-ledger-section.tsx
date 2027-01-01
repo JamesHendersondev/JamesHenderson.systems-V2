@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { ScrambleLabel } from "@/components/ui/scramble-label";
 import { ScrollRibbon } from "@/components/ui/scroll-ribbon";
 import { featuredProjects } from "@/config/projects";
 import { CompactWorkRows } from "@/features/landing/components/compact-work-rows";
@@ -56,7 +57,7 @@ const WorkLedgerSection = ({ labels }: WorkLedgerSectionProps) => {
           <div className="flex flex-col gap-4 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2.5">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-                {labels.index} · {labels.eyebrow}
+                <ScrambleLabel text={`${labels.index} · ${labels.eyebrow}`} />
               </p>
               <h2
                 id="selected-work-heading"

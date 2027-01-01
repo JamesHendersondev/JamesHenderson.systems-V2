@@ -18,6 +18,7 @@ const SiteHeader = () => {
   const pathname = usePathname();
   const { setCommandOpen } = useShellOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [shortcutLabel, setShortcutLabel] = useState("Ctrl+K");
 
   useEffect(() => {
@@ -25,6 +26,17 @@ const SiteHeader = () => {
     if (isApple) {
       setShortcutLabel("⌘K");
     }
+  }, []);
+
+  useEffect(() => {
+    const syncScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", syncScroll);
+    };
   }, []);
 
   const navItems = [
@@ -41,70 +53,76 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-14 overflow-x-clip border-b border-rule bg-canvas/80 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-12">
+    <header className="pointer-events-none sticky top-0 z-40 px-3 pt-2.5 sm:px-6 lg:px-10">
+      <div
+        className={cn(
+          "pointer-events-auto mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 rounded-full border px-3 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out-expo sm:px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+          scrolled
+            ? "surface-elevated max-w-5xl border-rule bg-canvas/90 backdrop-blur-xl"
+            : "border-rule-subtle bg-canvas/72 backdrop-blur-md",
+        )}
+      >
         <Link
           href="/"
           aria-label={t("brand.homeAria")}
-          className="inline-flex min-h-9 shrink-0 items-center transition-opacity hover:opacity-80 md:justify-self-start"
+          className="inline-flex min-h-8 shrink-0 items-center pl-1 transition-opacity hover:opacity-80 md:justify-self-start"
         >
           <BrandMark />
         </Link>
 
         <nav
           aria-label={t("nav.label")}
-          className="hidden items-center gap-6 md:flex md:justify-self-center"
+          className="hidden items-center gap-1 rounded-full bg-canvas-subtle/60 p-1 md:flex md:justify-self-center"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "relative inline-flex min-h-9 items-center text-[13.5px] font-medium whitespace-nowrap transition-colors",
-                isActive(item.href) ? "text-ink" : "text-ink-body hover:text-ink",
-              )}
-            >
-              {item.label}
-              {isActive(item.href) ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-signal"
-                />
-              ) : null}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "pressable inline-flex min-h-7.5 items-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap",
+                  active
+                    ? "bg-surface text-ink shadow-[0_1px_2px_rgba(11,16,27,0.08)]"
+                    : "text-ink-body hover:text-ink",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex md:justify-self-end">
+        <div className="hidden items-center gap-1.5 md:flex md:justify-self-end">
           <button
             type="button"
             onClick={handleOpenCommand}
             aria-keyshortcuts="Control+K Meta+K"
             title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
-            className="pressable inline-flex h-8.5 items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-rule bg-surface/80 px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t("nav.openCommandPalette")} </span>
             <kbd className="hidden font-mono text-[11px] lg:inline">{shortcutLabel}</kbd>
           </button>
-          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8.5 rounded-full px-3" />
-          <ThemeToggle className="h-8.5 w-8.5 rounded-full" />
-          <Button asChild size="sm" variant="primary">
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8 rounded-full px-2.5" />
+          <ThemeToggle className="h-8 w-8 rounded-full" />
+          <Button asChild size="sm" variant="primary" className="min-h-8 px-4 text-[13px]">
             <Link href="/contact">{t("nav.contact")}</Link>
           </Button>
         </div>
 
         <div className="flex items-center gap-1.5 md:hidden">
-          <ThemeToggle className="h-8.5 w-8.5 rounded-full" />
-          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8.5 rounded-full px-2.5" />
+          <ThemeToggle className="h-8 w-8 rounded-full" />
+          <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8 rounded-full px-2.5" />
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>
               <Button
                 size="icon"
                 variant="outline"
                 aria-label={t("nav.openMenu")}
-                className="h-8.5 w-8.5"
+                className="h-8 w-8"
               >
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </Button>
