@@ -33,6 +33,7 @@ const buildCspHeader = (nonce: string): string => {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
+    "report-uri /api/csp-report",
   ];
 
   if (isProd) {
@@ -43,16 +44,25 @@ const buildCspHeader = (nonce: string): string => {
   return directives.join("; ");
 };
 
-const applySecurityHeaders = (headers: Headers, csp: string): void => {
+const applySecurityHeaders = (headers: Headers, csp: string, pathname: string): void => {
   headers.set("Content-Security-Policy", csp);
-  headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
+
+  const isAdminOrApi =
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/de/admin");
+
+  if (isAdminOrApi) {
+    headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
+  } else {
+    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  }
 
   if (process.env.NODE_ENV === "production") {
     headers.set("X-Frame-Options", "DENY");
   }
 
   const deploymentEnv = process.env.DEPLOYMENT_ENV?.trim().toLowerCase();
-
   if (deploymentEnv === "preview" || deploymentEnv === "staging") {
     headers.set("X-Robots-Tag", "noindex, nofollow");
   }
@@ -61,10 +71,11 @@ const applySecurityHeaders = (headers: Headers, csp: string): void => {
 export const proxy = (request: NextRequest): NextResponse => {
   const nonce = createNonce();
   const csp = buildCspHeader(nonce);
+  const pathname = request.nextUrl.pathname;
   const intlResponse = handleI18nRouting(request);
 
   if (intlResponse.headers.has("location")) {
-    applySecurityHeaders(intlResponse.headers, csp);
+    applySecurityHeaders(intlResponse.headers, csp, pathname);
     return intlResponse;
   }
 
@@ -111,11 +122,11 @@ export const proxy = (request: NextRequest): NextResponse => {
     response.headers.append("set-cookie", cookie);
   }
 
-  applySecurityHeaders(response.headers, csp);
+  applySecurityHeaders(response.headers, csp, pathname);
 
   return response;
 };
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|opengraph-image|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|opengraph-image|apple-icon|.*\\..*).*)"],
 };

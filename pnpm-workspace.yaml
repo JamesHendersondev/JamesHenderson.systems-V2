@@ -1,6 +1,9 @@
+overrides:
+  ws: ">=8.23.4"
+
 allowBuilds:
-  '@parcel/watcher': true
-  '@swc/core': true
+  "@parcel/watcher": true
+  "@swc/core": true
   esbuild: true
   lefthook: true
   sharp: false

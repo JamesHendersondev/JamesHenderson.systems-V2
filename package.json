@@ -7,6 +7,12 @@
   "engines": {
     "node": ">=22"
   },
+  "overrides": {
+    "ws": ">=8.23.4"
+  },
+  "resolutions": {
+    "ws": ">=8.23.4"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/prehighlight-code.mjs && next build",
@@ -40,8 +46,7 @@
     "manage": "node scripts/index.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "db:push": "drizzle-kit push",
-    "analyze": "next build --analyze"
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
@@ -77,7 +82,7 @@
     "@playwright/test": "^1.50.0",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",

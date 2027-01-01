@@ -8,6 +8,7 @@ import { logger } from "@/server/logger";
 import { readJsonWithLimit } from "@/server/security/body-limit";
 import { verifySameOrigin } from "@/server/security/origin-guard";
 import {
+  isSessionJtiActive,
   readSessionCookie,
   resolveAuthSecrets,
   verifySessionToken,
@@ -16,7 +17,7 @@ import {
 const MAX_NOTE_BODY_BYTES = 64 * 1024;
 const UuidSchema = z.uuid();
 
-const assertAuthenticatedOperator = (request: Request): void => {
+const assertAuthenticatedOperator = async (request: Request): Promise<void> => {
   const { sessionSecret } = resolveAuthSecrets();
   const token = readSessionCookie(request.headers.get("cookie"));
   const session = verifySessionToken(token, sessionSecret);
@@ -25,6 +26,14 @@ const assertAuthenticatedOperator = (request: Request): void => {
       status: 401,
       code: "UNAUTHORIZED",
       publicDetail: "Authentication required.",
+    });
+  }
+  const isActive = await isSessionJtiActive(session.jti);
+  if (!isActive) {
+    throw new AppError("Revoked operator session", {
+      status: 401,
+      code: "UNAUTHORIZED",
+      publicDetail: "Session has been revoked.",
     });
   }
 };
@@ -82,7 +91,7 @@ const isUniqueViolation = (error: unknown): boolean => {
 
 export const GET = async (request: Request): Promise<Response> => {
   try {
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const db = createDbClient();
     const rows = await db.select().from(notes).orderBy(desc(notes.publishedAt));
 
@@ -127,7 +136,7 @@ export const GET = async (request: Request): Promise<Response> => {
 export const POST = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
 
     const rawBody = await readJsonWithLimit(request, MAX_NOTE_BODY_BYTES);
     const parsed = AdminNoteSchema.safeParse(rawBody);
@@ -195,7 +204,7 @@ export const POST = async (request: Request): Promise<Response> => {
 export const PUT = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const id = parseNoteId(request);
 
     const rawBody = await readJsonWithLimit(request, MAX_NOTE_BODY_BYTES);
@@ -274,7 +283,7 @@ export const PUT = async (request: Request): Promise<Response> => {
 export const DELETE = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const id = parseNoteId(request);
 
     const db = createDbClient();

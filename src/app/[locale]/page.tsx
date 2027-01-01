@@ -76,10 +76,19 @@ const HomePage = async ({ params }: HomePageProps) => {
       <CareerSnapshotSection
         heading={t("snapshot.heading")}
         items={[
-          { label: t("snapshot.locationLabel"), value: t("snapshot.locationValue") },
-          { label: t("snapshot.timezoneLabel"), value: t("snapshot.timezoneValue") },
+          {
+            label: t("snapshot.locationLabel"),
+            value: t("snapshot.locationValue"),
+          },
+          {
+            label: t("snapshot.timezoneLabel"),
+            value: t("snapshot.timezoneValue"),
+          },
           { label: t("snapshot.rolesLabel"), value: t("snapshot.rolesValue") },
-          { label: t("snapshot.availabilityLabel"), value: t("snapshot.availabilityValue") },
+          {
+            label: t("snapshot.availabilityLabel"),
+            value: t("snapshot.availabilityValue"),
+          },
           { label: t("snapshot.stackLabel"), value: t("snapshot.stackValue") },
         ]}
       />
@@ -122,18 +131,18 @@ const HomePage = async ({ params }: HomePageProps) => {
           eyebrow: t("architecture.eyebrow"),
           title: t("architecture.title"),
           subtitle: t("architecture.subtitle"),
+          fig01Label: t("architecture.fig01Label"),
+          fig01SvgTitle: t("architecture.fig01SvgTitle"),
+          fig01SvgDesc: t("architecture.fig01SvgDesc"),
+          fig01Title: t("architecture.fig01Title"),
+          fig01Body: t("architecture.fig01Body"),
+          fig01Link: t("architecture.fig01Link"),
           fig02Label: t("architecture.fig02Label"),
           fig02SvgTitle: t("architecture.fig02SvgTitle"),
           fig02SvgDesc: t("architecture.fig02SvgDesc"),
           fig02Title: t("architecture.fig02Title"),
           fig02Body: t("architecture.fig02Body"),
           fig02Link: t("architecture.fig02Link"),
-          fig03Label: t("architecture.fig03Label"),
-          fig03SvgTitle: t("architecture.fig03SvgTitle"),
-          fig03SvgDesc: t("architecture.fig03SvgDesc"),
-          fig03Title: t("architecture.fig03Title"),
-          fig03Body: t("architecture.fig03Body"),
-          fig03Link: t("architecture.fig03Link"),
         }}
       />
 

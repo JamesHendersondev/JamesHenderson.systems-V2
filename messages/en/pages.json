@@ -124,7 +124,7 @@
       "t4": {
         "period": "May–Jul 2023",
         "title": "University of Moratuwa open-learning credentials",
-        "body": "Completed 6 structured open-learning certificates spanning Python, web design, front-end development, server-side web programming, and professional practice in software development."
+        "body": "Completed 4 structured open-learning certificates spanning Python programming, front-end development, server-side web programming, and professional practice in software development."
       },
       "t5": {
         "period": "Pre-2022",
@@ -156,7 +156,7 @@
       }
     },
     "certificationsHeading": "Verified coursework",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 6 verified certificate IDs above.",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 4 verified certificate IDs below.",
     "certifications": {
       "c1": {
         "title": "Professional Practice & Capstone",
@@ -171,12 +171,8 @@
         "meta": "May 2023 · ID: FsnzDHzpr9"
       },
       "c4": {
-        "title": "Python Programming & Beginners",
-        "meta": "May 2023 · IDs: ltEgU7eqYG · MGYQrcXudd"
-      },
-      "c5": {
-        "title": "Web Design for Beginners",
-        "meta": "May 2023 · ID: NM9fzzZ6zc"
+        "title": "Python Programming",
+        "meta": "May 2023 · ID: ltEgU7eqYG"
       }
     },
     "remoteHeading": "Working together",
@@ -245,7 +241,7 @@
     "emailLabel": "CONTACT EMAIL",
     "addressLabel": "CORRESPONDENCE",
     "locationLabel": "BASE / JURISDICTION",
-    "locationValue": "Colombo, Sri Lanka (remote international services)",
+    "locationValue": "Colombo 00700, Western Province, Sri Lanka (remote international services)",
     "noteTitle": "Accuracy & external links",
     "noteBody": "Technical case studies link to public repositories hosted on GitHub. External sites remain the responsibility of their respective operators.",
     "addressValue": "Direct correspondence via the email address above; a physical mailing address for formal legal notices is provided upon verified request."

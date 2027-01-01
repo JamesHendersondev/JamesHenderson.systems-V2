@@ -66,7 +66,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
     body: t(`about.principles.${key}.body`),
   }));
 
-  const certs = (["c1", "c2", "c3", "c4", "c5"] as const).map((key) => ({
+  const certs = (["c1", "c2", "c3", "c4"] as const).map((key) => ({
     key,
     title: t(`about.certifications.${key}.title`),
     meta: t(`about.certifications.${key}.meta`),
@@ -211,7 +211,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               {certs.map((cert) => (
                 <li
                   key={cert.key}
-                  className="flex flex-col gap-1 border-b border-rule py-3.5 last:border-b-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-1 border-b border-rule py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="font-medium text-ink">{cert.title}</span>
                   <span className="shrink-0 font-mono text-xs text-ink-muted tabular-nums">

@@ -19,6 +19,22 @@ const robots = (): MetadataRoute.Robots => {
         allow: "/",
         disallow: ["/api/", "/admin", "/admin/", "/de/admin", "/de/admin/"],
       },
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "GPTBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "Perplexity-User",
+          "ClaudeBot",
+          "Claude-User",
+          "Claude-SearchBot",
+          "Google-Extended",
+          "Applebot-Extended",
+        ],
+        allow: "/",
+        disallow: ["/api/", "/admin", "/admin/", "/de/admin", "/de/admin/"],
+      },
     ],
     ...(siteUrl !== null ? { sitemap: `${siteUrl.origin}/sitemap.xml` } : {}),
   };

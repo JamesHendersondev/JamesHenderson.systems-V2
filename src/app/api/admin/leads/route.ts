@@ -12,6 +12,7 @@ import { logger } from "@/server/logger";
 import { readJsonWithLimit } from "@/server/security/body-limit";
 import { verifySameOrigin } from "@/server/security/origin-guard";
 import {
+  isSessionJtiActive,
   readSessionCookie,
   resolveAuthSecrets,
   verifySessionToken,
@@ -20,7 +21,7 @@ import {
 const MAX_LEADS_RETURNED = 100;
 const UuidSchema = z.uuid();
 
-const assertAuthenticatedOperator = (request: Request): void => {
+const assertAuthenticatedOperator = async (request: Request): Promise<void> => {
   const { sessionSecret } = resolveAuthSecrets();
   const token = readSessionCookie(request.headers.get("cookie"));
   const session = verifySessionToken(token, sessionSecret);
@@ -29,6 +30,14 @@ const assertAuthenticatedOperator = (request: Request): void => {
       status: 401,
       code: "UNAUTHORIZED",
       publicDetail: "Authentication required.",
+    });
+  }
+  const isActive = await isSessionJtiActive(session.jti);
+  if (!isActive) {
+    throw new AppError("Revoked operator session", {
+      status: 401,
+      code: "UNAUTHORIZED",
+      publicDetail: "Session has been revoked.",
     });
   }
 };
@@ -48,7 +57,7 @@ const parseInquiryId = (request: Request): string => {
 
 export const GET = async (request: Request): Promise<Response> => {
   try {
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const db = createDbClient();
     const now = new Date();
     const startMs = performance.now();
@@ -94,7 +103,7 @@ export const GET = async (request: Request): Promise<Response> => {
 export const PATCH = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const id = parseInquiryId(request);
 
     const rawBody = await readJsonWithLimit(request, 16 * 1024);
@@ -143,7 +152,7 @@ export const PATCH = async (request: Request): Promise<Response> => {
 export const DELETE = async (request: Request): Promise<Response> => {
   try {
     verifySameOrigin(request);
-    assertAuthenticatedOperator(request);
+    await assertAuthenticatedOperator(request);
     const id = parseInquiryId(request);
 
     const db = createDbClient();

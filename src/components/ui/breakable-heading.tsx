@@ -6,11 +6,11 @@ interface BreakableHeadingProps {
 }
 
 export const BreakableHeading = ({ text, className }: BreakableHeadingProps) => {
-  if (!text.includes("_") && !text.includes("-")) {
+  if (!text.includes("_") && !text.split(" ").some((word) => word.length > 14)) {
     return <span className={className}>{text}</span>;
   }
 
-  const tokens = text.split(/([_-])/g);
+  const tokens = text.split(/([_\s]+)/g);
   let counter = 0;
 
   return (
@@ -18,11 +18,11 @@ export const BreakableHeading = ({ text, className }: BreakableHeadingProps) => 
       {tokens.map((token) => {
         counter += 1;
         const key = `${token}-${counter}`;
-        const isSeparator = token === "_" || token === "-";
+        const shouldBreak = token === "_" || token.length > 14;
         return (
           <Fragment key={key}>
             {token}
-            {isSeparator ? <wbr /> : null}
+            {shouldBreak ? <wbr /> : null}
           </Fragment>
         );
       })}

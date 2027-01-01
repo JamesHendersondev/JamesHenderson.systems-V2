@@ -124,7 +124,7 @@
       "t4": {
         "period": "Mai–Jul 2023",
         "title": "Zertifikate der University of Moratuwa",
-        "body": "Abschluss von 6 strukturierten Kurszertifikaten zu Python, Webdesign, Front-End-Entwicklung, serverseitiger Programmierung und professioneller Softwareentwicklung."
+        "body": "Abschluss von 4 strukturierten Kurszertifikaten zu Professional Practice in Software Development, serverseitiger Programmierung, Front-End-Entwicklung und Python-Programmierung."
       },
       "t5": {
         "period": "Vor 2022",
@@ -156,7 +156,7 @@
       }
     },
     "certificationsHeading": "Nachgewiesene Kursabschlüsse",
-    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 6 verifizierte Zertifikats-IDs.",
+    "certificationsNote": "University of Moratuwa (Open Learning Platform) — 4 verifizierte Zertifikats-IDs.",
     "certifications": {
       "c1": {
         "title": "Professional Practice & Capstone",
@@ -171,12 +171,8 @@
         "meta": "Mai 2023 · ID: FsnzDHzpr9"
       },
       "c4": {
-        "title": "Python Programming & Beginners",
-        "meta": "Mai 2023 · IDs: ltEgU7eqYG · MGYQrcXudd"
-      },
-      "c5": {
-        "title": "Web Design for Beginners",
-        "meta": "Mai 2023 · ID: NM9fzzZ6zc"
+        "title": "Python Programming",
+        "meta": "Mai 2023 · ID: ltEgU7eqYG"
       }
     },
     "remoteHeading": "Zusammenarbeit",
@@ -245,7 +241,7 @@
     "emailLabel": "E-MAIL",
     "addressLabel": "ERREICHBARKEIT & ANSCHRIFT",
     "locationLabel": "STANDORT / RECHTLICHE ZUSTÄNDIGKEIT",
-    "locationValue": "Colombo, Sri Lanka (internationale Remote-Leistungen)",
+    "locationValue": "Colombo 00700, Western Province, Sri Lanka (internationale Remote-Leistungen)",
     "noteTitle": "Angaben & externe Links",
     "noteBody": "Projektberichte verlinken auf öffentliche Repositories auf GitHub. Für die Inhalte externer Seiten sind ausschließlich deren jeweilige Betreiber verantwortlich.",
     "addressValue": "Direkte Korrespondenz über die obige E-Mail-Adresse; eine ladungsfähige Postanschrift für formelle rechtliche Hinweise wird auf begründete Anfrage mitgeteilt."

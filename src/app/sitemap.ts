@@ -1,6 +1,5 @@
 import { desc } from "drizzle-orm";
 import type { MetadataRoute } from "next";
-import { connection } from "next/server";
 import { featuredProjects } from "@/config/projects";
 import { getSiteUrl } from "@/config/site";
 import { buildLocalizedPath } from "@/lib/seo";
@@ -19,28 +18,60 @@ const STATIC_PUBLIC_PATHS = [
   "/imprint",
 ] as const;
 
-const resolveOriginForSitemap = (): string => {
-  const configured = getSiteUrl();
-  if (configured !== null) {
-    return configured.origin;
+const STATIC_LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
+
+interface CachedNoteEntry {
+  readonly slug: string;
+  readonly updatedAt: Date;
+}
+
+let cachedNotes: readonly CachedNoteEntry[] = [];
+let cachedNotesAt = 0;
+const NOTES_CACHE_TTL_MS = 10 * 60 * 1000;
+
+const getCachedNotes = async (): Promise<readonly CachedNoteEntry[]> => {
+  const now = Date.now();
+  if (cachedNotes.length > 0 && now - cachedNotesAt < NOTES_CACHE_TTL_MS) {
+    return cachedNotes;
   }
-  return "http://localhost:3000";
+  if (!process.env.DATABASE_URL?.trim()) {
+    return [];
+  }
+  try {
+    const db = createDbClient();
+    const rows = await db
+      .select({ slug: notes.slug, updatedAt: notes.updatedAt })
+      .from(notes)
+      .orderBy(desc(notes.publishedAt));
+    cachedNotes = rows;
+    cachedNotesAt = now;
+    return rows;
+  } catch (error) {
+    logger.error({ err: error }, "Failed to query notes for sitemap.xml");
+    return cachedNotes;
+  }
+};
+
+const resolveOrigin = (): string => {
+  const configured = getSiteUrl();
+  return configured?.origin ?? "https://jameshendersondev.com";
 };
 
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-  await connection();
-  const origin = resolveOriginForSitemap();
+  const origin = resolveOrigin();
   const entries: MetadataRoute.Sitemap = [];
 
   for (const path of STATIC_PUBLIC_PATHS) {
+    const enUrl = `${origin}${buildLocalizedPath("en", path)}`;
+    const deUrl = `${origin}${buildLocalizedPath("de", path)}`;
     entries.push({
-      url: `${origin}${buildLocalizedPath("en", path)}`,
-      changeFrequency: path === "/" || path === "/notes" ? "weekly" : "monthly",
-      priority: path === "/" ? 1 : 0.8,
+      url: enUrl,
+      lastModified: STATIC_LAST_MODIFIED,
       alternates: {
         languages: {
-          en: `${origin}${buildLocalizedPath("en", path)}`,
-          de: `${origin}${buildLocalizedPath("de", path)}`,
+          en: enUrl,
+          de: deUrl,
+          "x-default": enUrl,
         },
       },
     });
@@ -48,49 +79,37 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
 
   for (const project of featuredProjects) {
     const route = `/work/${project.slug}`;
+    const enUrl = `${origin}${buildLocalizedPath("en", route)}`;
+    const deUrl = `${origin}${buildLocalizedPath("de", route)}`;
     entries.push({
-      url: `${origin}${buildLocalizedPath("en", route)}`,
-      changeFrequency: "monthly",
-      priority: 0.8,
+      url: enUrl,
+      lastModified: STATIC_LAST_MODIFIED,
       alternates: {
         languages: {
-          en: `${origin}${buildLocalizedPath("en", route)}`,
-          de: `${origin}${buildLocalizedPath("de", route)}`,
+          en: enUrl,
+          de: deUrl,
+          "x-default": enUrl,
         },
       },
     });
   }
 
-  if (process.env.DATABASE_URL?.trim()) {
-    try {
-      const db = createDbClient();
-      const noteRows = await db
-        .select({
-          slug: notes.slug,
-          publishedAt: notes.publishedAt,
-          updatedAt: notes.updatedAt,
-        })
-        .from(notes)
-        .orderBy(desc(notes.publishedAt));
-
-      for (const note of noteRows) {
-        const route = `/notes/${note.slug}`;
-        entries.push({
-          url: `${origin}${buildLocalizedPath("en", route)}`,
-          lastModified: note.updatedAt,
-          changeFrequency: "monthly",
-          priority: 0.7,
-          alternates: {
-            languages: {
-              en: `${origin}${buildLocalizedPath("en", route)}`,
-              de: `${origin}${buildLocalizedPath("de", route)}`,
-            },
-          },
-        });
-      }
-    } catch (error) {
-      logger.error({ err: error }, "Failed to query notes for sitemap.xml");
-    }
+  const noteRows = await getCachedNotes();
+  for (const note of noteRows) {
+    const route = `/notes/${note.slug}`;
+    const enUrl = `${origin}${buildLocalizedPath("en", route)}`;
+    const deUrl = `${origin}${buildLocalizedPath("de", route)}`;
+    entries.push({
+      url: enUrl,
+      lastModified: note.updatedAt,
+      alternates: {
+        languages: {
+          en: enUrl,
+          de: deUrl,
+          "x-default": enUrl,
+        },
+      },
+    });
   }
 
   return entries;

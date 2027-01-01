@@ -27,6 +27,7 @@ import {
 import { routing } from "@/i18n/routing";
 import {
   buildAlternates,
+  buildBreadcrumbJsonLd,
   buildCreativeWorkJsonLd,
   buildLocalizedPath,
   buildPageOpenGraph,
@@ -95,8 +96,24 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   const key = study.i18nKey;
   const { prev, next } = getAdjacentCaseStudies(study.project.slug);
   const siteUrl = getSiteUrl();
+  const origin = siteUrl?.origin ?? "https://jameshendersondev.com";
   const studyTitle = t(`studies.${key}.title`);
   const studySummary = t(`studies.${key}.summary`);
+
+  const breadcrumbs = buildBreadcrumbJsonLd([
+    {
+      name: locale === "de" ? "Startseite" : "Home",
+      item: `${origin}${buildLocalizedPath(locale, "/")}`,
+    },
+    {
+      name: locale === "de" ? "Projekte" : "Work",
+      item: `${origin}${buildLocalizedPath(locale, "/work")}`,
+    },
+    {
+      name: studyTitle,
+      item: `${origin}${buildLocalizedPath(locale, `/work/${study.project.slug}`)}`,
+    },
+  ]);
 
   const overviewPanel = (
     <div className="space-y-8">
@@ -318,18 +335,17 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
   return (
     <>
-      {siteUrl !== null ? (
-        <JsonLd
-          data={buildCreativeWorkJsonLd({
-            origin: siteUrl.origin,
-            url: `${siteUrl.origin}${buildLocalizedPath(locale, `/work/${study.project.slug}`)}`,
-            title: studyTitle,
-            summary: studySummary,
-            year: study.year,
-            repoUrl: study.project.repoUrl,
-          })}
-        />
-      ) : null}
+      <JsonLd
+        data={buildCreativeWorkJsonLd({
+          origin,
+          url: `${origin}${buildLocalizedPath(locale, `/work/${study.project.slug}`)}`,
+          title: studyTitle,
+          summary: studySummary,
+          year: study.year,
+          repoUrl: study.project.repoUrl,
+        })}
+      />
+      <JsonLd data={breadcrumbs} />
 
       <DossierHeader
         index={study.project.index}
