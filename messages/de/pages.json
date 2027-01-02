@@ -227,12 +227,12 @@
       "c3": {
         "num": "03",
         "title": "Eingesetzte Auftragsverarbeiter",
-        "body": "Für den Websitebetrieb kommen ausschließlich Cloudflare Workers (Edge-Hosting und TLS), Neon PostgreSQL (Speicherung von Kontaktanfragen), Upstash Redis (Ratenbegrenzung) und die Telegram Bot API (Benachrichtigungen) zum Einsatz."
+        "body": "Anfragen werden ausschließlich durch Cloudflare Workers (Edge-Hosting und TLS), Neon PostgreSQL (Speicherung von Anfragen und Antworten), Upstash Redis (Ratenbegrenzung), Resend (transaktionale Bestätigungs- und Antwort-E-Mails) sowie die Telegram Bot API (Benachrichtigung ohne personenbezogene Daten) verarbeitet."
       },
       "c4": {
         "num": "04",
         "title": "Aufbewahrungsdauer & Löschung",
-        "body": "Gespeicherte Kontaktanfragen werden nach Ablauf von 90 Tagen ausgefiltert und bei neuen Anfragen, Bereitschaftsprüfungen sowie Admin-Abfragen automatisch gelöscht. Sie können jederzeit per E-Mail an contact@jameshendersondev.com Auskunft, Berichtigung oder vorzeitige Löschung verlangen."
+        "body": "Gespeicherte Kontaktanfragen samt zugehörigen Antworten werden nach Ablauf von 90 Tagen ausgefiltert und bei neuen Anfragen, Bereitschaftsprüfungen sowie Admin-Abfragen automatisch gelöscht. Sie können jederzeit per E-Mail an contact@jameshendersondev.com Auskunft, Berichtigung oder vorzeitige Löschung verlangen."
       },
       "c5": {
         "num": "05",
