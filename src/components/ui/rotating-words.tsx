@@ -51,20 +51,22 @@ export const RotatingWords = ({ words, interval = 2800, className }: RotatingWor
     return () => clearInterval(timer);
   }, [currentIndex, interval, words.length]);
 
+  const longestWord = words.reduce((longest, w) => (w.length > longest.length ? w : longest), "");
+
   return (
     <span
       ref={containerRef}
       className={cn(
-        "relative inline-flex items-baseline overflow-visible perspective-near",
+        "relative inline-flex items-baseline whitespace-nowrap perspective-near",
         className,
       )}
     >
-      <span aria-hidden="true" className="invisible select-none">
-        {words.reduce((longest, w) => (w.length > longest.length ? w : longest), "")}
+      <span aria-hidden="true" className="invisible whitespace-nowrap select-none">
+        {longestWord}
       </span>
       <span
         ref={activeWordRef}
-        className="absolute left-0 inline-block origin-center will-change-transform text-signal-text"
+        className="absolute left-0 inline-block origin-center whitespace-nowrap text-signal-text will-change-transform"
       >
         {words[currentIndex]}
       </span>

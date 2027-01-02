@@ -123,7 +123,7 @@ const CompactWorkRows = ({ projects, descriptions, openRowAriaPrefix }: CompactW
                 data-cursor="Open"
                 onPointerEnter={(event) => handleEnter(idx, event)}
                 onPointerLeave={() => setHoveredIdx(null)}
-                className="group grid grid-cols-1 items-center gap-3 px-2 py-5 transition-colors duration-150 hover:bg-canvas-subtle/70 md:grid-cols-[40px_minmax(0,1.4fr)_minmax(0,1fr)_124px_24px] md:gap-5 md:px-4"
+                className="group grid grid-cols-1 items-center gap-3 px-2 py-5 transition-colors duration-150 hover:bg-canvas-subtle/70 md:grid-cols-[40px_minmax(0,1.35fr)_minmax(0,1fr)_164px_24px] md:gap-5 md:px-4"
               >
                 <span className="font-mono text-xs text-ink-muted tabular-nums">
                   {project.index}
@@ -147,7 +147,7 @@ const CompactWorkRows = ({ projects, descriptions, openRowAriaPrefix }: CompactW
                 <span className="truncate font-mono text-xs text-ink-muted">
                   {project.stackSummary}
                 </span>
-                <span className="font-mono text-xs text-ink-muted tabular-nums md:text-right">
+                <span className="whitespace-nowrap font-mono text-xs text-ink-muted tabular-nums md:text-right">
                   {parsed !== null ? (
                     <>
                       <CountUp to={parsed.count} /> {parsed.rest}

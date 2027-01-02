@@ -693,7 +693,7 @@ export const MagneticTagCloud = ({ tags, className }: MagneticTagCloudProps) => 
       ref={wrapRef}
       aria-label="Core stack"
       className={cn(
-        "group/cloud relative m-0 flex min-h-40 w-full list-none flex-wrap items-center justify-center gap-2 overflow-hidden p-0 py-6",
+        "group/cloud relative m-0 flex min-h-60 w-full list-none flex-wrap items-center justify-center gap-2 overflow-hidden p-0 py-6 sm:min-h-44",
         className,
       )}
     >
@@ -705,7 +705,7 @@ export const MagneticTagCloud = ({ tags, className }: MagneticTagCloudProps) => 
           }}
           translate="no"
           className={cn(
-            "inline-flex h-10 shrink-0 items-center rounded-full px-4 font-mono text-xs font-medium whitespace-nowrap select-none active:cursor-grabbing group-data-[live=true]/cloud:absolute group-data-[live=true]/cloud:top-1/2 group-data-[live=true]/cloud:left-1/2",
+            "inline-flex h-8.5 shrink-0 cursor-grab items-center rounded-full px-3 font-mono text-xs font-medium whitespace-nowrap select-none group-data-[live=true]/cloud:absolute group-data-[live=true]/cloud:top-1/2 group-data-[live=true]/cloud:left-1/2 sm:h-10 sm:px-4",
             TONE_CLASS[tag.tone ?? "outline"],
           )}
         >

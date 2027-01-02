@@ -47,10 +47,10 @@ export const HeroSection = ({ labels }: HeroSectionProps) => (
 
           <h1
             id="hero-heading"
-            className="text-[clamp(2.5rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-balance text-ink"
+            className="text-[clamp(1.8rem,4.9vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.035em] text-ink md:text-[clamp(2.15rem,4.2vw,4.5rem)]"
           >
-            <BlurText text={labels.headlineLead} delayOffset={0} />{" "}
-            <span className="block text-ink-soft sm:inline">
+            <BlurText text={labels.headlineLead} delayOffset={0} />
+            <span className="mt-1 block whitespace-nowrap text-ink-soft">
               built to <RotatingWords words={HERO_ROTATING_WORDS} />
             </span>
           </h1>

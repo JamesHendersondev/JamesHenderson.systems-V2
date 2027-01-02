@@ -100,7 +100,7 @@ export const SiteHeader = () => {
       <header className="pointer-events-none sticky top-0 z-40 px-3 pt-2.5 sm:px-6 lg:px-10">
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 rounded-full border px-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow,max-width,color] duration-300 ease-out-expo sm:px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+            "pointer-events-auto mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 rounded-full border px-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow,max-width,color] duration-300 ease-out-expo sm:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
             overDark
               ? "surface-dark border-white/14 bg-[#0b1220]/78 text-ink shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)]"
               : scrolled
@@ -112,14 +112,14 @@ export const SiteHeader = () => {
           <Link
             href="/"
             aria-label={t("brand.homeAria")}
-            className="inline-flex min-h-8 shrink-0 items-center pl-1 transition-opacity hover:opacity-80 md:justify-self-start"
+            className="inline-flex min-h-8 shrink-0 items-center pl-1 transition-opacity hover:opacity-80 lg:justify-self-start"
           >
             <BrandMark />
           </Link>
 
           <nav
             aria-label={t("nav.label")}
-            className="hidden items-center md:flex md:justify-self-center"
+            className="hidden items-center md:flex lg:justify-self-center"
           >
             <RubberSegment
               items={navItems}
@@ -135,7 +135,7 @@ export const SiteHeader = () => {
             />
           </nav>
 
-          <div className="hidden items-center gap-1.5 md:flex md:justify-self-end">
+          <div className="hidden items-center gap-1.5 md:flex lg:justify-self-end">
             <button
               type="button"
               onClick={handleOpenCommand}
@@ -149,7 +149,12 @@ export const SiteHeader = () => {
             </button>
             <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8 rounded-full px-2.5" />
             <ThemeToggle className="h-8 w-8 rounded-full" />
-            <Button asChild size="sm" variant="primary" className="min-h-8 px-4 text-[13px]">
+            <Button
+              asChild
+              size="sm"
+              variant="primary"
+              className="min-h-8 px-3.5 text-[13px] lg:px-4"
+            >
               <Link href="/contact">{t("nav.contact")}</Link>
             </Button>
           </div>
