@@ -67,7 +67,7 @@ const CommandPalette = () => {
           <Dialog.Description className="sr-only">{t("command.description")}</Dialog.Description>
           <Command label={t("command.title")} className="flex flex-col">
             <Command.Input
-              placeholder={t("command.placeholder")}
+              placeholder={`${t("command.placeholder")} (or \` for terminal)`}
               className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base text-ink focus:outline-none sm:text-sm"
             />
             <Command.List
@@ -162,7 +162,7 @@ const CommandPalette = () => {
                 className="mt-2 px-2 py-1 font-mono text-xs text-ink-muted"
               >
                 <Command.Item
-                  value={`${t("command.openTerminal")} cli shell ping`}
+                  value={`${t("command.openTerminal")} cli shell ping console`}
                   onSelect={() => {
                     setCommandOpen(false);
                     setTerminalOpen(true);

@@ -7,6 +7,8 @@ import { CommitPipelineSvg } from "@/components/schematics/commit-pipeline-svg";
 import { MonorepoTopologySvg } from "@/components/schematics/monorepo-topology-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
 import { UnifiedWorkerSvg } from "@/components/schematics/unified-worker-svg";
+import { BackToTop } from "@/components/ui/back-to-top";
+import { HeadingAnchor } from "@/components/ui/heading-anchor";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PowSandbox } from "@/components/ui/pow-sandbox";
 import { featuredProjects } from "@/config/projects";
@@ -121,18 +123,18 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
     <div className="space-y-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-medium tracking-tight text-ink">
+          <HeadingAnchor id="overview" className="text-xl font-medium tracking-tight text-ink">
             {t("dossier.overviewHeading")}
-          </h2>
+          </HeadingAnchor>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
             {t(`studies.${key}.overviewBody`)}
           </p>
         </article>
 
         <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-medium tracking-tight text-ink">
+          <HeadingAnchor id="problem" className="text-xl font-medium tracking-tight text-ink">
             {t("dossier.problemHeading")}
-          </h2>
+          </HeadingAnchor>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
             {t(`studies.${key}.problemBody`)}
           </p>
@@ -141,9 +143,13 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <article className="min-w-0 wrap-break-word rounded-2xl border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text">
+          <HeadingAnchor
+            id="contribution"
+            level="h3"
+            className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text"
+          >
             {t("dossier.contributionHeading")}
-          </p>
+          </HeadingAnchor>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body">
             {t(`studies.${key}.contributionBody`)}
           </p>
@@ -153,9 +159,13 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         </article>
 
         <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-verified">
+          <HeadingAnchor
+            id="impact"
+            level="h3"
+            className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-verified"
+          >
             {t("dossier.impactHeading")}
-          </p>
+          </HeadingAnchor>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
             {t(`studies.${key}.impactBody`)}
           </p>
@@ -403,6 +413,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         ctaPrompt={t("dossier.ctaPrompt")}
         ctaLink={t("dossier.ctaLink")}
       />
+      <BackToTop />
     </>
   );
 };

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cache } from "react";
+import { BackToTop } from "@/components/ui/back-to-top";
 import type { SupportedCodeLang } from "@/components/ui/code-block";
 import { JsonLd } from "@/components/ui/json-ld";
 import { featuredProjects } from "@/config/projects";
@@ -203,6 +204,7 @@ const NoteEssayPage = async ({ params }: NoteEssayPageProps) => {
         ctaPrompt={t("essay.ctaPrompt")}
         ctaLink={t("essay.ctaLink")}
       />
+      <BackToTop />
     </>
   );
 };

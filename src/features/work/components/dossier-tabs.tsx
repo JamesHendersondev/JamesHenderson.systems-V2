@@ -7,6 +7,20 @@ type TabId = "overview" | "architecture" | "decisions" | "tests";
 const TAB_ORDER: readonly TabId[] = ["overview", "architecture", "decisions", "tests"];
 const TAB_SET = new Set<string>(TAB_ORDER);
 
+const ANCHOR_TAB_MAP: Readonly<Record<string, TabId>> = {
+  overview: "overview",
+  problem: "overview",
+  contribution: "overview",
+  impact: "overview",
+  schematic: "architecture",
+  architecture: "architecture",
+  decisions: "decisions",
+  adr: "decisions",
+  improvements: "decisions",
+  tests: "tests",
+  verify: "tests",
+};
+
 interface DossierTabsProps {
   readonly tablistLabel: string;
   readonly labels: {
@@ -49,6 +63,12 @@ const DossierTabs = ({
     const param = new URLSearchParams(window.location.search).get("tab");
     if (param !== null && TAB_SET.has(param)) {
       setActiveTab(param as TabId);
+      return;
+    }
+    const hash = window.location.hash.replace(/^#/, "");
+    const mapped = ANCHOR_TAB_MAP[hash];
+    if (mapped !== undefined) {
+      setActiveTab(mapped);
     }
   }, []);
 

@@ -116,12 +116,12 @@ const RubberSegment = ({
   const list = items.map((item) =>
     typeof item === "string" ? { value: item, label: item } : item,
   );
-  const [inner, setInner] = useState<string>(defaultValue ?? list[0]?.value ?? "");
+  const [inner, setInner] = useState<string>(defaultValue ?? "");
   const current = value !== undefined ? value : inner;
-  const index = Math.max(
-    0,
-    list.findIndex((item) => item.value === current),
-  );
+
+  const rawIndex = list.findIndex((item) => item.value === current);
+  const hasSelection = rawIndex >= 0;
+  const index = rawIndex;
   const reduce = Boolean(useReducedMotion());
 
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -147,6 +147,7 @@ const RubberSegment = ({
 
   const jumpTo = useCallback(
     (i: number) => {
+      if (i < 0) return;
       const s = slots.current[i];
       if (!s) return;
       if (handoff.current !== null) clearTimeout(handoff.current);
@@ -176,7 +177,9 @@ const RubberSegment = ({
         return { l: r.left - rect.left - 3, r: r.right - rect.left - 3 };
       });
       innerW.set(rect.width - 6);
-      jumpTo(committed.current);
+      if (committed.current >= 0) {
+        jumpTo(committed.current);
+      }
     };
 
     measure();
@@ -197,7 +200,9 @@ const RubberSegment = ({
   useEffect(() => {
     if (!drag.current && committed.current !== index) {
       committed.current = index;
-      jumpTo(index);
+      if (index >= 0) {
+        jumpTo(index);
+      }
     }
   }, [index, jumpTo]);
 
@@ -221,6 +226,7 @@ const RubberSegment = ({
   };
 
   const land = (to: number, v: number | null, flick: boolean, withSquash: boolean) => {
+    if (to < 0) return;
     const b = slots.current[to];
     if (!b) return;
     const g = ++gen.current;
@@ -258,6 +264,10 @@ const RubberSegment = ({
   };
 
   const travel = (from: number, to: number) => {
+    if (from < 0) {
+      jumpTo(to);
+      return;
+    }
     const a = slots.current[from];
     const b = slots.current[to];
     if (!a || !b) return;
@@ -286,7 +296,7 @@ const RubberSegment = ({
       // Best-effort capture
     }
     const x = localX(e.clientX);
-    const onThumb = draggable && x >= edgeL.get() && x <= edgeR.get();
+    const onThumb = hasSelection && draggable && x >= edgeL.get() && x <= edgeR.get();
     drag.current = {
       id: e.pointerId,
       x0: x,
@@ -359,8 +369,12 @@ const RubberSegment = ({
       if (Math.abs(x - d.x0) <= SLOP && d.slot !== committed.current) {
         const from = committed.current;
         commit(d.slot);
-        travel(from, d.slot);
-      } else if (d.onThumb) {
+        if (from >= 0) {
+          travel(from, d.slot);
+        } else {
+          jumpTo(d.slot);
+        }
+      } else if (d.onThumb && committed.current >= 0) {
         if (reduce) jumpTo(committed.current);
         else land(committed.current, null, false, false);
       }
@@ -381,7 +395,7 @@ const RubberSegment = ({
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     release();
-    if (!d.onThumb) return;
+    if (!d.onThumb || committed.current < 0) return;
     if (reduce) jumpTo(committed.current);
     else land(committed.current, null, false, false);
   };
@@ -390,15 +404,22 @@ const RubberSegment = ({
     if (disabled) return;
     const last = list.length - 1;
     let next: number | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = clampVal(index + 1, 0, last);
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = clampVal(index - 1, 0, last);
+    const currentIndex = index >= 0 ? index : 0;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = clampVal(currentIndex + 1, 0, last);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+      next = clampVal(currentIndex - 1, 0, last);
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = last;
     if (next === null) return;
     e.preventDefault();
     if (next === index) return;
+    const from = committed.current;
     commit(next);
-    travel(index, next);
+    if (from >= 0) {
+      travel(from, next);
+    } else {
+      jumpTo(next);
+    }
     itemRefs.current[next]?.focus();
   };
 
@@ -422,8 +443,8 @@ const RubberSegment = ({
               itemRefs.current[i] = el;
             }}
             type="button"
-            aria-pressed={i === index}
-            tabIndex={i === index ? 0 : -1}
+            aria-pressed={hasSelection && i === index}
+            tabIndex={hasSelection ? (i === index ? 0 : -1) : i === 0 ? 0 : -1}
             disabled={disabled}
             className="rubber-segment__item"
             onPointerDown={(e) => handlePointerDown(e, i)}
@@ -433,9 +454,14 @@ const RubberSegment = ({
             onLostPointerCapture={handlePointerCancel}
             onKeyDown={handleKeyDown}
             onClick={(e) => {
-              if (e.detail !== 0 || i === index) return;
+              if (e.detail !== 0 || (hasSelection && i === index)) return;
+              const from = committed.current;
               commit(i);
-              travel(index, i);
+              if (from >= 0) {
+                travel(from, i);
+              } else {
+                jumpTo(i);
+              }
             }}
           >
             {item.icon}
@@ -443,7 +469,15 @@ const RubberSegment = ({
           </button>
         ))}
 
-        <m.div className="rubber-segment__thumb" aria-hidden="true" style={{ clipPath }}>
+        <m.div
+          className="rubber-segment__thumb"
+          aria-hidden="true"
+          style={{
+            clipPath,
+            opacity: hasSelection ? 1 : 0,
+            transition: "opacity 160ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
           {list.map((item) => (
             <span key={item.value} className="rubber-segment__item rubber-segment__copy">
               {item.icon}

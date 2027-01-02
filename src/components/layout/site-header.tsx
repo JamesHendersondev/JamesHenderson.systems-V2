@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, Download, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, Search, Terminal, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -20,7 +20,7 @@ const SiteHeader = () => {
   const t = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
-  const { setCommandOpen } = useShellOverlays();
+  const { setCommandOpen, setTerminalOpen } = useShellOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overDark, setOverDark] = useState(false);
@@ -103,6 +103,11 @@ const SiteHeader = () => {
     setCommandOpen(true);
   };
 
+  const handleOpenTerminal = () => {
+    setMobileOpen(false);
+    setTerminalOpen(true);
+  };
+
   return (
     <header className="pointer-events-none sticky top-0 z-40 px-3 pt-2.5 sm:px-6 lg:px-10">
       <div
@@ -145,6 +150,16 @@ const SiteHeader = () => {
         <div className="hidden items-center gap-1.5 md:flex md:justify-self-end">
           <button
             type="button"
+            onClick={handleOpenTerminal}
+            aria-keyshortcuts="`"
+            title="Open system console (`)"
+            className="pressable inline-flex h-8 items-center gap-1 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          >
+            <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden font-mono text-[11px] lg:inline text-ink-muted">`</span>
+          </button>
+          <button
+            type="button"
             onClick={handleOpenCommand}
             aria-keyshortcuts="Control+K Meta+K"
             title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
@@ -162,6 +177,14 @@ const SiteHeader = () => {
         </div>
 
         <div className="flex items-center gap-1.5 md:hidden">
+          <button
+            type="button"
+            onClick={handleOpenTerminal}
+            aria-label="Open system console"
+            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-surface text-ink-muted hover:text-ink"
+          >
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
           <ThemeToggle className="h-8 w-8 rounded-full" />
           <LocaleSwitcher ariaLabel={t("nav.switchLocale")} className="h-8 rounded-full px-2.5" />
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>

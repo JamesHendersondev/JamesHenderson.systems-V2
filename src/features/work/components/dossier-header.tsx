@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { PlateLightbox } from "@/components/ui/plate-lightbox";
 import { ReadingProgress } from "@/components/ui/reading-progress";
 import { PrintSpecButton } from "@/features/work/components/print-spec-button";
 import { Link } from "@/i18n/navigation";
@@ -82,15 +82,11 @@ const DossierHeader = (props: DossierHeaderProps) => {
 
             <figure className="surface-elevated min-w-0 overflow-hidden rounded-2xl border border-rule bg-surface p-2">
               <div className="aspect-video overflow-hidden rounded-lg bg-canvas-subtle">
-                <Image
+                <PlateLightbox
                   src={props.platePath}
                   alt={props.plateAlt}
-                  width={1344}
-                  height={756}
-                  preload
-                  fetchPriority="high"
-                  sizes="(max-width: 1023px) 92vw, 520px"
-                  className="plate-frame h-full w-full object-cover"
+                  title={props.title}
+                  priority
                 />
               </div>
             </figure>
