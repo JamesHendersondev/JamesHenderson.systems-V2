@@ -11,6 +11,7 @@ import {
 } from "react";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { CopyButton } from "@/components/ui/copy-button";
+import { FluxBar } from "@/components/ui/flux-bar";
 import { FoldSendButton } from "@/components/ui/fold-send-button";
 import { Input } from "@/components/ui/input";
 import { StatusBeacon } from "@/components/ui/status-beacon";
@@ -421,10 +422,16 @@ const InquirySheet = ({
 
           <div
             className={cn(
-              "rounded-2xl p-6 sm:p-9",
+              "overflow-hidden rounded-2xl p-6 sm:p-9",
               darkBand ? "glass-card" : "surface-elevated border border-rule bg-surface",
             )}
           >
+            {status === "submitting" ? (
+              <div className="mb-5">
+                <FluxBar />
+              </div>
+            ) : null}
+
             {status === "success" ? (
               <output className="block rounded-xl border border-verified/40 bg-verified-tint p-6 text-ink">
                 <div className="flex items-center gap-2.5 text-verified">

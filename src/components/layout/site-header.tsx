@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Download, Menu, Search, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -9,6 +9,8 @@ import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { useShellOverlays } from "@/components/providers/shell-overlays-provider";
 import { Button } from "@/components/ui/button";
+import { ColomboClock } from "@/components/ui/colombo-clock";
+import { DotPattern } from "@/components/ui/dot-pattern";
 import { siteConfig } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -79,6 +81,13 @@ const SiteHeader = () => {
     { href: "/work", label: t("nav.work") },
     { href: "/notes", label: t("nav.notes") },
     { href: "/about", label: t("nav.about") },
+  ] as const;
+
+  const drawerItems = [
+    { num: "01", href: "/work", label: t("nav.work") },
+    { num: "02", href: "/process", label: t("nav.process") },
+    { num: "03", href: "/notes", label: t("nav.notes") },
+    { num: "04", href: "/about", label: t("nav.about") },
   ] as const;
 
   const isActive = (href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
@@ -172,58 +181,82 @@ const SiteHeader = () => {
               </Button>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs" />
               <Dialog.Content
                 data-lenis-prevent
-                className="drawer-content fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-canvas p-6"
+                className="drawer-content fixed inset-y-0 right-0 z-50 flex w-[min(88vw,360px)] flex-col overflow-y-auto overscroll-y-contain border-l border-rule bg-canvas shadow-2xl"
               >
-                <div className="flex items-center justify-between border-b border-rule pb-4">
-                  <Dialog.Title className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
-                    {t("nav.mobileTitle")}
-                  </Dialog.Title>
-                  <Dialog.Close asChild>
-                    <Button size="icon" variant="ghost" aria-label={t("nav.closeMenu")}>
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </Button>
-                  </Dialog.Close>
+                <div className="relative overflow-hidden border-b border-rule px-6 py-5">
+                  <DotPattern width={12} height={12} cr={0.7} />
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div>
+                      <Dialog.Title className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
+                        {t("nav.mobileTitle")}
+                      </Dialog.Title>
+                      <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                        Colombo · <ColomboClock />
+                      </p>
+                    </div>
+                    <Dialog.Close asChild>
+                      <Button size="icon" variant="outline" aria-label={t("nav.closeMenu")}>
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </Dialog.Close>
+                  </div>
                 </div>
                 <Dialog.Description className="sr-only">
                   {t("nav.mobileDescription")}
                 </Dialog.Description>
-                <nav aria-label={t("nav.label")} className="mt-6 flex flex-col">
-                  {[
-                    { href: "/work", label: t("nav.work") },
-                    { href: "/process", label: t("nav.process") },
-                    { href: "/notes", label: t("nav.notes") },
-                    { href: "/about", label: t("nav.about") },
-                  ].map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      onClick={() => setMobileOpen(false)}
-                      className="border-b border-rule-subtle py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+
+                <nav aria-label={t("nav.label")} className="flex flex-1 flex-col px-6 py-4">
+                  {drawerItems.map((item) => {
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className="group flex items-center justify-between border-b border-rule-subtle py-4 text-lg font-medium text-ink transition-colors hover:text-signal-text"
+                      >
+                        <span className="inline-flex items-baseline gap-3">
+                          <span className="font-mono text-xs text-ink-muted tabular-nums">
+                            {item.num}
+                          </span>
+                          <span>{item.label}</span>
+                        </span>
+                        {active ? (
+                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
+                        ) : (
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-4 w-4 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal-text"
+                          />
+                        )}
+                      </Link>
+                    );
+                  })}
                   <a
                     href={siteConfig.links.resumePdf}
                     target="_blank"
                     rel="noopener noreferrer"
                     download="James_Henderson_Resume.pdf"
-                    className="inline-flex items-center gap-2 py-3.5 text-base font-medium text-ink transition-colors hover:text-signal-text"
+                    className="flex items-center justify-between py-4 text-lg font-medium text-ink transition-colors hover:text-signal-text"
                   >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>{t("nav.resume")}</span>
+                    <span className="inline-flex items-center gap-3">
+                      <Download className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                      <span>{t("nav.resume")}</span>
+                    </span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-ink-muted" />
                   </a>
                 </nav>
-                <div className="mt-auto flex flex-col gap-3 pt-6">
-                  <Button variant="outline" onClick={handleOpenCommand}>
+
+                <div className="mt-auto flex flex-col gap-2.5 border-t border-rule bg-canvas-subtle/50 p-6">
+                  <Button variant="outline" onClick={handleOpenCommand} className="w-full">
                     <Search className="h-4 w-4" aria-hidden="true" />
                     <span>{t("footer.commandIndex")}</span>
                   </Button>
-                  <Button asChild variant="primary">
+                  <Button asChild variant="primary" className="w-full">
                     <Link href="/contact" onClick={() => setMobileOpen(false)}>
                       {t("nav.contact")}
                     </Link>

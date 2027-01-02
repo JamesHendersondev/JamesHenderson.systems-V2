@@ -64,9 +64,7 @@ const FoldSendButton = ({
         aria-busy={isBusy}
         data-state={status}
         initial={false}
-        animate={{
-          width: isBusy ? "64px" : "100%",
-        }}
+        animate={{ width: isBusy ? "64px" : "100%" }}
         transition={{ duration: prefersReduced ? 0 : 0.34, ease: EASE_OUT }}
         {...(!disabled && !isBusy && !prefersReduced ? { whileTap: { scale: 0.965 } } : {})}
         className={`relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full border border-ink bg-ink px-6 text-sm font-medium text-canvas transition-colors hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${className ?? ""}`.trim()}
@@ -78,7 +76,7 @@ const FoldSendButton = ({
                 viewBox="0 0 32 32"
                 fill="none"
                 aria-hidden="true"
-                className="h-5 w-5 overflow-visible text-verified"
+                className="h-5 w-5 overflow-visible text-emerald-500"
                 stroke="currentColor"
                 strokeWidth="2.8"
                 strokeLinecap="round"
@@ -96,7 +94,7 @@ const FoldSendButton = ({
                 viewBox="0 0 32 32"
                 fill="none"
                 aria-hidden="true"
-                className="h-5 w-5 text-error"
+                className="h-5 w-5 text-current opacity-85"
                 stroke="currentColor"
                 strokeWidth="2.6"
                 strokeLinecap="round"
@@ -155,10 +153,7 @@ const FoldSendButton = ({
 
           <m.span
             initial={false}
-            animate={{
-              opacity: isBusy ? 0 : 1,
-              width: isBusy ? 0 : "auto",
-            }}
+            animate={{ opacity: isBusy ? 0 : 1, width: isBusy ? 0 : "auto" }}
             transition={{ duration: prefersReduced ? 0 : 0.22, ease: EASE_OUT }}
             className="overflow-hidden whitespace-nowrap"
           >

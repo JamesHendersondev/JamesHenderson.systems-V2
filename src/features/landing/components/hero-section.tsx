@@ -4,8 +4,8 @@ import { BlurText } from "@/components/ui/blur-text";
 import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { SpecularButtonLink } from "@/components/ui/specular-button";
 import { StatusBeacon } from "@/components/ui/status-beacon";
-import { TiltPortrait } from "@/components/ui/tilt-portrait";
 import { siteConfig } from "@/config/site";
 
 export interface HeroLabels {
@@ -57,12 +57,10 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
 
           <DraftReveal immediate delay={0.2} distance={8}>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button asChild size="lg" variant="primary">
-                <a href="#work" data-cursor="Scroll">
-                  <span>{labels.primaryCta}</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </a>
-              </Button>
+              <SpecularButtonLink href="#work" dataCursor="Scroll">
+                <span>{labels.primaryCta}</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </SpecularButtonLink>
               <Button asChild size="lg" variant="outline">
                 <a
                   href={siteConfig.links.resumePdf}
@@ -80,11 +78,8 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
         </div>
 
         <DraftReveal immediate delay={0.12} distance={10}>
-          <TiltPortrait className="mx-auto w-full max-w-88 md:mx-0 md:ml-auto lg:max-w-100">
-            <figure
-              data-cursor="About"
-              className="surface-elevated relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-canvas-subtle"
-            >
+          <figure className="surface-elevated mx-auto w-full max-w-88 rounded-3xl border border-rule bg-surface/85 p-2.5 backdrop-blur-md md:mx-0 md:ml-auto lg:max-w-96">
+            <div className="relative aspect-4/5 overflow-hidden rounded-[14px] border border-rule-subtle bg-canvas-subtle">
               <Image
                 src="/images/james.webp"
                 alt={labels.portraitAlt}
@@ -92,18 +87,19 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
                 height={1000}
                 preload
                 fetchPriority="high"
-                sizes="(max-width: 767px) 352px, (max-width: 1023px) 340px, 400px"
-                className="h-full w-full scale-[1.04] object-cover object-top will-change-transform"
-                style={{
-                  transform: "translate3d(var(--tp-px, 0px), var(--tp-py, 0px), 0) scale(1.04)",
-                }}
+                sizes="(max-width: 767px) 352px, (max-width: 1023px) 340px, 384px"
+                className="h-full w-full object-cover object-top"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-band-dark/82 via-band-dark/45 to-transparent px-4 pt-12 pb-3.5 font-mono text-[11px] text-white/90">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-band-dark/75 via-band-dark/30 to-transparent"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-4 pb-3 font-mono text-[11px] text-white/95">
                 <span>{labels.portraitName}</span>
-                <ColomboClock className="text-white/80" />
+                <ColomboClock className="text-white/85" />
               </figcaption>
-            </figure>
-          </TiltPortrait>
+            </div>
+          </figure>
         </DraftReveal>
       </div>
     </div>

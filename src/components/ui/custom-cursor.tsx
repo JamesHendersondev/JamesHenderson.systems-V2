@@ -61,7 +61,7 @@ const CustomCursor = () => {
     let raf = 0;
     let visible = false;
     let pressed = false;
-    let mode: "idle" | "control" | "label" = "idle";
+    let mode: "idle" | "link" | "button" | "label" = "idle";
     let activeText = "";
     let onDark = false;
 
@@ -73,15 +73,26 @@ const CustomCursor = () => {
         dot.style.opacity = "0";
         ring.style.opacity = visible ? "1" : "0";
         ring.style.mixBlendMode = "normal";
-        ring.style.width = activeText.length > 2 ? "78px" : "52px";
-        ring.style.height = activeText.length > 2 ? "78px" : "52px";
+        ring.style.width = activeText.length > 2 ? "76px" : "50px";
+        ring.style.height = activeText.length > 2 ? "76px" : "50px";
         ring.style.backgroundColor = onDark ? "#f4f6fa" : "#0b101b";
         ring.style.color = onDark ? "#080c14" : "#f4f6fa";
         ring.style.borderColor = "transparent";
-        ring.style.boxShadow = "0 14px 34px -14px rgba(0,0,0,0.5)";
+        ring.style.boxShadow = "0 14px 34px -14px rgba(0,0,0,0.48)";
         ring.style.scale = String(pressScale);
         label.style.opacity = "1";
-      } else if (mode === "control") {
+      } else if (mode === "link") {
+        dot.style.opacity = visible ? "1" : "0";
+        ring.style.opacity = visible ? "1" : "0";
+        ring.style.mixBlendMode = "difference";
+        ring.style.width = "32px";
+        ring.style.height = "32px";
+        ring.style.backgroundColor = "transparent";
+        ring.style.borderColor = "rgba(255,255,255,0.9)";
+        ring.style.boxShadow = "none";
+        ring.style.scale = String(pressScale);
+        label.style.opacity = "0";
+      } else if (mode === "button") {
         dot.style.opacity = "0";
         ring.style.opacity = "0";
         label.style.opacity = "0";
@@ -89,10 +100,10 @@ const CustomCursor = () => {
         dot.style.opacity = visible ? "1" : "0";
         ring.style.opacity = visible ? "1" : "0";
         ring.style.mixBlendMode = "difference";
-        ring.style.width = "26px";
-        ring.style.height = "26px";
+        ring.style.width = "24px";
+        ring.style.height = "24px";
         ring.style.backgroundColor = "transparent";
-        ring.style.borderColor = "rgba(255,255,255,0.6)";
+        ring.style.borderColor = "rgba(255,255,255,0.55)";
         ring.style.boxShadow = "none";
         ring.style.scale = String(pressScale);
         label.style.opacity = "0";
@@ -101,8 +112,8 @@ const CustomCursor = () => {
 
     const tick = () => {
       raf = 0;
-      dotX += (targetX - dotX) * 0.5;
-      dotY += (targetY - dotY) * 0.5;
+      dotX += (targetX - dotX) * 0.52;
+      dotY += (targetY - dotY) * 0.52;
       ringX += (targetX - ringX) * 0.16;
       ringY += (targetY - ringY) * 0.16;
 
@@ -151,19 +162,21 @@ const CustomCursor = () => {
         document.documentElement.dataset.theme === "dark" ||
         targetEl?.closest(".surface-dark") !== null;
       const nextText = targetEl !== null ? resolveCursorLabel(targetEl) : "";
-      const nextMode: "idle" | "control" | "label" =
+      const nextMode: "idle" | "link" | "button" | "label" =
         nextText !== ""
           ? "label"
-          : targetEl?.closest("button, [role='button'], [role='tab'], a")
-            ? "control"
-            : "idle";
+          : targetEl?.closest("button, [role='button'], [role='tab']")
+            ? "button"
+            : targetEl?.closest("a")
+              ? "link"
+              : "idle";
 
       if (nextMode !== mode || nextText !== activeText || darkSurface !== onDark) {
         mode = nextMode;
         activeText = nextText;
         onDark = darkSurface;
         syncStyles();
-      } else if (mode === "idle") {
+      } else if (mode === "idle" || mode === "link") {
         dot.style.opacity = "1";
         ring.style.opacity = "1";
       }
@@ -212,7 +225,7 @@ const CustomCursor = () => {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-60 hidden h-6.5 w-6.5 items-center justify-center rounded-full border border-white/60 opacity-0 mix-blend-difference transition-[width,height,background-color,border-color,opacity,scale] duration-200 ease-out-expo md:flex"
+        className="pointer-events-none fixed top-0 left-0 z-60 hidden h-6 w-6 items-center justify-center rounded-full border border-white/55 opacity-0 mix-blend-difference transition-[width,height,background-color,border-color,opacity,scale] duration-200 ease-out-expo md:flex"
         style={{ willChange: "transform, width, height, scale" }}
       >
         <span
