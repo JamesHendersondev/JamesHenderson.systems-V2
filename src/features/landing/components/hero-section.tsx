@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { Magnet } from "@/components/ui/magnet";
+import { RotatingWords } from "@/components/ui/rotating-words";
 import { SpecularButtonLink } from "@/components/ui/specular-button";
 import { StatusBeacon } from "@/components/ui/status-beacon";
 import { siteConfig } from "@/config/site";
@@ -25,7 +26,9 @@ interface HeroSectionProps {
   readonly labels: HeroLabels;
 }
 
-const HeroSection = ({ labels }: HeroSectionProps) => (
+const HERO_ROTATING_WORDS = ["hold up.", "scale.", "fail closed.", "stay reliable."] as const;
+
+export const HeroSection = ({ labels }: HeroSectionProps) => (
   <section
     aria-labelledby="hero-heading"
     className="relative flex min-h-[calc(100svh-56px)] flex-col justify-between overflow-x-clip pt-10 pb-8 sm:pt-14 lg:pt-16"
@@ -47,7 +50,9 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
             className="text-[clamp(2.5rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-balance text-ink"
           >
             <BlurText text={labels.headlineLead} delayOffset={0} />{" "}
-            <BlurText text={labels.headlineAccent} className="text-ink-soft" delayOffset={0.18} />
+            <span className="block text-ink-soft sm:inline">
+              built to <RotatingWords words={HERO_ROTATING_WORDS} />
+            </span>
           </h1>
 
           <DraftReveal immediate delay={0.18} distance={8}>
@@ -121,5 +126,3 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
     </div>
   </section>
 );
-
-export { HeroSection };

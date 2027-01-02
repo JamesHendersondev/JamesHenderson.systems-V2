@@ -259,17 +259,15 @@ textarea::placeholder {
 }
 
 .page-enter {
-  animation: page-fade-in 200ms var(--ease-out-expo) both;
+  animation: page-fade-in 180ms ease-out both;
 }
 
 @keyframes page-fade-in {
   from {
-    opacity: 0.92;
-    transform: translateY(4px);
+    opacity: 0.94;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -290,26 +288,8 @@ textarea::placeholder {
   }
 }
 
-@keyframes drawer-slide-in {
-  from {
-    transform: translateX(100%);
-    opacity: 0.9;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes drawer-slide-out {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(100%);
-    opacity: 0.9;
-  }
+.palette-content[data-state="open"] {
+  animation: fade-in-fast 90ms ease-out both;
 }
 
 @keyframes fade-in-fast {
@@ -319,18 +299,6 @@ textarea::placeholder {
   to {
     opacity: 1;
   }
-}
-
-.drawer-content[data-state="open"] {
-  animation: drawer-slide-in 320ms var(--ease-drawer) both;
-}
-
-.drawer-content[data-state="closed"] {
-  animation: drawer-slide-out 220ms var(--ease-drawer) both;
-}
-
-.palette-content[data-state="open"] {
-  animation: fade-in-fast 90ms ease-out both;
 }
 
 .accordion-content {
@@ -427,7 +395,6 @@ textarea::placeholder {
   color: #94a3b8;
 }
 
-/* RubberSegment styles */
 .rubber-segment {
   --rs-track: var(--color-canvas-subtle);
   --rs-thumb: var(--color-surface);
@@ -571,10 +538,6 @@ textarea::placeholder {
   .loader-dot,
   .page-enter,
   .hero-word-settle,
-  .drawer-content[data-state="open"],
-  .drawer-content[data-state="closed"],
-  .palette-content[data-state="open"],
-  .accordion-content,
   .rubber-segment__item {
     animation: none;
     transition: none;
