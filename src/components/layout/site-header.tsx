@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { RubberSegment } from "@/components/ui/rubber-segment";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { markIntroSeenInSpa } from "@/lib/intro-state";
 
 export const SiteHeader = () => {
   const t = useTranslations("common");
@@ -71,6 +72,9 @@ export const SiteHeader = () => {
   }, []);
 
   useEffect(() => {
+    if (pathname !== "/") {
+      markIntroSeenInSpa();
+    }
     if (pathname.length >= 0) {
       window.dispatchEvent(new Event("scroll"));
     }

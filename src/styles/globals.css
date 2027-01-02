@@ -532,3 +532,8 @@ textarea::placeholder {
     transition: none;
   }
 }
+html[data-intro-locking="1"] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background-color: #000000;
+}

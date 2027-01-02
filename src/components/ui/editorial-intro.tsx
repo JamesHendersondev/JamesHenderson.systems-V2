@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { cn } from "@/lib/cn";
 import { ensureGsapPlugins, gsap } from "@/lib/gsap";
+import { hasSeenIntroInSpa, markIntroSeenInSpa } from "@/lib/intro-state";
 
 interface EditorialIntroProps {
   readonly onComplete?: () => void;
@@ -11,8 +12,9 @@ interface EditorialIntroProps {
 
 const NAME = "James Henderson";
 const ROLE = "Full-Stack Web Developer · Distributed Systems";
-const INTRO_SESSION_KEY = "jh_intro_seen";
-const SPEED = 1.55;
+const SPEED = 1.5;
+
+const SCROLL_KEYS = new Set([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 
 const buildTokens = (text: string) => {
   const counts = new Map<string, number>();
@@ -36,7 +38,9 @@ const ROLE_TOKENS = buildTokens(ROLE);
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() =>
+    typeof window !== "undefined" ? hasSeenIntroInSpa() : false,
+  );
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const onCompleteRef = useRef(onComplete);
@@ -46,35 +50,44 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
   }, [onComplete]);
 
   useIsomorphicLayoutEffect(() => {
-    if (document.documentElement.dataset.introSeen === "1") {
+    if (hasSeenIntroInSpa()) {
+      delete document.documentElement.dataset.introLocking;
       setDismissed(true);
       return;
     }
-    try {
-      if (window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1") {
-        document.documentElement.dataset.introSeen = "1";
-        setDismissed(true);
-        return;
-      }
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // Storage blocked; run normally once.
-    }
 
     const overlay = overlayRef.current;
-    if (!overlay) return;
+    if (!overlay) {
+      delete document.documentElement.dataset.introLocking;
+      return;
+    }
 
     ensureGsapPlugins();
+    document.documentElement.dataset.introLocking = "1";
 
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    const restoreOverflow = () => {
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+    const blockWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
     };
+    const blockTouch = (event: TouchEvent) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+
+    const unlock = () => {
+      window.removeEventListener("wheel", blockWheel, { capture: true });
+      window.removeEventListener("touchmove", blockTouch, { capture: true });
+      delete document.documentElement.dataset.introLocking;
+    };
+
+    window.addEventListener("wheel", blockWheel, {
+      passive: false,
+      capture: true,
+    });
+    window.addEventListener("touchmove", blockTouch, {
+      passive: false,
+      capture: true,
+    });
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -82,8 +95,8 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       const q = gsap.utils.selector(overlay);
       const tl = gsap.timeline({
         onComplete: () => {
-          document.documentElement.dataset.introSeen = "1";
-          restoreOverflow();
+          markIntroSeenInSpa();
+          unlock();
           setDismissed(true);
           onCompleteRef.current?.();
         },
@@ -136,17 +149,24 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
 
     const skip = () => timelineRef.current?.timeScale(SPEED * 4.5);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") skip();
+      if (event.key === "Escape") {
+        skip();
+        return;
+      }
+      if (SCROLL_KEYS.has(event.key)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
     };
 
     overlay.addEventListener("pointerdown", skip);
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keydown", onKeyDown, { capture: true });
 
     return () => {
       overlay.removeEventListener("pointerdown", skip);
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+      unlock();
       ctx.revert();
-      restoreOverflow();
     };
   }, []);
 
@@ -163,7 +183,7 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       <div data-content className="invisible flex h-full flex-col justify-between p-6 sm:p-12">
         <div
           data-meta
-          className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-white/75"
+          className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/75"
         >
           <span>{"01 // Runtime Initialize"}</span>
           <div className="flex items-center gap-2">

@@ -6,7 +6,7 @@ const THEME_COLOR_LIGHT = "#f6f6f4";
 const THEME_COLOR_DARK = "#080c14";
 
 export const THEME_INIT_SCRIPT =
-  "(()=>{try{if(sessionStorage.getItem('jh_intro_seen')==='1')document.documentElement.dataset.introSeen='1';const q=new URLSearchParams(location.search).get('theme');const s=q==='dark'||q==='light'?q:localStorage.getItem('theme');const d=s==='dark'||s==='light'?s:'light';document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content',d==='dark'?'#080c14':'#f6f6f4');}}catch{document.documentElement.dataset.theme='light';}})();";
+  "(()=>{try{const p=location.pathname;if(p==='/'||p==='/de'||p==='/de/'){document.documentElement.dataset.introLocking='1';setTimeout(()=>{delete document.documentElement.dataset.introLocking;},3000);}const q=new URLSearchParams(location.search).get('theme');const s=q==='dark'||q==='light'?q:localStorage.getItem('theme');const d=s==='dark'||s==='light'?s:'light';document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content',d==='dark'?'#080c14':'#f6f6f4');}}catch{document.documentElement.dataset.theme='light';}})();";
 
 export const readDocumentTheme = (): ThemeMode => {
   if (typeof document === "undefined") {
