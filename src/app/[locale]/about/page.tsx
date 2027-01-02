@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -11,13 +11,14 @@ import { DraftReveal } from "@/components/ui/draft-reveal";
 import { ElasticDivider } from "@/components/ui/elastic-divider";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Magnet } from "@/components/ui/magnet";
+import { ParallaxFrame } from "@/components/ui/parallax-frame";
 import { ScrambleLabel } from "@/components/ui/scramble-label";
-import { SplitFlapBoard } from "@/components/ui/split-flap-board";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { TextReveal } from "@/components/ui/text-reveal";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { AboutTimeline } from "@/features/about/components/about-timeline";
 import { CertificatesShowcase } from "@/features/about/components/certificates-showcase";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { toSafeHref } from "@/lib/safe-href";
 import {
@@ -99,7 +100,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:items-start lg:gap-16 lg:px-12">
           <aside className="space-y-6 lg:sticky lg:top-24">
             <figure className="surface-elevated overflow-hidden rounded-2xl border border-rule bg-surface p-2">
-              <div className="aspect-4/5 overflow-hidden rounded-lg bg-canvas-subtle">
+              <ParallaxFrame shift={3} className="aspect-4/5 rounded-lg bg-canvas-subtle">
                 <Image
                   src="/images/james.webp"
                   alt={t("about.portraitAlt")}
@@ -110,7 +111,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
                   sizes="320px"
                   className="h-full w-full object-cover object-top"
                 />
-              </div>
+              </ParallaxFrame>
               <figcaption className="flex items-center justify-between gap-2 px-2 pt-3 pb-1 font-mono text-[11px] text-ink-muted">
                 <span>{t("about.portraitCaption")}</span>
               </figcaption>
@@ -175,7 +176,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             ) : null}
           </aside>
 
-          <div className="min-w-0 space-y-14">
+          <div className="min-w-0 space-y-12">
             <DraftReveal immediate distance={8} className="space-y-4">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
                 <ScrambleLabel text={`${t("about.indexNum")} · ${t("about.eyebrow")}`} />
@@ -188,26 +189,21 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               </p>
             </DraftReveal>
 
-            <div className="surface-dark glass-card rounded-2xl border border-rule bg-canvas p-5 sm:p-6">
-              <SplitFlapBoard label={t("about.remoteHeading")} text="TS · NEXT · POSTGRES" />
-              <p className="mt-4 font-mono text-xs text-ink-muted">{t("about.tzValue")}</p>
-            </div>
-
             <ElasticDivider />
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-              <div className="space-y-2.5">
+              <DraftReveal distance={12} className="space-y-2.5">
                 <TextReveal as="h2" className="text-xl font-medium tracking-tight text-ink">
                   {t("about.story.heading")}
                 </TextReveal>
                 <p className="text-sm leading-[1.7] text-ink-body">{t("about.story.p1")}</p>
-              </div>
-              <div className="space-y-2.5">
+              </DraftReveal>
+              <DraftReveal delay={0.08} distance={12} className="space-y-2.5">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
                   <ScrambleLabel text={t("about.story.disciplineLabel")} revealOnScroll />
                 </p>
                 <p className="text-sm leading-[1.7] text-ink-body">{t("about.story.p2")}</p>
-              </div>
+              </DraftReveal>
             </div>
 
             <AboutTimeline heading={t("about.timelineHeading")} items={timeline} />
@@ -235,6 +231,8 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               </StaggerReveal>
             </div>
 
+            <ElasticDivider />
+
             <CertificatesShowcase
               heading={t("about.certificationsHeading")}
               note={t("about.certificationsNote")}
@@ -244,8 +242,64 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               issuerLabel={t("about.issuerLabel")}
               certificates={certs}
             />
-            <p className="text-xs text-ink-muted">{t("about.langValue")}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="surface-dark bg-canvas py-16 text-ink md:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-12">
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
+                {t("about.remoteHeading")}
+              </p>
+              <TextReveal
+                as="h2"
+                className="text-[clamp(1.65rem,2.8vw,2.35rem)] font-medium tracking-[-0.03em] text-ink"
+              >
+                {t("contact.title")}
+              </TextReveal>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Magnet strength={0.2} maxOffset={5}>
+                <Button asChild size="md" variant="primary">
+                  <Link href="/contact">
+                    <span>{t("process.ctaButton")}</span>
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </Magnet>
+              {resumeHref !== null ? (
+                <Button asChild size="md" variant="outline">
+                  <a
+                    href={resumeHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="James_Henderson_Resume.pdf"
+                  >
+                    <Download aria-hidden="true" className="h-4 w-4" />
+                    <span>{t("about.resumeCta")}</span>
+                  </a>
+                </Button>
+              ) : null}
+            </div>
+          </div>
+
+          <dl className="border-y border-rule text-xs">
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+              <dt className="font-mono text-ink-muted">{t("about.baseLabel")}</dt>
+              <dd className="text-right text-ink">{t("about.baseValue")}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+              <dt className="font-mono text-ink-muted">{t("about.tzLabel")}</dt>
+              <dd className="text-right text-ink-body">{t("about.tzValue")}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 py-4">
+              <dt className="font-mono text-ink-muted">{t("about.langLabel")}</dt>
+              <dd className="text-right text-ink-body">{t("about.langValue")}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 

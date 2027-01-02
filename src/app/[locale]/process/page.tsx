@@ -6,6 +6,11 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { ElasticDivider } from "@/components/ui/elastic-divider";
+import { Magnet } from "@/components/ui/magnet";
+import { ParallaxFrame } from "@/components/ui/parallax-frame";
+import { StaggerReveal } from "@/components/ui/stagger-reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { ProcessFaq } from "@/features/process/components/process-faq";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -80,7 +85,10 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
           </DraftReveal>
 
           <figure className="surface-elevated mx-auto w-full max-w-60 overflow-hidden rounded-2xl border border-rule bg-surface p-2 md:mx-0 md:ml-auto md:max-w-70">
-            <div className="aspect-4/3 overflow-hidden rounded-lg bg-[#e9edf2] p-3 dark:bg-[#1a2232]">
+            <ParallaxFrame
+              shift={3}
+              className="aspect-4/3 rounded-lg bg-[#e9edf2] p-3 dark:bg-[#1a2232]"
+            >
               <Image
                 src="/images/plates/process-drafting-compass.webp"
                 alt={t("process.plateAlt")}
@@ -91,16 +99,16 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
                 sizes="(max-width: 767px) 240px, 280px"
                 className="plate-frame h-full w-full object-contain"
               />
-            </div>
+            </ParallaxFrame>
           </figure>
         </div>
       </section>
 
       <section className="pb-16 md:pb-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <h2 className="text-2xl font-medium tracking-tight text-ink">
+          <TextReveal as="h2" className="text-2xl font-medium tracking-tight text-ink">
             {t("process.stagesHeading")}
-          </h2>
+          </TextReveal>
           <div className="mt-6 border-y border-rule">
             <div
               aria-hidden="true"
@@ -111,7 +119,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
               <span>{t("process.colClient")}</span>
               <span>{t("process.colEvidence")}</span>
             </div>
-            <ul>
+            <StaggerReveal as="ul" stagger={0.07} distance={12}>
               {stages.map((stage) => (
                 <li
                   key={stage.key}
@@ -143,18 +151,26 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
                   </div>
                 </li>
               ))}
-            </ul>
+            </StaggerReveal>
           </div>
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <ElasticDivider />
+      </div>
+
+      <section className="py-12 md:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <h2 className="text-2xl font-medium tracking-tight text-ink">
+          <TextReveal as="h2" className="text-2xl font-medium tracking-tight text-ink">
             {t("process.modelsHeading")}
-          </h2>
+          </TextReveal>
           <p className="mt-2 max-w-[62ch] text-sm text-ink-body">{t("process.modelsSubtitle")}</p>
-          <div className="mt-8 grid grid-cols-1 gap-0 border-t border-rule pt-8 md:grid-cols-3">
+          <StaggerReveal
+            stagger={0.08}
+            distance={14}
+            className="mt-8 grid grid-cols-1 gap-0 border-t border-rule pt-8 md:grid-cols-3"
+          >
             {models.map((model, idx) => (
               <div
                 key={model.key}
@@ -173,7 +189,7 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
                 <p className="mt-2.5 text-sm leading-[1.65] text-ink-body">{model.body}</p>
               </div>
             ))}
-          </div>
+          </StaggerReveal>
         </div>
       </section>
 
@@ -187,12 +203,14 @@ const ProcessPage = async ({ params }: ProcessPageProps) => {
             </h2>
             <p className="mt-1 text-sm text-ink-body">{t("process.ctaBody")}</p>
           </div>
-          <Button asChild size="md" variant="primary" className="shrink-0">
-            <Link href="/contact">
-              <span>{t("process.ctaButton")}</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </Button>
+          <Magnet strength={0.2} maxOffset={5}>
+            <Button asChild size="md" variant="primary" className="shrink-0">
+              <Link href="/contact">
+                <span>{t("process.ctaButton")}</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </Button>
+          </Magnet>
         </div>
       </section>
     </>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { ParallaxFrame } from "@/components/ui/parallax-frame";
 import { SectionIndex } from "@/components/ui/section-index";
 import {
   NotesFilterBar,
@@ -42,7 +43,10 @@ const NotesHeader = ({
         </DraftReveal>
 
         <figure className="mx-auto w-full max-w-60 overflow-hidden rounded-sm border border-rule bg-surface p-1.5 md:mx-0 md:ml-auto md:max-w-72">
-          <div className="aspect-4/3 overflow-hidden rounded-xs border border-rule-subtle bg-canvas-subtle">
+          <ParallaxFrame
+            shift={3}
+            className="aspect-4/3 rounded-xs border border-rule-subtle bg-canvas-subtle"
+          >
             <Image
               src="/images/plates/notes-archival-binder.webp"
               alt={plateAlt}
@@ -53,7 +57,7 @@ const NotesHeader = ({
               sizes="(max-width: 767px) 240px, 288px"
               className="h-full w-full object-cover"
             />
-          </div>
+          </ParallaxFrame>
         </figure>
       </div>
 

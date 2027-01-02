@@ -5,6 +5,8 @@ import { ArrowUpRight, Award, X } from "lucide-react";
 import Image from "next/image";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { TextReveal } from "@/components/ui/text-reveal";
+import { ensureGsapPlugins, gsap } from "@/lib/gsap";
 
 export interface CertificateEntry {
   readonly key: string;
@@ -33,12 +35,43 @@ const CertificatesShowcase = ({
   certificates,
 }: CertificatesShowcaseProps) => {
   const listWrapRef = useRef<HTMLDivElement | null>(null);
+  const ulRef = useRef<HTMLUListElement | null>(null);
   const previewRef = useRef<HTMLDivElement | null>(null);
   const targetPos = useRef({ x: 0, y: 0 });
   const smoothPos = useRef({ x: 0, y: 0 });
   const rafRef = useRef(0);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [selected, setSelected] = useState<CertificateEntry | null>(null);
+
+  useEffect(() => {
+    const ul = ulRef.current;
+    if (ul === null) {
+      return;
+    }
+
+    ensureGsapPlugins();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(ul.children, {
+        opacity: 0,
+        y: 12,
+        duration: 0.48,
+        stagger: 0.055,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ul,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
 
   useEffect(() => {
     const box = listWrapRef.current;
@@ -93,8 +126,10 @@ const CertificatesShowcase = ({
   };
 
   return (
-    <div className="border-t border-rule pt-10">
-      <h2 className="text-2xl font-medium tracking-tight text-ink">{heading}</h2>
+    <div>
+      <TextReveal as="h2" className="text-2xl font-medium tracking-tight text-ink">
+        {heading}
+      </TextReveal>
       <p className="mt-2 text-xs leading-relaxed text-ink-muted">
         {note}{" "}
         <a
@@ -132,7 +167,7 @@ const CertificatesShowcase = ({
           </div>
         </div>
 
-        <ul className="border-y border-rule text-sm">
+        <ul ref={ulRef} className="border-y border-rule text-sm">
           {certificates.map((cert) => (
             <li key={cert.key} className="border-b border-rule">
               <button

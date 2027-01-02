@@ -72,6 +72,10 @@
   color-scheme: dark;
 }
 
+[data-intro-seen="1"] [data-intro-overlay] {
+  display: none;
+}
+
 html {
   background-color: var(--color-canvas);
   color: var(--color-ink);
