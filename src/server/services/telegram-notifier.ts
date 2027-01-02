@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/config/site";
 import { getServerEnv } from "@/server/env";
 import { logger } from "@/server/logger";
 
@@ -5,11 +6,7 @@ const TELEGRAM_TIMEOUT_MS = 8_000;
 
 export interface LeadNotificationPayload {
   readonly id: string;
-  readonly name: string;
-  readonly email: string;
-  readonly message: string;
   readonly locale: string;
-  readonly ipHash: string;
 }
 
 const escapeMarkdown = (text: string): string => text.replace(/[_*[\]()~`>#+=|{}.!-]/g, "\\$&");
@@ -24,15 +21,14 @@ export const notifyNewLead = async (payload: LeadNotificationPayload): Promise<b
     return false;
   }
 
-  const header = `📨 *New Contact Inquiry received* \\(${escapeMarkdown(payload.locale.toUpperCase())}\\)`;
+  const shortRef = payload.id.slice(0, 8);
+  const siteUrl = getSiteUrl();
+  const consoleLink = siteUrl !== null ? `${siteUrl.origin}/admin/leads` : "/admin/leads";
+
   const body = [
-    header,
-    `*From:* ${escapeMarkdown(payload.name)}`,
-    `*Email:* \`${escapeMarkdown(payload.email)}\``,
-    `*Lead ID:* \`${payload.id}\``,
-    "",
-    `*Message:*`,
-    escapeMarkdown(payload.message),
+    `📨 *New inquiry received* \\(${escapeMarkdown(payload.locale.toUpperCase())}\\)`,
+    `*Ref:* \`\\#${escapeMarkdown(shortRef)}\``,
+    `*View:* ${escapeMarkdown(consoleLink)}`,
   ].join("\n");
 
   try {
@@ -54,7 +50,7 @@ export const notifyNewLead = async (payload: LeadNotificationPayload): Promise<b
       return false;
     }
 
-    logger.info({ leadId: payload.id }, "Telegram alert delivered successfully");
+    logger.info({ leadId: payload.id }, "Telegram alert ping delivered successfully");
     return true;
   } catch (error) {
     logger.error({ err: error, leadId: payload.id }, "Telegram alert network failure");

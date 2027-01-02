@@ -10,6 +10,7 @@ import { readJsonWithLimit } from "@/server/security/body-limit";
 import { extractClientIp, hashClientSubnet } from "@/server/security/ip-hash";
 import { verifySameOrigin } from "@/server/security/origin-guard";
 import { checkRateLimit } from "@/server/security/rate-limiter";
+import { sendOperatorAlert, sendVisitorAck } from "@/server/services/email-service";
 import { notifyNewLead } from "@/server/services/telegram-notifier";
 
 const MAX_CONTACT_BODY_BYTES = 100 * 1024;
@@ -122,13 +123,22 @@ export const POST = async (request: Request): Promise<Response> => {
 
     await scheduleBackgroundTask(
       Promise.allSettled([
-        notifyNewLead({
+        sendVisitorAck({
+          id: leadRecord.id,
+          name: parsed.data.name,
+          email: parsed.data.email,
+          locale: parsed.data.locale,
+        }),
+        sendOperatorAlert({
           id: leadRecord.id,
           name: parsed.data.name,
           email: parsed.data.email,
           message: parsed.data.message,
           locale: parsed.data.locale,
-          ipHash,
+        }),
+        notifyNewLead({
+          id: leadRecord.id,
+          locale: parsed.data.locale,
         }),
         db.delete(contactInquiries).where(lte(contactInquiries.expiresAt, new Date())),
       ]),
