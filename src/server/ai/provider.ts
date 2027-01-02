@@ -28,8 +28,6 @@ export interface WorkersAiFallbackInput {
 
 export type WorkersAiFallbackCaller = (input: WorkersAiFallbackInput) => Promise<string | null>;
 
-const DEFAULT_WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
-
 export const callGeminiModel: GeminiCaller = async (
   input: ProviderGenerateInput,
 ): Promise<ProviderGenerateOutput> => {
@@ -81,8 +79,10 @@ const isWorkersAiBinding = (value: unknown): value is WorkersAiBinding =>
   "run" in value &&
   typeof (value as { readonly run?: unknown }).run === "function";
 
-export const resolveWorkersAiFallbackModel = (): string =>
-  getServerEnv().AI_WORKERS_FALLBACK_MODEL?.trim() || DEFAULT_WORKERS_AI_MODEL;
+export const resolveWorkersAiFallbackModel = (): string | null => {
+  const configured = getServerEnv().AI_WORKERS_FALLBACK_MODEL?.trim();
+  return configured ? configured : null;
+};
 
 export const callCloudflareWorkersAiFallback: WorkersAiFallbackCaller = async (
   input: WorkersAiFallbackInput,

@@ -205,9 +205,12 @@ const tryWorkersAiFallback = async <T>(
   if (!options.enableWorkersAiFallback) {
     return null;
   }
-  const fallbackCaller = options.workersAiCaller ?? callCloudflareWorkersAiFallback;
   const fallbackModel = resolveWorkersAiFallbackModel();
+  if (fallbackModel === null) {
+    return null;
+  }
 
+  const fallbackCaller = options.workersAiCaller ?? callCloudflareWorkersAiFallback;
   const redactedSys = options.allowUnredactedPaidOnly
     ? options.systemPrompt
     : redactPii(options.systemPrompt).text;
