@@ -4,8 +4,6 @@ interface LocaleTemplateProps {
   readonly children: ReactNode;
 }
 
-const LocaleTemplate = ({ children }: LocaleTemplateProps) => (
-  <div className="page-enter">{children}</div>
-);
+const LocaleTemplate = ({ children }: LocaleTemplateProps) => <>{children}</>;
 
 export default LocaleTemplate;

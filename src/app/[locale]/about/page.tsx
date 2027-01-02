@@ -8,10 +8,13 @@ import { BackToTop } from "@/components/ui/back-to-top";
 import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { ElasticDivider } from "@/components/ui/elastic-divider";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Magnet } from "@/components/ui/magnet";
 import { ScrambleLabel } from "@/components/ui/scramble-label";
+import { SplitFlapBoard } from "@/components/ui/split-flap-board";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { AboutTimeline } from "@/features/about/components/about-timeline";
 import { CertificatesShowcase } from "@/features/about/components/certificates-showcase";
@@ -172,7 +175,7 @@ const AboutPage = async ({ params }: AboutPageProps) => {
             ) : null}
           </aside>
 
-          <div className="min-w-0 space-y-16">
+          <div className="min-w-0 space-y-14">
             <DraftReveal immediate distance={8} className="space-y-4">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
                 <ScrambleLabel text={`${t("about.indexNum")} · ${t("about.eyebrow")}`} />
@@ -185,16 +188,23 @@ const AboutPage = async ({ params }: AboutPageProps) => {
               </p>
             </DraftReveal>
 
-            <div className="grid grid-cols-1 gap-8 border-t border-rule pt-10 md:grid-cols-2">
+            <div className="surface-dark glass-card rounded-2xl border border-rule bg-canvas p-5 sm:p-6">
+              <SplitFlapBoard label={t("about.remoteHeading")} text="TS · NEXT · POSTGRES" />
+              <p className="mt-4 font-mono text-xs text-ink-muted">{t("about.tzValue")}</p>
+            </div>
+
+            <ElasticDivider />
+
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               <div className="space-y-2.5">
-                <h2 className="text-xl font-medium tracking-tight text-ink">
+                <TextReveal as="h2" className="text-xl font-medium tracking-tight text-ink">
                   {t("about.story.heading")}
-                </h2>
+                </TextReveal>
                 <p className="text-sm leading-[1.7] text-ink-body">{t("about.story.p1")}</p>
               </div>
               <div className="space-y-2.5">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted">
-                  <ScrambleLabel text={t("about.story.disciplineLabel")} />
+                  <ScrambleLabel text={t("about.story.disciplineLabel")} revealOnScroll />
                 </p>
                 <p className="text-sm leading-[1.7] text-ink-body">{t("about.story.p2")}</p>
               </div>
@@ -202,10 +212,12 @@ const AboutPage = async ({ params }: AboutPageProps) => {
 
             <AboutTimeline heading={t("about.timelineHeading")} items={timeline} />
 
-            <div className="border-t border-rule pt-10">
-              <h2 className="text-2xl font-medium tracking-tight text-ink">
+            <ElasticDivider />
+
+            <div>
+              <TextReveal as="h2" className="text-2xl font-medium tracking-tight text-ink">
                 {t("about.principlesHeading")}
-              </h2>
+              </TextReveal>
               <StaggerReveal
                 stagger={0.08}
                 distance={14}

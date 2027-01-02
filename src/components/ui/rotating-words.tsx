@@ -55,7 +55,7 @@ export const RotatingWords = ({ words, interval = 2800, className }: RotatingWor
     <span
       ref={containerRef}
       className={cn(
-        "relative inline-flex items-baseline overflow-visible perspective-[300px]",
+        "relative inline-flex items-baseline overflow-visible perspective-near",
         className,
       )}
     >

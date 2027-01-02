@@ -78,7 +78,6 @@ html {
   font-feature-settings: "cv01", "ss03";
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
-  scrollbar-gutter: stable;
   overflow-x: clip;
 }
 
@@ -254,19 +253,6 @@ textarea::placeholder {
   }
   50% {
     transform: scale(1.28);
-    opacity: 1;
-  }
-}
-
-.page-enter {
-  animation: page-fade-in 180ms ease-out both;
-}
-
-@keyframes page-fade-in {
-  from {
-    opacity: 0.94;
-  }
-  to {
     opacity: 1;
   }
 }
@@ -536,7 +522,6 @@ textarea::placeholder {
   }
 
   .loader-dot,
-  .page-enter,
   .hero-word-settle,
   .rubber-segment__item {
     animation: none;

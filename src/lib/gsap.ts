@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { Draggable } from "gsap/Draggable";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import { Flip } from "gsap/Flip";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,6 +21,7 @@ const ensureGsapPlugins = (): typeof gsap => {
       MotionPathPlugin,
       SplitText,
       Draggable,
+      Flip,
       CustomEase,
     );
     if (!CustomEase.get("annnimate")) {
@@ -33,4 +35,4 @@ const ensureGsapPlugins = (): typeof gsap => {
   return gsap;
 };
 
-export { Draggable, ensureGsapPlugins, gsap, MotionPathPlugin, ScrollTrigger, SplitText };
+export { Draggable, ensureGsapPlugins, Flip, gsap, MotionPathPlugin, ScrollTrigger, SplitText };

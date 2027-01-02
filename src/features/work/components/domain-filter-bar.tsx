@@ -16,9 +16,10 @@ export interface DomainFilterLabels {
 interface DomainFilterBarProps {
   readonly activeDomain: WorkFilterDomain;
   readonly labels: DomainFilterLabels;
+  readonly onSelectDomain?: (domain: WorkFilterDomain) => void;
 }
 
-const DomainFilterBar = ({ activeDomain, labels }: DomainFilterBarProps) => {
+const DomainFilterBar = ({ activeDomain, labels, onSelectDomain }: DomainFilterBarProps) => {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -29,6 +30,10 @@ const DomainFilterBar = ({ activeDomain, labels }: DomainFilterBarProps) => {
 
   const handleChange = (selected: string) => {
     const nextDomain = selected as WorkFilterDomain;
+    if (onSelectDomain !== undefined) {
+      onSelectDomain(nextDomain);
+      return;
+    }
     const nextUrl = nextDomain === "all" ? pathname : `${pathname}?domain=${nextDomain}`;
     router.replace(nextUrl, { scroll: false });
   };

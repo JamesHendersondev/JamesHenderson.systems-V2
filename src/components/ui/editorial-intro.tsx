@@ -31,7 +31,6 @@ const buildTokens = (text: string) => {
 const NAME_TOKENS = buildTokens(NAME);
 const ROLE_TOKENS = buildTokens(ROLE);
 
-/** 1 = normal, 1.4 = brisk pace (~0.95s total) */
 const SPEED = 1.4;
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -52,8 +51,15 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
 
     ensureGsapPlugins();
 
-    const previousOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+
+    const restoreOverflow = () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -61,7 +67,7 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       const q = gsap.utils.selector(overlay);
       const tl = gsap.timeline({
         onComplete: () => {
-          document.body.style.overflow = previousOverflow;
+          restoreOverflow();
           setDismissed(true);
           onCompleteRef.current?.();
         },
@@ -71,7 +77,7 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       gsap.set(q("[data-content]"), { autoAlpha: 1 });
 
       if (reduceMotion) {
-        tl.to(overlay, { autoAlpha: 0, duration: 0.25 }, 0.5);
+        tl.to(overlay, { autoAlpha: 0, duration: 0.25 }, 0.45);
         return;
       }
 
@@ -124,7 +130,7 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       overlay.removeEventListener("pointerdown", skip);
       window.removeEventListener("keydown", onKeyDown);
       ctx.revert();
-      document.body.style.overflow = previousOverflow;
+      restoreOverflow();
     };
   }, []);
 
@@ -133,14 +139,14 @@ export const EditorialIntro = ({ onComplete }: EditorialIntroProps) => {
       ref={overlayRef}
       aria-hidden={dismissed}
       className={cn(
-        "fixed inset-0 z-100 flex h-dvh w-screen flex-col justify-between overflow-hidden bg-black text-white select-none",
+        "fixed inset-0 z-9999 flex h-dvh w-full flex-col justify-between overflow-hidden bg-black text-white select-none",
         dismissed && "pointer-events-none hidden",
       )}
     >
       <div data-content className="invisible flex h-full flex-col justify-between p-6 sm:p-12">
         <div
           data-meta
-          className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/50"
+          className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-white/50"
         >
           <span>{"01 // Runtime Initialize"}</span>
           <div className="flex items-center gap-2">

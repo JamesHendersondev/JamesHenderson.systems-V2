@@ -4,10 +4,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { featuredProjects } from "@/config/projects";
 import { ArchitectureDiffSlider } from "@/features/work/components/architecture-diff-slider";
-import { DirectoryHeader } from "@/features/work/components/directory-header";
 import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
-import { WorkCardGrid } from "@/features/work/components/work-card-grid";
-import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
+import { WorkExplorer } from "@/features/work/components/work-explorer";
+import { parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
@@ -43,19 +42,21 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
   }
   setRequestLocale(locale);
   const query = await searchParams;
-  const activeDomain = parseWorkFilterDomain(query.domain);
-  const visibleProjects = filterProjectsByDomain(featuredProjects, activeDomain);
+  const initialDomain = parseWorkFilterDomain(query.domain);
   const t = await getTranslations({ locale, namespace: "work" });
 
   return (
     <>
-      <DirectoryHeader
-        index={t("directory.index")}
-        eyebrow={t("directory.eyebrow")}
-        title={t("directory.title")}
-        subtitle={t("directory.subtitle")}
-        repoCount={t("directory.repoCount")}
-        activeDomain={activeDomain}
+      <WorkExplorer
+        projects={featuredProjects}
+        initialDomain={initialDomain}
+        header={{
+          index: t("directory.index"),
+          eyebrow: t("directory.eyebrow"),
+          title: t("directory.title"),
+          subtitle: t("directory.subtitle"),
+          repoCount: t("directory.repoCount"),
+        }}
         filterLabels={{
           filterLabel: t("directory.filterLabel"),
           all: t("directory.filters.all"),
@@ -64,10 +65,7 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           cli: t("directory.filters.cli"),
           web: t("directory.filters.web"),
         }}
-      />
-      <WorkCardGrid
-        projects={visibleProjects}
-        labels={{
+        cardLabels={{
           readCaseStudy: t("directory.readCaseStudy"),
           sourceRepo: t("directory.sourceRepo"),
           liveDemo: t("directory.liveDemo"),

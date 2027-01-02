@@ -13,6 +13,7 @@ interface DirectoryHeaderProps {
   readonly repoCount: string;
   readonly activeDomain: WorkFilterDomain;
   readonly filterLabels: DomainFilterLabels;
+  readonly onDomainChange?: (domain: WorkFilterDomain) => void;
 }
 
 const DirectoryHeader = ({
@@ -23,6 +24,7 @@ const DirectoryHeader = ({
   repoCount,
   activeDomain,
   filterLabels,
+  onDomainChange,
 }: DirectoryHeaderProps) => (
   <section aria-labelledby="work-directory-heading" className="pt-14 pb-10 sm:pt-16 md:pt-20">
     <div className="mx-auto max-w-7xl space-y-8 px-5 sm:px-8 lg:px-12">
@@ -47,7 +49,11 @@ const DirectoryHeader = ({
         distance={8}
         className="flex flex-col gap-4 border-b border-rule pb-8 sm:flex-row sm:items-center sm:justify-between"
       >
-        <DomainFilterBar activeDomain={activeDomain} labels={filterLabels} />
+        <DomainFilterBar
+          activeDomain={activeDomain}
+          labels={filterLabels}
+          {...(onDomainChange !== undefined ? { onSelectDomain: onDomainChange } : {})}
+        />
         <p className="font-mono text-xs text-ink-muted tabular-nums">{repoCount}</p>
       </DraftReveal>
     </div>
