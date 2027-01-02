@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
+import { CheckCircle2, RefreshCw, RotateCcw, ShieldAlert } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
 import {
   type FormEvent,
   type KeyboardEvent,
@@ -9,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { CopyButton } from "@/components/ui/copy-button";
 import { FluxBar } from "@/components/ui/flux-bar";
@@ -118,6 +120,7 @@ const InquirySheet = ({
   hideHeader = false,
   darkBand = false,
 }: InquirySheetProps) => {
+  const prefersReduced = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
   const altchaStatusRef = useRef<AltchaState>("unsolved");
@@ -364,6 +367,13 @@ const InquirySheet = ({
     }
   };
 
+  const handleReset = () => {
+    setStatus("idle");
+    setBannerMessage("");
+    setFieldErrors({});
+    void triggerVerification(true);
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -441,13 +451,52 @@ const InquirySheet = ({
             ) : null}
 
             {status === "success" ? (
-              <output className="block rounded-xl border border-verified/40 bg-verified-tint p-6 text-ink">
-                <div className="flex items-center gap-2.5 text-verified">
-                  <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-                  <p className="text-sm font-semibold">{labels.successTitle}</p>
+              <m.output
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.98, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+                className="block space-y-6 py-2 text-ink"
+              >
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-verified/35 bg-verified-tint text-verified">
+                    <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <div className="space-y-1.5">
+                    <p className="text-lg font-medium tracking-tight text-ink">
+                      {labels.successTitle}
+                    </p>
+                    <p className="text-sm leading-relaxed text-ink-body">{labels.successBody}</p>
+                  </div>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-ink-body">{labels.successBody}</p>
-              </output>
+
+                <dl className="border-y border-rule text-xs">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5">
+                    <dt className="font-mono text-ink-muted">{labels.responseLabel}</dt>
+                    <dd className="text-right text-ink">{labels.responseValue}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 py-3.5">
+                    <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
+                    <dd translate="no" className="text-right font-mono text-ink">
+                      {email}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Button type="button" size="md" variant="outline" onClick={handleReset}>
+                    <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === "de" ? "Weitere Nachricht senden" : "Send another message"}
+                    </span>
+                  </Button>
+                  <Link
+                    href="/privacy"
+                    className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                  >
+                    {labels.privacyLink}
+                  </Link>
+                </div>
+              </m.output>
             ) : (
               <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative space-y-5">
                 <div

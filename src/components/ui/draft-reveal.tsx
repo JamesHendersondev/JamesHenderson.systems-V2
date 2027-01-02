@@ -22,24 +22,22 @@ const DraftReveal = ({
 }: DraftRevealProps) => {
   const prefersReducedMotion = Boolean(useReducedMotion());
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || immediate) {
     return (
-      <m.div initial={false} animate={{ opacity: 1, y: 0 }} className={className}>
-        {children}
-      </m.div>
-    );
-  }
-
-  if (immediate) {
-    return (
-      <m.div
-        initial={{ opacity: 0, y: distance, filter: "blur(4px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.42, delay, ease: DRAFT_EASE }}
-        className={className}
+      <div
+        className={
+          immediate && !prefersReducedMotion
+            ? `hero-word-settle ${className ?? ""}`.trim()
+            : className
+        }
+        style={
+          immediate && !prefersReducedMotion && delay > 0
+            ? { animationDelay: `${delay}s` }
+            : undefined
+        }
       >
         {children}
-      </m.div>
+      </div>
     );
   }
 

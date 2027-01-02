@@ -17,6 +17,7 @@ import { ShellOverlaysProvider } from "@/components/providers/shell-overlays-pro
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { WebVitalsBeacon } from "@/components/providers/web-vitals-beacon";
 import { CustomCursor } from "@/components/ui/custom-cursor";
+import { SiteLoader } from "@/components/ui/site-loader";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { getScopedMessages } from "@/i18n/scoped-messages";
@@ -88,6 +89,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
         ) : null}
       </head>
       <body className="bg-canvas flex min-h-full flex-col text-ink">
+        <SiteLoader />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
