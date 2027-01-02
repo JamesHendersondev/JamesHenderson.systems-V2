@@ -186,8 +186,7 @@ const InquirySheet = ({
           signature: challenge.signature,
         };
 
-        const base64Token = btoa(JSON.stringify(payload));
-        setAltchaToken(base64Token);
+        setAltchaToken(btoa(JSON.stringify(payload)));
         updateAltchaStatus("verified");
       } catch {
         updateAltchaStatus("failed");
@@ -238,7 +237,7 @@ const InquirySheet = ({
     for (const key of ["name", "email", "message"] as const) {
       if (errors[key] !== undefined) {
         document.getElementById(FIELD_INPUT_IDS[key])?.focus();
-        break;
+        return;
       }
     }
   };
@@ -256,8 +255,17 @@ const InquirySheet = ({
     });
     if (!draft.success) {
       setFieldErrors(draft.errors);
-      setStatus("idle");
-      focusFirstInvalid(draft.errors);
+      const hasVisibleFieldError =
+        draft.errors.name !== undefined ||
+        draft.errors.email !== undefined ||
+        draft.errors.message !== undefined;
+      if (hasVisibleFieldError) {
+        setStatus("idle");
+        focusFirstInvalid(draft.errors);
+      } else {
+        setStatus("error");
+        setBannerMessage(draft.errors.website ?? labels.errorGeneric);
+      }
       return;
     }
 
@@ -276,7 +284,7 @@ const InquirySheet = ({
     });
     if (!fullParsed.success) {
       setStatus("error");
-      setBannerMessage(labels.verificationRequired);
+      setBannerMessage(fullParsed.error.issues[0]?.message ?? labels.verificationRequired);
       void triggerVerification(true);
       return;
     }
@@ -442,14 +450,19 @@ const InquirySheet = ({
               </output>
             ) : (
               <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative space-y-5">
-                <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-                  <label htmlFor="inquiry-website">{labels.honeypotLabel}</label>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[-9999px] h-0 w-0 overflow-hidden"
+                >
+                  <label htmlFor="inquiry-hp-field">{labels.honeypotLabel}</label>
                   <input
-                    id="inquiry-website"
-                    name="website"
+                    id="inquiry-hp-field"
+                    name="hp_field"
                     type="text"
                     tabIndex={-1}
-                    autoComplete="off"
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
                     value={website}
                     onChange={(event) => setWebsite(event.target.value)}
                   />

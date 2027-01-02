@@ -3,6 +3,12 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 
+const stripLocalePrefix = (href: string): string => {
+  if (href === "/de") return "/";
+  if (href.startsWith("/de/")) return href.slice(3);
+  return href;
+};
+
 const resolveCursorLabel = (target: Element): string => {
   const explicit = target.closest<HTMLElement>("[data-cursor]");
   if (explicit?.dataset.cursor?.trim()) {
@@ -15,16 +21,25 @@ const resolveCursorLabel = (target: Element): string => {
   if (anchor.hasAttribute("download")) {
     return "PDF";
   }
-  const href = anchor.getAttribute("href") ?? "";
-  if (href.startsWith("/work/") || href.startsWith("/de/work/")) {
-    return "OPEN";
-  }
-  if (href.startsWith("/notes/") || href.startsWith("/de/notes/")) {
-    return "READ";
-  }
   if (anchor.target === "_blank") {
     return "↗";
   }
+  const rawHref = anchor.getAttribute("href") ?? "";
+  if (rawHref.startsWith("mailto:")) {
+    return "MAIL";
+  }
+  if (rawHref.startsWith("#")) {
+    return "GO";
+  }
+  const path = stripLocalePrefix(rawHref.split("?")[0]?.split("#")[0] ?? "");
+  if (path.startsWith("/work/")) return "OPEN";
+  if (path === "/work") return "WORK";
+  if (path.startsWith("/notes/")) return "READ";
+  if (path === "/notes") return "NOTES";
+  if (path === "/process") return "VIEW";
+  if (path === "/about") return "ABOUT";
+  if (path === "/contact") return "MAIL";
+  if (path === "/privacy" || path === "/imprint") return "INFO";
   return "";
 };
 
@@ -61,7 +76,7 @@ const CustomCursor = () => {
     let raf = 0;
     let visible = false;
     let pressed = false;
-    let mode: "idle" | "link" | "button" | "label" = "idle";
+    let mode: "idle" | "button" | "label" = "idle";
     let activeText = "";
     let onDark = false;
 
@@ -73,25 +88,14 @@ const CustomCursor = () => {
         dot.style.opacity = "0";
         ring.style.opacity = visible ? "1" : "0";
         ring.style.mixBlendMode = "normal";
-        ring.style.width = activeText.length > 2 ? "76px" : "50px";
-        ring.style.height = activeText.length > 2 ? "76px" : "50px";
+        ring.style.width = activeText.length > 2 ? "74px" : "48px";
+        ring.style.height = activeText.length > 2 ? "74px" : "48px";
         ring.style.backgroundColor = onDark ? "#f4f6fa" : "#0b101b";
         ring.style.color = onDark ? "#080c14" : "#f4f6fa";
         ring.style.borderColor = "transparent";
         ring.style.boxShadow = "0 14px 34px -14px rgba(0,0,0,0.48)";
         ring.style.scale = String(pressScale);
         label.style.opacity = "1";
-      } else if (mode === "link") {
-        dot.style.opacity = visible ? "1" : "0";
-        ring.style.opacity = visible ? "1" : "0";
-        ring.style.mixBlendMode = "difference";
-        ring.style.width = "32px";
-        ring.style.height = "32px";
-        ring.style.backgroundColor = "transparent";
-        ring.style.borderColor = "rgba(255,255,255,0.9)";
-        ring.style.boxShadow = "none";
-        ring.style.scale = String(pressScale);
-        label.style.opacity = "0";
       } else if (mode === "button") {
         dot.style.opacity = "0";
         ring.style.opacity = "0";
@@ -162,21 +166,19 @@ const CustomCursor = () => {
         document.documentElement.dataset.theme === "dark" ||
         targetEl?.closest(".surface-dark") !== null;
       const nextText = targetEl !== null ? resolveCursorLabel(targetEl) : "";
-      const nextMode: "idle" | "link" | "button" | "label" =
+      const nextMode: "idle" | "button" | "label" =
         nextText !== ""
           ? "label"
           : targetEl?.closest("button, [role='button'], [role='tab']")
             ? "button"
-            : targetEl?.closest("a")
-              ? "link"
-              : "idle";
+            : "idle";
 
       if (nextMode !== mode || nextText !== activeText || darkSurface !== onDark) {
         mode = nextMode;
         activeText = nextText;
         onDark = darkSurface;
         syncStyles();
-      } else if (mode === "idle" || mode === "link") {
+      } else if (mode === "idle") {
         dot.style.opacity = "1";
         ring.style.opacity = "1";
       }
