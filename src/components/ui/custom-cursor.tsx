@@ -3,57 +3,48 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 
-const stripLocalePrefix = (href: string): string => {
-  if (href === "/de") return "/";
-  if (href.startsWith("/de/")) return href.slice(3);
-  return href;
-};
-
 const resolveCursorLabel = (target: Element): string => {
+  if (target.closest("header, nav, [role='dialog'], [cmdk-root]")) {
+    return "";
+  }
+
   const explicit = target.closest<HTMLElement>("[data-cursor]");
   if (explicit?.dataset.cursor?.trim()) {
     return explicit.dataset.cursor.trim();
   }
+
   const anchor = target.closest<HTMLAnchorElement>("a[href]");
   if (anchor === null) {
     return "";
   }
+
   if (anchor.hasAttribute("download")) {
     return "PDF";
   }
   if (anchor.target === "_blank") {
     return "↗";
   }
-  const rawHref = anchor.getAttribute("href") ?? "";
-  if (rawHref.startsWith("mailto:")) {
-    return "MAIL";
+
+  const href = anchor.getAttribute("href") ?? "";
+  if (href.startsWith("/work/") || href.startsWith("/de/work/")) {
+    return "OPEN";
   }
-  if (rawHref.startsWith("#")) {
-    return "GO";
+  if (href.startsWith("/notes/") || href.startsWith("/de/notes/")) {
+    return "READ";
   }
-  const path = stripLocalePrefix(rawHref.split("?")[0]?.split("#")[0] ?? "");
-  if (path.startsWith("/work/")) return "OPEN";
-  if (path === "/work") return "WORK";
-  if (path.startsWith("/notes/")) return "READ";
-  if (path === "/notes") return "NOTES";
-  if (path === "/process") return "VIEW";
-  if (path === "/about") return "ABOUT";
-  if (path === "/contact") return "MAIL";
-  if (path === "/privacy" || path === "/imprint") return "INFO";
+
   return "";
 };
 
 const CustomCursor = () => {
   const pathname = usePathname();
-  const dotRef = useRef<HTMLDivElement | null>(null);
-  const ringRef = useRef<HTMLDivElement | null>(null);
+  const cursorRef = useRef<HTMLDivElement | null>(null);
   const labelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    const dot = dotRef.current;
-    const ring = ringRef.current;
+    const cursor = cursorRef.current;
     const label = labelRef.current;
-    if (dot === null || ring === null || label === null) {
+    if (cursor === null || label === null) {
       return;
     }
 
@@ -62,74 +53,67 @@ const CustomCursor = () => {
     const isAdmin = pathname.startsWith("/admin") || pathname.startsWith("/de/admin");
 
     if (!isFinePointer || prefersReduced || isAdmin) {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
+      cursor.style.display = "none";
       return;
     }
 
+    cursor.style.display = "flex";
+
     let targetX = -100;
     let targetY = -100;
-    let dotX = -100;
-    let dotY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let curX = -100;
+    let curY = -100;
     let raf = 0;
     let visible = false;
     let pressed = false;
-    let mode: "idle" | "button" | "label" = "idle";
+    let mode: "idle" | "hover" | "label" = "idle";
     let activeText = "";
     let onDark = false;
 
-    const syncStyles = () => {
-      const pressScale = pressed ? 0.85 : 1;
+    const render = () => {
+      const pressScale = pressed ? 0.88 : 1;
       label.textContent = activeText;
 
       if (mode === "label") {
-        dot.style.opacity = "0";
-        ring.style.opacity = visible ? "1" : "0";
-        ring.style.mixBlendMode = "normal";
-        ring.style.width = activeText.length > 2 ? "74px" : "48px";
-        ring.style.height = activeText.length > 2 ? "74px" : "48px";
-        ring.style.backgroundColor = onDark ? "#f4f6fa" : "#0b101b";
-        ring.style.color = onDark ? "#080c14" : "#f4f6fa";
-        ring.style.borderColor = "transparent";
-        ring.style.boxShadow = "0 14px 34px -14px rgba(0,0,0,0.48)";
-        ring.style.scale = String(pressScale);
+        cursor.style.mixBlendMode = "normal";
+        const size = activeText.length > 2 ? 72 : 48;
+        cursor.style.width = `${size}px`;
+        cursor.style.height = `${size}px`;
+        cursor.style.backgroundColor = onDark ? "#f4f6fa" : "#0b101b";
+        cursor.style.color = onDark ? "#080c14" : "#f4f6fa";
+        cursor.style.border = "none";
+        cursor.style.boxShadow = "0 12px 30px -10px rgba(0,0,0,0.5)";
         label.style.opacity = "1";
-      } else if (mode === "button") {
-        dot.style.opacity = "0";
-        ring.style.opacity = "0";
+      } else if (mode === "hover") {
+        cursor.style.mixBlendMode = "difference";
+        cursor.style.width = "28px";
+        cursor.style.height = "28px";
+        cursor.style.backgroundColor = "transparent";
+        cursor.style.color = "transparent";
+        cursor.style.border = "1.5px solid rgba(255, 255, 255, 0.85)";
+        cursor.style.boxShadow = "none";
         label.style.opacity = "0";
       } else {
-        dot.style.opacity = visible ? "1" : "0";
-        ring.style.opacity = visible ? "1" : "0";
-        ring.style.mixBlendMode = "difference";
-        ring.style.width = "24px";
-        ring.style.height = "24px";
-        ring.style.backgroundColor = "transparent";
-        ring.style.borderColor = "rgba(255,255,255,0.55)";
-        ring.style.boxShadow = "none";
-        ring.style.scale = String(pressScale);
+        cursor.style.mixBlendMode = "difference";
+        cursor.style.width = "10px";
+        cursor.style.height = "10px";
+        cursor.style.backgroundColor = "#ffffff";
+        cursor.style.color = "transparent";
+        cursor.style.border = "none";
+        cursor.style.boxShadow = "none";
         label.style.opacity = "0";
       }
+
+      cursor.style.transform = `translate3d(${(curX - (mode === "label" ? (activeText.length > 2 ? 36 : 24) : mode === "hover" ? 14 : 5)).toFixed(1)}px, ${(curY - (mode === "label" ? (activeText.length > 2 ? 36 : 24) : mode === "hover" ? 14 : 5)).toFixed(1)}px, 0) scale(${pressScale})`;
     };
 
     const tick = () => {
       raf = 0;
-      dotX += (targetX - dotX) * 0.52;
-      dotY += (targetY - dotY) * 0.52;
-      ringX += (targetX - ringX) * 0.16;
-      ringY += (targetY - ringY) * 0.16;
+      curX += (targetX - curX) * 0.24;
+      curY += (targetY - curY) * 0.24;
+      render();
 
-      dot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-
-      const moving =
-        Math.abs(targetX - ringX) > 0.2 ||
-        Math.abs(targetY - ringY) > 0.2 ||
-        Math.abs(targetX - dotX) > 0.2 ||
-        Math.abs(targetY - dotY) > 0.2;
-      if (moving) {
+      if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
         raf = window.requestAnimationFrame(tick);
       }
     };
@@ -147,40 +131,35 @@ const CustomCursor = () => {
       targetX = event.clientX;
       targetY = event.clientY;
       if (!visible) {
-        dotX = targetX;
-        dotY = targetY;
-        ringX = targetX;
-        ringY = targetY;
+        curX = targetX;
+        curY = targetY;
         visible = true;
+        cursor.style.opacity = "1";
       }
 
       const targetEl = event.target instanceof Element ? event.target : null;
       const onInput = targetEl?.closest("input, textarea, select, [contenteditable='true']");
       if (onInput) {
-        dot.style.opacity = "0";
-        ring.style.opacity = "0";
+        cursor.style.opacity = "0";
         return;
       }
+      cursor.style.opacity = "1";
 
       const darkSurface =
         document.documentElement.dataset.theme === "dark" ||
         targetEl?.closest(".surface-dark") !== null;
-      const nextText = targetEl !== null ? resolveCursorLabel(targetEl) : "";
-      const nextMode: "idle" | "button" | "label" =
-        nextText !== ""
-          ? "label"
-          : targetEl?.closest("button, [role='button'], [role='tab']")
-            ? "button"
-            : "idle";
 
-      if (nextMode !== mode || nextText !== activeText || darkSurface !== onDark) {
+      const nextLabel = targetEl !== null ? resolveCursorLabel(targetEl) : "";
+      const isClickable = targetEl?.closest("a, button, [role='button'], [role='tab']") !== null;
+
+      const nextMode: "idle" | "hover" | "label" =
+        nextLabel !== "" ? "label" : isClickable ? "hover" : "idle";
+
+      if (nextMode !== mode || nextLabel !== activeText || darkSurface !== onDark) {
         mode = nextMode;
-        activeText = nextText;
+        activeText = nextLabel;
         onDark = darkSurface;
-        syncStyles();
-      } else if (mode === "idle") {
-        dot.style.opacity = "1";
-        ring.style.opacity = "1";
+        render();
       }
       wake();
     };
@@ -189,8 +168,11 @@ const CustomCursor = () => {
       if (event.pointerType !== "mouse" || event.button !== 0) {
         return;
       }
+      targetX = event.clientX;
+      targetY = event.clientY;
       pressed = true;
-      syncStyles();
+      render();
+      wake();
     };
 
     const onPointerUp = () => {
@@ -198,14 +180,14 @@ const CustomCursor = () => {
         return;
       }
       pressed = false;
-      syncStyles();
+      render();
+      wake();
     };
 
     const onLeave = () => {
       visible = false;
       pressed = false;
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
+      cursor.style.opacity = "0";
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -223,25 +205,17 @@ const CustomCursor = () => {
   }, [pathname]);
 
   return (
-    <>
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-60 hidden h-6 w-6 items-center justify-center rounded-full border border-white/55 opacity-0 mix-blend-difference transition-[width,height,background-color,border-color,opacity,scale] duration-200 ease-out-expo md:flex"
-        style={{ willChange: "transform, width, height, scale" }}
-      >
-        <span
-          ref={labelRef}
-          className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] whitespace-nowrap opacity-0 transition-opacity duration-150"
-        />
-      </div>
-      <div
-        ref={dotRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-60 hidden h-1.5 w-1.5 rounded-full bg-white opacity-0 mix-blend-difference transition-opacity duration-150 md:block"
-        style={{ willChange: "transform" }}
+    <div
+      ref={cursorRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 left-0 z-60 hidden items-center justify-center rounded-full opacity-0 transition-[width,height,background-color,border-color,box-shadow,color] duration-180 ease-out-expo md:flex"
+      style={{ willChange: "transform, width, height" }}
+    >
+      <span
+        ref={labelRef}
+        className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap opacity-0 transition-opacity duration-150"
       />
-    </>
+    </div>
   );
 };
 

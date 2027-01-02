@@ -14,7 +14,7 @@ interface SiteFooterProps {
 
 const SiteFooter = ({ currentYear }: SiteFooterProps) => {
   const t = useTranslations("common");
-  const { setCommandOpen, setColophonOpen } = useShellOverlays();
+  const { setCommandOpen, setColophonOpen, setTerminalOpen } = useShellOverlays();
 
   const externalLinks = [
     {
@@ -124,6 +124,15 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
                   className="transition-colors hover:text-ink"
                 >
                   {t("footer.commandIndex")}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setTerminalOpen(true)}
+                  className="transition-colors hover:text-ink"
+                >
+                  {t("footer.terminal")}
                 </button>
               </li>
               <li>

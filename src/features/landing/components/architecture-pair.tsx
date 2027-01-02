@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AuthGateSvg } from "@/components/schematics/auth-gate-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
 import { AsciiHorizon } from "@/components/ui/ascii-horizon";
+import { LiveEdgeDiagnostics } from "@/components/ui/live-edge-diagnostics";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -63,7 +64,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
           <article
             onMouseEnter={() => setActiveCard("fig01")}
             className={cn(
-              "glass-card flex flex-col rounded-2xl bg-[#080c14]/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
+              "glass-card flex flex-col rounded-2xl bg-band-dark/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
               activeCard === "fig01" ? "border-white/25!" : "",
             )}
           >
@@ -103,7 +104,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
           <article
             onMouseEnter={() => setActiveCard("fig02")}
             className={cn(
-              "glass-card flex flex-col rounded-2xl bg-[#080c14]/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
+              "glass-card flex flex-col rounded-2xl bg-band-dark/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
               activeCard === "fig02" ? "border-white/25!" : "",
             )}
           >
@@ -139,6 +140,10 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
               />
             </Link>
           </article>
+        </div>
+
+        <div className="mt-8">
+          <LiveEdgeDiagnostics />
         </div>
       </div>
     </section>

@@ -1,14 +1,50 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { lte, sql } from "drizzle-orm";
 import { createDbClient } from "@/server/db/client";
 import { contactInquiries } from "@/server/db/schema/contact";
 import { logger } from "@/server/logger";
 
+const extractCfRayColo = (cfRayHeader: string | null): string | null => {
+  if (!cfRayHeader) {
+    return null;
+  }
+  const match = /-([A-Z]{3})$/.exec(cfRayHeader.trim());
+  return match?.[1] ?? null;
+};
+
+const resolveEdgeMetadata = async (request: Request) => {
+  try {
+    const { cf } = await getCloudflareContext({ async: true });
+    const cfRecord = cf as { readonly colo?: unknown; readonly tlsVersion?: unknown } | undefined;
+    const colo =
+      typeof cfRecord?.colo === "string"
+        ? cfRecord.colo
+        : extractCfRayColo(request.headers.get("cf-ray"));
+    const tlsVersion = typeof cfRecord?.tlsVersion === "string" ? cfRecord.tlsVersion : null;
+    return {
+      runtime: "cloudflare" as const,
+      edgePop: colo,
+      tlsVersion,
+    };
+  } catch {
+    const colo = extractCfRayColo(request.headers.get("cf-ray"));
+    return {
+      runtime: colo !== null ? ("cloudflare" as const) : ("node" as const),
+      edgePop: colo,
+      tlsVersion: null,
+    };
+  }
+};
+
 export const GET = async (request: Request): Promise<Response> => {
   const probe = new URL(request.url).searchParams.get("probe");
+  const edgeMeta = await resolveEdgeMetadata(request);
+
   if (probe === "live") {
     return Response.json(
       {
         status: "LIVE",
+        ...edgeMeta,
         timestamp: new Date().toISOString(),
       },
       {
@@ -29,6 +65,7 @@ export const GET = async (request: Request): Promise<Response> => {
       {
         status: "READY",
         dbLatencyMs,
+        ...edgeMeta,
         timestamp: new Date().toISOString(),
       },
       {
@@ -42,6 +79,7 @@ export const GET = async (request: Request): Promise<Response> => {
       {
         status: "DEGRADED",
         code: "DB_UNAVAILABLE",
+        ...edgeMeta,
         timestamp: new Date().toISOString(),
       },
       {

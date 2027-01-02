@@ -2,7 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
-import { ArrowUpRight, Copy, Languages, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Copy, Languages, Moon, Sun, Terminal } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useShellOverlays } from "@/components/providers/shell-overlays-provider";
@@ -17,7 +17,7 @@ const CommandPalette = () => {
   const locale = useLocale() as AppLocale;
   const pathname = usePathname();
   const router = useRouter();
-  const { commandOpen, setCommandOpen } = useShellOverlays();
+  const { commandOpen, setCommandOpen, setTerminalOpen } = useShellOverlays();
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
@@ -68,7 +68,7 @@ const CommandPalette = () => {
           <Command label={t("command.title")} className="flex flex-col">
             <Command.Input
               placeholder={t("command.placeholder")}
-              className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base placeholder:text-ink-muted focus:outline-none sm:text-sm"
+              className="w-full border-b border-rule bg-transparent px-4 py-3.5 text-base text-ink focus:outline-none sm:text-sm"
             />
             <Command.List
               data-lenis-prevent
@@ -161,6 +161,20 @@ const CommandPalette = () => {
                 heading={t("command.groupActions")}
                 className="mt-2 px-2 py-1 font-mono text-xs text-ink-muted"
               >
+                <Command.Item
+                  value={`${t("command.openTerminal")} cli shell ping`}
+                  onSelect={() => {
+                    setCommandOpen(false);
+                    setTerminalOpen(true);
+                  }}
+                  className={itemClass}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t("command.openTerminal")}
+                  </span>
+                  <span className="font-mono text-xs text-ink-muted">`</span>
+                </Command.Item>
                 <Command.Item
                   value={`${t("command.copyEmail")} mail email`}
                   onSelect={handleCopyEmail}

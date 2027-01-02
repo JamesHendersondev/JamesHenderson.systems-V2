@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { featuredProjects } from "@/config/projects";
+import { ArchitectureDiffSlider } from "@/features/work/components/architecture-diff-slider";
 import { DirectoryHeader } from "@/features/work/components/directory-header";
 import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
 import { WorkCardGrid } from "@/features/work/components/work-card-grid";
@@ -107,6 +108,11 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           },
         }}
       />
+      <section className="pb-16 md:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <ArchitectureDiffSlider locale={locale} />
+        </div>
+      </section>
       <InlineCtaStrip
         title={t("directory.ctaTitle")}
         body={t("directory.ctaBody")}

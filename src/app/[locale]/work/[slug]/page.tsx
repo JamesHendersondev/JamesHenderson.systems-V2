@@ -8,9 +8,11 @@ import { MonorepoTopologySvg } from "@/components/schematics/monorepo-topology-s
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
 import { UnifiedWorkerSvg } from "@/components/schematics/unified-worker-svg";
 import { JsonLd } from "@/components/ui/json-ld";
+import { PowSandbox } from "@/components/ui/pow-sandbox";
 import { featuredProjects } from "@/config/projects";
 import { getSiteUrl } from "@/config/site";
 import { AdrTable } from "@/features/work/components/adr-table";
+import { ArchitectureDiffSlider } from "@/features/work/components/architecture-diff-slider";
 import { DossierHeader } from "@/features/work/components/dossier-header";
 import { DossierTabs } from "@/features/work/components/dossier-tabs";
 import { FailureModesSection } from "@/features/work/components/failure-modes-section";
@@ -118,8 +120,8 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   const overviewPanel = (
     <div className="space-y-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">
+        <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
+          <h2 className="text-xl font-medium tracking-tight text-ink">
             {t("dossier.overviewHeading")}
           </h2>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
@@ -127,8 +129,8 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           </p>
         </article>
 
-        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-ink">
+        <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
+          <h2 className="text-xl font-medium tracking-tight text-ink">
             {t("dossier.problemHeading")}
           </h2>
           <p className="mt-3 text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
@@ -138,7 +140,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <article className="min-w-0 wrap-break-word rounded-sm border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
+        <article className="min-w-0 wrap-break-word rounded-2xl border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text">
             {t("dossier.contributionHeading")}
           </p>
@@ -150,7 +152,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           </p>
         </article>
 
-        <article className="min-w-0 wrap-break-word rounded-sm border border-rule bg-surface p-6 sm:p-8">
+        <article className="min-w-0 wrap-break-word rounded-2xl border border-rule bg-surface p-6 sm:p-8">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-verified">
             {t("dossier.impactHeading")}
           </p>
@@ -160,17 +162,17 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         </article>
       </div>
 
-      <div className="rounded-sm border border-rule border-l-2 border-l-signal bg-canvas-subtle/60 p-6 sm:p-8">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-signal-text">
-          {t("dossier.whySectionLabel")}
-        </p>
-        <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">
-          {t(`studies.${key}.whyHeading`)}
-        </h3>
-        <p className="mt-3 max-w-[68ch] text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">
-          {t(`studies.${key}.whyBody`)}
-        </p>
-      </div>
+      {study.project.slug === "james-systems-v2" && (
+        <div className="space-y-3">
+          <ArchitectureDiffSlider />
+        </div>
+      )}
+
+      {study.project.slug === "axiom-auth" && (
+        <div className="space-y-3">
+          <PowSandbox />
+        </div>
+      )}
 
       <FailureModesSection
         heading={t("dossier.failureHeading")}
@@ -190,33 +192,38 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
   );
 
   const architecturePanel = (
-    <InteractiveSchematic
-      heading={t("dossier.schematicHeading")}
-      hint={t("dossier.schematicHint")}
-      contractLabel={t("dossier.nodeContractLabel")}
-      failureLabel={t("dossier.nodeFailureLabel")}
-      nodes={[
-        {
-          id: "n1",
-          label: t(`studies.${key}.nodes.n1.label`),
-          contract: t(`studies.${key}.nodes.n1.contract`),
-          failure: t(`studies.${key}.nodes.n1.failure`),
-        },
-        {
-          id: "n2",
-          label: t(`studies.${key}.nodes.n2.label`),
-          contract: t(`studies.${key}.nodes.n2.contract`),
-          failure: t(`studies.${key}.nodes.n2.failure`),
-        },
-        {
-          id: "n3",
-          label: t(`studies.${key}.nodes.n3.label`),
-          contract: t(`studies.${key}.nodes.n3.contract`),
-          failure: t(`studies.${key}.nodes.n3.failure`),
-        },
-      ]}
-      svg={renderSchematic(study.schematic, studyTitle, studySummary)}
-    />
+    <div className="space-y-8">
+      <InteractiveSchematic
+        heading={t("dossier.schematicHeading")}
+        hint={t("dossier.schematicHint")}
+        contractLabel={t("dossier.nodeContractLabel")}
+        failureLabel={t("dossier.nodeFailureLabel")}
+        nodes={[
+          {
+            id: "n1",
+            label: t(`studies.${key}.nodes.n1.label`),
+            contract: t(`studies.${key}.nodes.n1.contract`),
+            failure: t(`studies.${key}.nodes.n1.failure`),
+          },
+          {
+            id: "n2",
+            label: t(`studies.${key}.nodes.n2.label`),
+            contract: t(`studies.${key}.nodes.n2.contract`),
+            failure: t(`studies.${key}.nodes.n2.failure`),
+          },
+          {
+            id: "n3",
+            label: t(`studies.${key}.nodes.n3.label`),
+            contract: t(`studies.${key}.nodes.n3.contract`),
+            failure: t(`studies.${key}.nodes.n3.failure`),
+          },
+        ]}
+        svg={renderSchematic(study.schematic, studyTitle, studySummary)}
+      />
+
+      {study.project.slug === "james-systems-v2" && <ArchitectureDiffSlider />}
+      {study.project.slug === "axiom-auth" && <PowSandbox />}
+    </div>
   );
 
   const decisionsPanel = (

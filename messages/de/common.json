@@ -32,6 +32,7 @@
     "privacy": "Datenschutz",
     "imprint": "Impressum",
     "commandIndex": "⌘K / Strg+K Befehle",
+    "terminal": ">_ Terminal",
     "colophon": "Build-Infos"
   },
   "command": {
@@ -55,6 +56,7 @@
     "emailCopied": "E-Mail kopiert",
     "copyFailed": "Kopieren fehlgeschlagen",
     "openResume": "Druckbaren Lebenslauf (PDF) öffnen",
+    "openTerminal": "Interaktives Terminal öffnen",
     "toggleThemeLight": "Zum hellen Design wechseln",
     "toggleThemeDark": "Zum dunklen Blueprint-Design wechseln",
     "switchLocale": "Sprache auf Englisch wechseln"

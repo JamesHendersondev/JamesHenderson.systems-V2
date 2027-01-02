@@ -32,6 +32,7 @@
     "privacy": "Privacy",
     "imprint": "Imprint",
     "commandIndex": "⌘K / Ctrl+K Index",
+    "terminal": ">_ Terminal",
     "colophon": "Colophon"
   },
   "command": {
@@ -55,6 +56,7 @@
     "emailCopied": "Email copied",
     "copyFailed": "Copy failed",
     "openResume": "Open printable resume PDF",
+    "openTerminal": "Open interactive terminal",
     "toggleThemeLight": "Switch to light drafting theme",
     "toggleThemeDark": "Switch to dark blueprint theme",
     "switchLocale": "Switch language to Deutsch"
