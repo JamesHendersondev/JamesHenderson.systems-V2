@@ -10,6 +10,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ColophonDrawer } from "@/components/layout/colophon-drawer";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { GlobalContextMenu } from "@/components/layout/global-context-menu";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
@@ -17,7 +18,6 @@ import { ShellOverlaysProvider } from "@/components/providers/shell-overlays-pro
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { WebVitalsBeacon } from "@/components/providers/web-vitals-beacon";
 import { CustomCursor } from "@/components/ui/custom-cursor";
-import { TerminalDrawer } from "@/components/ui/terminal-drawer";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { getScopedMessages } from "@/i18n/scoped-messages";
@@ -99,16 +99,19 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
           <MotionProvider>
             <SmoothScrollProvider>
               <ShellOverlaysProvider>
-                <CustomCursor />
-                <SiteHeader />
-                <main id="main-content" className="flex-1">
-                  {children}
-                </main>
-                <SiteFooter currentYear={currentYear} />
-                <CommandPalette />
-                <ColophonDrawer meta={buildMeta} />
-                <TerminalDrawer />
-                <WebVitalsBeacon />
+                <GlobalContextMenu>
+                  <div className="flex min-h-full flex-col">
+                    <CustomCursor />
+                    <SiteHeader />
+                    <main id="main-content" className="flex-1">
+                      {children}
+                    </main>
+                    <SiteFooter currentYear={currentYear} />
+                    <CommandPalette />
+                    <ColophonDrawer meta={buildMeta} />
+                    <WebVitalsBeacon />
+                  </div>
+                </GlobalContextMenu>
               </ShellOverlaysProvider>
             </SmoothScrollProvider>
           </MotionProvider>
