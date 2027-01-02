@@ -18,14 +18,24 @@ const OutboxRelaySvg = ({ title, description, mode = "normal" }: SchematicSvgPro
       <title id="fig-01-title">{title}</title>
       <desc id="fig-01-desc">{description}</desc>
 
-      <path d="M126 68 C150 68, 150 68, 174 68" stroke="var(--color-rule)" strokeWidth="1.5" />
+      <path
+        d="M126 68 C150 68, 150 68, 174 68"
+        stroke="var(--color-rule)"
+        strokeWidth="1.5"
+        className="schematic-wire"
+      />
       <path
         d="M126 68 C150 68, 150 68, 174 68"
         stroke="var(--color-signal)"
         strokeWidth="1.75"
         className="packet-pulse"
       />
-      <path d="M306 68 C330 68, 330 68, 354 68" stroke="var(--color-rule)" strokeWidth="1.5" />
+      <path
+        d="M306 68 C330 68, 330 68, 354 68"
+        stroke="var(--color-rule)"
+        strokeWidth="1.5"
+        className="schematic-wire"
+      />
       <path
         d="M306 68 C330 68, 330 68, 354 68"
         stroke={isFailure ? "var(--color-error)" : "var(--color-signal)"}

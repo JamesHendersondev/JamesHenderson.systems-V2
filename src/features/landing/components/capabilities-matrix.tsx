@@ -1,3 +1,5 @@
+import { StaggerReveal } from "@/components/ui/stagger-reveal";
+
 export interface CapabilityColumn {
   readonly num: string;
   readonly title: string;
@@ -17,7 +19,11 @@ interface CapabilitiesMatrixProps {
 const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
   <section aria-label="Core capabilities" className="pt-8 pb-20 md:pt-10 md:pb-28">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-      <div className="grid grid-cols-1 border-t border-rule pt-10 md:grid-cols-3 md:gap-0 md:pt-12">
+      <StaggerReveal
+        stagger={0.08}
+        distance={16}
+        className="grid grid-cols-1 border-t border-rule pt-10 md:grid-cols-3 md:gap-0 md:pt-12"
+      >
         {labels.columns.map((column, idx) => (
           <div
             key={column.num}
@@ -35,7 +41,7 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
             <p className="mt-auto pt-5 font-mono text-xs text-ink-muted">{column.stack}</p>
           </div>
         ))}
-      </div>
+      </StaggerReveal>
       <p className="mt-8 font-mono text-xs text-ink-muted">{labels.caption}</p>
     </div>
   </section>

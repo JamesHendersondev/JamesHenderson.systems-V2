@@ -4,6 +4,7 @@ import { BlurText } from "@/components/ui/blur-text";
 import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { Magnet } from "@/components/ui/magnet";
 import { SpecularButtonLink } from "@/components/ui/specular-button";
 import { StatusBeacon } from "@/components/ui/status-beacon";
 import { siteConfig } from "@/config/site";
@@ -61,18 +62,20 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
                 <span>{labels.primaryCta}</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </SpecularButtonLink>
-              <Button asChild size="lg" variant="outline">
-                <a
-                  href={siteConfig.links.resumePdf}
-                  data-cursor="PDF"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download="James_Henderson_Resume.pdf"
-                >
-                  <Download aria-hidden="true" className="h-4 w-4" />
-                  <span>{labels.secondaryCta}</span>
-                </a>
-              </Button>
+              <Magnet strength={0.2} maxOffset={5}>
+                <Button asChild size="lg" variant="outline">
+                  <a
+                    href={siteConfig.links.resumePdf}
+                    data-cursor="PDF"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="James_Henderson_Resume.pdf"
+                  >
+                    <Download aria-hidden="true" className="h-4 w-4" />
+                    <span>{labels.secondaryCta}</span>
+                  </a>
+                </Button>
+              </Magnet>
             </div>
           </DraftReveal>
         </div>

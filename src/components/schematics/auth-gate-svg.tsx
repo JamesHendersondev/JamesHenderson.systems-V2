@@ -18,7 +18,12 @@ const AuthGateSvg = ({ title, description, mode = "normal" }: SchematicSvgProps)
       <title id="fig-02-title">{title}</title>
       <desc id="fig-02-desc">{description}</desc>
 
-      <path d="M120 56 C146 56, 148 56, 174 56" stroke="var(--color-rule)" strokeWidth="1.5" />
+      <path
+        d="M120 56 C146 56, 148 56, 174 56"
+        stroke="var(--color-rule)"
+        strokeWidth="1.5"
+        className="schematic-wire"
+      />
       <path
         d="M120 56 C146 56, 148 56, 174 56"
         stroke={isFailure ? "var(--color-error)" : "var(--color-signal)"}
@@ -31,6 +36,7 @@ const AuthGateSvg = ({ title, description, mode = "normal" }: SchematicSvgProps)
         stroke="var(--color-rule)"
         strokeWidth="1.5"
         strokeOpacity={isFailure ? 0.35 : 1}
+        className="schematic-wire"
       />
       {!isFailure ? (
         <path

@@ -1,7 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
+import { ensureGsapPlugins, gsap } from "@/lib/gsap";
 
 interface CountUpProps {
   readonly to: number;
@@ -9,31 +9,39 @@ interface CountUpProps {
   readonly duration?: number;
 }
 
-const CountUp = ({ to, className, duration = 0.9 }: CountUpProps) => {
+const CountUp = ({ to, className, duration = 0.85 }: CountUpProps) => {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
-  const prefersReduced = Boolean(useReducedMotion());
 
   useEffect(() => {
     const el = ref.current;
-    if (el === null || !inView) {
+    if (el === null) {
       return;
     }
-    if (prefersReduced) {
-      el.textContent = String(to);
-      return;
-    }
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.23, 1, 0.32, 1],
-      onUpdate: (latest) => {
-        el.textContent = String(Math.round(latest));
-      },
+
+    ensureGsapPlugins();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const counter = { value: 0 };
+      gsap.to(counter, {
+        value: to,
+        duration,
+        ease: "power3.out",
+        onUpdate: () => {
+          el.textContent = String(Math.round(counter.value));
+        },
+        scrollTrigger: {
+          trigger: el,
+          start: "top 92%",
+          once: true,
+        },
+      });
     });
+
     return () => {
-      controls.stop();
+      mm.revert();
     };
-  }, [duration, inView, prefersReduced, to]);
+  }, [duration, to]);
 
   return (
     <span ref={ref} className={`tabular-nums ${className ?? ""}`.trim()}>

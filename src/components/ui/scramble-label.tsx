@@ -1,68 +1,80 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { ensureGsapPlugins, gsap } from "@/lib/gsap";
 
 interface ScrambleLabelProps {
   readonly text: string;
   readonly className?: string;
+  readonly revealOnScroll?: boolean;
 }
 
-const CHARS = "0123456789ABCDEF/+—";
+const SCRAMBLE_CHARS = "0123456789ABCDEF/+—";
 
-const ScrambleLabel = ({ text, className }: ScrambleLabelProps) => {
-  const [display, setDisplay] = useState(text);
-  const timerRef = useRef<number | null>(null);
+const ScrambleLabel = ({ text, className, revealOnScroll = false }: ScrambleLabelProps) => {
+  const triggerRef = useRef<HTMLSpanElement | null>(null);
+  const visualRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    setDisplay(text);
-  }, [text]);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current !== null) {
-        window.clearInterval(timerRef.current);
-      }
-    },
-    [],
-  );
-
-  const handleEnter = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const trigger = triggerRef.current;
+    const visual = visualRef.current;
+    if (trigger === null || visual === null) {
       return;
     }
-    if (timerRef.current !== null) {
-      window.clearInterval(timerRef.current);
-    }
 
-    let step = 0;
-    const totalSteps = text.length;
-    timerRef.current = window.setInterval(() => {
-      step += 0.65;
-      if (step >= totalSteps) {
-        setDisplay(text);
-        if (timerRef.current !== null) {
-          window.clearInterval(timerRef.current);
-          timerRef.current = null;
-        }
-        return;
+    ensureGsapPlugins();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const runScramble = () => {
+        gsap.killTweensOf(visual);
+        gsap.to(visual, {
+          duration: 0.55,
+          ease: "none",
+          scrambleText: {
+            text,
+            chars: SCRAMBLE_CHARS,
+            speed: 0.65,
+            revealDelay: 0.04,
+          },
+        });
+      };
+
+      if (revealOnScroll) {
+        gsap.to(visual, {
+          duration: 0.65,
+          ease: "none",
+          scrambleText: {
+            text,
+            chars: SCRAMBLE_CHARS,
+            speed: 0.6,
+            revealDelay: 0.06,
+          },
+          scrollTrigger: {
+            trigger,
+            start: "top 92%",
+            once: true,
+          },
+        });
       }
 
-      const next = [...text]
-        .map((char, idx) => {
-          if (char === " " || char === "·" || idx < step) {
-            return char;
-          }
-          return CHARS[Math.floor(Math.random() * CHARS.length)] ?? char;
-        })
-        .join("");
-      setDisplay(next);
-    }, 28);
-  };
+      trigger.addEventListener("pointerenter", runScramble);
+      return () => {
+        trigger.removeEventListener("pointerenter", runScramble);
+      };
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [revealOnScroll, text]);
 
   return (
-    <span onPointerEnter={handleEnter} className={className}>
+    <span ref={triggerRef} className={className}>
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{display}</span>
+      <span ref={visualRef} aria-hidden="true">
+        {text}
+      </span>
     </span>
   );
 };

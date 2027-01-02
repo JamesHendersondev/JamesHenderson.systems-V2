@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { Link } from "@/i18n/navigation";
 
 export interface BackgroundEntry {
@@ -52,7 +53,12 @@ const BackgroundPreviewSection = ({ labels }: BackgroundPreviewSectionProps) => 
         </Link>
       </div>
 
-      <ol className="mt-10 grid grid-cols-1 gap-8 border-t border-rule pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerReveal
+        as="ol"
+        stagger={0.07}
+        distance={14}
+        className="mt-10 grid grid-cols-1 gap-8 border-t border-rule pt-8 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {labels.entries.map((entry) => (
           <li key={`${entry.period}-${entry.title}`} className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
@@ -65,7 +71,7 @@ const BackgroundPreviewSection = ({ labels }: BackgroundPreviewSectionProps) => 
             <p className="text-sm leading-relaxed text-ink-body">{entry.summary}</p>
           </li>
         ))}
-      </ol>
+      </StaggerReveal>
     </div>
   </section>
 );
