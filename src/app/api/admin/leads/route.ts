@@ -1,12 +1,15 @@
-import { desc, eq, gt, lte } from "drizzle-orm";
+import { asc, desc, eq, gt, inArray, lte } from "drizzle-orm";
 import { z } from "zod";
 import {
   AdminLeadsResponseSchema,
+  type ContactReplyDto,
   PatchLeadRequestSchema,
   toContactLeadDto,
+  toContactReplyDto,
 } from "@/server/contracts";
 import { createDbClient } from "@/server/db/client";
 import { contactInquiries } from "@/server/db/schema/contact";
+import { contactReplies } from "@/server/db/schema/contact-reply";
 import { AppError, createProblemResponse } from "@/server/errors";
 import { logger } from "@/server/logger";
 import { readJsonWithLimit } from "@/server/security/body-limit";
@@ -79,9 +82,35 @@ export const GET = async (request: Request): Promise<Response> => {
       .where(gt(contactInquiries.expiresAt, now))
       .orderBy(desc(contactInquiries.createdAt))
       .limit(MAX_LEADS_RETURNED);
+
+    const inquiryIds = rows.map((row) => row.id);
+    const replyRows =
+      inquiryIds.length > 0
+        ? await db
+            .select({
+              id: contactReplies.id,
+              inquiryId: contactReplies.inquiryId,
+              direction: contactReplies.direction,
+              subject: contactReplies.subject,
+              body: contactReplies.body,
+              resendMessageId: contactReplies.resendMessageId,
+              sentAt: contactReplies.sentAt,
+            })
+            .from(contactReplies)
+            .where(inArray(contactReplies.inquiryId, inquiryIds))
+            .orderBy(asc(contactReplies.sentAt))
+        : [];
+
     const queryLatencyMs = Number((performance.now() - startMs).toFixed(2));
 
-    const leads = rows.map((row) => toContactLeadDto(row));
+    const repliesByInquiry = new Map<string, ContactReplyDto[]>();
+    for (const replyRow of replyRows) {
+      const bucket = repliesByInquiry.get(replyRow.inquiryId) ?? [];
+      bucket.push(toContactReplyDto(replyRow));
+      repliesByInquiry.set(replyRow.inquiryId, bucket);
+    }
+
+    const leads = rows.map((row) => toContactLeadDto(row, repliesByInquiry.get(row.id) ?? []));
     const responseBody = AdminLeadsResponseSchema.parse({
       leads,
       total: leads.length,
