@@ -19,6 +19,7 @@ const SiteHeader = () => {
   const { setCommandOpen } = useShellOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(false);
   const [shortcutLabel, setShortcutLabel] = useState("Ctrl+K");
 
   useEffect(() => {
@@ -29,15 +30,50 @@ const SiteHeader = () => {
   }, []);
 
   useEffect(() => {
-    const syncScroll = () => {
+    let raf = 0;
+
+    const inspectSurface = () => {
+      raf = 0;
       setScrolled(window.scrollY > 20);
+      if (document.documentElement.dataset.theme === "dark") {
+        setOverDark(true);
+        return;
+      }
+      const stack = document.elementsFromPoint(window.innerWidth / 2, 34);
+      const hitsDarkBand = stack.some(
+        (el) => el.closest(".surface-dark") !== null && el.closest("header") === null,
+      );
+      setOverDark(hitsDarkBand);
     };
-    syncScroll();
-    window.addEventListener("scroll", syncScroll, { passive: true });
+
+    const schedule = () => {
+      if (raf === 0) {
+        raf = window.requestAnimationFrame(inspectSurface);
+      }
+    };
+
+    inspectSurface();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     return () => {
-      window.removeEventListener("scroll", syncScroll);
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (pathname.length >= 0) {
+      window.dispatchEvent(new Event("scroll"));
+    }
+  }, [pathname]);
 
   const navItems = [
     { href: "/work", label: t("nav.work") },
@@ -56,10 +92,13 @@ const SiteHeader = () => {
     <header className="pointer-events-none sticky top-0 z-40 px-3 pt-2.5 sm:px-6 lg:px-10">
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 rounded-full border px-3 transition-[background-color,border-color,box-shadow,max-width] duration-300 ease-out-expo sm:px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
-          scrolled
-            ? "surface-elevated max-w-5xl border-rule bg-canvas/90 backdrop-blur-xl"
-            : "border-rule-subtle bg-canvas/72 backdrop-blur-md",
+          "pointer-events-auto mx-auto flex h-12 max-w-7xl items-center justify-between gap-2 rounded-full border px-3 backdrop-blur-xl transition-[background-color,border-color,box-shadow,max-width,color] duration-300 ease-out-expo sm:px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
+          overDark
+            ? "surface-dark border-white/14 bg-[#0b1220]/78 text-ink shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)]"
+            : scrolled
+              ? "surface-elevated border-rule bg-canvas/88 text-ink"
+              : "border-rule-subtle bg-canvas/72 text-ink",
+          scrolled ? "max-w-5xl" : "",
         )}
       >
         <Link
@@ -72,7 +111,10 @@ const SiteHeader = () => {
 
         <nav
           aria-label={t("nav.label")}
-          className="hidden items-center gap-1 rounded-full bg-canvas-subtle/60 p-1 md:flex md:justify-self-center"
+          className={cn(
+            "hidden items-center gap-1 rounded-full p-1 transition-colors md:flex md:justify-self-center",
+            overDark ? "bg-white/6" : "bg-canvas-subtle/75",
+          )}
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -84,7 +126,9 @@ const SiteHeader = () => {
                 className={cn(
                   "pressable inline-flex min-h-7.5 items-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap",
                   active
-                    ? "bg-surface text-ink shadow-[0_1px_2px_rgba(11,16,27,0.08)]"
+                    ? overDark
+                      ? "bg-white/14 text-white"
+                      : "bg-surface text-ink shadow-[0_1px_2px_rgba(11,16,27,0.08)]"
                     : "text-ink-body hover:text-ink",
                 )}
               >
@@ -100,7 +144,7 @@ const SiteHeader = () => {
             onClick={handleOpenCommand}
             aria-keyshortcuts="Control+K Meta+K"
             title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
-            className="pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-rule bg-surface/80 px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="sr-only">{t("nav.openCommandPalette")} </span>

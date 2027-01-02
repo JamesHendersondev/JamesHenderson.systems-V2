@@ -8,7 +8,7 @@ interface BlurTextProps {
   readonly delayOffset?: number;
 }
 
-const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const buildWordTokens = (
   text: string,
@@ -37,11 +37,11 @@ const BlurText = ({ text, className, delayOffset = 0 }: BlurTextProps) => {
           key={token.key}
           aria-hidden="true"
           className="inline-block will-change-[transform,filter,opacity]"
-          initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          initial={{ opacity: 0, y: 16, scale: 1.04, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
           transition={{
-            duration: 0.48,
-            delay: delayOffset + idx * 0.055,
+            duration: 0.56,
+            delay: delayOffset + idx * 0.06,
             ease: EASE_OUT,
           }}
         >

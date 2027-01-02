@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { AuthGateSvg } from "@/components/schematics/auth-gate-svg";
 import { OutboxRelaySvg } from "@/components/schematics/outbox-relay-svg";
+import { AsciiHorizon } from "@/components/ui/ascii-horizon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -39,9 +40,11 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
   return (
     <section
       aria-labelledby="architecture-heading"
-      className="surface-dark bg-canvas py-20 text-ink md:py-28"
+      className="surface-dark relative overflow-hidden bg-canvas py-20 text-ink md:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <AsciiHorizon />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="space-y-3">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
             {labels.index} · {labels.eyebrow}
@@ -60,7 +63,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
           <article
             onMouseEnter={() => setActiveCard("fig01")}
             className={cn(
-              "glass-card flex flex-col rounded-2xl p-6 transition-colors duration-200 hover:border-white/25 sm:p-8",
+              "glass-card flex flex-col rounded-2xl bg-[#080c14]/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
               activeCard === "fig01" ? "border-white/25!" : "",
             )}
           >
@@ -77,7 +80,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
                 {activeCard === "fig01" ? "Active" : "Inspect"}
               </button>
             </div>
-            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
+            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/80 p-4">
               <OutboxRelaySvg title={labels.fig01SvgTitle} description={labels.fig01SvgDesc} />
             </div>
             <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">{labels.fig01Title}</h3>
@@ -100,7 +103,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
           <article
             onMouseEnter={() => setActiveCard("fig02")}
             className={cn(
-              "glass-card flex flex-col rounded-2xl p-6 transition-colors duration-200 hover:border-white/25 sm:p-8",
+              "glass-card flex flex-col rounded-2xl bg-[#080c14]/75 p-6 backdrop-blur-md transition-colors duration-200 hover:border-white/25 sm:p-8",
               activeCard === "fig02" ? "border-white/25!" : "",
             )}
           >
@@ -117,7 +120,7 @@ const ArchitecturePair = ({ labels }: ArchitecturePairProps) => {
                 {activeCard === "fig02" ? "Active" : "Inspect"}
               </button>
             </div>
-            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/70 p-4">
+            <div className="my-7 rounded-xl border border-rule bg-[#06090f]/80 p-4">
               <AuthGateSvg title={labels.fig02SvgTitle} description={labels.fig02SvgDesc} />
             </div>
             <h3 className="text-xl font-medium tracking-[-0.02em] text-ink">{labels.fig02Title}</h3>
