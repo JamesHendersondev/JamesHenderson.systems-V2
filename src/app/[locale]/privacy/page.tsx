@@ -8,7 +8,7 @@ import { SectionIndex } from "@/components/ui/section-index";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
-const PRIVACY_UPDATED_ISO = "2026-12-27";
+const PRIVACY_UPDATED_ISO = "2027-01-02";
 
 interface PrivacyPageProps {
   readonly params: Promise<{ readonly locale: string }>;
