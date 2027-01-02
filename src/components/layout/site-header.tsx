@@ -11,13 +11,15 @@ import { useShellOverlays } from "@/components/providers/shell-overlays-provider
 import { Button } from "@/components/ui/button";
 import { ColomboClock } from "@/components/ui/colombo-clock";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { RubberSegment } from "@/components/ui/rubber-segment";
 import { siteConfig } from "@/config/site";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
 const SiteHeader = () => {
   const t = useTranslations("common");
   const pathname = usePathname();
+  const router = useRouter();
   const { setCommandOpen } = useShellOverlays();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -78,10 +80,14 @@ const SiteHeader = () => {
   }, [pathname]);
 
   const navItems = [
-    { href: "/work", label: t("nav.work") },
-    { href: "/notes", label: t("nav.notes") },
-    { href: "/about", label: t("nav.about") },
+    { value: "/work", label: t("nav.work") },
+    { value: "/notes", label: t("nav.notes") },
+    { value: "/about", label: t("nav.about") },
   ] as const;
+
+  const activeNavValue =
+    navItems.find((item) => pathname === item.value || pathname.startsWith(`${item.value}/`))
+      ?.value ?? "";
 
   const drawerItems = [
     { num: "01", href: "/work", label: t("nav.work") },
@@ -120,31 +126,20 @@ const SiteHeader = () => {
 
         <nav
           aria-label={t("nav.label")}
-          className={cn(
-            "hidden items-center gap-1 rounded-full p-1 transition-colors md:flex md:justify-self-center",
-            overDark ? "bg-white/6" : "bg-canvas-subtle/75",
-          )}
+          className="hidden items-center md:flex md:justify-self-center"
         >
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "pressable inline-flex min-h-7.5 items-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap",
-                  active
-                    ? overDark
-                      ? "bg-white/14 text-white"
-                      : "bg-surface text-ink shadow-[0_1px_2px_rgba(11,16,27,0.08)]"
-                    : "text-ink-body hover:text-ink",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          <RubberSegment
+            items={navItems}
+            value={activeNavValue}
+            onChange={(selectedRoute) => {
+              router.push(selectedRoute);
+            }}
+            aria-label={t("nav.label")}
+            equalSlots={false}
+            stretch={90}
+            squash={2}
+            draggable={false}
+          />
         </nav>
 
         <div className="hidden items-center gap-1.5 md:flex md:justify-self-end">

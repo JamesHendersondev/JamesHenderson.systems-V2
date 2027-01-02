@@ -1,8 +1,8 @@
 "use client";
 
+import { RubberSegment } from "@/components/ui/rubber-segment";
 import { WORK_FILTER_DOMAINS, type WorkFilterDomain } from "@/features/work/lib/work-filter";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
 
 export interface DomainFilterLabels {
   readonly filterLabel: string;
@@ -22,37 +22,28 @@ const DomainFilterBar = ({ activeDomain, labels }: DomainFilterBarProps) => {
   const pathname = usePathname();
   const router = useRouter();
 
-  const handleSelect = (domain: WorkFilterDomain) => {
-    const nextUrl = domain === "all" ? pathname : `${pathname}?domain=${domain}`;
+  const items = WORK_FILTER_DOMAINS.map((domain) => ({
+    value: domain,
+    label: labels[domain],
+  }));
+
+  const handleChange = (selected: string) => {
+    const nextDomain = selected as WorkFilterDomain;
+    const nextUrl = nextDomain === "all" ? pathname : `${pathname}?domain=${nextDomain}`;
     router.replace(nextUrl, { scroll: false });
   };
 
   return (
-    <fieldset
+    <RubberSegment
+      items={items}
+      value={activeDomain}
+      onChange={handleChange}
       aria-label={labels.filterLabel}
-      className="flex flex-wrap items-center gap-2 border-0 p-0"
-    >
-      {WORK_FILTER_DOMAINS.map((domain) => {
-        const isActive = activeDomain === domain;
-        return (
-          <button
-            key={domain}
-            type="button"
-            aria-pressed={isActive}
-            onClick={() => handleSelect(domain)}
-            className={cn(
-              "pressable inline-flex min-h-9 items-center rounded-full border px-4 py-1.5 font-mono text-xs font-medium",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
-              isActive
-                ? "border-ink bg-ink text-canvas"
-                : "border-rule bg-surface text-ink-body hover:border-ink/35 hover:text-ink",
-            )}
-          >
-            {labels[domain]}
-          </button>
-        );
-      })}
-    </fieldset>
+      equalSlots={false}
+      stretch={95}
+      squash={2.5}
+      draggable
+    />
   );
 };
 

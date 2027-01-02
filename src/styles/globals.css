@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "./print.css";
 
+@property --iris-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 @theme {
   --color-canvas: #f6f6f4;
   --color-canvas-dot: #d6dad4;
@@ -421,6 +427,133 @@ textarea::placeholder {
   color: #94a3b8;
 }
 
+/* RubberSegment styles */
+.rubber-segment {
+  --rs-track: var(--color-canvas-subtle);
+  --rs-thumb: var(--color-surface);
+  --rs-ink: var(--color-ink-muted);
+  --rs-ink-active: var(--color-ink);
+  --rs-radius: 9999px;
+  --rs-inset: 3px;
+  --rs-thumb-radius: 9999px;
+  --rs-h: 36px;
+  --rs-font: 13px;
+  --rs-pad: 14px;
+  --rs-min: 40px;
+  --rs-idle: 0.75;
+  --rs-hover: 1;
+
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  vertical-align: middle;
+  padding: var(--rs-inset);
+  border-radius: var(--rs-radius);
+  background: var(--rs-track);
+  border: 1px solid var(--color-rule);
+  font-family: inherit;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.surface-dark .rubber-segment,
+[data-theme="dark"] .rubber-segment {
+  --rs-track: rgba(255, 255, 255, 0.06);
+  --rs-thumb: rgba(255, 255, 255, 0.14);
+  --rs-ink: #94a3b8;
+  --rs-ink-active: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.rubber-segment[data-equal] {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.rubber-segment[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.rubber-segment__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: calc(var(--rs-h) - var(--rs-inset) * 2);
+  min-width: var(--rs-min);
+  margin: 0;
+  padding: 0 var(--rs-pad);
+  border: 0;
+  border-radius: var(--rs-thumb-radius);
+  background: none;
+  color: var(--rs-ink);
+  opacity: var(--rs-idle);
+  font: inherit;
+  font-size: var(--rs-font);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--ease-out-expo);
+}
+
+.rubber-segment__item[aria-pressed="true"] {
+  cursor: default;
+}
+
+.rubber-segment[data-draggable] .rubber-segment__item[aria-pressed="true"] {
+  cursor: grab;
+}
+
+.rubber-segment[data-held],
+.rubber-segment[data-held] .rubber-segment__item {
+  cursor: grabbing;
+}
+
+.rubber-segment__item[data-pressed] {
+  transform: scale(0.96);
+}
+
+.rubber-segment__item:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rubber-segment__item[aria-pressed="false"]:hover {
+    opacity: var(--rs-hover);
+    color: var(--rs-ink-active);
+  }
+}
+
+.rubber-segment__thumb {
+  position: absolute;
+  inset: var(--rs-inset);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  background: var(--rs-thumb);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: var(--rs-ink-active);
+  pointer-events: none;
+}
+
+.rubber-segment[data-equal] .rubber-segment__thumb {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.rubber-segment__copy {
+  color: inherit;
+  opacity: 1;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not(.lenis-smooth) {
     scroll-behavior: auto;
@@ -441,7 +574,8 @@ textarea::placeholder {
   .drawer-content[data-state="open"],
   .drawer-content[data-state="closed"],
   .palette-content[data-state="open"],
-  .accordion-content {
+  .accordion-content,
+  .rubber-segment__item {
     animation: none;
     transition: none;
   }
