@@ -6,6 +6,11 @@ import {
   contactInquiries,
   type NewContactInquiryRow,
 } from "@/server/db/schema/contact";
+import {
+  type ContactReplyRow,
+  contactReplies,
+  type NewContactReplyRow,
+} from "@/server/db/schema/contact-reply";
 import { type NewNoteRow, type NoteRow, notes } from "@/server/db/schema/note";
 import { resetServerEnvCache } from "@/server/env";
 import { AppError } from "@/server/errors";
@@ -46,6 +51,35 @@ describe("server/db/schema/contact", () => {
       expiresAt: new Date("2027-03-20T10:00:00.000Z"),
     };
     expect(sampleSelect.ipHash).toHaveLength(64);
+  });
+
+  it("defines contact_replies with expected columns and row types", () => {
+    expect(getTableName(contactReplies)).toBe("contact_replies");
+    expect(Object.keys(getTableColumns(contactReplies))).toEqual([
+      "id",
+      "inquiryId",
+      "direction",
+      "subject",
+      "body",
+      "resendMessageId",
+      "sentAt",
+    ]);
+
+    const sampleInsert: NewContactReplyRow = {
+      inquiryId: "550e8400-e29b-41d4-a716-446655440000",
+      direction: "outbound",
+      subject: "Re: Your inquiry",
+      body: "Thanks for reaching out.",
+      resendMessageId: "re_test_123",
+    };
+    const sampleSelect: ContactReplyRow = {
+      ...sampleInsert,
+      id: "660e8400-e29b-41d4-a716-446655440000",
+      direction: "outbound",
+      resendMessageId: "re_test_123",
+      sentAt: new Date("2027-01-02T10:00:00.000Z"),
+    };
+    expect(sampleSelect.direction).toBe("outbound");
   });
 
   it("defines notes table with expected bilingual columns", () => {
@@ -114,6 +148,7 @@ describe("server/db/client", () => {
   it("returns a typed Drizzle Neon HTTP client for valid postgres URLs", () => {
     const db: AppDatabase = createDbClient("postgresql://example.invalid/portfolio");
     expect(db.query.contactInquiries).toBeDefined();
+    expect(db.query.contactReplies).toBeDefined();
     expect(db.query.notes).toBeDefined();
   });
 });
