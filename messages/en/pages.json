@@ -227,12 +227,12 @@
       "c3": {
         "num": "03",
         "title": "Active processors",
-        "body": "Requests and inquiries are processed exclusively by Cloudflare Workers (edge hosting & TLS), Neon PostgreSQL (inquiry storage), Upstash Redis (rate limiting), and Telegram Bot API (operator alert relay)."
+        "body": "Requests and inquiries are processed exclusively by Cloudflare Workers (edge hosting & TLS), Neon PostgreSQL (inquiry and reply storage), Upstash Redis (rate limiting), Resend (transactional email acknowledgments and operator replies), and Telegram Bot API (non-PII operator alert ping)."
       },
       "c4": {
         "num": "04",
         "title": "Retention & erasure rights",
-        "body": "Submitted contact inquiries are filtered out once expired and purged automatically after 90 days on inquiry writes, readiness checks, and admin queries. You may request access, correction, or earlier deletion at any time by emailing contact@jameshendersondev.com."
+        "body": "Submitted contact inquiries and associated replies are filtered out once expired and purged automatically after 90 days on inquiry writes, readiness checks, and admin queries. You may request access, correction, or earlier deletion at any time by emailing contact@jameshendersondev.com."
       },
       "c5": {
         "num": "05",

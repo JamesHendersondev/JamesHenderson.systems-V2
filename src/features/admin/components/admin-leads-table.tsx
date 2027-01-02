@@ -1,14 +1,38 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, Check, Mail, RefreshCw, Search, ShieldAlert, Trash2, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import {
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageSquare,
+  RefreshCw,
+  Search,
+  Send,
+  ShieldAlert,
+  Trash2,
+  X,
+} from "lucide-react";
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Input } from "@/components/ui/input";
 import { SectionIndex } from "@/components/ui/section-index";
 import { Link } from "@/i18n/navigation";
-import { AdminLeadsResponseSchema, type ContactLeadDto } from "@/server/contracts";
+import {
+  AdminLeadsResponseSchema,
+  type ContactLeadDto,
+  CreateLeadReplyResponseSchema,
+} from "@/server/contracts";
 
 export interface AdminLeadsLabels {
   readonly eyebrow: string;
@@ -30,6 +54,7 @@ export interface AdminLeadsLabels {
   readonly statusRead: string;
   readonly viewButton: string;
   readonly deleteButton: string;
+  readonly confirmDelete: string;
   readonly markRead: string;
   readonly markUnread: string;
   readonly deleteConfirm: string;
@@ -49,6 +74,21 @@ export interface AdminLeadsLabels {
   readonly emailCopied: string;
   readonly copyFailed: string;
   readonly refresh: string;
+  readonly repliesHeading: string;
+  readonly repliesCountLabel: string;
+  readonly noRepliesYet: string;
+  readonly directionOutbound: string;
+  readonly directionInbound: string;
+  readonly replyComposerHeading: string;
+  readonly replySubjectLabel: string;
+  readonly defaultReplySubject: string;
+  readonly replyBodyLabel: string;
+  readonly replyBodyPlaceholder: string;
+  readonly replySend: string;
+  readonly replySending: string;
+  readonly replySentSuccess: string;
+  readonly replySendError: string;
+  readonly replyUnavailable: string;
 }
 
 interface AdminLeadsTableProps {
@@ -58,13 +98,33 @@ interface AdminLeadsTableProps {
 type LoadState = "loading" | "unauthenticated" | "error" | "ready";
 type FilterMode = "all" | "unread" | "read";
 
+const formatTimestamp = (iso: string): string => iso.slice(0, 16).replace("T", " ");
+
 const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
+  const replyFormRef = useRef<HTMLFormElement | null>(null);
+  const clientRequestIdRef = useRef<string>("");
+
   const [state, setState] = useState<LoadState>("loading");
   const [leads, setLeads] = useState<readonly ContactLeadDto[]>([]);
   const [search, setSearch] = useState("");
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [selectedLead, setSelectedLead] = useState<ContactLeadDto | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [actionError, setActionError] = useState("");
+
+  const [replySubject, setReplySubject] = useState(labels.defaultReplySubject);
+  const [replyBody, setReplyBody] = useState("");
+  const [replySending, setReplySending] = useState(false);
+  const [replyError, setReplyError] = useState("");
+  const [replyNotice, setReplyNotice] = useState("");
+
+  const resetReplyComposer = useCallback(() => {
+    clientRequestIdRef.current = crypto.randomUUID();
+    setReplySubject(labels.defaultReplySubject);
+    setReplyBody("");
+    setReplyError("");
+    setReplyNotice("");
+  }, [labels.defaultReplySubject]);
 
   const fetchLeads = useCallback(async () => {
     setState("loading");
@@ -89,6 +149,9 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
         return;
       }
       setLeads(parsed.data.leads);
+      setSelectedLead((curr) =>
+        curr !== null ? (parsed.data.leads.find((item) => item.id === curr.id) ?? null) : null,
+      );
       setState("ready");
     } catch {
       setState("error");
@@ -113,15 +176,12 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
         setActionError(labels.loadError);
         return;
       }
+      const nextReadAt = nextRead ? new Date().toISOString() : null;
       setLeads((prev) =>
-        prev.map((item) =>
-          item.id === id ? { ...item, readAt: nextRead ? new Date().toISOString() : null } : item,
-        ),
+        prev.map((item) => (item.id === id ? { ...item, readAt: nextReadAt } : item)),
       );
       if (selectedLead?.id === id) {
-        setSelectedLead((curr) =>
-          curr ? { ...curr, readAt: nextRead ? new Date().toISOString() : null } : null,
-        );
+        setSelectedLead((curr) => (curr ? { ...curr, readAt: nextReadAt } : null));
       }
     } catch {
       setActionError(labels.loadError);
@@ -129,9 +189,11 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
   };
 
   const deleteLead = async (id: string) => {
-    if (!window.confirm(labels.deleteConfirm)) {
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
       return;
     }
+    setConfirmDeleteId(null);
     setActionError("");
     try {
       const res = await fetch(`/api/admin/leads?id=${id}`, {
@@ -152,9 +214,110 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
   };
 
   const handleInspect = (lead: ContactLeadDto) => {
+    setConfirmDeleteId(null);
     setSelectedLead(lead);
+    resetReplyComposer();
     if (!lead.readAt) {
       void toggleLeadRead(lead.id, false);
+    }
+  };
+
+  const handleSendReply = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (selectedLead === null || replySending) {
+      return;
+    }
+    setReplyError("");
+    setReplyNotice("");
+
+    const trimmedSubject = replySubject.trim();
+    const trimmedBody = replyBody.trim();
+    if (trimmedSubject.length < 2 || trimmedBody.length < 5) {
+      setReplyError(labels.replySendError);
+      return;
+    }
+
+    if (clientRequestIdRef.current === "") {
+      clientRequestIdRef.current = crypto.randomUUID();
+    }
+
+    setReplySending(true);
+    try {
+      const res = await fetch("/api/admin/leads/reply", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          inquiryId: selectedLead.id,
+          subject: trimmedSubject,
+          body: trimmedBody,
+          clientRequestId: clientRequestIdRef.current,
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+
+      if (res.status === 401) {
+        setSelectedLead(null);
+        setState("unauthenticated");
+        return;
+      }
+
+      if (res.status === 503) {
+        setReplyError(labels.replyUnavailable);
+        return;
+      }
+
+      if (!res.ok) {
+        const problem = (await res.json().catch(() => null)) as {
+          readonly detail?: unknown;
+        } | null;
+        setReplyError(
+          typeof problem?.detail === "string" && problem.detail.trim() !== ""
+            ? problem.detail
+            : labels.replySendError,
+        );
+        return;
+      }
+
+      const parsed = CreateLeadReplyResponseSchema.safeParse(await res.json());
+      if (!parsed.success) {
+        setReplyError(labels.replySendError);
+        return;
+      }
+
+      const savedReply = parsed.data.reply;
+      const appendUniqueReply = (item: ContactLeadDto): ContactLeadDto => {
+        if (item.replies.some((existing) => existing.id === savedReply.id)) {
+          return item;
+        }
+        const nextReplies = [...item.replies, savedReply];
+        return {
+          ...item,
+          replies: nextReplies,
+          replyCount: nextReplies.length,
+        };
+      };
+
+      setLeads((prev) =>
+        prev.map((item) => (item.id === selectedLead.id ? appendUniqueReply(item) : item)),
+      );
+      setSelectedLead((curr) => (curr?.id === selectedLead.id ? appendUniqueReply(curr) : curr));
+
+      clientRequestIdRef.current = crypto.randomUUID();
+      setReplyBody("");
+      setReplyNotice(labels.replySentSuccess);
+    } catch {
+      setReplyError(labels.replySendError);
+    } finally {
+      setReplySending(false);
+    }
+  };
+
+  const handleReplyTextareaKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      if (!replySending) {
+        replyFormRef.current?.requestSubmit();
+      }
     }
   };
 
@@ -265,7 +428,9 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                   onClick={() => setFilterMode("unread")}
                   className={`flex items-center gap-1.5 rounded-xs px-2.5 py-1 font-mono transition-colors ${filterMode === "unread" ? "bg-signal font-semibold text-canvas" : "text-ink-muted hover:text-ink"}`}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${filterMode === "unread" ? "bg-canvas" : "bg-signal"}`}
+                  />
                   <span>
                     {labels.filterUnread} ({unreadCount})
                   </span>
@@ -289,7 +454,7 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
               <div className="overflow-hidden rounded-sm border border-rule bg-surface">
                 <div
                   aria-hidden="true"
-                  className="hidden border-b border-rule bg-canvas-subtle/60 px-5 py-3 font-mono text-xs font-medium text-ink-muted md:grid md:grid-cols-[28px_110px_minmax(0,1fr)_minmax(0,1.2fr)_64px_160px] md:gap-4"
+                  className="hidden border-b border-rule bg-canvas-subtle/60 px-5 py-3 font-mono text-xs font-medium text-ink-muted md:grid md:grid-cols-[28px_110px_minmax(0,1fr)_minmax(0,1.2fr)_64px_190px] md:gap-4"
                 >
                   <span />
                   <span>{labels.colDate}</span>
@@ -301,10 +466,11 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                 <ul>
                   {filteredLeads.map((lead) => {
                     const isUnread = lead.readAt === null;
+                    const isConfirming = confirmDeleteId === lead.id;
                     return (
                       <li
                         key={lead.id}
-                        className={`grid grid-cols-1 gap-2 border-b border-rule p-5 text-sm transition-colors md:grid-cols-[28px_110px_minmax(0,1fr)_minmax(0,1.2fr)_64px_160px] md:items-center md:gap-4 ${isUnread ? "bg-signal-tint/20 font-medium" : ""}`}
+                        className={`grid grid-cols-1 gap-2 border-b border-rule p-5 text-sm transition-colors md:grid-cols-[28px_110px_minmax(0,1fr)_minmax(0,1.2fr)_64px_190px] md:items-center md:gap-4 ${isUnread ? "bg-signal-tint/20 font-medium" : ""}`}
                       >
                         <div className="flex items-center">
                           {isUnread ? (
@@ -322,7 +488,15 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                         <span className="font-mono text-xs text-ink-muted tabular-nums">
                           {lead.createdAt.slice(0, 10)}
                         </span>
-                        <span className="min-w-0 wrap-break-word text-ink">{lead.name}</span>
+                        <span className="flex min-w-0 flex-wrap items-center gap-2 text-ink">
+                          <span className="wrap-break-word">{lead.name}</span>
+                          {lead.replyCount > 0 && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-rule bg-canvas px-2 py-0.5 font-mono text-[10px] font-medium text-ink-muted tabular-nums">
+                              <MessageSquare aria-hidden="true" className="h-2.5 w-2.5" />
+                              <span>{lead.replyCount}</span>
+                            </span>
+                          )}
+                        </span>
                         <span className="min-w-0 break-all font-mono text-xs text-ink-body">
                           {lead.email}
                         </span>
@@ -338,16 +512,26 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                           >
                             {labels.viewButton}
                           </Button>
-                          <Button
-                            type="button"
-                            size="icon"
-                            variant="ghost"
-                            aria-label={labels.deleteButton}
-                            onClick={() => void deleteLead(lead.id)}
-                            className="text-ink-muted hover:text-error"
-                          >
-                            <Trash2 aria-hidden="true" className="h-4 w-4" />
-                          </Button>
+                          {isConfirming ? (
+                            <button
+                              type="button"
+                              onClick={() => void deleteLead(lead.id)}
+                              className="rounded-full border border-error bg-error-tint px-3 py-1 font-mono text-[11px] font-medium text-error"
+                            >
+                              {labels.confirmDelete}
+                            </button>
+                          ) : (
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="ghost"
+                              aria-label={labels.deleteButton}
+                              onClick={() => void deleteLead(lead.id)}
+                              className="text-ink-muted hover:text-error"
+                            >
+                              <Trash2 aria-hidden="true" className="h-4 w-4" />
+                            </Button>
+                          )}
                         </div>
                       </li>
                     );
@@ -361,18 +545,21 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
         <Dialog.Root
           open={selectedLead !== null}
           onOpenChange={(open) => {
-            if (!open) setSelectedLead(null);
+            if (!open) {
+              setSelectedLead(null);
+              setConfirmDeleteId(null);
+            }
           }}
         >
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
             <Dialog.Content
               data-lenis-prevent
-              className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(92vw,600px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-md border border-rule bg-surface p-6 shadow-sm sm:p-7"
+              className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(94vw,680px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-xl border border-rule bg-surface p-6 shadow-2xl sm:p-7"
             >
               <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Dialog.Title className="text-lg font-semibold text-ink">
                       {selectedLead?.name ?? ""}
                     </Dialog.Title>
@@ -399,7 +586,7 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
               </div>
 
               {selectedLead !== null && (
-                <div className="mt-5 space-y-5">
+                <div className="mt-5 space-y-6">
                   <dl className="grid grid-cols-1 gap-3 border-b border-rule pb-4 font-mono text-xs sm:grid-cols-3">
                     <div>
                       <dt className="text-ink-muted">{labels.dialogReceived}</dt>
@@ -421,14 +608,146 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
 
                   <div>
                     <p className="font-mono text-xs text-ink-muted">{labels.dialogMessage}</p>
-                    <p className="mt-2 whitespace-pre-wrap rounded-xs border border-rule-subtle bg-canvas/70 p-4 text-sm leading-[1.68] text-ink">
+                    <p className="mt-2 whitespace-pre-wrap rounded-lg border border-rule-subtle bg-canvas/70 p-4 text-sm leading-[1.68] text-ink">
                       {selectedLead.message}
                     </p>
                   </div>
 
+                  <div className="space-y-3 border-t border-rule pt-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-mono text-xs font-medium text-ink-muted">
+                        {labels.repliesHeading}
+                      </p>
+                      <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                        {selectedLead.replyCount} {labels.repliesCountLabel}
+                      </span>
+                    </div>
+
+                    {selectedLead.replies.length === 0 ? (
+                      <p className="rounded-lg border border-rule-subtle bg-canvas/40 px-4 py-3 text-xs text-ink-muted">
+                        {labels.noRepliesYet}
+                      </p>
+                    ) : (
+                      <ol className="space-y-3">
+                        {selectedLead.replies.map((reply) => (
+                          <li
+                            key={reply.id}
+                            className="space-y-1.5 rounded-lg border border-rule bg-canvas/60 p-4 text-sm"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+                              <span
+                                className={
+                                  reply.direction === "outbound"
+                                    ? "rounded-xs bg-signal px-1.5 py-0.5 font-medium text-canvas"
+                                    : "rounded-xs border border-rule bg-surface px-1.5 py-0.5 text-ink"
+                                }
+                              >
+                                {reply.direction === "outbound"
+                                  ? labels.directionOutbound
+                                  : labels.directionInbound}
+                              </span>
+                              <span className="tabular-nums">
+                                {formatTimestamp(reply.sentAt)} UTC
+                              </span>
+                            </div>
+                            <p className="text-xs font-semibold text-ink">{reply.subject}</p>
+                            <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-body">
+                              {reply.body}
+                            </p>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </div>
+
+                  <form
+                    ref={replyFormRef}
+                    onSubmit={handleSendReply}
+                    className="space-y-4 border-t border-rule pt-5"
+                  >
+                    <p className="font-mono text-xs font-medium text-ink-muted">
+                      {labels.replyComposerHeading}
+                    </p>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="lead-reply-subject"
+                        className="block font-mono text-xs text-ink-muted"
+                      >
+                        {labels.replySubjectLabel}
+                      </label>
+                      <Input
+                        id="lead-reply-subject"
+                        type="text"
+                        required
+                        maxLength={200}
+                        value={replySubject}
+                        onChange={(event) => {
+                          clientRequestIdRef.current = crypto.randomUUID();
+                          setReplySubject(event.target.value);
+                          setReplyError("");
+                          setReplyNotice("");
+                        }}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="lead-reply-body"
+                        className="block font-mono text-xs text-ink-muted"
+                      >
+                        {labels.replyBodyLabel}
+                      </label>
+                      <textarea
+                        id="lead-reply-body"
+                        rows={4}
+                        required
+                        maxLength={10_000}
+                        placeholder={labels.replyBodyPlaceholder}
+                        value={replyBody}
+                        onKeyDown={handleReplyTextareaKeyDown}
+                        onChange={(event) => {
+                          clientRequestIdRef.current = crypto.randomUUID();
+                          setReplyBody(event.target.value);
+                          setReplyError("");
+                          setReplyNotice("");
+                        }}
+                        className="w-full touch-manipulation rounded-lg border border-rule bg-surface p-3 text-base text-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:text-sm"
+                      />
+                    </div>
+
+                    {replyError !== "" && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2 rounded-lg border border-error/40 bg-error-tint p-3 text-xs text-error"
+                      >
+                        <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>{replyError}</span>
+                      </div>
+                    )}
+
+                    {replyNotice !== "" && (
+                      <output className="flex items-center gap-2 rounded-lg border border-verified/40 bg-verified-tint p-3 text-xs text-verified">
+                        <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
+                        <span>{replyNotice}</span>
+                      </output>
+                    )}
+
+                    <div className="flex justify-end">
+                      <Button type="submit" size="sm" variant="primary" disabled={replySending}>
+                        {replySending ? (
+                          <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Send aria-hidden="true" className="h-3.5 w-3.5" />
+                        )}
+                        <span>{replySending ? labels.replySending : labels.replySend}</span>
+                      </Button>
+                    </div>
+                  </form>
+
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Button asChild size="sm" variant="primary">
+                      <Button asChild size="sm" variant="outline">
                         <a href={`mailto:${selectedLead.email}`}>
                           <Mail aria-hidden="true" className="h-3.5 w-3.5" />
                           <span>{labels.replyEmail}</span>
@@ -452,16 +771,26 @@ const AdminLeadsTable = ({ labels }: AdminLeadsTableProps) => {
                       >
                         {selectedLead.readAt ? labels.markUnread : labels.markRead}
                       </Button>
-                      <Button
-                        type="button"
-                        size="icon"
-                        variant="ghost"
-                        aria-label={labels.deleteButton}
-                        onClick={() => void deleteLead(selectedLead.id)}
-                        className="text-error hover:bg-error-tint"
-                      >
-                        <Trash2 aria-hidden="true" className="h-4 w-4" />
-                      </Button>
+                      {confirmDeleteId === selectedLead.id ? (
+                        <button
+                          type="button"
+                          onClick={() => void deleteLead(selectedLead.id)}
+                          className="rounded-full border border-error bg-error-tint px-3 py-1 font-mono text-[11px] font-medium text-error"
+                        >
+                          {labels.confirmDelete}
+                        </button>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          aria-label={labels.deleteButton}
+                          onClick={() => void deleteLead(selectedLead.id)}
+                          className="text-error hover:bg-error-tint"
+                        >
+                          <Trash2 aria-hidden="true" className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </div>

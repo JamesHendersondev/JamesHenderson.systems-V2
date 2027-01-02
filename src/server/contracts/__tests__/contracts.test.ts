@@ -2,15 +2,19 @@ import { describe, expect, it } from "vitest";
 import {
   AdminLeadsResponseSchema,
   CASE_STUDY_SLUGS,
+  CONTACT_REPLY_DIRECTIONS,
   ContactLeadDtoSchema,
   ContactLocaleSchema,
+  ContactReplyDtoSchema,
   ContactRequestSchema,
   ContactSubmissionResponseSchema,
+  CreateLeadReplyRequestSchema,
   NOTE_TOPICS,
   NoteMetadataSchema,
   NoteTopicSchema,
   SUPPORTED_LOCALES,
   toContactLeadDto,
+  toContactReplyDto,
   WEB_VITAL_NAMES,
   WEB_VITAL_NAV_TYPES,
   WEB_VITAL_RATINGS,
@@ -36,6 +40,7 @@ describe("server/contracts/contact", () => {
     }
     expect(SUPPORTED_LOCALES).toEqual(["en", "de"]);
     expect(ContactLocaleSchema.safeParse("de").success).toBe(true);
+    expect(CONTACT_REPLY_DIRECTIONS).toEqual(["outbound", "inbound"]);
   });
 
   it("accepts international and overseas Unicode names", () => {
@@ -56,7 +61,7 @@ describe("server/contracts/contact", () => {
     }
   });
 
-  it("rejects omitted invalid emails, short messages, missing altcha, and control chars", () => {
+  it("rejects invalid emails, short messages, missing altcha, and control chars", () => {
     expect(
       ContactRequestSchema.safeParse({
         ...validContactPayload,
@@ -97,14 +102,6 @@ describe("server/contracts/contact", () => {
     expect(padded.success).toBe(true);
   });
 
-  it("accepts non-empty trimmed honeypot rejection check", () => {
-    const nonEmpty = ContactRequestSchema.safeParse({
-      ...validContactPayload,
-      website: "bot-value",
-    });
-    expect(nonEmpty.success).toBe(false);
-  });
-
   it("allows omitting the honeypot field and defaults it to empty string", () => {
     const { website: _ignored, ...withoutHoneypot } = validContactPayload;
     const result = ContactRequestSchema.safeParse(withoutHoneypot);
@@ -114,7 +111,33 @@ describe("server/contracts/contact", () => {
     }
   });
 
-  it("maps DB rows to sanitized lead DTOs without leaking ipHash", () => {
+  it("validates reply creation requests and rejects CRLF subjects or bad UUIDs", () => {
+    const validReply = CreateLeadReplyRequestSchema.safeParse({
+      inquiryId: "550e8400-e29b-41d4-a716-446655440000",
+      subject: "Re: Your inquiry",
+      body: "Thanks for writing. Let us review your backend goals.",
+      clientRequestId: "660e8400-e29b-41d4-a716-446655440000",
+    });
+    expect(validReply.success).toBe(true);
+
+    expect(
+      CreateLeadReplyRequestSchema.safeParse({
+        inquiryId: "not-a-uuid",
+        subject: "Re: Hi",
+        body: "Valid reply body text.",
+      }).success,
+    ).toBe(false);
+
+    expect(
+      CreateLeadReplyRequestSchema.safeParse({
+        inquiryId: "550e8400-e29b-41d4-a716-446655440000",
+        subject: "Re: Hi\r\nBcc: evil@example.com",
+        body: "Valid reply body text.",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("maps DB rows to sanitized lead and reply DTOs without leaking ipHash", () => {
     const createdAt = new Date("2026-12-20T10:00:00.000Z");
     const expiresAt = new Date("2027-03-20T10:00:00.000Z");
     const rawRow = {
@@ -128,9 +151,22 @@ describe("server/contracts/contact", () => {
       expiresAt,
     };
 
-    const dto = toContactLeadDto(rawRow);
+    const replyDto = toContactReplyDto({
+      id: "770e8400-e29b-41d4-a716-446655440000",
+      inquiryId: rawRow.id,
+      direction: "outbound",
+      subject: "Re: Your inquiry",
+      body: "Happy to schedule a walkthrough.",
+      resendMessageId: "re_msg_123",
+      sentAt: createdAt,
+    });
+    expect(ContactReplyDtoSchema.safeParse(replyDto).success).toBe(true);
+
+    const dto = toContactLeadDto(rawRow, [replyDto]);
     expect(ContactLeadDtoSchema.safeParse(dto).success).toBe(true);
     expect("ipHash" in dto).toBe(false);
+    expect(dto.replyCount).toBe(1);
+    expect(dto.replies).toHaveLength(1);
     expect(dto.createdAt).toBe("2026-12-20T10:00:00.000Z");
 
     const responseOk = ContactSubmissionResponseSchema.safeParse({

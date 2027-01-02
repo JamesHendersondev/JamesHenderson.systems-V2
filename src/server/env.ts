@@ -50,6 +50,8 @@ const envSchema = z
     UPSTASH_REDIS_REST_TOKEN: optionalString,
     TELEGRAM_BOT_TOKEN: optionalString,
     TELEGRAM_CHAT_ID: optionalString,
+    RESEND_API_KEY: optionalString,
+    RESEND_FROM_EMAIL: optionalString,
   })
   .superRefine((data, ctx) => {
     const isProd = data.NODE_ENV === "production";
@@ -135,6 +137,25 @@ const envSchema = z
         code: "custom",
         path: ["DATABASE_URL"],
         message: "Must start with postgres:// or postgresql://",
+      });
+    }
+
+    if (data.RESEND_API_KEY !== undefined && /\s/.test(data.RESEND_API_KEY)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["RESEND_API_KEY"],
+        message: "Must not contain whitespace",
+      });
+    }
+
+    if (
+      data.RESEND_FROM_EMAIL !== undefined &&
+      !z.email().safeParse(data.RESEND_FROM_EMAIL).success
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["RESEND_FROM_EMAIL"],
+        message: "Must be a valid email address",
       });
     }
   });

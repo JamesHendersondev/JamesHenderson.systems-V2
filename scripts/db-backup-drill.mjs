@@ -31,7 +31,7 @@ const loadEnvFile = (filename) => {
 const run = async () => {
   const startMs = performance.now();
   process.stdout.write("============================================================\n");
-  process.stdout.write(" Phase 10 Step 5: Neon DB Backup & Disaster Recovery Drill  \n");
+  process.stdout.write(" Phase 13: Neon DB Backup & Disaster Recovery Drill         \n");
   process.stdout.write("============================================================\n");
 
   loadEnvFile(".env.local");
@@ -49,10 +49,11 @@ const run = async () => {
 
   process.stdout.write("  [1/4] Querying database tables over HTTPS...\n");
   const inquiries = await sql`SELECT * FROM contact_inquiries ORDER BY created_at DESC`;
+  const replies = await sql`SELECT * FROM contact_replies ORDER BY sent_at ASC`;
   const notesRows = await sql`SELECT * FROM notes ORDER BY created_at DESC`;
 
   process.stdout.write(
-    `        Found ${inquiries.length} contact inquiries and ${notesRows.length} published notes.\n`,
+    `        Found ${inquiries.length} inquiries, ${replies.length} replies, and ${notesRows.length} notes.\n`,
   );
 
   process.stdout.write("  [2/4] Serializing and creating backup snapshot artifact...\n");
@@ -62,8 +63,9 @@ const run = async () => {
 
   const payload = {
     exportedAt: new Date().toISOString(),
-    schemaVersion: 1,
+    schemaVersion: 2,
     contact_inquiries: inquiries,
+    contact_replies: replies,
     notes: notesRows,
   };
 
@@ -74,13 +76,23 @@ const run = async () => {
 
   process.stdout.write("  [3/4] Rehearsing dry-run parse and restoration verification...\n");
   const snapshotData = JSON.parse(readFileSync(backupFile, "utf8"));
-  if (!Array.isArray(snapshotData.contact_inquiries) || !Array.isArray(snapshotData.notes)) {
+  if (
+    !Array.isArray(snapshotData.contact_inquiries) ||
+    !Array.isArray(snapshotData.contact_replies) ||
+    !Array.isArray(snapshotData.notes)
+  ) {
     throw new Error("Snapshot data structure is corrupt.");
   }
 
   for (const inquiry of snapshotData.contact_inquiries) {
     if (!inquiry.id || !inquiry.email || !inquiry.message) {
       throw new Error(`Inquiry row missing required columns: ${JSON.stringify(inquiry)}`);
+    }
+  }
+
+  for (const reply of snapshotData.contact_replies) {
+    if (!reply.id || !reply.inquiry_id || !reply.subject || !reply.body) {
+      throw new Error(`Reply row missing required columns: ${JSON.stringify(reply)}`);
     }
   }
 

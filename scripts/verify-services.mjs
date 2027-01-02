@@ -208,6 +208,25 @@ const testPostgres = async () => {
     `;
 
     await sql`
+      CREATE TABLE IF NOT EXISTS contact_replies (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        inquiry_id UUID NOT NULL REFERENCES contact_inquiries(id) ON DELETE CASCADE,
+        direction VARCHAR(16) NOT NULL DEFAULT 'outbound',
+        subject VARCHAR(200) NOT NULL,
+        body TEXT NOT NULL,
+        resend_message_id VARCHAR(120),
+        sent_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        CONSTRAINT contact_replies_direction_check CHECK (direction in ('outbound', 'inbound')),
+        CONSTRAINT contact_replies_body_len_check CHECK (char_length(body) <= 10000)
+      )
+    `;
+
+    await sql`
+      CREATE INDEX IF NOT EXISTS contact_replies_inquiry_id_sent_at_idx
+      ON contact_replies (inquiry_id, sent_at)
+    `;
+
+    await sql`
       CREATE TABLE IF NOT EXISTS notes (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         slug VARCHAR(120) NOT NULL UNIQUE,
@@ -234,10 +253,11 @@ const testPostgres = async () => {
     `;
 
     const countInquiries = await sql`SELECT count(*)::int AS count FROM contact_inquiries`;
+    const countReplies = await sql`SELECT count(*)::int AS count FROM contact_replies`;
     const countNotes = await sql`SELECT count(*)::int AS count FROM notes`;
 
     process.stdout.write(
-      `  ${green("✓ PASS:")} Database synced (contact_inquiries: ${countInquiries[0]?.count ?? 0} rows, notes: ${countNotes[0]?.count ?? 0} rows)\n`,
+      `  ${green("✓ PASS:")} Database synced (contact_inquiries: ${countInquiries[0]?.count ?? 0}, contact_replies: ${countReplies[0]?.count ?? 0}, notes: ${countNotes[0]?.count ?? 0})\n`,
     );
     return true;
   } catch (err) {
