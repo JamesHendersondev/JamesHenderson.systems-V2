@@ -12,9 +12,9 @@ interface SiteFooterProps {
   readonly currentYear: number;
 }
 
-const SiteFooter = ({ currentYear }: SiteFooterProps) => {
+export const SiteFooter = ({ currentYear }: SiteFooterProps) => {
   const t = useTranslations("common");
-  const { setCommandOpen, setColophonOpen, setTerminalOpen } = useShellOverlays();
+  const { setCommandOpen, setColophonOpen } = useShellOverlays();
 
   const externalLinks = [
     {
@@ -129,15 +129,6 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => setTerminalOpen(true)}
-                  className="transition-colors hover:text-ink"
-                >
-                  {t("footer.terminal")}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => setColophonOpen(true)}
                   className="transition-colors hover:text-ink"
                 >
@@ -164,5 +155,3 @@ const SiteFooter = ({ currentYear }: SiteFooterProps) => {
     </footer>
   );
 };
-
-export { SiteFooter };

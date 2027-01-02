@@ -58,7 +58,7 @@ export const GlobalContextMenu = ({ children }: GlobalContextMenuProps) => {
     "flex cursor-pointer items-center justify-between gap-2.5 rounded-md px-2.5 py-1.5 text-xs text-ink outline-none select-none transition-colors data-[highlighted]:bg-signal data-[highlighted]:text-white";
 
   return (
-    <ContextMenu.Root>
+    <ContextMenu.Root modal={false}>
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
       <ContextMenu.Portal>
         <ContextMenu.Content className="z-50 min-w-52 overflow-hidden rounded-xl border border-rule bg-surface/95 p-1.5 text-ink shadow-2xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100">

@@ -15,8 +15,6 @@ interface ShellOverlaysContextValue {
   readonly setCommandOpen: (open: boolean) => void;
   readonly colophonOpen: boolean;
   readonly setColophonOpen: (open: boolean) => void;
-  readonly terminalOpen: boolean;
-  readonly setTerminalOpen: (open: boolean) => void;
 }
 
 const ShellOverlaysContext = createContext<ShellOverlaysContextValue | null>(null);
@@ -25,39 +23,20 @@ interface ShellOverlaysProviderProps {
   readonly children: ReactNode;
 }
 
-const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
+export const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
   const [commandOpen, setCommandOpen] = useState(false);
   const [colophonOpen, setColophonOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
 
   const toggleCommand = useCallback(() => {
     setCommandOpen((prev) => !prev);
   }, []);
 
-  const toggleTerminal = useCallback(() => {
-    setTerminalOpen((prev) => !prev);
-  }, []);
-
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const activeEl = document.activeElement;
-      const isTyping =
-        activeEl instanceof HTMLInputElement ||
-        activeEl instanceof HTMLTextAreaElement ||
-        activeEl?.getAttribute("contenteditable") === "true";
-
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setColophonOpen(false);
-        setTerminalOpen(false);
         toggleCommand();
-      }
-
-      if (event.key === "`" && !event.metaKey && !event.ctrlKey && !isTyping) {
-        event.preventDefault();
-        setCommandOpen(false);
-        setColophonOpen(false);
-        toggleTerminal();
       }
     };
 
@@ -65,7 +44,7 @@ const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [toggleCommand, toggleTerminal]);
+  }, [toggleCommand]);
 
   const value = useMemo<ShellOverlaysContextValue>(
     () => ({
@@ -73,21 +52,17 @@ const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
       setCommandOpen,
       colophonOpen,
       setColophonOpen,
-      terminalOpen,
-      setTerminalOpen,
     }),
-    [commandOpen, colophonOpen, terminalOpen],
+    [commandOpen, colophonOpen],
   );
 
   return <ShellOverlaysContext.Provider value={value}>{children}</ShellOverlaysContext.Provider>;
 };
 
-const useShellOverlays = (): ShellOverlaysContextValue => {
+export const useShellOverlays = (): ShellOverlaysContextValue => {
   const ctx = useContext(ShellOverlaysContext);
   if (ctx === null) {
     throw new Error("useShellOverlays must be used inside ShellOverlaysProvider.");
   }
   return ctx;
 };
-
-export { ShellOverlaysProvider, useShellOverlays };

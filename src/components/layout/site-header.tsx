@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Terminal } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -13,7 +13,7 @@ import { RubberSegment } from "@/components/ui/rubber-segment";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-const SiteHeader = () => {
+export const SiteHeader = () => {
   const t = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
@@ -135,16 +135,6 @@ const SiteHeader = () => {
             <button
               type="button"
               onClick={handleOpenCommand}
-              aria-keyshortcuts="`"
-              title="Open console actions (`)"
-              className="pressable inline-flex h-8 items-center gap-1 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
-            >
-              <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden font-mono text-[11px] lg:inline text-ink-muted">`</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenCommand}
               aria-keyshortcuts="Control+K Meta+K"
               title={`${t("nav.openCommandPalette")} (${shortcutLabel})`}
               className="pressable inline-flex h-8 items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 font-mono text-xs text-ink-muted hover:border-ink/35 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
@@ -175,12 +165,9 @@ const SiteHeader = () => {
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={t("nav.openMenu")}
-              className="pressable relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-surface text-ink hover:border-ink/40"
+              className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-surface text-ink hover:border-ink/40"
             >
-              <span className="relative block h-3.5 w-3.5">
-                <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rounded-full bg-current" />
-                <span className="absolute top-0 left-1/2 h-full w-0.5 -translate-x-1/2 rounded-full bg-current" />
-              </span>
+              <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -190,5 +177,3 @@ const SiteHeader = () => {
     </>
   );
 };
-
-export { SiteHeader };
