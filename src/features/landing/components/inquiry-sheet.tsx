@@ -440,7 +440,7 @@ const InquirySheet = ({
 
           <div
             className={cn(
-              "overflow-hidden rounded-2xl p-6 sm:p-9",
+              "flex min-h-135 flex-col justify-center overflow-hidden rounded-2xl p-6 sm:p-9",
               darkBand ? "glass-card" : "surface-elevated border border-rule bg-surface",
             )}
           >
@@ -455,29 +455,37 @@ const InquirySheet = ({
                 initial={prefersReduced ? false : { opacity: 0, scale: 0.98, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                className="block space-y-6 py-2 text-ink"
+                className="flex flex-1 flex-col justify-between gap-8 py-2 text-ink"
               >
                 <div className="flex items-start gap-3.5">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-verified/35 bg-verified-tint text-verified">
                     <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
                   </span>
-                  <div className="space-y-1.5">
-                    <p className="text-lg font-medium tracking-tight text-ink">
+                  <div className="space-y-2">
+                    <p className="text-xl font-medium tracking-tight text-ink">
                       {labels.successTitle}
                     </p>
-                    <p className="text-sm leading-relaxed text-ink-body">{labels.successBody}</p>
+                    <p className="max-w-md text-sm leading-relaxed text-ink-body">
+                      {labels.successBody}
+                    </p>
                   </div>
                 </div>
 
                 <dl className="border-y border-rule text-xs">
-                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
                     <dt className="font-mono text-ink-muted">{labels.responseLabel}</dt>
                     <dd className="text-right text-ink">{labels.responseValue}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-4 py-3.5">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
                     <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
                     <dd translate="no" className="text-right font-mono text-ink">
                       {email}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 py-4">
+                    <dt className="font-mono text-ink-muted">COLOMBO</dt>
+                    <dd className="text-right text-ink">
+                      <ColomboClock />
                     </dd>
                   </div>
                 </dl>

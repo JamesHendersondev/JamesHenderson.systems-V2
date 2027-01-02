@@ -9,10 +9,10 @@ const PREVENT_SELECTORS = "[data-lenis-prevent], [role='dialog'], [cmdk-list], t
 
 const LENIS_OPTIONS: LenisOptions = {
   autoRaf: true,
-  lerp: 0.1,
+  lerp: 0.14,
   smoothWheel: true,
   syncTouch: false,
-  anchors: { offset: -76 },
+  anchors: { offset: -68 },
   stopInertiaOnNavigate: true,
   respectReducedMotion: true,
   overscroll: true,

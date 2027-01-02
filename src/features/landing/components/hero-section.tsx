@@ -34,7 +34,7 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
     <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-5 sm:px-8 lg:px-12">
       <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
         <div className="min-w-0 space-y-6 lg:space-y-7">
-          <DraftReveal immediate distance={6}>
+          <DraftReveal immediate delay={0} distance={6}>
             <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface/80 px-3 py-1 font-mono text-[11px] font-medium text-ink-body backdrop-blur-xs">
               <StatusBeacon variant="verified" pulse />
               <span>{labels.availability}</span>
@@ -45,17 +45,17 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
             id="hero-heading"
             className="text-[clamp(2.5rem,5.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.035em] text-balance text-ink"
           >
-            <BlurText text={labels.headlineLead} />{" "}
+            <BlurText text={labels.headlineLead} delayOffset={0} />{" "}
             <BlurText text={labels.headlineAccent} className="text-ink-soft" delayOffset={0.18} />
           </h1>
 
-          <DraftReveal immediate delay={0.14} distance={8}>
+          <DraftReveal immediate delay={0.18} distance={8}>
             <p className="max-w-[52ch] text-base leading-[1.62] text-pretty text-ink-body sm:text-[1.0625rem]">
               {labels.summary}
             </p>
           </DraftReveal>
 
-          <DraftReveal immediate delay={0.2} distance={8}>
+          <DraftReveal immediate delay={0.24} distance={8}>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <SpecularButtonLink href="#work" dataCursor="Scroll">
                 <span>{labels.primaryCta}</span>
@@ -77,7 +77,7 @@ const HeroSection = ({ labels }: HeroSectionProps) => (
           </DraftReveal>
         </div>
 
-        <DraftReveal immediate delay={0.12} distance={10}>
+        <DraftReveal immediate delay={0.08} distance={10}>
           <figure className="surface-elevated mx-auto w-full max-w-88 rounded-3xl border border-rule bg-surface/85 p-2.5 backdrop-blur-md md:mx-0 md:ml-auto lg:max-w-96">
             <div className="relative aspect-4/5 overflow-hidden rounded-[14px] border border-rule-subtle bg-canvas-subtle">
               <Image
