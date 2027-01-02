@@ -74,9 +74,11 @@ const CodeBlock = async ({
   const html = prehighlightedHtml ?? (await renderHighlightedCode(code, lang));
 
   return (
-    <figure className={cn("overflow-hidden rounded-sm border border-rule bg-surface", className)}>
-      <figcaption className="flex items-center justify-between gap-3 border-b border-rule bg-canvas-subtle px-4 py-2">
-        <span className="font-mono text-xs text-ink-muted">{filename ?? lang}</span>
+    <figure className={cn("overflow-hidden rounded-xl border border-rule bg-surface", className)}>
+      <figcaption className="flex items-center justify-between gap-3 border-b border-rule bg-canvas-subtle/70 px-4 py-2.5">
+        <span translate="no" className="font-mono text-xs text-ink-muted">
+          {filename ?? lang}
+        </span>
         <CopyButton
           value={code}
           labelCopy={copyLabels.copy}
@@ -86,7 +88,8 @@ const CodeBlock = async ({
       </figcaption>
       <div
         data-lenis-prevent
-        className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"
+        translate="no"
+        className="code-numbered overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki renders exclusively from static author-supplied code literals at build/RSC time.
         dangerouslySetInnerHTML={{ __html: html }}
       />

@@ -1,9 +1,15 @@
-/* cspell:words sidenote sidenotes */
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, Edit3, Plus, RefreshCw, Search, ShieldAlert, Trash2, X } from "lucide-react";
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SectionIndex } from "@/components/ui/section-index";
@@ -82,12 +88,14 @@ const buildEmptyForm = (): AdminNoteInput => ({
 });
 
 const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
+  const formRef = useRef<HTMLFormElement | null>(null);
   const [notes, setNotes] = useState<readonly AdminNoteDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [search, setSearch] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [form, setForm] = useState<AdminNoteInput>(buildEmptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -157,13 +165,19 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm(labels.deleteConfirm)) return;
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      return;
+    }
+    setConfirmDeleteId(null);
     try {
       const res = await fetch(`/api/admin/notes?id=${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
         setNotes((prev) => prev.filter((n) => n.id !== id));
+      } else {
+        setLoadError(labels.deleteError);
       }
     } catch {
       setLoadError(labels.deleteError);
@@ -214,6 +228,15 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
     }
   };
 
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
+      event.preventDefault();
+      if (!submitting) {
+        formRef.current?.requestSubmit();
+      }
+    }
+  };
+
   const needle = search.trim().toLowerCase();
   const filtered = notes.filter(
     (n) =>
@@ -223,13 +246,18 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
       n.topic.toLowerCase().includes(needle),
   );
 
+  const textareaClass =
+    "w-full touch-manipulation rounded-lg border border-rule bg-surface p-2.5 text-base text-ink sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+  const selectClass =
+    "w-full touch-manipulation rounded-lg border border-rule bg-surface px-3 py-2.5 text-base text-ink sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
+
   return (
     <section className="py-16 md:py-24">
-      <div className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8 lg:px-16">
+      <div className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors duration-150 ease-out hover:text-ink"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-ink"
           >
             <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
             <span>{labels.backToConsole}</span>
@@ -256,7 +284,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
         {loadError !== "" && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-4 text-sm text-error"
+            className="flex items-start gap-2 rounded-lg border border-error/40 bg-error-tint p-4 text-sm text-error"
           >
             <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{loadError}</span>
@@ -283,19 +311,19 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
         </div>
 
         {loading ? (
-          <output className="block rounded-sm border border-rule bg-surface p-6 font-mono text-xs text-ink-muted">
+          <output className="block rounded-xl border border-rule bg-surface p-6 font-mono text-xs text-ink-muted">
             {labels.loading}
           </output>
         ) : filtered.length === 0 ? (
-          <div className="rounded-sm border border-rule bg-surface p-10 text-center">
-            <p className="text-base font-semibold text-ink">{labels.emptyTitle}</p>
+          <div className="rounded-xl border border-rule bg-surface p-10 text-center">
+            <p className="text-base font-medium text-ink">{labels.emptyTitle}</p>
             <p className="mt-1 text-sm text-ink-body">{labels.emptyBody}</p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-sm border border-rule bg-surface">
+          <div className="overflow-hidden rounded-xl border border-rule bg-surface">
             <div
               aria-hidden="true"
-              className="hidden border-b border-rule bg-canvas-subtle/60 px-5 py-3 font-mono text-xs font-medium text-ink-muted md:grid md:grid-cols-[110px_minmax(0,1fr)_minmax(0,1.4fr)_130px_90px] md:gap-4"
+              className="hidden border-b border-rule bg-canvas-subtle/60 px-5 py-3 font-mono text-xs font-medium text-ink-muted md:grid md:grid-cols-[110px_minmax(0,1fr)_minmax(0,1.4fr)_130px_130px] md:gap-4"
             >
               <span>{labels.colDate}</span>
               <span>{labels.colSlug}</span>
@@ -304,62 +332,77 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
               <span className="text-right">{labels.colActions}</span>
             </div>
             <ul className="divide-y divide-rule">
-              {filtered.map((note) => (
-                <li
-                  key={note.id}
-                  className="grid grid-cols-1 gap-2 p-5 text-sm md:grid-cols-[110px_minmax(0,1fr)_minmax(0,1.4fr)_130px_90px] md:items-center md:gap-4"
-                >
-                  <span className="font-mono text-xs text-ink-muted tabular-nums">
-                    {note.publishedAt}
-                  </span>
-                  <Link
-                    href={`/notes/${note.slug}`}
-                    target="_blank"
-                    className="font-mono text-xs font-medium text-signal-text hover:underline"
+              {filtered.map((note) => {
+                const isConfirming = confirmDeleteId === note.id;
+                return (
+                  <li
+                    key={note.id}
+                    className="grid grid-cols-1 gap-2 p-5 text-sm md:grid-cols-[110px_minmax(0,1fr)_minmax(0,1.4fr)_130px_130px] md:items-center md:gap-4"
                   >
-                    {note.slug}
-                  </Link>
-                  <span className="min-w-0 wrap-break-word font-medium text-ink">
-                    {note.titleEn}
-                  </span>
-                  <span className="font-mono text-xs text-ink-muted">{note.topic}</span>
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Button
-                      type="button"
-                      size="icon"
-                      variant="ghost"
-                      aria-label={labels.editActionLabel}
-                      onClick={() => openEditDialog(note)}
+                    <span className="font-mono text-xs text-ink-muted tabular-nums">
+                      {note.publishedAt}
+                    </span>
+                    <Link
+                      translate="no"
+                      href={`/notes/${note.slug}`}
+                      target="_blank"
+                      className="font-mono text-xs font-medium text-signal-text hover:underline"
                     >
-                      <Edit3 aria-hidden="true" className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      type="button"
-                      size="icon"
-                      variant="ghost"
-                      aria-label={labels.deleteActionLabel}
-                      onClick={() => void handleDelete(note.id)}
-                      className="text-ink-muted hover:text-error"
-                    >
-                      <Trash2 aria-hidden="true" className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </li>
-              ))}
+                      {note.slug}
+                    </Link>
+                    <span className="min-w-0 wrap-break-word font-medium text-ink">
+                      {note.titleEn}
+                    </span>
+                    <span className="font-mono text-xs text-ink-muted">{note.topic}</span>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="ghost"
+                        aria-label={labels.editActionLabel}
+                        onClick={() => openEditDialog(note)}
+                      >
+                        <Edit3 aria-hidden="true" className="h-4 w-4" />
+                      </Button>
+                      {isConfirming ? (
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(note.id)}
+                          className="rounded-full border border-error bg-error-tint px-3 py-1 font-mono text-[11px] font-medium text-error"
+                        >
+                          Confirm?
+                        </button>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          aria-label={labels.deleteActionLabel}
+                          onClick={() => void handleDelete(note.id)}
+                          className="text-ink-muted hover:text-error"
+                        >
+                          <Trash2 aria-hidden="true" className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
 
         <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
           <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]" />
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
             <Dialog.Content
               data-lenis-prevent
-              className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(94vw,740px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-md border border-rule bg-surface p-6 shadow-sm sm:p-8"
+              onKeyDown={handleDialogKeyDown}
+              className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[min(94vw,740px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-y-contain rounded-2xl border border-rule bg-canvas p-6 shadow-2xl sm:p-8"
             >
               <div className="flex items-center justify-between border-b border-rule pb-4">
                 <div>
-                  <Dialog.Title className="text-lg font-semibold text-ink">
+                  <Dialog.Title className="text-lg font-medium text-ink">
                     {editingId ? labels.editNote : labels.newNote}
                   </Dialog.Title>
                   <Dialog.Description className="sr-only">
@@ -376,14 +419,14 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
               {errorMsg !== "" && (
                 <div
                   role="alert"
-                  className="mt-4 flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-3 text-xs text-error"
+                  className="mt-4 flex items-start gap-2 rounded-lg border border-error/40 bg-error-tint p-3 text-xs text-error"
                 >
                   <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form ref={formRef} onSubmit={handleSubmit} className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="space-y-1 sm:col-span-2">
                     <label htmlFor="note-slug" className="block font-mono text-xs text-ink-muted">
@@ -391,6 +434,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                     </label>
                     <Input
                       id="note-slug"
+                      spellCheck={false}
                       required
                       value={form.slug}
                       onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value }))}
@@ -409,7 +453,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                           topic: e.target.value as AdminNoteInput["topic"],
                         }))
                       }
-                      className="w-full rounded-sm border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                      className={selectClass}
                     >
                       <option value="distributed-systems">distributed-systems</option>
                       <option value="cryptography">cryptography</option>
@@ -504,7 +548,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.summaryEn}
                       onChange={(e) => setForm((p) => ({ ...p, summaryEn: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                   <div className="space-y-1">
@@ -520,7 +564,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.summaryDe}
                       onChange={(e) => setForm((p) => ({ ...p, summaryDe: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                 </div>
@@ -536,7 +580,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.p1En}
                       onChange={(e) => setForm((p) => ({ ...p, p1En: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                   <div className="space-y-1">
@@ -549,7 +593,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.p1De}
                       onChange={(e) => setForm((p) => ({ ...p, p1De: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                 </div>
@@ -565,7 +609,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.p2En}
                       onChange={(e) => setForm((p) => ({ ...p, p2En: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                   <div className="space-y-1">
@@ -578,7 +622,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                       required
                       value={form.p2De}
                       onChange={(e) => setForm((p) => ({ ...p, p2De: e.target.value }))}
-                      className="w-full rounded-sm border border-rule bg-surface p-2 text-sm text-ink"
+                      className={textareaClass}
                     />
                   </div>
                 </div>
@@ -622,6 +666,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                     </label>
                     <Input
                       id="note-code-filename"
+                      spellCheck={false}
                       value={form.codeFilename ?? ""}
                       onChange={(e) => setForm((p) => ({ ...p, codeFilename: e.target.value }))}
                     />
@@ -642,7 +687,7 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                           codeLang: e.target.value as AdminNoteInput["codeLang"],
                         }))
                       }
-                      className="w-full rounded-sm border border-rule bg-surface px-3 py-2 text-sm text-ink"
+                      className={selectClass}
                     >
                       <option value="typescript">typescript</option>
                       <option value="tsx">tsx</option>
@@ -664,9 +709,10 @@ const AdminNotesManager = ({ labels }: AdminNotesManagerProps) => {
                   <textarea
                     id="note-code-snippet"
                     rows={4}
+                    spellCheck={false}
                     value={form.codeSnippet ?? ""}
                     onChange={(e) => setForm((p) => ({ ...p, codeSnippet: e.target.value }))}
-                    className="w-full rounded-sm border border-rule bg-surface p-2 font-mono text-xs text-ink"
+                    className={`${textareaClass} font-mono`}
                   />
                 </div>
 

@@ -23,7 +23,7 @@ interface ShellOverlaysProviderProps {
   readonly children: ReactNode;
 }
 
-const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
+export const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
   const [commandOpen, setCommandOpen] = useState(false);
   const [colophonOpen, setColophonOpen] = useState(false);
 
@@ -59,12 +59,10 @@ const ShellOverlaysProvider = ({ children }: ShellOverlaysProviderProps) => {
   return <ShellOverlaysContext.Provider value={value}>{children}</ShellOverlaysContext.Provider>;
 };
 
-const useShellOverlays = (): ShellOverlaysContextValue => {
+export const useShellOverlays = (): ShellOverlaysContextValue => {
   const ctx = useContext(ShellOverlaysContext);
   if (ctx === null) {
     throw new Error("useShellOverlays must be used inside ShellOverlaysProvider.");
   }
   return ctx;
 };
-
-export { ShellOverlaysProvider, useShellOverlays };

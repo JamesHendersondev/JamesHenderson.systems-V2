@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { featuredProjects } from "@/config/projects";
-import { DirectoryHeader } from "@/features/work/components/directory-header";
+import { ArchitectureDiffSlider } from "@/features/work/components/architecture-diff-slider";
 import { InlineCtaStrip } from "@/features/work/components/inline-cta-strip";
-import { WorkCardGrid } from "@/features/work/components/work-card-grid";
-import { filterProjectsByDomain, parseWorkFilterDomain } from "@/features/work/lib/work-filter";
+import { WorkExplorer } from "@/features/work/components/work-explorer";
+import { parseWorkFilterDomain } from "@/features/work/lib/work-filter";
 import { routing } from "@/i18n/routing";
 import { buildAlternates, buildPageOpenGraph, buildPageTwitter } from "@/lib/seo";
 
@@ -42,18 +42,21 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
   }
   setRequestLocale(locale);
   const query = await searchParams;
-  const activeDomain = parseWorkFilterDomain(query.domain);
-  const visibleProjects = filterProjectsByDomain(featuredProjects, activeDomain);
+  const initialDomain = parseWorkFilterDomain(query.domain);
   const t = await getTranslations({ locale, namespace: "work" });
 
   return (
     <>
-      <DirectoryHeader
-        index={t("directory.index")}
-        eyebrow={t("directory.eyebrow")}
-        title={t("directory.title")}
-        subtitle={t("directory.subtitle")}
-        activeDomain={activeDomain}
+      <WorkExplorer
+        projects={featuredProjects}
+        initialDomain={initialDomain}
+        header={{
+          index: t("directory.index"),
+          eyebrow: t("directory.eyebrow"),
+          title: t("directory.title"),
+          subtitle: t("directory.subtitle"),
+          repoCount: t("directory.repoCount"),
+        }}
         filterLabels={{
           filterLabel: t("directory.filterLabel"),
           all: t("directory.filters.all"),
@@ -62,10 +65,7 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           cli: t("directory.filters.cli"),
           web: t("directory.filters.web"),
         }}
-      />
-      <WorkCardGrid
-        projects={visibleProjects}
-        labels={{
+        cardLabels={{
           readCaseStudy: t("directory.readCaseStudy"),
           sourceRepo: t("directory.sourceRepo"),
           liveDemo: t("directory.liveDemo"),
@@ -73,6 +73,10 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           emptyTitle: t("directory.emptyTitle"),
           emptyBody: t("directory.emptyBody"),
           resetFilter: t("directory.resetFilter"),
+          flagshipLabel: t("directory.flagshipLabel"),
+          galleryLabel: t("directory.galleryLabel"),
+          evolutionLabel: t("directory.evolutionLabel"),
+          evolutionSubtitle: t("directory.evolutionSubtitle"),
           descriptions: {
             "axiom-auth": t("directory.descriptions.axiomAuth"),
             "sonderix-core": t("directory.descriptions.sonderixCore"),
@@ -102,6 +106,11 @@ const WorkPage = async ({ params, searchParams }: WorkPageProps) => {
           },
         }}
       />
+      <section className="pb-16 md:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <ArchitectureDiffSlider locale={locale} />
+        </div>
+      </section>
       <InlineCtaStrip
         title={t("directory.ctaTitle")}
         body={t("directory.ctaBody")}

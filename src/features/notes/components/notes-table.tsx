@@ -2,6 +2,7 @@ import { ArrowUpRight, ShieldAlert } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { DraftReveal } from "@/components/ui/draft-reveal";
+import { StaggerReveal } from "@/components/ui/stagger-reveal";
 import { Link } from "@/i18n/navigation";
 
 export interface NotesTableRow {
@@ -78,9 +79,14 @@ const NotesTable = ({ rows, dbErrorMessage, cols, empty }: NotesTableProps) => (
               <span />
             </div>
 
-            <ul className="border-y border-rule md:border-t-0">
+            <StaggerReveal
+              as="ul"
+              stagger={0.05}
+              distance={10}
+              className="border-y border-rule md:border-t-0"
+            >
               {rows.map((row) => (
-                <li key={row.slug} className="border-b border-rule last:border-b-0">
+                <li key={row.slug} className="border-b border-rule">
                   <Link
                     href={`/notes/${row.slug}`}
                     className="group relative grid grid-cols-1 gap-2 px-3 py-5 transition-colors duration-150 ease-draft before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-transparent before:transition-colors hover:bg-canvas-subtle hover:before:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:grid-cols-[104px_44px_minmax(0,1fr)_150px_72px_28px] md:items-center md:gap-4 md:px-4"
@@ -115,7 +121,7 @@ const NotesTable = ({ rows, dbErrorMessage, cols, empty }: NotesTableProps) => (
                   </Link>
                 </li>
               ))}
-            </ul>
+            </StaggerReveal>
           </div>
         )}
       </DraftReveal>

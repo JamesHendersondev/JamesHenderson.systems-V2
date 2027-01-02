@@ -6,6 +6,11 @@
     "eyebrow": "SELECTED WORK",
     "title": "Public builds, written down plainly.",
     "subtitle": "Problems solved, personal contributions, architectural decisions, honest improvement tracking, and audited verification across five public repositories.",
+    "repoCount": "05 repositories · audited",
+    "flagshipLabel": "FEATURED FLAGSHIP",
+    "galleryLabel": "OPEN GALLERY",
+    "evolutionLabel": "PLATFORM EVOLUTION",
+    "evolutionSubtitle": "Dual-Worker Monorepo (V1) → Unified Worker (V2)",
     "filterLabel": "Filter case studies by domain",
     "filters": {
       "all": "All",
@@ -441,22 +446,22 @@
       "summary": "This live website: single-Worker Next.js 16 App Router deployment on Cloudflare Workers via OpenNext, featuring dynamic bilingual PostgreSQL notes CMS, self-hosted single-use ALTCHA proof-of-work, and automated light + dark WCAG 2.2 AA testing.",
       "role": "Solo Full-Stack Engineer",
       "projectType": "Live website (V2 · MIT)",
-      "overviewBody": "Version 2 collapses V1's dual-Worker monorepo into a single Next.js 16 application running on Cloudflare Workers under src/app/ and src/server/. It introduces a Swiss drafting design system (light drafting paper default #F5F7FA with dark cyanotype toggle #0B1220), lazy self-hosted ALTCHA proof-of-work burned atomically in Redis, /24 and /48 IP subnet hashing, 90-day inquiry retention cleanup, a bilingual PostgreSQL notes CMS (/admin/notes), and automated accessibility gates.",
+      "overviewBody": "Version 2 collapses V1's dual-Worker monorepo into a single Next.js 16 application running on Cloudflare Workers under src/app/ and src/server/. It introduces a Swiss drafting design system (light warm paper #F6F6F4 alternating with deep blueprint dark bands #080C14), lazy self-hosted ALTCHA proof-of-work burned atomically in Redis, /24 and /48 IP subnet hashing, 90-day inquiry retention cleanup, a bilingual PostgreSQL notes CMS (/admin/notes), and automated accessibility gates.",
       "problemBody": "V1's two-Worker monorepo introduced unnecessary CORS preflights, URL rewrite hops, and dual deployment overhead, while relying on static TypeScript notes, lacking PoW spam defense, and falling back to ephemeral in-memory rate limits.",
-      "contributionBody": "I architected, coded, hardened, and deployed the complete V2 platform end-to-end: Drizzle migrations and SQL CHECK constraints, security modules (session HMAC timingSafeEqual, ALTCHA PoW + Redis SET NX burn, IP hashing, streaming byte limits, non-cacheable nonce CSP in proxy.ts), bilingual EN/DE dictionaries, inline SVG schematics, operator CLI, backup drill, runbook, and 30 E2E/axe-core checks.",
+      "contributionBody": "I architected, coded, hardened, and deployed the complete V2 platform end-to-end: Drizzle migrations and SQL CHECK constraints, security modules (session HMAC timingSafeEqual, Redis jti revocation, ALTCHA PoW + Redis SET NX burn, IP hashing, streaming byte limits, non-cacheable nonce CSP on admin routes), bilingual EN/DE dictionaries, curved bezier SVG schematics, operator CLI, backup drill, runbook, and 30 E2E/axe-core checks.",
       "thirdPartyNote": "Third-party libraries and infrastructure used: Next.js 16, React 19, Tailwind CSS v4, Drizzle ORM, Zod, next-intl, Shiki, Radix UI, Motion, Pino, Cloudflare Workers (OpenNext), Neon PostgreSQL, Upstash Redis, and Telegram Bot API.",
-      "impactBody": "Cut deployment surface from 2 Workers to 1 unified Worker, expanded tests from 28 specs (V1) to 54 unit specs + real-DB integration + 30 Playwright/axe-core checks covering light & dark modes, replaced static log arrays with a PostgreSQL CMS, and measured staging LCP 752 ms, INP 96 ms, CLS 0.000.",
+      "impactBody": "Cut deployment surface from 2 Workers to 1 unified Worker, expanded tests from 28 specs (V1) to 56 unit specs + real-DB integration + 30 Playwright/axe-core checks covering light & dark modes, replaced static log arrays with a PostgreSQL CMS, and measured staging LCP 752 ms, INP 96 ms, CLS 0.000.",
       "whyHeading": "Why collapse into one unified Next.js 16 Worker",
       "whyBody": "Keeping UI and API in one Next.js 16 runtime preserves strict module boundaries under src/server/ while removing cross-Worker latency, Sherif workspace drift, and rewrite complexity — enabling faster deployments, simpler rollbacks, and full static-to-E2E verification in one pipeline.",
       "nodes": {
         "n1": {
           "label": "App Shell (Next.js 16)",
-          "contract": "Serves bilingual EN/DE RSC routes with route-scoped messages, single-layer per-request nonce CSP + Cache-Control: no-store in src/proxy.ts, and drafting design tokens.",
+          "contract": "Serves bilingual EN/DE RSC routes with route-scoped messages, single-layer per-request nonce CSP + report-uri /api/csp-report in src/proxy.ts, and warm drafting tokens.",
           "failure": "Uncaught exceptions isolate inside localized error boundaries while missing routes render custom 404 drafting sheets."
         },
         "n2": {
           "label": "Security Gate & ALTCHA",
-          "contract": "Verifies exact same-origin CSRF headers, caps streamed JSON body bytes, validates crypto.randomInt SHA-256 ALTCHA PoW with atomic Redis SET NX burn, hashes /24 or /48 subnets with IP_HASH_PEPPER, and checks __Host-operator_session via HMAC timingSafeEqual.",
+          "contract": "Verifies exact same-origin CSRF headers, caps streamed JSON body bytes, validates crypto.randomInt SHA-256 ALTCHA PoW with atomic Redis SET NX burn, hashes /24 or /48 subnets with IP_HASH_PEPPER, and checks __Host-operator_session via HMAC timingSafeEqual + Redis jti.",
           "failure": "Forged origins (403), oversized bodies (413), replayed/invalid PoW (422), missing secrets (500), and Redis outages (503) all fail closed immediately."
         },
         "n3": {
@@ -496,23 +501,23 @@
         },
         "i2": {
           "problem": "Operator auth hardening & 90-day inquiry auto-expiry",
-          "rootCause": "Needed strict separation between ADMIN_PASSKEY and ADMIN_SESSION_SECRET plus actual deletion of expired 90-day inquiries.",
-          "solution": "Enforced distinct >=32-char secrets, HMAC timingSafeEqual digest checks, __Host- cookies, gt(expires_at, now()) read filters, and automatic DELETE cleanup on contact, health, and admin requests.",
-          "verification": "Unit tests assert secret-reuse rejection (500), bad passkey (401), CSRF (403), lockout (429), and cookie attributes.",
+          "rootCause": "Needed strict separation between ADMIN_PASSKEY and ADMIN_SESSION_SECRET, session revocation, plus actual deletion of expired 90-day inquiries.",
+          "solution": "Enforced distinct >=32-char secrets, HMAC timingSafeEqual digest checks, Redis jti revocation, __Host- cookies, gt(expires_at, now()) read filters, and automatic DELETE cleanup.",
+          "verification": "Unit tests assert secret-reuse rejection (500), revoked jti (401), bad passkey (401), CSRF (403), lockout (429), and cookie attributes.",
           "evidence": "src/server/security/session.ts & app/api/* · admin-and-vitals.test.ts",
           "status": "Verified in V2"
         }
       },
       "failureTitle": "Fail-closed sessions, replay-proof PoW, and bounded request bodies",
-      "failureBody": "Startup and route guards reject missing or reused admin secrets with HTTP 500, verify HMAC digests with crypto.timingSafeEqual, burn solved ALTCHA challenges atomically in Redis, cap streamed JSON bodies before parsing to protect the 128 MB V8 isolate heap, and strip raw IP hashes from operator DTOs.",
-      "verificationSummary": "12 Vitest unit suites (54 specs), 1 real Neon PostgreSQL integration suite (db.integration.test.ts), 12 Playwright responsive/interactive/SEO tests (360–1440px, Ctrl+K/⌘K, light-default toggle, SEO endpoints), and 18 axe-core WCAG 2.2 AA audits across light & dark modes (30 E2E checks total).",
+      "failureBody": "Startup and route guards reject missing or reused admin secrets with HTTP 500, verify HMAC digests with crypto.timingSafeEqual and Redis jti active status, burn solved ALTCHA challenges atomically in Redis, cap streamed JSON bodies before parsing to protect the 128 MB V8 isolate heap, and strip raw IP hashes from operator DTOs.",
+      "verificationSummary": "13 Vitest unit suites (56 specs), 1 real Neon PostgreSQL integration suite (db.integration.test.ts), 12 Playwright responsive/interactive/SEO tests (360–1440px, Ctrl+K/⌘K, light-default toggle, SEO endpoints), and 18 axe-core WCAG 2.2 AA audits across light & dark modes (30 E2E checks total).",
       "quality": {
-        "unit": "12 Vitest suites (54 specs): env, RFC 9457 errors, Pino redaction, sessions, ALTCHA + Redis burn, IP hashing, CSRF, body limits, contracts, SEO, filters.",
+        "unit": "13 Vitest suites (56 specs): env, RFC 9457 errors, Pino redaction, sessions + jti revocation, ALTCHA + Redis burn, IP hashing, CSRF, body limits, contracts, SEO, sitemap, filters.",
         "integration": "Real Neon PostgreSQL migration + SQL CHECK constraint verification (locale, ip_hash regex, message length).",
         "e2e": "30 Playwright checks: zero overflow across 360–1440px, light-default + dark toggle, Ctrl+K/⌘K palette, SEO endpoints, and 18 light + dark WCAG 2.2 AA audits.",
-        "ci": "GitHub Actions CI running secretlint, knip, biome, oxlint, i18n parity audit, tsc --noEmit, vitest, next build, provenance, and pnpm audit."
+        "ci": "GitHub Actions CI with 40-char SHA pins running secretlint, knip, biome, oxlint, i18n parity audit, tsc --noEmit, vitest, next build, provenance, and pnpm audit."
       },
-      "retro": "V2 delivers calm architectural clarity with verified security hardening and measured staging Web Vitals (LCP 752 ms, INP 96 ms, CLS 0.000). Next natural improvements are optimistic updates in the /admin/notes editor and extending automated axe-core audits to authenticated admin states."
+      "retro": "V2 delivers editorial visual clarity with verified security hardening and measured staging Web Vitals (LCP 752 ms, INP 96 ms, CLS 0.000). Next up are Phase 13 Resend Email CRM and Phase 14 Redis-backed Gemini key rotation."
     }
   }
 }

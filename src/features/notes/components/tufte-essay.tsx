@@ -1,5 +1,6 @@
 /* cspell:words sidenote */
 import { CodeBlock, type SupportedCodeLang } from "@/components/ui/code-block";
+import { DraftReveal } from "@/components/ui/draft-reveal";
 
 interface TufteEssayProps {
   readonly paragraphOne: string;
@@ -31,24 +32,28 @@ const TufteEssay = ({
       <div className="space-y-6 font-serif text-[1.0625rem] leading-[1.68] text-pretty text-ink">
         <p>{paragraphOne}</p>
         {codeSnippet !== undefined && codeSnippet.code.trim() !== "" ? (
-          <CodeBlock
-            code={codeSnippet.code}
-            lang={codeSnippet.lang}
-            filename={codeSnippet.filename}
-            copyLabels={copyLabels}
-            className="font-sans"
-          />
+          <DraftReveal distance={10}>
+            <CodeBlock
+              code={codeSnippet.code}
+              lang={codeSnippet.lang}
+              filename={codeSnippet.filename}
+              copyLabels={copyLabels}
+              className="font-sans"
+            />
+          </DraftReveal>
         ) : null}
         <p>{paragraphTwo}</p>
       </div>
 
       {sidenoteBody !== undefined && sidenoteBody.trim() !== "" ? (
-        <aside className="rounded-xs border-l-2 border-signal bg-canvas-subtle/60 px-4 py-3 text-xs leading-relaxed text-ink-body lg:mt-1 lg:border-l lg:border-rule lg:bg-transparent lg:py-1">
-          <p className="font-mono font-medium uppercase tracking-[0.06em] text-ink-muted">
-            {sidenoteHeading}
-          </p>
-          <p className="mt-2 font-serif text-sm leading-[1.6] text-ink-body">{sidenoteBody}</p>
-        </aside>
+        <DraftReveal delay={0.08} distance={10}>
+          <aside className="rounded-xs border-l-2 border-signal bg-canvas-subtle/60 px-4 py-3 text-xs leading-relaxed text-ink-body lg:mt-1 lg:border-l lg:border-rule lg:bg-transparent lg:py-1">
+            <p className="font-mono font-medium uppercase tracking-[0.06em] text-ink-muted">
+              {sidenoteHeading}
+            </p>
+            <p className="mt-2 font-serif text-sm leading-[1.6] text-ink-body">{sidenoteBody}</p>
+          </aside>
+        </DraftReveal>
       ) : null}
     </div>
   </article>

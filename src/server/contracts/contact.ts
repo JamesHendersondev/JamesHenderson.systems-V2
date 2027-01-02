@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+if (typeof window !== "undefined") {
+  z.config({ jitless: true });
+}
+
 export const SUPPORTED_LOCALES = ["en", "de"] as const;
 export const ContactLocaleSchema = z.enum(SUPPORTED_LOCALES);
 

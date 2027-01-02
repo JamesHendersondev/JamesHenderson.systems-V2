@@ -1,12 +1,21 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
-import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { CheckCircle2, RefreshCw, RotateCcw, ShieldAlert } from "lucide-react";
+import { m, useReducedMotion } from "motion/react";
+import {
+  type FormEvent,
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Button } from "@/components/ui/button";
+import { ColomboClock } from "@/components/ui/colombo-clock";
 import { CopyButton } from "@/components/ui/copy-button";
-import { DraftReveal } from "@/components/ui/draft-reveal";
+import { FluxBar } from "@/components/ui/flux-bar";
+import { FoldSendButton } from "@/components/ui/fold-send-button";
 import { Input } from "@/components/ui/input";
-import { SectionIndex } from "@/components/ui/section-index";
 import { StatusBeacon } from "@/components/ui/status-beacon";
 import {
   type InquiryFieldErrors,
@@ -62,6 +71,8 @@ interface InquirySheetProps {
   readonly locale: AppLocale;
   readonly email: string;
   readonly labels: InquiryLabels;
+  readonly hideHeader?: boolean;
+  readonly darkBand?: boolean;
 }
 
 const clearFieldError = (prev: InquiryFieldErrors, field: InquiryFieldKey): InquiryFieldErrors => {
@@ -96,8 +107,22 @@ const solveChallenge = async (
   return null;
 };
 
-const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
+const FIELD_INPUT_IDS: Readonly<Record<"name" | "email" | "message", string>> = {
+  name: "inquiry-name",
+  email: "inquiry-email",
+  message: "inquiry-message",
+};
+
+const InquirySheet = ({
+  locale,
+  email,
+  labels,
+  hideHeader = false,
+  darkBand = false,
+}: InquirySheetProps) => {
+  const prefersReduced = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
   const altchaStatusRef = useRef<AltchaState>("unsolved");
   const [name, setName] = useState("");
   const [emailInput, setEmailInput] = useState("");
@@ -164,8 +189,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
           signature: challenge.signature,
         };
 
-        const base64Token = btoa(JSON.stringify(payload));
-        setAltchaToken(base64Token);
+        setAltchaToken(btoa(JSON.stringify(payload)));
         updateAltchaStatus("verified");
       } catch {
         updateAltchaStatus("failed");
@@ -212,6 +236,15 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     setFieldErrors((prev) => ({ ...prev, [field]: nextMessage }));
   };
 
+  const focusFirstInvalid = (errors: InquiryFieldErrors) => {
+    for (const key of ["name", "email", "message"] as const) {
+      if (errors[key] !== undefined) {
+        document.getElementById(FIELD_INPUT_IDS[key])?.focus();
+        return;
+      }
+    }
+  };
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setBannerMessage("");
@@ -225,7 +258,17 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     });
     if (!draft.success) {
       setFieldErrors(draft.errors);
-      setStatus("idle");
+      const hasVisibleFieldError =
+        draft.errors.name !== undefined ||
+        draft.errors.email !== undefined ||
+        draft.errors.message !== undefined;
+      if (hasVisibleFieldError) {
+        setStatus("idle");
+        focusFirstInvalid(draft.errors);
+      } else {
+        setStatus("error");
+        setBannerMessage(draft.errors.website ?? labels.errorGeneric);
+      }
       return;
     }
 
@@ -244,7 +287,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     });
     if (!fullParsed.success) {
       setStatus("error");
-      setBannerMessage(labels.verificationRequired);
+      setBannerMessage(fullParsed.error.issues[0]?.message ?? labels.verificationRequired);
       void triggerVerification(true);
       return;
     }
@@ -274,6 +317,7 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
             }
           }
           setFieldErrors(serverErrors);
+          focusFirstInvalid(serverErrors);
         }
 
         if (
@@ -316,253 +360,336 @@ const InquirySheet = ({ locale, email, labels }: InquirySheetProps) => {
     }
   };
 
-  const isBusy = status === "submitting";
+  const handleTextareaKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      formRef.current?.requestSubmit();
+    }
+  };
+
+  const handleReset = () => {
+    setStatus("idle");
+    setBannerMessage("");
+    setFieldErrors({});
+    void triggerVerification(true);
+  };
 
   return (
     <section
       ref={sectionRef}
       id="inquiry"
-      aria-labelledby="inquiry-heading"
-      className="scroll-mt-20 py-20 md:py-28"
+      aria-labelledby={hideHeader ? undefined : "inquiry-heading"}
+      className={cn(
+        "scroll-mt-16 py-20 md:py-28",
+        darkBand ? "surface-dark bg-canvas text-ink" : "",
+      )}
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
-        <DraftReveal>
-          <div className="mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-sm border border-rule bg-surface lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)]">
-            <div className="flex flex-col justify-between gap-8 border-b border-rule bg-canvas-subtle/50 p-7 sm:p-10 lg:border-r lg:border-b-0">
-              <div className="space-y-4">
-                <SectionIndex
-                  index={labels.index}
-                  label={labels.eyebrow}
-                  heading={labels.title}
-                  headingId="inquiry-heading"
-                />
-                <p className="text-sm leading-[1.65] text-pretty text-ink-body">{labels.note}</p>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:gap-16">
+          <div className="space-y-8">
+            {!hideHeader ? (
+              <div className="space-y-3">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
+                  {labels.index} · {labels.eyebrow}
+                </p>
+                <h2
+                  id="inquiry-heading"
+                  className="text-[clamp(1.9rem,3.6vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-balance text-ink"
+                >
+                  {labels.title}
+                </h2>
+                <p className="max-w-md text-base leading-relaxed text-ink-body">{labels.note}</p>
               </div>
+            ) : null}
 
-              <dl className="border-y border-rule text-xs">
-                <div className="flex flex-col items-start gap-2 border-b border-rule py-3.5">
-                  <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
-                  <dd className="flex w-full flex-wrap items-center justify-between gap-2">
-                    <a
-                      href={`mailto:${email}`}
-                      className="break-all font-mono text-ink underline-offset-4 hover:underline"
-                    >
-                      {email}
-                    </a>
-                    <CopyButton
-                      value={email}
-                      labelCopy={labels.copyEmail}
-                      labelCopied={labels.emailCopied}
-                      labelFailed={labels.copyFailed}
-                    />
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5">
-                  <dt className="font-mono text-ink-muted">{labels.availabilityLabel}</dt>
-                  <dd className="text-right text-ink">{labels.availabilityValue}</dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-4 py-3.5">
-                  <dt className="font-mono text-ink-muted">{labels.responseLabel}</dt>
-                  <dd className="text-right text-ink">{labels.responseValue}</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="p-7 sm:p-10">
-              {status === "success" ? (
-                <output className="block rounded-sm border border-verified/40 bg-verified-tint p-6 text-ink">
-                  <div className="flex items-center gap-2.5 text-verified">
-                    <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-                    <p className="text-sm font-semibold">{labels.successTitle}</p>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-body">{labels.successBody}</p>
-                </output>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
-                  <div
-                    aria-hidden="true"
-                    className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
+            <dl className="border-y border-rule text-xs">
+              <div className="flex flex-col items-start gap-2 border-b border-rule py-4">
+                <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
+                <dd className="flex w-full flex-wrap items-center justify-between gap-2">
+                  <a
+                    translate="no"
+                    href={`mailto:${email}`}
+                    className="break-all font-mono text-sm text-ink underline-offset-4 hover:underline"
                   >
-                    <label htmlFor="inquiry-website">{labels.honeypotLabel}</label>
-                    <input
-                      id="inquiry-website"
-                      name="website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={website}
-                      onChange={(event) => setWebsite(event.target.value)}
-                    />
-                  </div>
+                    {email}
+                  </a>
+                  <CopyButton
+                    value={email}
+                    labelCopy={labels.copyEmail}
+                    labelCopied={labels.emailCopied}
+                    labelFailed={labels.copyFailed}
+                  />
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                <dt className="font-mono text-ink-muted">{labels.availabilityLabel}</dt>
+                <dd className="text-right text-ink">{labels.availabilityValue}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                <dt className="font-mono text-ink-muted">{labels.responseLabel}</dt>
+                <dd className="text-right text-ink">{labels.responseValue}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-4">
+                <dt className="font-mono text-ink-muted">COLOMBO</dt>
+                <dd className="text-right text-ink">
+                  <ColomboClock />
+                </dd>
+              </div>
+            </dl>
+          </div>
 
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-name" className="block text-sm font-medium text-ink">
-                      {labels.nameLabel}
-                    </label>
-                    <Input
-                      id="inquiry-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      required
-                      placeholder={labels.namePlaceholder}
-                      value={name}
-                      hasError={fieldErrors.name !== undefined}
-                      aria-invalid={fieldErrors.name !== undefined}
-                      aria-describedby={fieldErrors.name !== undefined ? "err-name" : undefined}
-                      onFocus={() => void triggerVerification(false)}
-                      onBlur={() => validateSingleField("name")}
-                      onChange={(event) => {
-                        setName(event.target.value);
-                        setFieldErrors((prev) => clearFieldError(prev, "name"));
-                      }}
-                    />
-                    {fieldErrors.name !== undefined && (
-                      <p id="err-name" className="text-xs text-error">
-                        {fieldErrors.name}
-                      </p>
-                    )}
-                  </div>
+          <div
+            className={cn(
+              "flex min-h-135 flex-col justify-center overflow-hidden rounded-2xl p-6 sm:p-9",
+              darkBand ? "glass-card" : "surface-elevated border border-rule bg-surface",
+            )}
+          >
+            {status === "submitting" ? (
+              <div className="mb-5">
+                <FluxBar />
+              </div>
+            ) : null}
 
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-email" className="block text-sm font-medium text-ink">
-                      {labels.emailFieldLabel}
-                    </label>
-                    <Input
-                      id="inquiry-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      placeholder={labels.emailPlaceholder}
-                      value={emailInput}
-                      hasError={fieldErrors.email !== undefined}
-                      aria-invalid={fieldErrors.email !== undefined}
-                      aria-describedby={fieldErrors.email !== undefined ? "err-email" : undefined}
-                      onFocus={() => void triggerVerification(false)}
-                      onBlur={() => validateSingleField("email")}
-                      onChange={(event) => {
-                        setEmailInput(event.target.value);
-                        setFieldErrors((prev) => clearFieldError(prev, "email"));
-                      }}
-                    />
-                    {fieldErrors.email !== undefined && (
-                      <p id="err-email" className="text-xs text-error">
-                        {fieldErrors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="inquiry-message" className="block text-sm font-medium text-ink">
-                      {labels.messageLabel}
-                    </label>
-                    <textarea
-                      id="inquiry-message"
-                      name="message"
-                      rows={5}
-                      required
-                      placeholder={labels.messagePlaceholder}
-                      value={message}
-                      aria-invalid={fieldErrors.message !== undefined}
-                      aria-describedby={
-                        fieldErrors.message !== undefined ? "err-message" : undefined
-                      }
-                      onFocus={() => void triggerVerification(false)}
-                      onBlur={() => validateSingleField("message")}
-                      onChange={(event) => {
-                        setMessage(event.target.value);
-                        setFieldErrors((prev) => clearFieldError(prev, "message"));
-                      }}
-                      className={cn(
-                        "w-full rounded-sm border bg-surface px-3 py-2 text-sm text-ink",
-                        "transition-colors duration-150 ease-draft",
-                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
-                        fieldErrors.message !== undefined
-                          ? "border-error bg-error-tint/30"
-                          : "border-rule hover:border-ink/40",
-                      )}
-                    />
-                    {fieldErrors.message !== undefined && (
-                      <p id="err-message" className="text-xs text-error">
-                        {fieldErrors.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-sm border border-rule bg-canvas px-3.5 py-2.5 text-xs text-ink-muted">
-                    <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
-                      {labels.verificationLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs">
-                      {altchaStatus === "verified" ? (
-                        <>
-                          <StatusBeacon variant="verified" pulse={false} />
-                          <span className="text-verified">{labels.verificationVerified}</span>
-                        </>
-                      ) : altchaStatus === "solving" ? (
-                        <>
-                          <StatusBeacon variant="signal" pulse={true} />
-                          <span className="text-signal-text">{labels.verificationSolving}</span>
-                        </>
-                      ) : altchaStatus === "failed" ? (
-                        <>
-                          <StatusBeacon variant="error" pulse={false} />
-                          <span className="text-error">{labels.verificationFailed}</span>
-                          <button
-                            type="button"
-                            onClick={() => void triggerVerification(true)}
-                            className="ml-1 inline-flex min-h-6 items-center gap-1 rounded-xs border border-rule bg-surface px-2 py-0.5 text-ink hover:border-ink/40"
-                          >
-                            <RefreshCw aria-hidden="true" className="h-3 w-3" />
-                            <span>{labels.verificationRetry}</span>
-                          </button>
-                        </>
-                      ) : (
-                        <>
-                          <StatusBeacon variant="muted" pulse={false} />
-                          <span>{labels.verificationReady}</span>
-                        </>
-                      )}
-                    </span>
-                  </div>
-
-                  {status === "error" && bannerMessage !== "" && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2 rounded-sm border border-error/40 bg-error-tint p-3 text-xs leading-relaxed text-error"
-                    >
-                      <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{bannerMessage}</span>
-                    </div>
-                  )}
-
-                  <div className="flex flex-col gap-3 pt-1">
-                    <Button
-                      type="submit"
-                      size="lg"
-                      variant="primary"
-                      disabled={isBusy || altchaStatus === "solving"}
-                      className="w-full sm:w-auto sm:self-start"
-                    >
-                      <span>{isBusy ? labels.submitting : labels.submit}</span>
-                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                    </Button>
-                    <p className="text-xs leading-relaxed text-ink-muted">
-                      {labels.privacyPrefix}{" "}
-                      <Link
-                        href="/privacy"
-                        className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-ink"
-                      >
-                        {labels.privacyLink}
-                      </Link>
+            {status === "success" ? (
+              <m.output
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.98, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+                className="flex flex-1 flex-col justify-between gap-8 py-2 text-ink"
+              >
+                <div className="flex items-start gap-3.5">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-verified/35 bg-verified-tint text-verified">
+                    <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <div className="space-y-2">
+                    <p className="text-xl font-medium tracking-tight text-ink">
+                      {labels.successTitle}
+                    </p>
+                    <p className="max-w-md text-sm leading-relaxed text-ink-body">
+                      {labels.successBody}
                     </p>
                   </div>
-                </form>
-              )}
-            </div>
+                </div>
+
+                <dl className="border-y border-rule text-xs">
+                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                    <dt className="font-mono text-ink-muted">{labels.responseLabel}</dt>
+                    <dd className="text-right text-ink">{labels.responseValue}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
+                    <dt className="font-mono text-ink-muted">{labels.emailLabel}</dt>
+                    <dd translate="no" className="text-right font-mono text-ink">
+                      {email}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4 py-4">
+                    <dt className="font-mono text-ink-muted">COLOMBO</dt>
+                    <dd className="text-right text-ink">
+                      <ColomboClock />
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Button type="button" size="md" variant="outline" onClick={handleReset}>
+                    <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === "de" ? "Weitere Nachricht senden" : "Send another message"}
+                    </span>
+                  </Button>
+                  <Link
+                    href="/privacy"
+                    className="font-mono text-xs text-ink-muted underline underline-offset-4 hover:text-ink"
+                  >
+                    {labels.privacyLink}
+                  </Link>
+                </div>
+              </m.output>
+            ) : (
+              <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative space-y-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[-9999px] h-0 w-0 overflow-hidden"
+                >
+                  <label htmlFor="inquiry-hp-field">{labels.honeypotLabel}</label>
+                  <input
+                    id="inquiry-hp-field"
+                    name="hp_field"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    value={website}
+                    onChange={(event) => setWebsite(event.target.value)}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="inquiry-name" className="block text-sm font-medium text-ink">
+                    {labels.nameLabel}
+                  </label>
+                  <Input
+                    id="inquiry-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    placeholder={labels.namePlaceholder}
+                    value={name}
+                    hasError={fieldErrors.name !== undefined}
+                    aria-invalid={fieldErrors.name !== undefined}
+                    aria-describedby={fieldErrors.name !== undefined ? "err-name" : undefined}
+                    onFocus={() => void triggerVerification(false)}
+                    onBlur={() => validateSingleField("name")}
+                    onChange={(event) => {
+                      setName(event.target.value);
+                      setFieldErrors((prev) => clearFieldError(prev, "name"));
+                    }}
+                  />
+                  {fieldErrors.name !== undefined && (
+                    <p id="err-name" className="text-xs text-error">
+                      {fieldErrors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="inquiry-email" className="block text-sm font-medium text-ink">
+                    {labels.emailFieldLabel}
+                  </label>
+                  <Input
+                    id="inquiry-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    spellCheck={false}
+                    required
+                    placeholder={labels.emailPlaceholder}
+                    value={emailInput}
+                    hasError={fieldErrors.email !== undefined}
+                    aria-invalid={fieldErrors.email !== undefined}
+                    aria-describedby={fieldErrors.email !== undefined ? "err-email" : undefined}
+                    onFocus={() => void triggerVerification(false)}
+                    onBlur={() => validateSingleField("email")}
+                    onChange={(event) => {
+                      setEmailInput(event.target.value);
+                      setFieldErrors((prev) => clearFieldError(prev, "email"));
+                    }}
+                  />
+                  {fieldErrors.email !== undefined && (
+                    <p id="err-email" className="text-xs text-error">
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="inquiry-message" className="block text-sm font-medium text-ink">
+                    {labels.messageLabel}
+                  </label>
+                  <textarea
+                    id="inquiry-message"
+                    name="message"
+                    rows={5}
+                    required
+                    placeholder={labels.messagePlaceholder}
+                    value={message}
+                    aria-invalid={fieldErrors.message !== undefined}
+                    aria-describedby={fieldErrors.message !== undefined ? "err-message" : undefined}
+                    onFocus={() => void triggerVerification(false)}
+                    onBlur={() => validateSingleField("message")}
+                    onKeyDown={handleTextareaKeyDown}
+                    onChange={(event) => {
+                      setMessage(event.target.value);
+                      setFieldErrors((prev) => clearFieldError(prev, "message"));
+                    }}
+                    className={cn(
+                      "w-full touch-manipulation rounded-lg border bg-surface px-3.5 py-2.5 text-base text-ink sm:text-sm",
+                      "transition-colors duration-150 ease-out-expo",
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal",
+                      fieldErrors.message !== undefined
+                        ? "border-error bg-error-tint/40"
+                        : "border-rule hover:border-ink/35",
+                    )}
+                  />
+                  {fieldErrors.message !== undefined && (
+                    <p id="err-message" className="text-xs text-error">
+                      {fieldErrors.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rule bg-canvas-subtle/60 px-3.5 py-2.5 text-xs text-ink-muted">
+                  <span className="font-mono font-medium uppercase tracking-[0.04em] text-ink">
+                    {labels.verificationLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs">
+                    {altchaStatus === "verified" ? (
+                      <>
+                        <StatusBeacon variant="verified" pulse={false} />
+                        <span className="text-verified">{labels.verificationVerified}</span>
+                      </>
+                    ) : altchaStatus === "solving" ? (
+                      <>
+                        <StatusBeacon variant="signal" pulse />
+                        <span className="text-signal-text">{labels.verificationSolving}</span>
+                      </>
+                    ) : altchaStatus === "failed" ? (
+                      <>
+                        <StatusBeacon variant="error" pulse={false} />
+                        <span className="text-error">{labels.verificationFailed}</span>
+                        <button
+                          type="button"
+                          onClick={() => void triggerVerification(true)}
+                          className="ml-1 inline-flex min-h-6 items-center gap-1 rounded-full border border-rule bg-surface px-2.5 py-0.5 text-ink hover:border-ink/40"
+                        >
+                          <RefreshCw aria-hidden="true" className="h-3 w-3" />
+                          <span>{labels.verificationRetry}</span>
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <StatusBeacon variant="muted" pulse={false} />
+                        <span>{labels.verificationReady}</span>
+                      </>
+                    )}
+                  </span>
+                </div>
+
+                {status === "error" && bannerMessage !== "" && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2 rounded-lg border border-error/40 bg-error-tint p-3 text-xs leading-relaxed text-error"
+                  >
+                    <ShieldAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{bannerMessage}</span>
+                  </div>
+                )}
+
+                <div className="flex flex-col gap-3 pt-1">
+                  <FoldSendButton
+                    status={status}
+                    label={labels.submit}
+                    pendingLabel={labels.submitting}
+                    successLabel={labels.successTitle}
+                    retryLabel={labels.submit}
+                    disabled={altchaStatus === "solving"}
+                  />
+                  <p className="text-xs leading-relaxed text-ink-muted">
+                    {labels.privacyPrefix}{" "}
+                    <Link
+                      href="/privacy"
+                      className="inline-flex min-h-6 items-center underline underline-offset-4 hover:text-ink"
+                    >
+                      {labels.privacyLink}
+                    </Link>
+                  </p>
+                </div>
+              </form>
+            )}
           </div>
-        </DraftReveal>
+        </div>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ const BrandMark = ({ className, priority = true }: BrandMarkProps) => (
       width={120}
       height={30}
       priority={priority}
-      className="h-5 w-auto max-w-28 object-contain sm:h-6 sm:max-w-36"
+      className="brand-logo-adaptive h-5 w-auto max-w-28 object-contain sm:h-6 sm:max-w-36"
     />
   </span>
 );

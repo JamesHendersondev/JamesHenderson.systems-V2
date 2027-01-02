@@ -1,3 +1,6 @@
+import { StaggerReveal } from "@/components/ui/stagger-reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
+
 export interface AdrRowItem {
   readonly id: string;
   readonly decision: string;
@@ -19,7 +22,9 @@ interface AdrTableProps {
 
 const AdrTable = ({ heading, cols, rows }: AdrTableProps) => (
   <div className="space-y-5">
-    <h2 className="text-xl font-semibold tracking-tight text-ink">{heading}</h2>
+    <TextReveal as="h2" className="text-xl font-semibold tracking-tight text-ink">
+      {heading}
+    </TextReveal>
     <div className="overflow-hidden rounded-sm border border-rule bg-surface">
       <div
         aria-hidden="true"
@@ -30,7 +35,7 @@ const AdrTable = ({ heading, cols, rows }: AdrTableProps) => (
         <span>{cols.reason}</span>
         <span>{cols.tradeOff}</span>
       </div>
-      <ul>
+      <StaggerReveal as="ul" stagger={0.07} distance={10}>
         {rows.map((row) => (
           <li
             key={row.id}
@@ -60,7 +65,7 @@ const AdrTable = ({ heading, cols, rows }: AdrTableProps) => (
             </div>
           </li>
         ))}
-      </ul>
+      </StaggerReveal>
     </div>
   </div>
 );

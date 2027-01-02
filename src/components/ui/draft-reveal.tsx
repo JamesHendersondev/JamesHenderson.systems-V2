@@ -1,9 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
-
-const DRAFT_EASE = [0.22, 1, 0.36, 1] as const;
+import { type ReactNode, useEffect, useRef } from "react";
+import { ensureGsapPlugins, gsap } from "@/lib/gsap";
 
 interface DraftRevealProps {
   readonly children: ReactNode;
@@ -17,66 +15,57 @@ const DraftReveal = ({
   children,
   className,
   delay = 0,
-  distance = 12,
+  distance = 14,
   immediate = false,
 }: DraftRevealProps) => {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const ref = useRef<HTMLDivElement | null>(null);
 
-  if (prefersReducedMotion) {
-    return (
-      <m.div initial={false} animate={{ opacity: 1, y: 0 }} className={className}>
-        {children}
-      </m.div>
-    );
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (immediate || el === null) {
+      return;
+    }
+
+    ensureGsapPlugins();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(el, {
+        opacity: 0,
+        y: distance,
+        duration: 0.55,
+        delay,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, [delay, distance, immediate]);
 
   if (immediate) {
     return (
-      <m.div
-        initial={{ opacity: 0, y: distance }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay, ease: DRAFT_EASE }}
-        className={className}
+      <div
+        className={`hero-word-settle ${className ?? ""}`.trim()}
+        style={delay > 0 ? { animationDelay: `${delay}s` } : undefined}
       >
         {children}
-      </m.div>
+      </div>
     );
   }
 
   return (
-    <m.div
-      initial={{ opacity: 0, y: distance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.48, delay, ease: DRAFT_EASE }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </m.div>
+    </div>
   );
 };
 
-interface CaliperLineProps {
-  readonly className?: string;
-  readonly delay?: number;
-  readonly origin?: "left" | "right";
-}
-
-const CaliperLine = ({ className, delay = 0.08, origin = "left" }: CaliperLineProps) => {
-  const prefersReducedMotion = Boolean(useReducedMotion());
-
-  return (
-    <m.span
-      aria-hidden="true"
-      initial={prefersReducedMotion ? false : { scaleX: 0 }}
-      animate={{ scaleX: 1 }}
-      transition={
-        prefersReducedMotion ? { duration: 0 } : { duration: 0.65, delay, ease: DRAFT_EASE }
-      }
-      style={{ transformOrigin: origin }}
-      className={className}
-    />
-  );
-};
-
-export { CaliperLine, DraftReveal };
+export { DraftReveal };
