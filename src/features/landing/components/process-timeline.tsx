@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { Link } from "@/i18n/navigation";
-import { ensureGsapPlugins, gsap } from "@/lib/gsap";
+import { ensureGsapPlugins, gsap, MotionPathPlugin, ScrollTrigger } from "@/lib/gsap";
 
 export interface ProcessStepItem {
   readonly num: string;
@@ -25,83 +26,292 @@ interface ProcessTimelineProps {
   readonly labels: ProcessTimelineLabels;
 }
 
+interface DigitColumn {
+  readonly id: string;
+  readonly isDigit: boolean;
+  readonly ch: string;
+  readonly glyphs: readonly string[];
+  readonly hidden: number;
+  readonly target: number;
+}
+
+const columnsFor = (num: string): readonly DigitColumn[] =>
+  num
+    .trim()
+    .split("")
+    .map((ch, pos) => {
+      if (!/[0-9]/.test(ch)) {
+        return {
+          id: `c${pos}`,
+          isDigit: false,
+          ch,
+          glyphs: [],
+          hidden: 0,
+          target: 0,
+        };
+      }
+      const d = Number.parseInt(ch, 10);
+      const len = d + 1;
+      return {
+        id: `d${pos}`,
+        isDigit: true,
+        ch,
+        glyphs: Array.from({ length: len }, (_, g) => String(g)),
+        hidden: 100 / len,
+        target: (-d * 100) / len,
+      };
+    });
+
 const ProcessTimeline = ({ labels }: ProcessTimelineProps) => {
-  const listRef = useRef<HTMLOListElement | null>(null);
-  const railXRef = useRef<HTMLDivElement | null>(null);
-  const railYRef = useRef<HTMLDivElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const beadRef = useRef<HTMLSpanElement | null>(null);
+  const desktopPathRef = useRef<SVGPathElement | null>(null);
+  const desktopGhostRef = useRef<SVGPathElement | null>(null);
+  const mobilePathRef = useRef<SVGPathElement | null>(null);
+  const mobileGhostRef = useRef<SVGPathElement | null>(null);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const numRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stripRefs = useRef<Record<string, HTMLSpanElement | null>>({});
+  const scrollToStepRef = useRef<((idx: number) => void) | null>(null);
+
+  const columns = useMemo(() => labels.steps.map((s) => columnsFor(s.num)), [labels.steps]);
 
   useEffect(() => {
-    const list = listRef.current;
-    const railX = railXRef.current;
-    const railY = railYRef.current;
-    if (list === null || railX === null || railY === null) {
+    const rail = railRef.current;
+    const bead = beadRef.current;
+    const desktopPath = desktopPathRef.current;
+    const mobilePath = mobilePathRef.current;
+    if (rail === null || bead === null || desktopPath === null || mobilePath === null) {
       return;
     }
 
     ensureGsapPlugins();
-    const mm = gsap.matchMedia();
 
-    const syncNodes = (progress: number) => {
-      const nodes = list.querySelectorAll<HTMLElement>("[data-step-node]");
-      const denom = Math.max(1, nodes.length - 1);
-      nodes.forEach((node, idx) => {
-        const threshold = idx / denom - 0.05;
-        node.dataset.reached = progress >= threshold ? "true" : "false";
+    const stepState = labels.steps.map((step, i) => {
+      const el = stepRefs.current[i] ?? null;
+      const btn = btnRefs.current[i] ?? null;
+      const num = numRefs.current[i] ?? null;
+      const digits = (columns[i] ?? []).filter((c) => c.isDigit);
+      const strips = digits
+        .map((col) => stripRefs.current[`${step.num}-${col.id}`] ?? null)
+        .filter((s): s is HTMLSpanElement => s !== null);
+      return {
+        el,
+        btn,
+        num,
+        strips,
+        hidden: digits.map((c) => c.hidden),
+        targets: digits.map((c) => c.target),
+      };
+    });
+
+    let active = -1;
+    let anchors: number[] = stepState.map((_, i) => i / Math.max(1, stepState.length - 1));
+    let currentPath: SVGPathElement = desktopPath;
+    let currentIsMobile = false;
+    let activeTl: gsap.core.Timeline | null = null;
+    let isReduced = false;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const layout = () => {
+      const path = currentPath;
+      const svg = path.ownerSVGElement;
+      if (svg === null) {
+        return;
+      }
+      const sr = svg.getBoundingClientRect();
+      const w = Math.max(1, Math.round(sr.width));
+      const h = Math.max(1, Math.round(sr.height));
+      const n = stepState.length;
+
+      let d = "";
+      if (currentIsMobile) {
+        const ys = stepState.map((s) => {
+          const r = (s.num ?? s.el ?? svg).getBoundingClientRect();
+          return Math.round(r.top - sr.top + r.height / 2);
+        });
+        const firstY = ys[0] ?? 0;
+        const lastY = ys[n - 1] ?? h;
+        d = `M ${w / 2} ${firstY} L ${w / 2} ${lastY}`;
+        anchors = stepState.map((_, i) => (n > 1 ? i / (n - 1) : 0.5));
+      } else {
+        d = `M 0 ${h / 2} L ${w} ${h / 2}`;
+        anchors = stepState.map((s) => {
+          const target = s.el ?? svg;
+          const r = target.getBoundingClientRect();
+          return gsap.utils.clamp(0, 1, (r.left - sr.left) / w);
+        });
+      }
+
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      path.setAttribute("d", d);
+      const ghost = currentIsMobile ? mobileGhostRef.current : desktopGhostRef.current;
+      ghost?.setAttribute("d", d);
+
+      const raw = MotionPathPlugin.getRawPath(path);
+      MotionPathPlugin.cacheRawPathMeasurements(raw);
+    };
+
+    const setActive = (nextIdx: number) => {
+      if (nextIdx === active) {
+        return;
+      }
+      active = nextIdx;
+      stepState.forEach((s, k) => {
+        if (s.btn !== null) {
+          if (k === nextIdx) s.btn.setAttribute("aria-current", "step");
+          else s.btn.removeAttribute("aria-current");
+        }
+        const reached = k <= nextIdx;
+        const opacity = k === nextIdx ? 1 : reached ? 0.8 : 0.55;
+        if (s.el !== null) {
+          if (isReduced) gsap.set(s.el, { opacity });
+          else
+            gsap.to(s.el, {
+              opacity,
+              duration: 0.4,
+              ease: "annnimate",
+              overwrite: true,
+            });
+        }
+        s.strips.forEach((strip, dIdx) => {
+          const yPercent = reached ? (s.targets[dIdx] ?? 0) : (s.hidden[dIdx] ?? 0);
+          if (isReduced) {
+            gsap.set(strip, { yPercent });
+          } else {
+            gsap.to(strip, {
+              yPercent,
+              duration: 0.55,
+              delay: reached ? dIdx * 0.04 : 0,
+              ease: "annnimate",
+              overwrite: true,
+              force3D: true,
+            });
+          }
+        });
       });
     };
 
+    const stepIndexAt = (progress: number): number => {
+      if (progress <= 0) return 0;
+      let idx = 0;
+      anchors.forEach((a, i) => {
+        if (progress >= a - 0.04) idx = i;
+      });
+      return idx;
+    };
+
+    scrollToStepRef.current = (idx: number) => {
+      const st = activeTl?.scrollTrigger;
+      const anchor = anchors[idx];
+      if (!st || anchor === undefined) return;
+      const top = st.start + (st.end - st.start) * Math.min(1, anchor + 0.02);
+      window.scrollTo({ top, behavior: isReduced ? "auto" : "smooth" });
+    };
+
+    const parkInitial = (showAll: boolean) => {
+      stepState.forEach((s, idx) => {
+        const revealed = showAll || idx === 0;
+        if (s.el !== null) gsap.set(s.el, { opacity: revealed ? 1 : 0.55 });
+        s.strips.forEach((strip, dIdx) => {
+          gsap.set(strip, {
+            yPercent: revealed ? (s.targets[dIdx] ?? 0) : (s.hidden[dIdx] ?? 0),
+          });
+        });
+      });
+      active = showAll ? stepState.length - 1 : 0;
+    };
+
+    const mm = gsap.matchMedia();
     mm.add(
       {
-        isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        isMobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+        isMobile: "(max-width: 767px)",
+        isDesktop: "(min-width: 768px)",
         reduce: "(prefers-reduced-motion: reduce)",
       },
       (context) => {
-        const isDesktop = Boolean(context.conditions?.isDesktop);
-        const reduce = Boolean(context.conditions?.reduce);
+        currentIsMobile = Boolean(context.conditions?.isMobile);
+        isReduced = Boolean(context.conditions?.reduce);
+        currentPath = currentIsMobile ? mobilePath : desktopPath;
 
-        if (reduce) {
-          gsap.set(railX, { scaleX: 1 });
-          gsap.set(railY, { scaleY: 1 });
-          syncNodes(1);
-          return;
+        layout();
+
+        if (isReduced) {
+          parkInitial(true);
+          gsap.set(currentPath, { drawSVG: "0% 100%" });
+          return () => {
+            gsap.set([desktopPath, mobilePath], {
+              clearProps: "strokeDasharray,strokeDashoffset",
+            });
+          };
         }
 
-        const activeRail = isDesktop ? railX : railY;
-        syncNodes(0);
-
-        gsap.fromTo(activeRail, isDesktop ? { scaleX: 0.06 } : { scaleY: 0.06 }, {
-          ...(isDesktop ? { scaleX: 1 } : { scaleY: 1 }),
-          ease: "none",
+        parkInitial(false);
+        const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: list,
+            trigger: rail,
             start: "top 78%",
-            end: "bottom 58%",
-            scrub: 0.35,
-            onUpdate: (self) => syncNodes(self.progress),
+            end: currentIsMobile ? "bottom 55%" : "bottom 42%",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+            onRefreshInit: layout,
+            onUpdate: (self) => setActive(stepIndexAt(self.progress)),
           },
         });
+        tl.to(
+          bead,
+          {
+            motionPath: {
+              path: currentPath,
+              align: currentPath,
+              alignOrigin: [0.5, 0.5],
+              autoRotate: false,
+              start: 0,
+              end: 1,
+            },
+            ease: "none",
+            duration: 1,
+            immediateRender: true,
+          },
+          0,
+        ).fromTo(
+          currentPath,
+          { drawSVG: "0% 0%" },
+          { drawSVG: "0% 100%", ease: "none", duration: 1 },
+          0,
+        );
 
-        gsap.from(list.querySelectorAll("[data-step-item]"), {
-          opacity: 0,
-          y: 14,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: list,
-            start: "top 86%",
-            once: true,
-          },
-        });
+        activeTl = tl;
+
+        return () => {
+          tl.scrollTrigger?.kill(true);
+          tl.kill();
+          activeTl = null;
+          gsap.set(bead, { clearProps: "transform" });
+          gsap.set([desktopPath, mobilePath], {
+            clearProps: "strokeDasharray,strokeDashoffset",
+          });
+        };
       },
     );
 
+    const onResize = () => {
+      if (resizeTimer !== null) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        layout();
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+
     return () => {
+      if (resizeTimer !== null) clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      scrollToStepRef.current = null;
       mm.revert();
     };
-  }, []);
+  }, [columns, labels.steps]);
 
   return (
     <section
@@ -115,12 +325,13 @@ const ProcessTimeline = ({ labels }: ProcessTimelineProps) => {
             <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
               {labels.index} · {labels.eyebrow}
             </p>
-            <h2
+            <TextReveal
+              as="h2"
               id="process-heading"
               className="text-[clamp(1.9rem,3.6vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em] text-ink"
             >
               {labels.title}
-            </h2>
+            </TextReveal>
             <p className="max-w-[58ch] text-base leading-relaxed text-ink-body">
               {labels.subtitle}
             </p>
@@ -137,45 +348,116 @@ const ProcessTimeline = ({ labels }: ProcessTimelineProps) => {
           </Link>
         </div>
 
-        <ol
-          ref={listRef}
-          className="relative mt-12 grid grid-cols-1 gap-8 pl-6 md:grid-cols-4 md:gap-8 md:pt-8 md:pl-0"
-        >
-          <div
+        <div ref={railRef} className="relative mt-12 pl-10 md:pl-0">
+          <svg
+            viewBox="0 0 1200 24"
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 hidden h-px w-full bg-rule md:block"
+            focusable="false"
+            className="hidden h-6 w-full overflow-visible md:block"
           >
-            <div
-              ref={railXRef}
-              className="h-full w-full origin-left bg-signal will-change-transform"
-              style={{ transform: "scaleX(0.25)" }}
+            <path
+              ref={desktopGhostRef}
+              d="M 0 12 L 1200 12"
+              fill="none"
+              stroke="var(--color-rule)"
+              strokeWidth="1"
             />
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-full w-px bg-rule md:hidden"
-          >
-            <div
-              ref={railYRef}
-              className="h-full w-full origin-top bg-signal will-change-transform"
-              style={{ transform: "scaleY(0.25)" }}
+            <path
+              ref={desktopPathRef}
+              d="M 0 12 L 1200 12"
+              fill="none"
+              stroke="var(--color-signal)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
             />
-          </div>
+          </svg>
 
-          {labels.steps.map((step, idx) => (
-            <li key={step.num} data-step-item className="relative space-y-2">
-              <span
-                aria-hidden="true"
-                data-step-node
-                data-reached={idx === 0 || step.active ? "true" : "false"}
-                className="absolute top-1.5 -left-7.25 h-2.5 w-2.5 rounded-full border bg-canvas transition-colors duration-200 data-[reached=true]:border-signal md:-top-9.25 md:left-0"
-              />
-              <p className="font-mono text-xs text-ink-muted tabular-nums">{step.num}</p>
-              <h3 className="text-lg font-medium tracking-[-0.015em] text-ink">{step.title}</h3>
-              <p className="text-sm leading-relaxed text-ink-body">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
+          <svg
+            viewBox="0 0 24 400"
+            aria-hidden="true"
+            focusable="false"
+            className="absolute top-0 left-0 h-full w-6 overflow-visible md:hidden"
+          >
+            <path
+              ref={mobileGhostRef}
+              d="M 12 0 L 12 400"
+              fill="none"
+              stroke="var(--color-rule)"
+              strokeWidth="1"
+            />
+            <path
+              ref={mobilePathRef}
+              d="M 12 0 L 12 400"
+              fill="none"
+              stroke="var(--color-signal)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <span
+            ref={beadRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 z-10 h-2.5 w-2.5 rounded-full bg-signal shadow-[0_0_0_4px_var(--color-canvas)] will-change-transform"
+          />
+
+          <ol className="grid grid-cols-1 gap-8 md:mt-5 md:grid-cols-4 md:gap-8">
+            {labels.steps.map((step, idx) => (
+              <li
+                key={step.num}
+                ref={(el) => {
+                  stepRefs.current[idx] = el;
+                }}
+                className="relative"
+              >
+                <button
+                  ref={(el) => {
+                    btnRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  onClick={() => scrollToStepRef.current?.(idx)}
+                  className="block w-full space-y-2 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
+                >
+                  <span
+                    ref={(el) => {
+                      numRefs.current[idx] = el;
+                    }}
+                    className="inline-flex h-[1em] items-center font-mono text-xs leading-none font-medium text-ink-muted tabular-nums"
+                  >
+                    {(columns[idx] ?? []).map((col) =>
+                      col.isDigit ? (
+                        <span
+                          key={`${step.num}-${col.id}`}
+                          className="relative inline-block h-[1em] w-[0.65em] overflow-clip align-baseline"
+                        >
+                          <span aria-hidden="true" className="invisible">
+                            0
+                          </span>
+                          <span
+                            ref={(el) => {
+                              stripRefs.current[`${step.num}-${col.id}`] = el;
+                            }}
+                            className="absolute top-0 left-0 w-full will-change-transform"
+                          >
+                            {col.glyphs.map((glyph) => (
+                              <span key={glyph} className="block h-[1em] text-center leading-none">
+                                {glyph}
+                              </span>
+                            ))}
+                          </span>
+                        </span>
+                      ) : (
+                        <span key={`${step.num}-${col.id}`}>{col.ch}</span>
+                      ),
+                    )}
+                  </span>
+                  <h3 className="text-lg font-medium tracking-[-0.015em] text-ink">{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-ink-body">{step.desc}</p>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { GooeyPreloader } from "@/components/ui/gooey-preloader";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getSiteUrl, siteConfig } from "@/config/site";
 import { ArchitecturePair } from "@/features/landing/components/architecture-pair";
@@ -57,6 +58,8 @@ const HomePage = async ({ params }: HomePageProps) => {
   return (
     <>
       {siteUrl !== null ? <JsonLd data={buildPersonWebsiteJsonLd(siteUrl.origin)} /> : null}
+
+      <GooeyPreloader />
 
       <HeroSection
         labels={{

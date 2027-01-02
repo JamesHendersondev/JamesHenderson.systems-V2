@@ -1,3 +1,6 @@
+import { ElasticDivider } from "@/components/ui/elastic-divider";
+import { type CloudTag, MagneticTagCloud } from "@/components/ui/magnetic-tag-cloud";
+
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
 
 export interface CapabilityColumn {
@@ -16,13 +19,28 @@ interface CapabilitiesMatrixProps {
   readonly labels: CapabilitiesMatrixLabels;
 }
 
+const STACK_CLOUD_TAGS: readonly CloudTag[] = [
+  { label: "TypeScript", tone: "ink" },
+  { label: "Next.js 16", tone: "outline" },
+  { label: "PostgreSQL", tone: "signal" },
+  { label: "Node.js", tone: "outline" },
+  { label: "Drizzle", tone: "outline" },
+  { label: "Redis", tone: "ink" },
+  { label: "Workers", tone: "outline" },
+  { label: "Zod", tone: "outline" },
+  { label: "Vitest", tone: "outline" },
+  { label: "Playwright", tone: "outline" },
+];
+
 const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
-  <section aria-label="Core capabilities" className="pt-8 pb-20 md:pt-10 md:pb-28">
+  <section aria-label="Core capabilities" className="pt-4 pb-16 md:pt-6 md:pb-24">
     <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <ElasticDivider />
+
       <StaggerReveal
         stagger={0.08}
         distance={16}
-        className="grid grid-cols-1 border-t border-rule pt-10 md:grid-cols-3 md:gap-0 md:pt-12"
+        className="grid grid-cols-1 pt-6 md:grid-cols-3 md:gap-0 md:pt-8"
       >
         {labels.columns.map((column, idx) => (
           <div
@@ -42,7 +60,11 @@ const CapabilitiesMatrix = ({ labels }: CapabilitiesMatrixProps) => (
           </div>
         ))}
       </StaggerReveal>
-      <p className="mt-8 font-mono text-xs text-ink-muted">{labels.caption}</p>
+
+      <div className="mt-10 border-t border-rule pt-6">
+        <MagneticTagCloud tags={STACK_CLOUD_TAGS} />
+        <p className="mt-2 text-center font-mono text-xs text-ink-muted">{labels.caption}</p>
+      </div>
     </div>
   </section>
 );

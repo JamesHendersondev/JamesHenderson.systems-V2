@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
+import { ScrambleLabel } from "@/components/ui/scramble-label";
 import { StaggerReveal } from "@/components/ui/stagger-reveal";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { Link } from "@/i18n/navigation";
 
 export interface BackgroundEntry {
@@ -31,14 +33,15 @@ const BackgroundPreviewSection = ({ labels }: BackgroundPreviewSectionProps) => 
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="space-y-2.5">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-            {labels.index} · {labels.eyebrow}
+            <ScrambleLabel text={`${labels.index} · ${labels.eyebrow}`} revealOnScroll />
           </p>
-          <h2
+          <TextReveal
+            as="h2"
             id="background-preview-heading"
             className="text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.06] tracking-[-0.03em] text-ink"
           >
             {labels.title}
-          </h2>
+          </TextReveal>
           <p className="max-w-[58ch] text-base leading-relaxed text-ink-body">{labels.subtitle}</p>
         </div>
         <Link

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { DraftReveal } from "@/components/ui/draft-reveal";
 import { ScrambleLabel } from "@/components/ui/scramble-label";
 import { ScrollRibbon } from "@/components/ui/scroll-ribbon";
+import { TextReveal } from "@/components/ui/text-reveal";
 import { featuredProjects } from "@/config/projects";
 import { CompactWorkRows } from "@/features/landing/components/compact-work-rows";
 import { Link } from "@/i18n/navigation";
@@ -57,14 +58,15 @@ const WorkLedgerSection = ({ labels }: WorkLedgerSectionProps) => {
           <div className="flex flex-col gap-4 border-b border-rule pb-8 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2.5">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink-muted tabular-nums">
-                <ScrambleLabel text={`${labels.index} · ${labels.eyebrow}`} />
+                <ScrambleLabel text={`${labels.index} · ${labels.eyebrow}`} revealOnScroll />
               </p>
-              <h2
+              <TextReveal
+                as="h2"
                 id="selected-work-heading"
                 className="text-[clamp(1.9rem,3.6vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em] text-ink"
               >
                 {labels.title}
-              </h2>
+              </TextReveal>
             </div>
             <Link
               href="/work"

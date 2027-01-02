@@ -1,9 +1,10 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Maximize2, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ensureGsapPlugins, gsap } from "@/lib/gsap";
 
 export interface PlateLightboxProps {
   readonly src: string;
@@ -23,11 +24,63 @@ export const PlateLightbox = ({
   priority = false,
 }: PlateLightboxProps) => {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const trRef = useRef<SVGPathElement | null>(null);
+  const blRef = useRef<SVGPathElement | null>(null);
+
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    const tr = trRef.current;
+    const bl = blRef.current;
+    if (trigger === null || tr === null || bl === null) {
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    ensureGsapPlugins();
+
+    const onEnter = () => {
+      gsap.to(tr, {
+        x: 1.75,
+        y: -1.75,
+        duration: 0.35,
+        ease: "annnimateInOut",
+        overwrite: "auto",
+      });
+      gsap.to(bl, {
+        x: -1.75,
+        y: 1.75,
+        duration: 0.35,
+        ease: "annnimateInOut",
+        overwrite: "auto",
+      });
+    };
+    const onLeave = () => {
+      gsap.to([tr, bl], {
+        x: 0,
+        y: 0,
+        duration: 0.35,
+        ease: "annnimateInOut",
+        overwrite: "auto",
+      });
+    };
+
+    trigger.addEventListener("pointerenter", onEnter);
+    trigger.addEventListener("pointerleave", onLeave);
+    return () => {
+      trigger.removeEventListener("pointerenter", onEnter);
+      trigger.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf([tr, bl]);
+    };
+  }, []);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
         <button
+          ref={triggerRef}
           type="button"
           data-cursor="Zoom"
           aria-label={`Inspect ${title} plate in full resolution`}
@@ -43,8 +96,30 @@ export const PlateLightbox = ({
             sizes="(max-width: 1023px) 92vw, 520px"
             className="plate-frame h-full w-full object-cover transition-transform duration-300 ease-out-expo group-hover/lightbox:scale-[1.015]"
           />
-          <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-xs transition-opacity duration-150 group-hover/lightbox:opacity-100 focus-visible:opacity-100">
-            <Maximize2 className="h-3 w-3" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-xs transition-colors group-hover/lightbox:bg-black/80">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className="h-3.5 w-3.5 overflow-visible"
+            >
+              <path
+                ref={trRef}
+                d="M10 2H14V6"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                ref={blRef}
+                d="M6 14H2V10"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <span>Expand</span>
           </span>
         </button>
