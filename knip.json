@@ -1,10 +1,12 @@
 {
   "$schema": "https://unpkg.com/knip/schema.json",
+  "entry": ["src/server/ai/ai-service.ts", "src/server/ai/budget-guard.ts"],
   "ignore": ["open-next.config.ts"],
   "ignoreDependencies": ["@secretlint/secretlint-rule-preset-recommend"],
   "ignoreExportsUsedInFile": true,
   "ignoreIssues": {
     "src/i18n/navigation.ts": ["exports"],
-    "src/server/contracts/*.ts": ["exports", "types"]
+    "src/server/contracts/*.ts": ["exports", "types"],
+    "src/server/ai/*.ts": ["exports", "types"]
   }
 }

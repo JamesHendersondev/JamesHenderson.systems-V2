@@ -21,6 +21,12 @@ const MIN_SECRET_LENGTH_KEYS = [
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 
+const GeminiKeyEntryEnvSchema = z.object({
+  group: z.union([z.string().trim().min(1).max(24), z.number().int().nonnegative()]),
+  key: z.string().trim().min(1).max(256),
+  tier: z.enum(["free", "paid"]).default("free"),
+});
+
 const optionalString = z
   .string()
   .transform((value) => {
@@ -52,6 +58,11 @@ const envSchema = z
     TELEGRAM_CHAT_ID: optionalString,
     RESEND_API_KEY: optionalString,
     RESEND_FROM_EMAIL: optionalString,
+    GEMINI_API_KEYS_JSON: optionalString,
+    GEMINI_LITE_MODELS: optionalString,
+    GEMINI_PRIMARY_MODELS: optionalString,
+    AI_DAILY_GLOBAL_CAP: optionalString,
+    AI_WORKERS_FALLBACK_MODEL: optionalString,
   })
   .superRefine((data, ctx) => {
     const isProd = data.NODE_ENV === "production";
@@ -157,6 +168,37 @@ const envSchema = z
         path: ["RESEND_FROM_EMAIL"],
         message: "Must be a valid email address",
       });
+    }
+
+    if (data.GEMINI_API_KEYS_JSON !== undefined) {
+      try {
+        const parsedJson: unknown = JSON.parse(data.GEMINI_API_KEYS_JSON);
+        const listCheck = z.array(GeminiKeyEntryEnvSchema).min(1).safeParse(parsedJson);
+        if (!listCheck.success) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["GEMINI_API_KEYS_JSON"],
+            message: "Must be a non-empty JSON array of { group, key, tier }",
+          });
+        }
+      } catch {
+        ctx.addIssue({
+          code: "custom",
+          path: ["GEMINI_API_KEYS_JSON"],
+          message: "Must be valid JSON",
+        });
+      }
+    }
+
+    if (data.AI_DAILY_GLOBAL_CAP !== undefined) {
+      const cap = Number(data.AI_DAILY_GLOBAL_CAP);
+      if (!Number.isInteger(cap) || cap <= 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["AI_DAILY_GLOBAL_CAP"],
+          message: "Must be a positive integer",
+        });
+      }
     }
   });
 
