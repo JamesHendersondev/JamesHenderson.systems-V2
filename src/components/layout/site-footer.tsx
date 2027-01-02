@@ -139,10 +139,27 @@ export const SiteFooter = ({ currentYear }: SiteFooterProps) => {
           </nav>
         </div>
 
-        <div className="@container mt-14 w-full overflow-hidden select-none" aria-hidden="true">
-          <p className="whitespace-nowrap text-center font-sans text-[clamp(1.35rem,8.6cqw,6.75rem)] font-semibold leading-[0.9] tracking-[-0.04em] text-white/4">
-            JAMES HENDERSON
-          </p>
+        <div className="mt-14 w-full overflow-hidden select-none" aria-hidden="true">
+          <svg
+            viewBox="0 0 1200 112"
+            focusable="false"
+            aria-hidden="true"
+            className="block h-auto w-full"
+          >
+            <title>James Henderson</title>
+            <text
+              x="600"
+              y="92"
+              textAnchor="middle"
+              fill="rgba(255, 255, 255, 0.045)"
+              fontFamily="var(--font-sans)"
+              fontWeight="600"
+              fontSize="104"
+              letterSpacing="-4"
+            >
+              JAMES HENDERSON
+            </text>
+          </svg>
         </div>
 
         <div className="mt-6 flex flex-col gap-2 border-t border-rule pt-6 font-mono text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">

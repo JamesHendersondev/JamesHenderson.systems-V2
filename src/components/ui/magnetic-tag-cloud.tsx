@@ -102,7 +102,7 @@ const shuffle = <T,>(list: T[], rand: () => number): T[] => {
 const TONE_CLASS: Readonly<Record<"ink" | "outline" | "signal", string>> = {
   ink: "bg-ink text-canvas",
   outline: "border border-rule bg-surface text-ink",
-  signal: "bg-signal text-white",
+  signal: "bg-signal text-canvas",
 };
 
 export const MagneticTagCloud = ({ tags, className }: MagneticTagCloudProps) => {

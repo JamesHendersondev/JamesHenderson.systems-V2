@@ -71,7 +71,7 @@ const ArchitectureDiffSlider = ({ locale: _locale }: ArchitectureDiffSliderProps
             type="button"
             onClick={() => setActiveArch("v2")}
             className={`pressable rounded-full px-3 py-1 font-medium transition-colors ${
-              activeArch === "v2" ? "bg-signal text-white" : "text-ink-body hover:text-ink"
+              activeArch === "v2" ? "bg-signal text-canvas" : "text-ink-body hover:text-ink"
             }`}
           >
             V2 Unified

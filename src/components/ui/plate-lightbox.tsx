@@ -83,7 +83,7 @@ export const PlateLightbox = ({
           ref={triggerRef}
           type="button"
           data-cursor="Zoom"
-          aria-label={`Inspect ${title} plate in full resolution`}
+          aria-label={`Expand ${title} plate in full resolution`}
           className="group/lightbox relative block h-full w-full overflow-hidden rounded-lg bg-canvas-subtle text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
           <Image
@@ -129,7 +129,7 @@ export const PlateLightbox = ({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md animate-in fade-in duration-200" />
         <Dialog.Content
           data-lenis-prevent
-          className="fixed top-1/2 left-1/2 z-50 flex max-h-[95vh] w-[min(96vw,1280px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl border border-white/12 bg-band-dark p-4 text-white shadow-2xl sm:p-6"
+          className="fixed top-1/2 left-1/2 z-50 flex max-h-[95vh] w-[min(96vw,1280px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-2xl border border-white/12 bg-[#080c14] p-4 text-white shadow-2xl sm:p-6"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <Dialog.Title className="truncate font-mono text-xs font-semibold uppercase tracking-[0.06em] text-white/90">
